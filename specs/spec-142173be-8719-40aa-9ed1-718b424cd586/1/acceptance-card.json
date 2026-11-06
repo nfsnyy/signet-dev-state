@@ -1,0 +1,16 @@
+{
+  "card_id": "platform-backlog-card",
+  "title": "平台改进 backlog 验收卡",
+  "criteria": [
+    {
+      "criterion_id": "AC-01",
+      "strength": "must",
+      "text": "【人工】每条登记的改进想法在任务事件日志中可追溯（proposal → sync 入账），标题与细节非空。"
+    },
+    {
+      "criterion_id": "AC-02",
+      "strength": "must",
+      "text": "占位自检用例通过（契约机器用例不得为空，见 c2 校验约束）。"
+    }
+  ]
+}

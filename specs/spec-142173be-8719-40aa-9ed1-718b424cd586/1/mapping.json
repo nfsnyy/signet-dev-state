@@ -1,0 +1,7 @@
+{
+  "mapping_id": "platform-backlog-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": true, "case_ids": []},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-backlog-alive"]}
+  ]
+}

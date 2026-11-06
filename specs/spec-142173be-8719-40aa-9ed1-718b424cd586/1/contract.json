@@ -1,0 +1,21 @@
+{
+  "contract_id": "platform-backlog-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [],
+    "dependency_files": [],
+    "endpoints": {}
+  },
+  "assets": {},
+  "cases": [
+    {
+      "case_id": "case-backlog-alive",
+      "title": "占位自检用例",
+      "command": ["python", "-c", "print('backlog-alive')"],
+      "fixtures": [],
+      "expect": {"exit_code": 0, "stdout_contains": "backlog-alive"}
+    }
+  ]
+}
