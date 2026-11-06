@@ -1,0 +1,142 @@
+{
+  "contract_id": "t2-auth-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "SIGNET_BASE_URL",
+      "SIGNET_PLATFORM_REPO",
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "dependency_files": [],
+    "endpoints": {
+      "service": "SIGNET_BASE_URL 指向运行中的被测服务（验收前置，验证人于 verify 前启动；服务须指向可弃置的状态仓克隆，编排会真实建账号/建任务/freeze/claim）",
+      "platform_repo": "SIGNET_PLATFORM_REPO 指向平台仓工作副本根（验收前置）",
+      "service_data": "服务端数据目录 ~/.signet/（users.json / server-secret / service-audit.jsonl）位于验证人本机；编排登录使用临时 HOME 隔离，不覆盖验证人自己的 client.json"
+    },
+    "setup_command": null
+  },
+  "assets": {
+    "t2_common.py": "2f380e2f2c2f5a5173aedb0f24b6f7f2341b7a7bb444eb879c3184a131e46059",
+    "verify_admin_cli.py": "43feab7d9890e4d73cad97b9db43d2d2164e6586f20109fea59a66e6f3f377e0",
+    "verify_anonymous_401.py": "504794f87f181476ddc94d66a48d96ca1ee40833c6bf90a07551f1c88e373aca",
+    "verify_login_flow.py": "de109bcee737bd046b053695669ad30b39f534e1a4345bc2ffeaf5a0c0615e59",
+    "verify_login_rate_limit.py": "214183f2404e012e9c5da9a6f1e23d877d431a8e541c8aee376586cebaa4b56a",
+    "verify_operator_login.py": "c29652e7a46512e6024b72c6532c89b7d9e969a53b384d67ca037b4a6c8ee017",
+    "verify_sigt_inspect.py": "7c01d44539e06c7fd7266f9881b67936c1dd690a6470127e880c288e68d814b8",
+    "verify_no_secret_leak.py": "7d3e716f7c3bc21ba231f2f1d92f030f46deec0deb7c3c934d898cc15431c81d",
+    "verify_authz_endpoint_domain.py": "fec7ae0ab11961adc59c71b6dccd2307fbd89208cbd4a5a92e51e8831be1cf4b",
+    "verify_authz_task_domain.py": "74b71dc21424ce61cabc3206954481e4ce104c4de471959112ce314ea2e35236",
+    "verify_authz_signature.py": "8e010cec1cd877f4ad099f88ed328affa6661fac7b19befe20d3d3fe7befffbb",
+    "verify_authz_lease.py": "936444c84a33350db3b76bbfaab851c2215550b89b6160d42d0fd3a643da2eb6",
+    "verify_actor_overwrite.py": "1828255290773a7997259c7a7579b41c6eb0f243a1b91271d8f51d10c5056d76",
+    "verify_t1_regression.py": "ed1d9310fead409d3911fca46efb8d90cb0385112085055e50d8b3abf5b05f6e",
+    "mini-card.json": "13781608dfa9de9ab6d7643ea35d062d2da6cc74d87e20d2f39c5ef0d080c4b9",
+    "mini-contract.json": "f0bed74bb96215af73623d1f5372134afca12a989a87a2761d57509abfe16a3b",
+    "mini-mapping.json": "7e4e17b3ae37e6a9b7ada1ed5ed1f7c9460ab2f6613d1286ae9e216184098630",
+    "mini_ok.py": "da95f09412b3e89ed47aa0f5172274e453ed9f463cc6fa5152fead9386b1881a",
+    "api-catalog.json": "25924a4d0e8de5d7130ac1208e83d867c4a18bfb760a6acd753a6578e303e7b0"
+  },
+  "cases": [
+    {
+      "case_id": "case-admin-cli-verbs",
+      "title": "aidev-admin.py 四动词齐全；create-user 落审计日志",
+      "command": ["python", "verify_admin_cli.py"],
+      "fixtures": ["verify_admin_cli.py", "t2_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-login-flow",
+      "title": "登录正反向：错口令 401；对口令 200+HttpOnly SameSite cookie；带 cookie 看概况页；无 cookie 重定向 /login",
+      "command": ["python", "verify_login_flow.py"],
+      "fixtures": ["verify_login_flow.py", "t2_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-login-rate-limit",
+      "title": "连续 5 次失败第 6 次 429",
+      "command": ["python", "verify_login_rate_limit.py"],
+      "fixtures": ["verify_login_rate_limit.py", "t2_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-operator-cli-login",
+      "title": "aidev-operator.py login 写 client.json；此后 operator 动词可执行",
+      "command": ["python", "verify_operator_login.py"],
+      "fixtures": ["verify_operator_login.py", "t2_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-anonymous-401",
+      "title": "无凭据扫目录 21 动词端点一律 401（health 公开例外 200）；GET / 匿名重定向 /login",
+      "command": ["python", "verify_anonymous_401.py"],
+      "fixtures": ["verify_anonymous_401.py", "t2_common.py", "api-catalog.json"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-authz-endpoint-domain",
+      "title": "sigt 调 operator 面（freeze/verify/close/init-task/inbox）一律 403；本任务 agent 面仍 200",
+      "command": ["python", "verify_authz_endpoint_domain.py"],
+      "fixtures": ["verify_authz_endpoint_domain.py", "t2_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-authz-task-domain",
+      "title": "任务 A 的 sigt 调任务 B 端点（status/events/claims/blocks）一律 403",
+      "command": ["python", "verify_authz_task_domain.py"],
+      "fixtures": ["verify_authz_task_domain.py", "t2_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-authz-signature",
+      "title": "伪造签名/篡改签名段/畸形 sigt 一律 401",
+      "command": ["python", "verify_authz_signature.py"],
+      "fixtures": ["verify_authz_signature.py", "t2_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-authz-lease",
+      "title": "持约 agent 动词放行；异 actor claim 被拒；他人 operator 读仍通",
+      "command": ["python", "verify_authz_lease.py"],
+      "fixtures": ["verify_authz_lease.py", "t2_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-actor-overwrite",
+      "title": "身份锁定：sigt 与 CLI 令牌的事件归因均为凭据身份，请求体所填被覆盖",
+      "command": ["python", "verify_actor_overwrite.py"],
+      "fixtures": ["verify_actor_overwrite.py", "t2_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-sigt-inspect",
+      "title": "handoff-inspect 纯本地：解析字段正确、valid=true；篡改 payload 被拒",
+      "command": ["python", "verify_sigt_inspect.py"],
+      "fixtures": ["verify_sigt_inspect.py", "t2_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-no-secret-leak",
+      "title": "git 跟踪文件无 server-secret/users.json/硬编码密钥形态",
+      "command": ["python", "verify_no_secret_leak.py"],
+      "fixtures": ["verify_no_secret_leak.py", "t2_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-t1-regression",
+      "title": "T1 兼容性：health 公开 200；冒烟子集 test_skill+test_project 全绿（50s 预算）",
+      "command": ["python", "verify_t1_regression.py"],
+      "fixtures": ["verify_t1_regression.py", "t2_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    }
+  ]
+}

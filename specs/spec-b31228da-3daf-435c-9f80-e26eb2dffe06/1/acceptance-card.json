@@ -1,0 +1,33 @@
+{
+  "card_id": "t2-auth-card",
+  "title": "T2 登录、授权与能力令牌验收卡",
+  "criteria": [
+    {"criterion_id": "AC-01", "strength": "must",
+     "text": "账号体系：users.json 位于服务端数据目录 ~/.signet/（不进 git）；仓根第三入口 aidev-admin.py 提供 create-user / disable-user / reset-password / list-users 四动词；管理动作追加写 ~/.signet/service-audit.jsonl；新建账号下一次登录请求即认可（无需重启服务）。"},
+    {"criterion_id": "AC-02", "strength": "must",
+     "text": "全站登录：未登录 GET / 重定向至 /login；POST /api/login {user,password} 成功 → Set-Cookie 会话 ID（HttpOnly, SameSite=Lax）；带有效 cookie GET / → 200 且页面呈现当前用户 alias；会话存内存表，服务重启后会话失效（声明级语义，不机测）；无角色差异（role 字段预留）。"},
+    {"criterion_id": "AC-03", "strength": "must",
+     "text": "登录限流：同一用户连续 5 次口令错误后，第 6 次起登录请求返回 429（限流窗口随成功登录重置）。"},
+    {"criterion_id": "AC-04", "strength": "must",
+     "text": "operator CLI 登录：aidev-operator.py login --user <名> --password <口令>（请求打向 SIGNET_BASE_URL）→ 成功后 CLI 令牌写入 ~/.signet/client.json（token 字段）→ 后续 CLI 动词自动以 Authorization: Bearer 携带，operator 动词（如 init-task）可成功执行。"},
+    {"criterion_id": "AC-05", "strength": "must",
+     "text": "无凭据一律 401：api-catalog.json 列出的全部动词端点（GET 与 POST）无凭据请求一律 401 JSON，无例外端点——但 /api/health 存活探针保持公开（T1 已验收口径，返回 200）；未登录 GET / 重定向 /login（302）。"},
+    {"criterion_id": "AC-06", "strength": "must",
+     "text": "sigt 端点域：持有效能力令牌调 operator 面端点（freeze/refreeze/verify/reject/close/void/adjudicate/veto/inbox/sync/init-task/init-repository）一律 403。"},
+    {"criterion_id": "AC-07", "strength": "must",
+     "text": "sigt 任务域：令牌 task 与请求 task_id 不一致（含 agent 面读端点 status/log）一律 403。"},
+    {"criterion_id": "AC-08", "strength": "must",
+     "text": "验签：篡改令牌 payload（保持签名段不变）或伪造签名 → 一律 401，不进入应用层。"},
+    {"criterion_id": "AC-09", "strength": "must",
+     "text": "身份锁定：请求体中 actor / on_behalf_of 字段被凭据身份覆盖——能力令牌以令牌 actor 为准，CLI 用户令牌以登录用户为准；事件链中的归因字段等于凭据身份而非请求体所填（operator CLI 的 --actor 参数自此被服务端覆盖，仅保留签名兼容）。"},
+    {"criterion_id": "AC-10", "strength": "must",
+     "text": "租约绑定：claim 以外动词要求任务当前活跃租约由令牌 actor 持有，否则 403；存在异 actor 活跃租约时 claim 被拒绝（非 2xx）。"},
+    {"criterion_id": "AC-11", "strength": "must",
+     "text": "令牌形态：sigt-<b64url(json{v,task,actor,repo})>-<hmac256-32hex>；签名算法 = HMAC-SHA256(key=server_secret, message=b64url 段) 取前 32 个 hex；server_secret 存 ~/.signet/server-secret（0600）；aidev-agent.py handoff-inspect <令牌> 纯本地解析 + 验签（读本机 secret，不联网），输出 v/task/actor/repo 与 valid 字段；git 跟踪文件中不得出现 server secret / users.json / 硬编码密钥赋值形态。"},
+    {"criterion_id": "AC-12", "strength": "must-not",
+     "text": "兼容性回归：/api/health 保持公开无鉴权；双 CLI 动词表覆盖迭代1基线（T1 case-back-compat 语义）；T1 冒烟子集（test_skill+test_project）在 T2 交付后仍全绿。"},
+    {"criterion_id": "AC-13", "strength": "must",
+     "text": "【人工】人审 service-audit.jsonl 记录、登录页流程与文案、凭据纪律文档（令牌仅本工作区使用、永不外发）；全量回归（37+新增）由验证人执行并以 verify --results 记录。"}
+  ],
+  "verify_notes": "验收前置：1) 被测服务在线（SIGNET_BASE_URL）且指向可弃置的状态仓克隆——授权矩阵编排会真实建账号、建任务、freeze、claim，写入服务端数据；2) SIGNET_PLATFORM_REPO 指向平台仓工作副本根；3) 编排账号（t2* 前缀）由验证人事后在 users.json 清理；4) AC-05/06/07/08/10 所需 sigt 由编排现场经 claim 签发（claim 响应 handoff_token 字段，任务包为 T5 交付物，本轮不含）。"
+}

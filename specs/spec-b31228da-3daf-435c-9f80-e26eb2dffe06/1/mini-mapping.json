@@ -1,0 +1,6 @@
+{
+  "mapping_id": "t2-mini-mapping",
+  "rows": [
+    {"criterion_id": "MC-01", "manual": false, "case_ids": ["case-mini-ok"]}
+  ]
+}

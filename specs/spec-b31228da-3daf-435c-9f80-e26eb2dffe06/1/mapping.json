@@ -1,0 +1,18 @@
+{
+  "mapping_id": "t2-auth-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "case_ids": ["case-admin-cli-verbs"]},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-login-flow"]},
+    {"criterion_id": "AC-03", "manual": false, "case_ids": ["case-login-rate-limit"]},
+    {"criterion_id": "AC-04", "manual": false, "case_ids": ["case-operator-cli-login"]},
+    {"criterion_id": "AC-05", "manual": false, "case_ids": ["case-anonymous-401"]},
+    {"criterion_id": "AC-06", "manual": false, "case_ids": ["case-authz-endpoint-domain"]},
+    {"criterion_id": "AC-07", "manual": false, "case_ids": ["case-authz-task-domain"]},
+    {"criterion_id": "AC-08", "manual": false, "case_ids": ["case-authz-signature"]},
+    {"criterion_id": "AC-09", "manual": false, "case_ids": ["case-actor-overwrite"]},
+    {"criterion_id": "AC-10", "manual": false, "case_ids": ["case-authz-lease"]},
+    {"criterion_id": "AC-11", "manual": false, "case_ids": ["case-sigt-inspect", "case-no-secret-leak"]},
+    {"criterion_id": "AC-12", "manual": false, "case_ids": ["case-t1-regression"]},
+    {"criterion_id": "AC-13", "manual": true, "case_ids": []}
+  ]
+}
