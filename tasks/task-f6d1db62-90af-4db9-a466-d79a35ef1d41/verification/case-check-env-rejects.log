@@ -1,0 +1,11 @@
+case_id: case-check-env-rejects
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_check_env.py', '--negative']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"negative_ok": true, "exit_code": 1}
+
+
+--- stderr ---
+

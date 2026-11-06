@@ -1,0 +1,11 @@
+case_id: case-readme-basic
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_readme.py', '部署前提', '服务启动']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true}
+
+
+--- stderr ---
+

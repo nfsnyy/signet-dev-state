@@ -1,0 +1,11 @@
+case_id: case-check-env-runs
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_check_env.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "checks": {"python": "3.11.9", "git": "2.40.1.windows.1", "project_json": null}}
+
+
+--- stderr ---
+
