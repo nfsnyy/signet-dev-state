@@ -1,0 +1,17 @@
+{
+  "mapping_id": "t1-skeleton-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "case_ids": ["case-layout-root"]},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-smoke-tests"]},
+    {"criterion_id": "AC-03", "manual": false, "case_ids": ["case-shells-thin"]},
+    {"criterion_id": "AC-04", "manual": false, "case_ids": ["case-verbs-wired"]},
+    {"criterion_id": "AC-05", "manual": false, "case_ids": ["case-catalog-shape"]},
+    {"criterion_id": "AC-06", "manual": false, "case_ids": ["case-triple-anchor"]},
+    {"criterion_id": "AC-07", "manual": false, "case_ids": ["case-core-zero-deps"]},
+    {"criterion_id": "AC-08", "manual": false, "case_ids": ["case-no-db"]},
+    {"criterion_id": "AC-09", "manual": false, "case_ids": ["case-client-config"]},
+    {"criterion_id": "AC-10", "manual": false, "case_ids": ["case-service-health"]},
+    {"criterion_id": "AC-11", "manual": false, "case_ids": ["case-back-compat"]},
+    {"criterion_id": "AC-12", "manual": true, "case_ids": []}
+  ]
+}

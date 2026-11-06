@@ -1,0 +1,121 @@
+{
+  "contract_id": "t1-skeleton-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "SIGNET_BASE_URL",
+      "SIGNET_PLATFORM_REPO",
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "dependency_files": [],
+    "endpoints": {
+      "service": "SIGNET_BASE_URL 指向运行中的被测服务（验收前置，验证人于 verify 前启动并设置，如 http://127.0.0.1:8000）；活查用例 case-verbs-wired / case-triple-anchor / case-service-health 依赖",
+      "platform_repo": "SIGNET_PLATFORM_REPO 指向平台仓本地工作副本根（验收前置）",
+      "os_vars": "PATH/SYSTEMROOT/USERPROFILE 等 OS 变量仅用于冒烟子进程、CLI --help 子进程与临时 HOME 隔离，不含任何凭据"
+    },
+    "setup_command": null
+  },
+  "assets": {
+    "verify_layout.py": "4e45b2e3f335a372cf227c187cda164fca11039108b7a35170afdf0486d7ffd8",
+    "verify_smoke.py": "830e6d6b143e6d6bed1ee96ded2c2f1f7748c7b7e69f47134ab32b4898fb9648",
+    "verify_shells_thin.py": "7efbc48f93f223156716736e8d1454238d2e31fac213b717433c9a3b5468de4f",
+    "verify_verbs_wired.py": "062351c0ad180b4c80f90f2d0b55cfcf82a56a282313f76159716a86122b8483",
+    "verify_catalog_shape.py": "2c9c6073d0698f8bea2d3a7d2c4871ebf7712263255e8e454475b9dd34b7202f",
+    "verify_triple_anchor.py": "69f0c9f8ed6ca583014fdd562dbd0fed3483a5e43a901319818ff33c968ea57a",
+    "verify_zero_deps.py": "3f9fa6a7368e9ffbb366a5d3c0da49b627b8d1868e8c3cc5315c479174f4d0c5",
+    "verify_no_db.py": "acaf85c2e4c178244fbbf0bdb23881365905fa710368136eb8a3bb511da70c6b",
+    "verify_client_config.py": "6610340664c26874abb0f172a4500dad5dc9fe47530d07c224e44c945c98a9c3",
+    "verify_health.py": "0009a7c69968760183ad892512c05fe3f86648e87658ddbee32d76c7931e64fe",
+    "verify_back_compat.py": "52284448410e8b0c028f0a31ef59ae9f823c16fd3f9233565da07b1271238d96",
+    "api-catalog.json": "25924a4d0e8de5d7130ac1208e83d867c4a18bfb760a6acd753a6578e303e7b0"
+  },
+  "cases": [
+    {
+      "case_id": "case-layout-root",
+      "title": "仓库根即包：aidev/tests/skills/双 CLI 在仓根且 iteration-1 子目录不重现",
+      "command": ["python", "verify_layout.py"],
+      "fixtures": ["verify_layout.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-smoke-tests",
+      "title": "冒烟子集 test_skill + test_project 全绿（50s 预算）",
+      "command": ["python", "verify_smoke.py"],
+      "fixtures": ["verify_smoke.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-shells-thin",
+      "title": "双 CLI 不 import aidev 应用/领域层（静态黑名单审查）",
+      "command": ["python", "verify_shells_thin.py"],
+      "fixtures": ["verify_shells_thin.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-verbs-wired",
+      "title": "目录 21 动词逐一垃圾请求：非 404 且响应为 JSON（活查）",
+      "command": ["python", "verify_verbs_wired.py"],
+      "fixtures": ["verify_verbs_wired.py", "api-catalog.json"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-catalog-shape",
+      "title": "目录冻结资产结构合法：六要素齐全、动词唯一、method/path 合法",
+      "command": ["python", "verify_catalog_shape.py"],
+      "fixtures": ["verify_catalog_shape.py", "api-catalog.json"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-triple-anchor",
+      "title": "三锚一致：仓内目录==冻结资产（哈希），且目录==/openapi.json 路径×方法集合（活查）",
+      "command": ["python", "verify_triple_anchor.py"],
+      "fixtures": ["verify_triple_anchor.py", "api-catalog.json"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-core-zero-deps",
+      "title": "aidev/ 核心层（除 web/）零第三方依赖：import 仅命中标准库",
+      "command": ["python", "verify_zero_deps.py"],
+      "fixtures": ["verify_zero_deps.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-no-db",
+      "title": "无数据库：aidev/web/ 与 requirements.txt 不含 DB 驱动形态",
+      "command": ["python", "verify_no_db.py"],
+      "fixtures": ["verify_no_db.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-client-config",
+      "title": "客户端可配置：SIGNET_BASE_URL 覆盖、client.json base_url、不可达时报错含启动提示（本地假服务，三模式）",
+      "command": ["python", "verify_client_config.py"],
+      "fixtures": ["verify_client_config.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-service-health",
+      "title": "存活探针：GET /api/health 返回 200 与 status=ok（活查）",
+      "command": ["python", "verify_health.py"],
+      "fixtures": ["verify_health.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-back-compat",
+      "title": "向后兼容：双 CLI --help 动词集合覆盖迭代1基线 21 动词（允许新增）",
+      "command": ["python", "verify_back_compat.py"],
+      "fixtures": ["verify_back_compat.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    }
+  ]
+}

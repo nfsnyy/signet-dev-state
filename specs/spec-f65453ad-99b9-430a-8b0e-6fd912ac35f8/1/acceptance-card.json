@@ -1,0 +1,31 @@
+{
+  "card_id": "t1-skeleton-card",
+  "title": "T1 服务骨架、测试基建与全动词 API 化（CLI 薄壳化）验收卡",
+  "criteria": [
+    {"criterion_id": "AC-01", "strength": "must",
+     "text": "仓库根即包：aidev/、tests/、skills/、aidev-agent.py、aidev-operator.py 位于仓库根且保持可直接运行（不得退回子目录打包，iteration-1/ 子目录层不得重现）；git 历史保留（rename 提交可追溯）。"},
+    {"criterion_id": "AC-02", "strength": "must",
+     "text": "37 个既有回归用例语义保留并在仓库根全绿，执行路径改为经 API（内存/线程内测试服务 + subprocess CLI）。冒烟子集（test_skill、test_project）进契约用例；全量由 verify --results 外部证据记录。"},
+    {"criterion_id": "AC-03", "strength": "must",
+     "text": "双 CLI 零业务逻辑：aidev-agent.py / aidev-operator.py 不 import aidev 应用层/领域层任何模块，仅做参数解析、HTTP 请求、JSON 透传（静态 import 审查用例证明）。"},
+    {"criterion_id": "AC-04", "strength": "must",
+     "text": "全动词端点接线：api-catalog.json 列出的每个动词都有对应 HTTP 端点且接入应用层——垃圾请求一律返回非 404 的平台错误码 JSON（路由存在 + 校验层工作），不得出现未接线的 404。"},
+    {"criterion_id": "AC-05", "strength": "must",
+     "text": "API 操作目录冻结资产存在且结构合法：api-catalog.json 含全部动词，每条含 verb/audience/method/path/request/response 六要素。"},
+    {"criterion_id": "AC-06", "strength": "must",
+     "text": "三锚一致（verify 时活查）：目录操作集 == 运行中服务 /openapi.json 声明的路径×方法 == 实际接线端点；逐动词核对 method+path，响应 schema 要点抽查。"},
+    {"criterion_id": "AC-07", "strength": "must",
+     "text": "aidev/ 核心层（domain/service/specs/lifecycle/collaboration/vetoes/runner/gitrepo/jsonio/taskfile/errors）保持零第三方依赖：import 扫描仅命中标准库。"},
+    {"criterion_id": "AC-08", "strength": "must",
+     "text": "无数据库：服务端代码（aidev/web/）与 requirements.txt 不含任何 DB 驱动（sqlalchemy/sqlite3/pymongo 等形态扫描为负）。"},
+    {"criterion_id": "AC-09", "strength": "must",
+     "text": "客户端可配置：~/.signet/client.json 支持 base_url（默认 http://127.0.0.1:8000），环境变量 SIGNET_BASE_URL 可覆盖；服务不可达时 CLI 非零退出且报错含启动提示。"},
+    {"criterion_id": "AC-10", "strength": "must",
+     "text": "服务存活探针：服务启动后 GET /api/health 返回 200 与 {\"status\": \"ok\"} JSON。"},
+    {"criterion_id": "AC-11", "strength": "must-not",
+     "text": "不删除既有动词、不改变既有动词的 JSON 输出结构与错误码（向后兼容；37 用例守护）。"},
+    {"criterion_id": "AC-12", "strength": "must",
+     "text": "【人工】人审迁移 diff：除位置与 import 路径调整外无行为变更；skills 引用路径（config.toml extra_skill_dirs）更新且 Kimi skill catalog 仍能看到 aidev-agent skill。"}
+  ],
+  "verify_notes": "需验收环境前置：启动被测服务并设 SIGNET_BASE_URL（活查类用例）；SIGNET_PLATFORM_REPO 指向平台仓根（静态类用例）。冒烟子集外的全量回归由验证人执行并以 verify --results 记录。"
+}
