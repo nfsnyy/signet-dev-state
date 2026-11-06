@@ -20,10 +20,11 @@
     },
     "spec_id": "spec-90a448ff-0d08-409e-a8f7-269ef29cbf5a"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-d1d4d060-aa4d-4e46-98f8-07d3439ad3fc",
   "title": "平台 README 与启动脚本（全流程试点）",
-  "updated_at": "2026-11-06T09:29:03.705Z"
+  "updated_at": "2026-11-06T09:46:11.575Z",
+  "void_reason": null
 }
 ---
 # 平台 README 与启动脚本（全流程试点）
