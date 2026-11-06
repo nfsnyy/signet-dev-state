@@ -1,12 +1,7 @@
 ---
 {
   "created_at": "2026-11-06T08:35:39.281Z",
-  "lease": {
-    "claimed_at": "2026-11-06T09:46:42.649Z",
-    "claimed_by": "agent-t0",
-    "expires_at": "2026-11-07T09:46:42.649Z",
-    "proposal_id": "proposal-a854274c-944b-4a88-abcb-645ae2e26951"
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "requirement": "iteration-3-platform",
   "spec_id": "spec-90a448ff-0d08-409e-a8f7-269ef29cbf5a",
@@ -25,10 +20,10 @@
     },
     "spec_id": "spec-90a448ff-0d08-409e-a8f7-269ef29cbf5a"
   },
-  "state": "In Progress",
+  "state": "Implemented",
   "task_id": "task-d1d4d060-aa4d-4e46-98f8-07d3439ad3fc",
   "title": "平台 README 与启动脚本（全流程试点）",
-  "updated_at": "2026-11-06T09:46:42.649Z",
+  "updated_at": "2026-11-06T09:47:09.730Z",
   "void_reason": null
 }
 ---
