@@ -1,0 +1,69 @@
+{
+  "contract_id": "t0-pilot-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": ["SIGNET_PLATFORM_REPO"],
+    "dependency_files": [],
+    "endpoints": {
+      "platform_repo": "SIGNET_PLATFORM_REPO 环境变量指向平台仓根（验收环境规格：由验证人于 verify 前设置）"
+    }
+  },
+  "assets": {
+    "verify_readme.py": "2f84a8bcca1869b59260ce11cb0746ea17f3353e5a3e67c78314d67916c7b597",
+    "verify_check_env.py": "22d73bc599bf16c1144cd8d93bdc0322f9f654ed35815ee0200b0d37a58bfff5",
+    "verify_no_secrets.py": "5297cca367be53d4757f4c3942c39f50a307e7d9bcbcb764ad37c21ffcfb36ff"
+  },
+  "cases": [
+    {
+      "case_id": "case-readme-basic",
+      "title": "README 存在且含部署前提与服务启动章节",
+      "command": ["python", "verify_readme.py", "部署前提", "服务启动"],
+      "fixtures": ["verify_readme.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-readme-cli",
+      "title": "README 含 CLI 双入口说明",
+      "command": ["python", "verify_readme.py", "aidev-agent", "aidev-operator"],
+      "fixtures": ["verify_readme.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-readme-protocol",
+      "title": "README 含状态仓与提交协议说明",
+      "command": ["python", "verify_readme.py", "状态仓", "提交协议"],
+      "fixtures": ["verify_readme.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-readme-scope",
+      "title": "README 含适用范围与威胁模型声明",
+      "command": ["python", "verify_readme.py", "适用范围", "威胁模型"],
+      "fixtures": ["verify_readme.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-check-env-runs",
+      "title": "check_env.py 运行通过且输出规定 JSON schema",
+      "command": ["python", "verify_check_env.py"],
+      "fixtures": ["verify_check_env.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-check-env-rejects",
+      "title": "check_env.py 对不可满足版本要求拒绝并给出 reason",
+      "command": ["python", "verify_check_env.py", "--negative"],
+      "fixtures": ["verify_check_env.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"negative_ok\": true"}
+    },
+    {
+      "case_id": "case-no-secrets",
+      "title": "README 不含凭据形态",
+      "command": ["python", "verify_no_secrets.py"],
+      "fixtures": ["verify_no_secrets.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    }
+  ]
+}
