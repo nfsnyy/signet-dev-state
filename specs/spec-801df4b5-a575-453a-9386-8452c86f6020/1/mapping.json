@@ -1,0 +1,13 @@
+{
+  "mapping_id": "t3-readonly-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "case_ids": ["case-read-guard"]},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-project-read"]},
+    {"criterion_id": "AC-03", "manual": false, "case_ids": ["case-project-reflects-writes"]},
+    {"criterion_id": "AC-04", "manual": false, "case_ids": ["case-requirements-list"]},
+    {"criterion_id": "AC-05", "manual": false, "case_ids": ["case-requirement-detail"]},
+    {"criterion_id": "AC-06", "manual": false, "case_ids": ["case-requirements-pages"]},
+    {"criterion_id": "AC-07", "manual": false, "case_ids": ["case-t1t2-regression"]},
+    {"criterion_id": "AC-08", "manual": true, "case_ids": []}
+  ]
+}

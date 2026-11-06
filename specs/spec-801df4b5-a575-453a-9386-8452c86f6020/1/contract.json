@@ -1,0 +1,91 @@
+{
+  "contract_id": "t3-readonly-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "SIGNET_BASE_URL",
+      "SIGNET_PLATFORM_REPO",
+      "SIGNET_STATE_REPO",
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "dependency_files": [],
+    "endpoints": {
+      "service": "SIGNET_BASE_URL 指向运行中的被测服务（验收前置，指向可弃置的状态仓克隆；AC-03 会写任务）",
+      "platform_repo": "SIGNET_PLATFORM_REPO 指向平台仓工作副本根（验收前置）",
+      "state_repo": "SIGNET_STATE_REPO 指向被测服务挂载的同一状态仓克隆（fixture 逐字节/反查核对基准，验收前置）",
+      "os_vars": "PATH/SYSTEMROOT/USERPROFILE 等 OS 变量仅用于 CLI 子进程与临时 HOME，不含凭据"
+    },
+    "setup_command": null
+  },
+  "assets": {
+    "t3_common.py": "32694fd8598ceeaefaf654e37ede34054d4d4623a64b373616c4af8d3090ccc0",
+    "verify_read_guard.py": "badb120c575839e5d90047ef4b5a92c8c7ca6776eb627dfc03ca8d064ef39c3a",
+    "verify_project_read.py": "5ad5561ed416d7471f0d17f3b43e4cde83b7719c4e587cf3cbe24caac520e0d4",
+    "verify_project_reflects_writes.py": "b846d6061e74bf26c54c165dde9561708cc5878100e4794a4d8188ee6c8d6b0f",
+    "verify_requirements_list.py": "3a852ebb5acbad2888c7c41c3aaf49adb587ae0c537375cac63d1d13d035d6ce",
+    "verify_requirement_detail.py": "9f7bfbecea6308246b8b49a96e9a370f056cdfe9d493c0ad2b65bc6b102f5504",
+    "verify_requirements_pages.py": "468a2312cdab2fb66cc7134f31401a7d735e42eec209a54f1e412f87b354fb9d",
+    "verify_t1t2_regression.py": "5217f6b8aac9452732b355ece021ce86393f10dffcb601c3cfd275af3e055df3"
+  },
+  "cases": [
+    {
+      "case_id": "case-read-guard",
+      "title": "三读端点匿名 401、带会话 200",
+      "command": ["python", "verify_read_guard.py"],
+      "fixtures": ["verify_read_guard.py", "t3_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-project-read",
+      "title": "概况数据：字段齐全、task_counts 总和==任务目录数、pending/events/commit 形态",
+      "command": ["python", "verify_project_read.py"],
+      "fixtures": ["verify_project_read.py", "t3_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-project-reflects-writes",
+      "title": "写后读面反映：init-task 后总数+1、commit 变化、Draft 不进待验收",
+      "command": ["python", "verify_project_reflects_writes.py"],
+      "fixtures": ["verify_project_reflects_writes.py", "t3_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-requirements-list",
+      "title": "需求列表：frontmatter 一致、progress 0..1、任务计数==反查",
+      "command": ["python", "verify_requirements_list.py"],
+      "fixtures": ["verify_requirements_list.py", "t3_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-requirement-detail",
+      "title": "需求详情：body 与原文切片逐字符一致、反查集合精确相等、progress==Done/(总数-Void)",
+      "command": ["python", "verify_requirement_detail.py"],
+      "fixtures": ["verify_requirement_detail.py", "t3_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-requirements-pages",
+      "title": "页面三件套登录 200 含关键数据、匿名重定向",
+      "command": ["python", "verify_requirements_pages.py"],
+      "fixtures": ["verify_requirements_pages.py", "t3_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-t1t2-regression",
+      "title": "兼容性：health 公开、登录正反快速检、冒烟子集全绿（50s 预算）",
+      "command": ["python", "verify_t1t2_regression.py"],
+      "fixtures": ["verify_t1t2_regression.py", "t3_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    }
+  ]
+}

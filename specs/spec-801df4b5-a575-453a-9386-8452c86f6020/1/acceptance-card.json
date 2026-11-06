@@ -1,0 +1,23 @@
+{
+  "card_id": "t3-readonly-card",
+  "title": "T3 project 与需求只读面（API + 页面）验收卡",
+  "criteria": [
+    {"criterion_id": "AC-01", "strength": "must",
+     "text": "读端点存在且受会话保护：GET /api/project、GET /api/requirements、GET /api/requirements/{requirement_id} 三者无凭据一律 401，带有效会话 cookie 返回 200 JSON。"},
+    {"criterion_id": "AC-02", "strength": "must",
+     "text": "概况数据正确：/api/project 响应含 repo 标识、任务状态计数 task_counts、待验收置顶列表 pending_verification、事件时间线 recent_events、当前 commit 标识；task_counts 各状态之和等于状态仓 tasks/ 目录下的任务数。"},
+    {"criterion_id": "AC-03", "strength": "must",
+     "text": "写后读面即时反映：经服务端写动词新增任务（Draft）后，再次读取 /api/project 任务总数 +1 且 commit 标识变化；新 Draft 任务不得出现在 pending_verification 中（语义正确）。fetch 远端语义为声明级，本条证明读面与服务端仓状态一致。"},
+    {"criterion_id": "AC-04", "strength": "must",
+     "text": "需求列表正确：/api/requirements 返回列表，每条含 requirement_id/title/status/priority/owner/progress/关联任务计数；抽查 iteration-3-platform 的 frontmatter 字段与仓内 requirements/iteration-3-platform/requirement.md 的 YAML frontmatter 一致；progress 为 0..1 数值，口径 = Done 数 /（反查任务总数 - Void 数），分母为 0 时 progress = 0。"},
+    {"criterion_id": "AC-05", "strength": "must",
+     "text": "需求详情正确：/api/requirements/{id} 的 body 字段 == 仓内 requirement.md 去掉首个 YAML frontmatter 块后的剩余内容（逐字符一致，含原文换行）；tasks 反查列表与状态仓 tasks/*/task.md 中 requirement 字段等于该 id 的任务集合精确相等；progress == Done 数 /（反查任务总数 - Void 数）。"},
+    {"criterion_id": "AC-06", "strength": "must",
+     "text": "页面三件套：登录后 GET /（概况：任务计数与待验收可见）、/requirements（列表含需求标题）、/requirements/{id}（详情含正文片段）均 200；未登录访问任一页重定向 /login。"},
+    {"criterion_id": "AC-07", "strength": "must-not",
+     "text": "兼容性回归：/api/health 保持公开 200；冒烟子集 test_skill+test_project 全绿；T2 的登录与授权行为不回归（登录流程用例绿）。"},
+    {"criterion_id": "AC-08", "strength": "must",
+     "text": "【人工】人审页面呈现（导航、布局、正文排版与完成度口径）；全量回归（37+新增）由验证人执行并以 verify --results 记录。"}
+  ],
+  "verify_notes": "验收前置：1) 被测服务在线（SIGNET_BASE_URL）且指向可弃置的状态仓克隆（AC-03 会写任务）；2) SIGNET_PLATFORM_REPO 指向平台仓工作副本根；3) SIGNET_STATE_REPO 指向同一状态仓克隆（fixture 逐字节/反查核对的基准）；4) 编排账号 t3* 前缀随机后缀，由验证人事后清理 users.json；5) 需求正文不做 markdown 渲染（v1 展示原文），渲染一致性以逐字节相等为准。"
+}
