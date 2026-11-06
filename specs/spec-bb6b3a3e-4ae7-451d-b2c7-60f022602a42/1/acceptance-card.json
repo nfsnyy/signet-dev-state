@@ -1,0 +1,47 @@
+{
+  "card_id": "t0-pilot-card",
+  "title": "T0 平台 README 与启动脚本（全流程试点）验收卡",
+  "criteria": [
+    {
+      "criterion_id": "AC-01",
+      "strength": "must",
+      "text": "平台仓根存在 README.md，且包含「部署前提」与「服务启动」章节；服务启动在 T1 交付前允许标注为规划状态，但章节必须存在。"
+    },
+    {
+      "criterion_id": "AC-02",
+      "strength": "must",
+      "text": "README 包含 CLI 双入口说明：aidev-agent（agent 面）与 aidev-operator（operator 面）各自的用途与动词面划分。"
+    },
+    {
+      "criterion_id": "AC-03",
+      "strength": "must",
+      "text": "README 包含状态仓与提交协议说明：权威副本在远端、agent 动作=提案→sync 验证入库、工具永不全量 add。"
+    },
+    {
+      "criterion_id": "AC-04",
+      "strength": "must",
+      "text": "README 包含适用范围与威胁模型声明：单人 operator 本地信任域、不防恶意 agent、公网暴露前必须补强身份。"
+    },
+    {
+      "criterion_id": "AC-05",
+      "strength": "must",
+      "text": "scripts/check_env.py 存在；运行 `python scripts/check_env.py`：exit 0，stdout 为 JSON：{\"ok\": true, \"checks\": {\"python\": \"<版本>\", \"git\": \"<版本>\", \"project_json\": \"<project_id 或 null>\"}}。"
+    },
+    {
+      "criterion_id": "AC-06",
+      "strength": "must",
+      "text": "`python scripts/check_env.py --require-version 99.99`：exit 非零，stdout 为 JSON 且含非空 reason 字段。"
+    },
+    {
+      "criterion_id": "AC-07",
+      "strength": "must-not",
+      "text": "README 不得包含凭据形态：github_pat_ / ghp_ / 私钥头 / server_secret 明文。"
+    },
+    {
+      "criterion_id": "AC-08",
+      "strength": "must",
+      "text": "【人工】人通读 README：与《人工操作指南》无矛盾，叙述准确，无第二份事实源问题（原则 7）。"
+    }
+  ],
+  "verify_notes": "机器用例需在验证环境设置 SIGNET_PLATFORM_REPO 指向平台仓根（契约 allowed_env 已白名单该变量）。"
+}

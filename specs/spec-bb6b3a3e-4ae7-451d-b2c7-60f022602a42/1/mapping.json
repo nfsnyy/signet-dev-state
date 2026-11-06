@@ -1,0 +1,13 @@
+{
+  "mapping_id": "t0-pilot-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "case_ids": ["case-readme-basic"]},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-readme-cli"]},
+    {"criterion_id": "AC-03", "manual": false, "case_ids": ["case-readme-protocol"]},
+    {"criterion_id": "AC-04", "manual": false, "case_ids": ["case-readme-scope"]},
+    {"criterion_id": "AC-05", "manual": false, "case_ids": ["case-check-env-runs"]},
+    {"criterion_id": "AC-06", "manual": false, "case_ids": ["case-check-env-rejects"]},
+    {"criterion_id": "AC-07", "manual": false, "case_ids": ["case-no-secrets"]},
+    {"criterion_id": "AC-08", "manual": true, "case_ids": []}
+  ]
+}
