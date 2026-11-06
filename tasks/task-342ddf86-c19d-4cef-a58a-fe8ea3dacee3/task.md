@@ -1,7 +1,12 @@
 ---
 {
   "created_at": "2026-11-06T10:08:43.178Z",
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-11-06T10:10:04.234Z",
+    "claimed_by": "agent-t0",
+    "expires_at": "2026-11-07T10:10:04.234Z",
+    "proposal_id": "proposal-4cbe47de-e9d4-4b8f-9121-3081db30fb4c"
+  },
   "owner": "nfsnyy",
   "requirement": "iteration-3-platform",
   "spec_id": "spec-142173be-8719-40aa-9ed1-718b424cd586",
@@ -20,10 +25,10 @@
     },
     "spec_id": "spec-142173be-8719-40aa-9ed1-718b424cd586"
   },
-  "state": "Ready",
+  "state": "In Progress",
   "task_id": "task-342ddf86-c19d-4cef-a58a-fe8ea3dacee3",
   "title": "平台改进 backlog（enhancement 登记处）",
-  "updated_at": "2026-11-06T10:09:37.070Z"
+  "updated_at": "2026-11-06T10:10:04.234Z"
 }
 ---
 # 平台改进 backlog（enhancement 登记处）
