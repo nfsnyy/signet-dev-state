@@ -1,12 +1,7 @@
 ---
 {
   "created_at": "2026-11-06T08:35:50.591Z",
-  "lease": {
-    "claimed_at": "2026-11-09T08:29:24.993Z",
-    "claimed_by": "agent-t3",
-    "expires_at": "2026-11-10T08:29:24.993Z",
-    "proposal_id": "proposal-27051cd9-e532-4f2d-aaaa-42d9698b66d5"
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "requirement": "iteration-3-platform",
   "spec_id": "spec-801df4b5-a575-453a-9386-8452c86f6020",
@@ -25,10 +20,10 @@
     },
     "spec_id": "spec-801df4b5-a575-453a-9386-8452c86f6020"
   },
-  "state": "In Progress",
+  "state": "Implemented",
   "task_id": "task-c9fe9dbc-0c84-4412-be51-e95bcde8013f",
   "title": "project 与需求只读面（API + 页面）",
-  "updated_at": "2026-11-09T08:29:24.993Z"
+  "updated_at": "2026-11-09T09:02:03.699Z"
 }
 ---
 # project 与需求只读面（API + 页面）
