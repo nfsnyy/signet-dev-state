@@ -20,10 +20,10 @@
     },
     "spec_id": "spec-801df4b5-a575-453a-9386-8452c86f6020"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-c9fe9dbc-0c84-4412-be51-e95bcde8013f",
   "title": "project 与需求只读面（API + 页面）",
-  "updated_at": "2026-11-09T09:16:14.998Z"
+  "updated_at": "2026-11-09T09:16:33.182Z"
 }
 ---
 # project 与需求只读面（API + 页面）
