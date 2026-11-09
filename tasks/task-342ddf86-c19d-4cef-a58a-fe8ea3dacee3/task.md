@@ -20,10 +20,11 @@
     },
     "spec_id": "spec-142173be-8719-40aa-9ed1-718b424cd586"
   },
-  "state": "In Progress",
+  "state": "Void",
   "task_id": "task-342ddf86-c19d-4cef-a58a-fe8ea3dacee3",
   "title": "平台改进 backlog（enhancement 登记处）",
-  "updated_at": "2026-11-09T01:01:40.375Z"
+  "updated_at": "2026-11-09T03:03:04.282Z",
+  "void_reason": "input-defect"
 }
 ---
 # 平台改进 backlog（enhancement 登记处）
