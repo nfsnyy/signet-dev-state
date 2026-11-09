@@ -20,10 +20,10 @@
     },
     "spec_id": "spec-f65453ad-99b9-430a-8b0e-6fd912ac35f8"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-fb2abea8-e0d2-44f1-99ac-335d9709e107",
   "title": "服务骨架、测试基建与全动词 API 化（CLI 薄壳化）",
-  "updated_at": "2026-11-09T01:32:26.039Z"
+  "updated_at": "2026-11-09T01:33:02.242Z"
 }
 ---
 # 服务骨架、测试基建与全动词 API 化（CLI 薄壳化）
