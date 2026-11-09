@@ -1,0 +1,11 @@
+case_id: case-triple-anchor
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_triple_anchor.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "operations": 21}
+
+
+--- stderr ---
+

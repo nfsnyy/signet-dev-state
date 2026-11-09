@@ -1,0 +1,11 @@
+case_id: case-client-config
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_client_config.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "modes": ["env_override", "client_json", "unreachable_hint"]}
+
+
+--- stderr ---
+

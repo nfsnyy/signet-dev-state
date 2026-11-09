@@ -1,0 +1,11 @@
+case_id: case-back-compat
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_back_compat.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "baseline_verbs": 21}
+
+
+--- stderr ---
+

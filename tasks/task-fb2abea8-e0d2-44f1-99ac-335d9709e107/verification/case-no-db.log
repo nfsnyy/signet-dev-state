@@ -1,0 +1,11 @@
+case_id: case-no-db
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_no_db.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "checked": "aidev/web + requirements.txt"}
+
+
+--- stderr ---
+

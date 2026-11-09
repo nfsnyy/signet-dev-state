@@ -1,0 +1,11 @@
+case_id: case-shells-thin
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_shells_thin.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "checked_files": 2}
+
+
+--- stderr ---
+
