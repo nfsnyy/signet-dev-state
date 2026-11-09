@@ -1,0 +1,14 @@
+{
+  "mapping_id": "t4-board-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "case_ids": ["case-board-data"]},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-board-reflects-writes"]},
+    {"criterion_id": "AC-03", "manual": false, "case_ids": ["case-task-detail"]},
+    {"criterion_id": "AC-04", "manual": false, "case_ids": ["case-card-rendered"]},
+    {"criterion_id": "AC-05", "manual": false, "case_ids": ["case-page-create-task"]},
+    {"criterion_id": "AC-06", "manual": false, "case_ids": ["case-create-from-requirement"]},
+    {"criterion_id": "AC-07", "manual": false, "case_ids": ["case-handbook-rendered"]},
+    {"criterion_id": "AC-08", "manual": false, "case_ids": ["case-t1t2t3-regression"]},
+    {"criterion_id": "AC-09", "manual": true, "case_ids": []}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "card_id": "t4-board-card",
+  "title": "T4 任务看板、详情与页面建任务验收卡",
+  "criteria": [
+    {"criterion_id": "AC-01", "strength": "must",
+     "text": "看板端点：GET /api/tasks 匿名 401、带会话 200；列表每项含 task_id/title/state/requirement/spec 钉扎版本（含 version 号）/租约（claimed_by 与 expires_at，无租约为 null）/updated_at；列表任务数与状态仓 tasks/ 目录数一致。"},
+    {"criterion_id": "AC-02", "strength": "must",
+     "text": "看板反映写操作：经 API 新建任务（Draft）后，看板列表立即出现该任务且状态正确。"},
+    {"criterion_id": "AC-03", "strength": "must",
+     "text": "任务详情端点：GET /api/tasks/{id} 匿名 401、带会话 200；响应含 metadata（title/state/owner/requirement/spec_pin）与 task.md 正文；未知 id 返回 404 平台错误码 JSON。"},
+    {"criterion_id": "AC-04", "strength": "must",
+     "text": "验收卡呈现：详情响应含钉扎验收卡全文（card 的 title 与至少一条 criterion 文本可查）；钉扎版本号与 spec_pin 一致。"},
+    {"criterion_id": "AC-05", "strength": "must",
+     "text": "页面建任务：带会话 POST /api/tasks（title/requirement 必填、workspace 由页面生成标识）→ 任务以 Draft 创建，owner 与事件归因均为当前登录用户（请求体所填 owner 被会话覆盖，身份锁定语义与 T2 AC-09 一致）。"},
+    {"criterion_id": "AC-06", "strength": "must",
+     "text": "从需求生成任务：带 requirement=iteration-3-platform 创建的任务，其详情 requirement 字段匹配；需求详情端点（/api/requirements/{id}）的 tasks 反查列表包含该新任务。"},
+    {"criterion_id": "AC-07", "strength": "must",
+     "text": "交接卡（验收操作手册）：处于 Implemented 状态的任务，其详情页（GET /tasks/{id} 渲染）含验收指引——包括 verify 与 close 命令模板及环境条款文案（\"SIGNET_PLATFORM_REPO\"/\"SIGNET_BASE_URL\" 字样可见）；Ready/Draft 状态任务不得渲染 Implemented 专属验收命令块。"},
+    {"criterion_id": "AC-08", "strength": "must-not",
+     "text": "兼容性回归：/api/health 公开；冒烟子集 test_skill+test_project 全绿；登录正反快检与三读端点守卫不回归。"},
+    {"criterion_id": "AC-09", "strength": "must",
+     "text": "【人工】人审看板与详情页呈现（分列布局、租约到期显示、钉扎版本显示、页面表单交互）；全量回归由验证人执行并以 verify --results 记录。"}
+  ],
+  "verify_notes": "验收前置：1) 被测服务在线（SIGNET_BASE_URL）且为 T2 交付版本（登录/授权已生效），指向可弃置的状态仓克隆；2) 服务进程环境自带 SIGNET_PLATFORM_REPO（平台仓工作副本）与 SIGNET_BASE_URL（机器用例由服务端执行，runner 环境取服务端进程环境）；3) SIGNET_STATE_REPO 指向同一状态仓克隆；4) 默认端口 8000 须空闲（AC 兼容性用例断言不可达报错）；5) 编排账号 t4* 前缀随机后缀；6) AC-07 需一个 Implemented 状态任务，由编排现场经 init-task→freeze（mini 三件套）→claim→submit 制造。"
+}

@@ -1,0 +1,103 @@
+{
+  "contract_id": "t4-board-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "SIGNET_BASE_URL",
+      "SIGNET_PLATFORM_REPO",
+      "SIGNET_STATE_REPO",
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "dependency_files": [],
+    "endpoints": {
+      "service": "SIGNET_BASE_URL 指向运行中的被测服务（验收前置；须为 T2 交付版本——登录与授权已生效；指向可弃置的状态仓克隆）",
+      "service_env": "服务进程环境须自带 SIGNET_PLATFORM_REPO（平台仓工作副本）与 SIGNET_BASE_URL（机器用例由服务端执行，runner 环境取服务端进程环境；默认端口 8000 须空闲）",
+      "state_repo": "SIGNET_STATE_REPO 指向被测服务挂载的同一状态仓克隆（fixture 核对基准，验收前置）",
+      "os_vars": "PATH/SYSTEMROOT/USERPROFILE 等 OS 变量仅用于 CLI 子进程与临时 HOME，不含凭据"
+    },
+    "setup_command": null
+  },
+  "assets": {
+    "t4_common.py": "f848545155c0c031a2326de3162c6a24088efe72b28b3e8a6531ca224785bf43",
+    "verify_board_data.py": "4760d09eea62ca05a227b4a7494b20145d54ea7438d879cabc6abba17e0e6055",
+    "verify_board_reflects_writes.py": "9c46281c68ed6f00eaaf266eba715e4867fc18f34fc0dd76364a51922c9ba132",
+    "verify_task_detail.py": "03cf91fdf7cf1a7ad0e9fe92882b150d2a650aa78a6510a97ccea3aaab2f3972",
+    "verify_card_rendered.py": "fedf766cf98e9628623676fd031b10d930288671e7fc3d621ec54334e024df01",
+    "verify_page_create_task.py": "555d54e25bd18a4e9445d2b2c4322a7703df096b230fcfa54911ed6ebd3ee3a7",
+    "verify_create_from_requirement.py": "a1a952172c90bfb0e9a06861fa020d4620431145a8227153c1c6e4080c9a98d9",
+    "verify_handbook_rendered.py": "5e957844e70ce6fd376b8766e4018d3083e1da38065d2b9d8e67056404d011ab",
+    "verify_t1t2t3_regression.py": "d50afe5adf895d05461545d429475f9bcb5af74a2d6ea71edd7a48c278245d8d",
+    "mini-card.json": "13781608dfa9de9ab6d7643ea35d062d2da6cc74d87e20d2f39c5ef0d080c4b9",
+    "mini-contract.json": "f0bed74bb96215af73623d1f5372134afca12a989a87a2761d57509abfe16a3b",
+    "mini-mapping.json": "7e4e17b3ae37e6a9b7ada1ed5ed1f7c9460ab2f6613d1286ae9e216184098630",
+    "mini_ok.py": "da95f09412b3e89ed47aa0f5172274e453ed9f463cc6fa5152fead9386b1881a"
+  },
+  "cases": [
+    {
+      "case_id": "case-board-data",
+      "title": "看板端点守卫+数据：匿名 401；字段齐全（含 spec 版本与租约）；列表数==文件系统任务数",
+      "command": ["python", "verify_board_data.py"],
+      "fixtures": ["verify_board_data.py", "t4_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-board-reflects-writes",
+      "title": "看板反映写操作：新建 Draft 任务立即出现且状态正确",
+      "command": ["python", "verify_board_reflects_writes.py"],
+      "fixtures": ["verify_board_reflects_writes.py", "t4_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-task-detail",
+      "title": "详情端点：匿名 401；metadata+body；未知 id 404 平台错误码",
+      "command": ["python", "verify_task_detail.py"],
+      "fixtures": ["verify_task_detail.py", "t4_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-card-rendered",
+      "title": "验收卡呈现：详情含钉扎验收卡全文与版本号",
+      "command": ["python", "verify_card_rendered.py"],
+      "fixtures": ["verify_card_rendered.py", "t4_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-page-create-task",
+      "title": "页面建任务：会话创建 Draft；owner 与事件归因均为登录用户（身份锁定）",
+      "command": ["python", "verify_page_create_task.py"],
+      "fixtures": ["verify_page_create_task.py", "t4_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-create-from-requirement",
+      "title": "从需求生成：requirement 字段匹配 + 需求反查包含新任务",
+      "command": ["python", "verify_create_from_requirement.py"],
+      "fixtures": ["verify_create_from_requirement.py", "t4_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-handbook-rendered",
+      "title": "交接卡：Implemented 详情页含验收手册（verify/close/环境条款）；Draft 页不渲染验收命令块",
+      "command": ["python", "verify_handbook_rendered.py"],
+      "fixtures": ["verify_handbook_rendered.py", "t4_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-t1t2t3-regression",
+      "title": "兼容性：health 公开、读守卫、登录正反、冒烟子集全绿（50s）",
+      "command": ["python", "verify_t1t2t3_regression.py"],
+      "fixtures": ["verify_t1t2t3_regression.py", "t4_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    }
+  ]
+}
