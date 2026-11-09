@@ -1,0 +1,120 @@
+{
+  "contract_id": "t6-closeout-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "SIGNET_BASE_URL",
+      "SIGNET_PLATFORM_REPO",
+      "SIGNET_STATE_REPO",
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "dependency_files": [],
+    "endpoints": {
+      "service": "SIGNET_BASE_URL 指向运行中的被测服务（验收前置；T6 交付版本，含 T2/T4/T5 全部前序能力；指向可弃置的状态仓克隆）",
+      "service_env": "服务进程环境须自带 SIGNET_PLATFORM_REPO（平台仓工作副本）与 SIGNET_BASE_URL（机器用例由服务端执行，runner 环境取服务端进程环境；默认端口 8000 须空闲）",
+      "state_repo": "SIGNET_STATE_REPO 指向被测服务挂载的同一状态仓克隆（fixture 核对基准，验收前置）",
+      "design_doc": "AC-09 核对设计稿 doc/迭代3-平台产品化设计.md（位于平台仓工作副本的旁侧 doc 目录或绝对路径 C:/myFolder/dsh/ai-registry/辅助开发平台/doc/）",
+      "os_vars": "PATH/SYSTEMROOT/USERPROFILE 等 OS 变量仅用于 CLI 子进程、临时 HOME 与本地 git 环境，不含凭据"
+    },
+    "setup_command": null
+  },
+  "assets": {
+    "t6_common.py": "51f7773410d62f65d1935c2b6268f50f3590f0e903f13390d80df65e93f763b6",
+    "verify_catalog_ship.py": "8ddc2eb519c118248f1735956be9df0d5bc4781f8e7ee8e03a672d700160bba7",
+    "verify_ship_authz.py": "3e97cf199ee383ad40a26661b6f20e6d46802335d1425c7e0a66050794f87f5a",
+    "verify_ship_event.py": "c5b76cf2a58abeba8bc758b1aa09d9be0fb5ec7e11cc369ed8f774feb85a71d8",
+    "verify_ship_fingerprint.py": "b758bd175e3d48af42f6e80ec7ae35ce421920689fd29845de6fe1e446ee9028",
+    "verify_cli_ship_local.py": "963201315a063f5f044bab01550cf1d4b2d64fc3750e6231780ded59b75c3b8c",
+    "verify_verify_fingerprint.py": "e5d0ee78d3a262ea62d5e20d7bb7db0396b6e049885f11fd8d921fbc5db1527d",
+    "verify_close_ship.py": "daefd6057035cd2729fa234638ba763218380519a694551df3743920c10ba114",
+    "verify_refreeze.py": "5ca16aa72fbd3a1f8a9a2e3252f41d77a727f586ea237c556d2c609d8c7efef6",
+    "verify_debts_updated.py": "9b3bf04561e79661a3c65472c80cb7c0b621d687821c7893d684f1b703a91740",
+    "verify_regression.py": "df2aed34d07d5d25d3e1aa1b4a220f8849d6161ea30d19e97d45afedfb8b2fba",
+    "mini-card.json": "13781608dfa9de9ab6d7643ea35d062d2da6cc74d87e20d2f39c5ef0d080c4b9",
+    "mini-contract.json": "f0bed74bb96215af73623d1f5372134afca12a989a87a2761d57509abfe16a3b",
+    "mini-mapping.json": "7e4e17b3ae37e6a9b7ada1ed5ed1f7c9460ab2f6613d1286ae9e216184098630",
+    "mini_ok.py": "da95f09412b3e89ed47aa0f5172274e453ed9f463cc6fa5152fead9386b1881a"
+  },
+  "cases": [
+    {
+      "case_id": "case-catalog-ship",
+      "title": "ship 入目录：catalog 六要素 + openapi 声明同端点",
+      "command": ["python", "verify_catalog_ship.py"],
+      "fixtures": ["verify_catalog_ship.py", "t6_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-ship-authz",
+      "title": "ship 授权：匿名 401、sigt 403、非 Done 拒绝",
+      "command": ["python", "verify_ship_authz.py"],
+      "fixtures": ["verify_ship_authz.py", "t6_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-ship-event",
+      "title": "ship 事件与幂等：正确指纹落 task.shipped；同 commit 幂等；异 commit 无新 close 拒绝",
+      "command": ["python", "verify_ship_event.py"],
+      "fixtures": ["verify_ship_event.py", "t6_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-ship-fingerprint",
+      "title": "指纹比对：错误指纹 409 平台错误码；正确指纹放行",
+      "command": ["python", "verify_ship_fingerprint.py"],
+      "fixtures": ["verify_ship_fingerprint.py", "t6_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-cli-ship-local",
+      "title": "CLI ship 本机副作用：临时 git 环境 add/commit/push、提交信息含 task、干净后幂等",
+      "command": ["python", "verify_cli_ship_local.py"],
+      "fixtures": ["verify_cli_ship_local.py", "t6_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-verify-fingerprint",
+      "title": "verify 记录指纹：verification 事件 payload 含 64 位 workspace_fingerprint",
+      "command": ["python", "verify_verify_fingerprint.py"],
+      "fixtures": ["verify_verify_fingerprint.py", "t6_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-close-ship",
+      "title": "close --ship：task.closed + task.shipped 双事件，本地仓真实推送",
+      "command": ["python", "verify_close_ship.py"],
+      "fixtures": ["verify_close_ship.py", "t6_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-refreeze",
+      "title": "refreeze：spec version=2 + supersedes + 任务元数据更新",
+      "command": ["python", "verify_refreeze.py"],
+      "fixtures": ["verify_refreeze.py", "t6_common.py", "mini-card.json", "mini-contract.json", "mini-mapping.json", "mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-debts-updated",
+      "title": "债务登记：设计稿 v0.9 + 消除标记 + 剩余债务含请求队列/验收能力令牌/主动通知",
+      "command": ["python", "verify_debts_updated.py"],
+      "fixtures": ["verify_debts_updated.py", "t6_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-regression",
+      "title": "兼容性：health、读守卫、登录、建任务、冒烟子集全绿（50s）",
+      "command": ["python", "verify_regression.py"],
+      "fixtures": ["verify_regression.py", "t6_common.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    }
+  ]
+}

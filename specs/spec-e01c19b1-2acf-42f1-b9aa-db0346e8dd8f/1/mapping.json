@@ -1,0 +1,16 @@
+{
+  "mapping_id": "t6-closeout-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "case_ids": ["case-catalog-ship"]},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-ship-authz"]},
+    {"criterion_id": "AC-03", "manual": false, "case_ids": ["case-ship-event"]},
+    {"criterion_id": "AC-04", "manual": false, "case_ids": ["case-ship-fingerprint"]},
+    {"criterion_id": "AC-05", "manual": false, "case_ids": ["case-cli-ship-local"]},
+    {"criterion_id": "AC-06", "manual": false, "case_ids": ["case-verify-fingerprint"]},
+    {"criterion_id": "AC-07", "manual": false, "case_ids": ["case-close-ship"]},
+    {"criterion_id": "AC-08", "manual": false, "case_ids": ["case-refreeze"]},
+    {"criterion_id": "AC-09", "manual": false, "case_ids": ["case-debts-updated"]},
+    {"criterion_id": "AC-10", "manual": false, "case_ids": ["case-regression"]},
+    {"criterion_id": "AC-11", "manual": true, "case_ids": []}
+  ]
+}
