@@ -1,0 +1,14 @@
+{
+  "mapping_id": "t5-handoff-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "case_ids": ["case-package-content"]},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-asset-download"]},
+    {"criterion_id": "AC-03", "manual": false, "case_ids": ["case-lease-renewal"]},
+    {"criterion_id": "AC-04", "manual": false, "case_ids": ["case-cli-handoff"]},
+    {"criterion_id": "AC-05", "manual": false, "case_ids": ["case-cli-auto-attach"]},
+    {"criterion_id": "AC-06", "manual": false, "case_ids": ["case-skill-protocol"]},
+    {"criterion_id": "AC-07", "manual": false, "case_ids": ["case-cli-e2e-reflow"]},
+    {"criterion_id": "AC-08", "manual": false, "case_ids": ["case-t1t2t4-regression"]},
+    {"criterion_id": "AC-09", "manual": true, "case_ids": []}
+  ]
+}
