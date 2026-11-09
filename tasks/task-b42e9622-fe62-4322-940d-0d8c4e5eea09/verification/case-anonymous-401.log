@@ -1,0 +1,11 @@
+case_id: case-anonymous-401
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_anonymous_401.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "checked": 21}
+
+
+--- stderr ---
+

@@ -1,0 +1,11 @@
+case_id: case-t1-regression
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_t1_regression.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "summary": "Ran 11 tests in 45.419s\n\nOK"}
+
+
+--- stderr ---
+

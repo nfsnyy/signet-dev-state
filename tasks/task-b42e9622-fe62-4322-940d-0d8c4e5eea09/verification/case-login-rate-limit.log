@@ -1,0 +1,11 @@
+case_id: case-login-rate-limit
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_login_rate_limit.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "statuses": [401, 401, 401, 401, 401, 429]}
+
+
+--- stderr ---
+
