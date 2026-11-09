@@ -1,7 +1,12 @@
 ---
 {
   "created_at": "2026-11-06T08:35:54.257Z",
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-11-09T09:34:36.157Z",
+    "claimed_by": "agent-t4",
+    "expires_at": "2026-11-10T09:34:36.157Z",
+    "proposal_id": "proposal-7125dc22-92cc-4887-a84f-0691e5f189ff"
+  },
   "owner": "nfsnyy",
   "requirement": "iteration-3-platform",
   "spec_id": "spec-4aaefbd9-fd08-433c-8449-97f73f66c03a",
@@ -20,10 +25,10 @@
     },
     "spec_id": "spec-4aaefbd9-fd08-433c-8449-97f73f66c03a"
   },
-  "state": "Ready",
+  "state": "In Progress",
   "task_id": "task-322855c2-c691-40c8-9472-f1724b3c3ca9",
   "title": "任务看板、详情与页面建任务",
-  "updated_at": "2026-11-09T02:53:08.562Z"
+  "updated_at": "2026-11-09T09:34:36.157Z"
 }
 ---
 # 任务看板、详情与页面建任务
