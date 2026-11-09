@@ -20,10 +20,11 @@
     },
     "spec_id": "spec-b31228da-3daf-435c-9f80-e26eb2dffe06"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-b42e9622-fe62-4322-940d-0d8c4e5eea09",
   "title": "登录、授权与能力令牌",
-  "updated_at": "2026-11-09T05:32:39.931Z"
+  "updated_at": "2026-11-09T05:37:41.426Z",
+  "void_reason": null
 }
 ---
 # 登录、授权与能力令牌
