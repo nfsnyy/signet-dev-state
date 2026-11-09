@@ -1,7 +1,12 @@
 ---
 {
   "created_at": "2026-11-06T08:35:47.228Z",
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-11-09T07:34:31.122Z",
+    "claimed_by": "agent-t2",
+    "expires_at": "2026-11-10T07:34:31.122Z",
+    "proposal_id": "proposal-ee8e3b1e-d7db-42d4-9513-aec08b9efb5b"
+  },
   "owner": "nfsnyy",
   "requirement": "iteration-3-platform",
   "spec_id": "spec-b31228da-3daf-435c-9f80-e26eb2dffe06",
@@ -20,10 +25,10 @@
     },
     "spec_id": "spec-b31228da-3daf-435c-9f80-e26eb2dffe06"
   },
-  "state": "Ready",
+  "state": "In Progress",
   "task_id": "task-b42e9622-fe62-4322-940d-0d8c4e5eea09",
   "title": "登录、授权与能力令牌",
-  "updated_at": "2026-11-09T05:37:41.426Z",
+  "updated_at": "2026-11-09T07:34:31.122Z",
   "void_reason": null
 }
 ---
