@@ -1,0 +1,11 @@
+case_id: case-close-ship
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_close_ship.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true}
+
+
+--- stderr ---
+
