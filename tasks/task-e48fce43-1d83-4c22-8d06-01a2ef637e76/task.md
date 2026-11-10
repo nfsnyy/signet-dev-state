@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-11-10T02:04:36.536Z",
     "claimed_by": "agent-t5",
-    "expires_at": "2026-11-11T02:04:36.536Z",
+    "expires_at": "2026-11-11T02:04:49.738Z",
     "proposal_id": "proposal-f73d6c31-77f1-4508-9a94-0fdb3282beec"
   },
   "owner": "nfsnyy",
@@ -28,7 +28,7 @@
   "state": "In Progress",
   "task_id": "task-e48fce43-1d83-4c22-8d06-01a2ef637e76",
   "title": "handoff 令牌全流程与 skill 更新",
-  "updated_at": "2026-11-10T02:04:36.536Z",
+  "updated_at": "2026-11-10T02:04:49.738Z",
   "void_reason": null
 }
 ---
