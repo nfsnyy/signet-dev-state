@@ -20,10 +20,10 @@
     },
     "spec_id": "spec-cf06bbd5-4a36-4b7e-a84f-4d3150668603"
   },
-  "state": "Implemented",
+  "state": "Verified",
   "task_id": "task-e48fce43-1d83-4c22-8d06-01a2ef637e76",
   "title": "handoff 令牌全流程与 skill 更新",
-  "updated_at": "2026-11-10T02:24:13.577Z",
+  "updated_at": "2026-11-10T02:46:20.000Z",
   "void_reason": null
 }
 ---

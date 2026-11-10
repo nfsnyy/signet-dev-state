@@ -1,0 +1,11 @@
+case_id: case-asset-download
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_asset_download.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "downloaded": 3}
+
+
+--- stderr ---
+

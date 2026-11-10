@@ -1,0 +1,11 @@
+case_id: case-cli-handoff
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'verify_cli_handoff.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true}
+
+
+--- stderr ---
+
