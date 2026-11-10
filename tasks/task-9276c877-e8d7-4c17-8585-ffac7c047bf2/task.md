@@ -20,11 +20,11 @@
     },
     "spec_id": "spec-e01c19b1-2acf-42f1-b9aa-db0346e8dd8f"
   },
-  "state": "Implemented",
+  "state": "Void",
   "task_id": "task-9276c877-e8d7-4c17-8585-ffac7c047bf2",
   "title": "迭代3收尾验收与债务登记",
-  "updated_at": "2026-11-10T06:04:47.948Z",
-  "void_reason": null
+  "updated_at": "2026-11-10T06:25:07.582Z",
+  "void_reason": "input-defect"
 }
 ---
 # 迭代3收尾验收与债务登记
