@@ -1,12 +1,7 @@
 ---
 {
   "created_at": "2026-11-06T08:36:01.402Z",
-  "lease": {
-    "claimed_at": "2026-11-10T05:51:58.849Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-11T05:51:58.849Z",
-    "proposal_id": "proposal-3dea3487-c2ca-4f4e-a5ed-5c865f9ee5e0"
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "requirement": "iteration-3-platform",
   "spec_id": "spec-e01c19b1-2acf-42f1-b9aa-db0346e8dd8f",
@@ -25,10 +20,10 @@
     },
     "spec_id": "spec-e01c19b1-2acf-42f1-b9aa-db0346e8dd8f"
   },
-  "state": "In Progress",
+  "state": "Implemented",
   "task_id": "task-9276c877-e8d7-4c17-8585-ffac7c047bf2",
   "title": "迭代3收尾验收与债务登记",
-  "updated_at": "2026-11-10T05:51:58.849Z",
+  "updated_at": "2026-11-10T06:04:47.948Z",
   "void_reason": null
 }
 ---
