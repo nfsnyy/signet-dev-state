@@ -1,0 +1,8 @@
+{
+  "card_id": "t2-mini-card",
+  "title": "T2 编排用最小验收卡（freeze 流程占位，非真实验收对象）",
+  "criteria": [
+    {"criterion_id": "MC-01", "strength": "must",
+     "text": "占位标准：仅用于授权矩阵编排中将编排任务冻结至 Ready；真实验收以 T2 验收卡（t2-auth-card）为准。"}
+  ]
+}
