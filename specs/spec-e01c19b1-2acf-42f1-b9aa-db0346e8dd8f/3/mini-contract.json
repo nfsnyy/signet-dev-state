@@ -1,0 +1,23 @@
+{
+  "contract_id": "t2-mini-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [],
+    "dependency_files": [],
+    "endpoints": {}
+  },
+  "assets": {
+    "mini_ok.py": "da95f09412b3e89ed47aa0f5172274e453ed9f463cc6fa5152fead9386b1881a"
+  },
+  "cases": [
+    {
+      "case_id": "case-mini-ok",
+      "title": "占位用例：恒过",
+      "command": ["python", "mini_ok.py"],
+      "fixtures": ["mini_ok.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    }
+  ]
+}
