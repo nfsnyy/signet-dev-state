@@ -1,0 +1,250 @@
+{
+  "contract_id": "t5-handoff-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "SIGNET_BASE_URL",
+      "SIGNET_PLATFORM_REPO",
+      "SIGNET_STATE_REPO",
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "dependency_files": [],
+    "endpoints": {
+      "service": "SIGNET_BASE_URL 指向运行中的被测服务（验收前置；T5 交付版本，含 T2 授权与 T4 读面；指向可弃置的状态仓克隆）",
+      "service_env": "服务进程环境须自带 SIGNET_PLATFORM_REPO（平台仓工作副本）与 SIGNET_BASE_URL（机器用例由服务端执行，runner 环境取服务端进程环境；默认端口 8000 须空闲）",
+      "state_repo": "SIGNET_STATE_REPO 指向被测服务挂载的同一状态仓克隆（fixture 核对基准，验收前置）",
+      "os_vars": "PATH/SYSTEMROOT/USERPROFILE 等 OS 变量仅用于 CLI 子进程与临时 HOME，不含凭据"
+    },
+    "setup_command": null
+  },
+  "assets": {
+    "t5_common.py": "c944ad7a3fb98ede656c003a04a525a288c6dead5147db2425d1c907d9cf8aa8",
+    "verify_package_content.py": "4578396a1120c8cb8cb569e1d365866d308941017c497381e701627dc90de2a3",
+    "verify_asset_download.py": "713ac3672f6897bcb11aca48726bf5c3d7eac62d2c1a5760d3f3c7a97a1245ee",
+    "verify_lease_renewal.py": "873d481e214e280b42326b65b7803d1a518ea8ea8fecdacb16bbcafc4e52868c",
+    "verify_cli_handoff.py": "1def4e693187c3f063396f8ba5d3227b7e44e53ddf543ab10c452f63bd626595",
+    "verify_cli_auto_attach.py": "1a9256208d9fd722cc8cfc54b0780253b6df6b36595a7926309671d14b3c4713",
+    "verify_skill_protocol.py": "cdc2b220d4eec704bbe03cd35619bd548ff5cf025523769e8f594d6b9feb98b1",
+    "verify_cli_e2e_reflow.py": "b388790107188ea761195a2fe157c939d5b8c04db7fcc580d96fb805ffc1beb9",
+    "verify_t1t2t4_regression.py": "ef1efa2b1e16a0800b2911f4a536de7eeef18e6036751dde7374b592e1bf173c",
+    "mini-card.json": "13781608dfa9de9ab6d7643ea35d062d2da6cc74d87e20d2f39c5ef0d080c4b9",
+    "mini-contract.json": "f0bed74bb96215af73623d1f5372134afca12a989a87a2761d57509abfe16a3b",
+    "mini-mapping.json": "7e4e17b3ae37e6a9b7ada1ed5ed1f7c9460ab2f6613d1286ae9e216184098630",
+    "mini_ok.py": "da95f09412b3e89ed47aa0f5172274e453ed9f463cc6fa5152fead9386b1881a",
+    "verify_hints_injected.py": "e5bcf5bc4d760fd8df3920ebc9b282791505d08b3f41c75a4c1ab63aecc05f32",
+    "verify_skill_additions.py": "acba638dd7c4f3145404c5331b10f179daa6410f8cdb5fd91b64f6e9aa7a43a3",
+    "verify_dispatch_card.py": "cc60352fbfae37a20928ed71174115df232fd16a9912a18fc0a6160eb5cf6497"
+  },
+  "cases": [
+    {
+      "case_id": "case-package-content",
+      "title": "任务包：sigt 接管响应含 package（task_md/验收卡/需求正文/assets 清单/inbox/租约到期）",
+      "command": [
+        "python",
+        "verify_package_content.py"
+      ],
+      "fixtures": [
+        "verify_package_content.py",
+        "t5_common.py",
+        "mini-card.json",
+        "mini-contract.json",
+        "mini-mapping.json",
+        "mini_ok.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-asset-download",
+      "title": "资产下载：清单逐项下载，sha256 全匹配",
+      "command": [
+        "python",
+        "verify_asset_download.py"
+      ],
+      "fixtures": [
+        "verify_asset_download.py",
+        "t5_common.py",
+        "mini-card.json",
+        "mini-contract.json",
+        "mini-mapping.json",
+        "mini_ok.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-lease-renewal",
+      "title": "幂等续期：重复 claim 成功、lease.renewed 事件、到期时间严格延长",
+      "command": [
+        "python",
+        "verify_lease_renewal.py"
+      ],
+      "fixtures": [
+        "verify_lease_renewal.py",
+        "t5_common.py",
+        "mini-card.json",
+        "mini-contract.json",
+        "mini-mapping.json",
+        "mini_ok.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-cli-handoff",
+      "title": "CLI claim --handoff：坏令牌本地预检（死端口证明零请求）；好令牌落地工作区+资产+.signet-token",
+      "command": [
+        "python",
+        "verify_cli_handoff.py"
+      ],
+      "fixtures": [
+        "verify_cli_handoff.py",
+        "t5_common.py",
+        "mini-card.json",
+        "mini-contract.json",
+        "mini-mapping.json",
+        "mini_ok.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-cli-auto-attach",
+      "title": "工作区自动附带：.signet-token 存在时 CLI status 免 --handoff 自动带 sigt",
+      "command": [
+        "python",
+        "verify_cli_auto_attach.py"
+      ],
+      "fixtures": [
+        "verify_cli_auto_attach.py",
+        "t5_common.py",
+        "mini-card.json",
+        "mini-contract.json",
+        "mini-mapping.json",
+        "mini_ok.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-skill-protocol",
+      "title": "skill 交接协议：SKILL.md 含 handoff 流程/凭据纪律/每轮 status 规则；test_skill 防漂移全绿",
+      "command": [
+        "python",
+        "verify_skill_protocol.py"
+      ],
+      "fixtures": [
+        "verify_skill_protocol.py",
+        "t5_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-cli-e2e-reflow",
+      "title": "CLI 全链路：claim→工作区→submit→Implemented，归因=令牌 actor",
+      "command": [
+        "python",
+        "verify_cli_e2e_reflow.py"
+      ],
+      "fixtures": [
+        "verify_cli_e2e_reflow.py",
+        "t5_common.py",
+        "mini-card.json",
+        "mini-contract.json",
+        "mini-mapping.json",
+        "mini_ok.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-t1t2t4-regression",
+      "title": "兼容性：health 公开、读守卫、登录正反、冒烟子集全绿（50s）",
+      "command": [
+        "python",
+        "verify_t1t2t4_regression.py"
+      ],
+      "fixtures": [
+        "verify_t1t2t4_regression.py",
+        "t5_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-hints-injected",
+      "title": "hints.md 注入：init-task 与 claim --handoff 两种工作区落点均含 hints.md 且 sha256 与状态仓根一致",
+      "command": [
+        "python",
+        "verify_hints_injected.py"
+      ],
+      "fixtures": [
+        "verify_hints_injected.py",
+        "t5_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-skill-additions",
+      "title": "SKILL.md 增补关键词机验：返场/自验环境/收尾/hints.md/handoff.md/hints-proposal/enhancement/重 claim 等逐词断言",
+      "command": [
+        "python",
+        "verify_skill_additions.py"
+      ],
+      "fixtures": [
+        "verify_skill_additions.py",
+        "t5_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-dispatch-card",
+      "title": "派活卡渲染：Ready 任务详情页含派活提示块（任务 id/skill 指引/工作区指引/不 push 边界）",
+      "command": [
+        "python",
+        "verify_dispatch_card.py"
+      ],
+      "fixtures": [
+        "verify_dispatch_card.py",
+        "t5_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    }
+  ]
+}
