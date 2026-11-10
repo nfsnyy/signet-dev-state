@@ -1,0 +1,82 @@
+{
+  "card_id": "t6-closeout-card",
+  "title": "T6 迭代3收尾验收、ship 动词与债务登记验收卡",
+  "criteria": [
+    {
+      "criterion_id": "AC-01",
+      "strength": "must",
+      "text": "ship 动词入目录：api-catalog.json 含 ship（audience=operator，POST /api/tasks/{task_id}/ship，request={commit_hash, workspace_fingerprint}，六要素齐全）；/openapi.json 声明同路径同方法（三锚一致由 T1 case-triple-anchor 语义覆盖，本条抽查 ship 单端点）。"
+    },
+    {
+      "criterion_id": "AC-02",
+      "strength": "must",
+      "text": "ship 授权：匿名 401；sigt 能力令牌一律 403；非 Done 状态（Draft/Ready/Implemented/Verified）ship 一律拒绝（409 或 400 平台错误码）。"
+    },
+    {
+      "criterion_id": "AC-03",
+      "strength": "must",
+      "text": "ship 事件与幂等：Done 任务 ship（正确指纹）→ task.shipped 事件（payload 含 commit_hash、fingerprint）；同 task+同 commit 重复 ship 幂等返回；不同 commit 且事件链中无更新的 close → 拒绝。"
+    },
+    {
+      "criterion_id": "AC-04",
+      "strength": "must",
+      "text": "工作区指纹比对：workspace_fingerprint 与最近一次 verify 事件 payload 记录不一致 → 409；一致才放行。指纹算法 = 平台仓 git ls-files 跟踪文件的 {path: sha256} 按 path 排序后 JSON 的 sha256。"
+    },
+    {
+      "criterion_id": "AC-05",
+      "strength": "must",
+      "text": "CLI ship 本机副作用：aidev-operator.py ship --task-id <id>（平台仓由 SIGNET_PLATFORM_REPO 定位）——工作副本有未提交改动时执行 add/commit/push（提交信息含 task_id），工作副本干净时幂等 noop；push 目标为本机配置的 git remote（验收用本地 bare 仓验证，远端 commit 可查）。"
+    },
+    {
+      "criterion_id": "AC-06",
+      "strength": "must",
+      "text": "verify 记录指纹：verify 执行后验收事件（verification.initial）payload 含 workspace_fingerprint 字段，算法与 AC-04 一致。"
+    },
+    {
+      "criterion_id": "AC-07",
+      "strength": "must",
+      "text": "close --ship：aidev-operator.py close --decision accept --ship 一步完成任务关闭 + 入库记录（task.closed 与 task.shipped 均落事件）。"
+    },
+    {
+      "criterion_id": "AC-08",
+      "strength": "must",
+      "text": "refreeze 机制：对 Draft/Ready 任务 refreeze（reason 必填）→ 新版本 spec version=2、supersedes 记录、specification.content_confirmed v2 事件；冻结资产更新且哈希变化被记录。"
+    },
+    {
+      "criterion_id": "AC-09",
+      "strength": "must",
+      "text": "债务登记：设计稿更新至 v0.9——§15 债务清单标注本轮消除项（agent 凭据 #3、ID 防伪 #10）并新增/更新剩余债务（至少含：请求队列、验收能力令牌、主动通知）；变更历史含 v0.9 条目。"
+    },
+    {
+      "criterion_id": "AC-10",
+      "strength": "must-not",
+      "text": "兼容性回归：/api/health 公开；冒烟子集全绿；登录与读面守卫不回归；T5 任务包端点仍正常。"
+    },
+    {
+      "criterion_id": "AC-11",
+      "strength": "must",
+      "text": "【人工】迭代3 §11 出口清单人审全过；T2/T3 任务的 verify_notes 已补服务端执行环境条款（经 refreeze v2）；全量回归由验证人执行并以 verify --results 记录。"
+    },
+    {
+      "criterion_id": "AC-12",
+      "strength": "must",
+      "text": "客户端超时可配：signet_client 的请求超时由环境变量 SIGNET_REQUEST_TIMEOUT 控制（未设置缺省 60），消除多用例任务 verify 必超 60s 客户端硬上限的缺陷（债务 #11a）。"
+    },
+    {
+      "criterion_id": "AC-13",
+      "strength": "must",
+      "text": "编排工作区不落平台仓：经 API 建任务并 claim（workspace 为相对路径）不得在 SIGNET_PLATFORM_REPO 工作副本根创建 ws-* 目录；编排工作区落系统临时目录（债务 #11b）。"
+    },
+    {
+      "criterion_id": "AC-14",
+      "strength": "must",
+      "text": "行尾容忍：task.md 为 CRLF 行尾时任务详情/状态端点正常解析（200），不再整任务 404——覆盖状态仓 .gitattributes 强制 LF 之外的存量/外部 CRLF 文件（债务 #11c）。"
+    },
+    {
+      "criterion_id": "AC-15",
+      "strength": "must",
+      "text": "动词表守护：api-catalog.json 声明的 operator 动词全部出现在 aidev-operator.py 可用动词表中（catalog ⊆ CLI），防 API 面与 CLI 面漂移。存量漂移须一并归一：catalog 现用 init_repository/init_task（下划线），CLI 为 init-repository/init-task（连字符），以 CLI 连字符为准修正 catalog（T2 遗留补卡，refreeze v2 新增）。"
+    }
+  ],
+  "verify_notes": "验收前置：1) 被测服务在线（SIGNET_BASE_URL，T6 交付版本），指向可弃置的状态仓克隆；2) 服务进程环境自带 SIGNET_PLATFORM_REPO（平台仓工作副本）与 SIGNET_BASE_URL（机器用例由服务端执行）；3) SIGNET_STATE_REPO 指向同一克隆；4) 默认端口 8000 须空闲；5) 编排账号 t6* 前缀随机后缀；6) AC-03/04/06/07 需 Done 任务——编排现场经 init-task→freeze（mini 三件套）→claim→submit→verify（verifier=verifier-t6、confirmed-by=nfsnyy）→close 制造；7) AC-05 需临时 git 环境（fixture 自建 bare remote + clone，SIGNET_PLATFORM_REPO 指向该 clone）；8) AC-06 的 verify 会真实执行 mini 契约用例（恒过）。 9) AC-14 直接改写状态仓克隆（git 本地提交、不推送——编排副作用留在克隆）；10) AC-12/13/14/15 为 #11 修复补卡（refreeze v2 新增）。"
+}

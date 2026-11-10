@@ -7,23 +7,24 @@
   "spec_id": "spec-e01c19b1-2acf-42f1-b9aa-db0346e8dd8f",
   "spec_pin": {
     "acceptance_card": {
-      "sha256": "3413b576d285188c18b14c55eab182a6a95df41a1d0d1383b4939991fa56d8c2",
-      "version": "1"
+      "sha256": "859115beb18144fb1bf58de4538e62e672d0a64d80a1af1df4504d7614fbca04",
+      "version": "2"
     },
     "contract": {
-      "sha256": "2f878cf22e4216a7fe699b4726d12f6dabe5bd311f6487b18cd49b28753f257b",
-      "version": "1"
+      "sha256": "319c51f53a00800d0066fb6f8891ba53284c71b848fb3879a25291f890732c1e",
+      "version": "2"
     },
     "mapping": {
-      "sha256": "177ad16b883ae34cd5ddec0e250f43bb893c1d4bbebb138e8e532512a74b67fa",
-      "version": "1"
+      "sha256": "73a13abd18bc8abc5d0b41dc4258896c33f306f8bf99c2f937b87f9a89119a2e",
+      "version": "2"
     },
     "spec_id": "spec-e01c19b1-2acf-42f1-b9aa-db0346e8dd8f"
   },
   "state": "Ready",
   "task_id": "task-9276c877-e8d7-4c17-8585-ffac7c047bf2",
   "title": "迭代3收尾验收与债务登记",
-  "updated_at": "2026-11-09T02:54:10.684Z"
+  "updated_at": "2026-11-10T02:56:57.851Z",
+  "void_reason": null
 }
 ---
 # 迭代3收尾验收与债务登记
