@@ -1,0 +1,31 @@
+{
+  "card_id": "t5-handoff-card",
+  "title": "T5 handoff 令牌全流程与 skill 更新验收卡",
+  "criteria": [
+    {"criterion_id": "AC-01", "strength": "must",
+     "text": "任务包：持 sigt 再次 claim（幂等接管）的响应 result.package 含完整任务包——task_md（正文）、钉扎验收卡全文、需求正文（任务挂 requirement 时，为 requirement.md 去 frontmatter 后的原文）、资产清单（每项含 name 与 sha256）、inbox、租约到期时间 lease_expires_at。"},
+    {"criterion_id": "AC-02", "strength": "must",
+     "text": "资产下载：任务包资产清单中的每个文件可经下载端点（GET /api/tasks/{task_id}/assets/{name}，sigt 授权）获取；下载内容 sha256 与清单一致。"},
+    {"criterion_id": "AC-03", "strength": "must",
+     "text": "claim 幂等续期：同 actor 持 sigt 重跑 claim = 接管 + 续期——成功响应、事件链新增 lease.renewed、租约 expires_at 严格晚于首次 claim。"},
+    {"criterion_id": "AC-04", "strength": "must",
+     "text": "CLI claim --handoff：aidev-agent.py claim --handoff <sigt> --workspace <目录>：① 坏令牌在本地预检拒绝（验签不过不发请求——SIGNET_BASE_URL 指向死端口时坏令牌仍拒绝即证明）；② 好令牌成功后将任务包落地工作区（task.md、contract/ 三件套、资产文件）并写入 .signet-token。"},
+    {"criterion_id": "AC-05", "strength": "must",
+     "text": "工作区自动附带：含 .signet-token 的工作区中，aidev-agent.py 直接执行 status 等 agent 动词自动附带 sigt（无需 --handoff），服务端正常响应。"},
+    {"criterion_id": "AC-06", "strength": "must",
+     "text": "skill 交接协议：SKILL.md 含 handoff 令牌会话启动流程（claim --handoff → 任务包落地 → 每轮循环先 status / 被拒读 log）、凭据纪律（令牌仅本工作区使用、永不外发、永不尝试 operator 动词）；tests/test_skill.py 防漂移用例与动词表同步更新后全绿（test_skill 与 test_project 冒烟即覆盖）。"},
+    {"criterion_id": "AC-07", "strength": "must",
+     "text": "CLI 全链路状态回流：令牌 → CLI claim --handoff → 工作区经 CLI submit（四段式报告）→ 服务端状态 Implemented、事件链含 task.submitted 且归因 actor 为令牌 actor。"},
+    {"criterion_id": "AC-08", "strength": "must-not",
+     "text": "兼容性回归：/api/health 公开；冒烟子集全绿；登录与读面守卫不回归。"},
+    {"criterion_id": "AC-09", "strength": "must",
+     "text": "【人工】人审 SKILL.md 交接协议文档质量；真人实操：页面领取 → 复制令牌 → 开 agent session 走完一轮 claim→干活→submit（端到端旅程附录 B 第 1-4 步）。"},
+    {"criterion_id": "AC-10", "strength": "must",
+     "text": "项目建议注入：状态仓根 hints.md 注入任务工作区——① init-task（显式 workspace）创建的工作区含 hints.md，其 sha256 与状态仓根 hints.md 一致；② claim --handoff 落地的工作区同样含且哈希一致。状态仓无 hints.md 时不注入也不报错（防御语义）。"},
+    {"criterion_id": "AC-11", "strength": "must",
+     "text": "SKILL.md 实操增补（关键词机验）：SKILL.md 须同时含以下小节或关键词——「返场」（reject 后投影未刷新/提案 stale 的处置=请 operator sync 后重 claim）、「自验环境」（verify_notes 字面环境=完成定义；双变量分工；编排用例打可弃置克隆；Git Bash 环境变量须 C:/ 形态）、「收尾」（关闭自建服务进程、清理编排残留）、「hints.md」（入场必读）、「handoff.md」（中断/收尾前写交接摘要：进展/下一步/环境残留）、「hints-proposal」（经验教训反哺工作区 hints-proposal.md）、「enhancement」（改进点反哺通道）、「重 claim」（同 actor 幂等续作、换 actor 由 operator 释放租约）。关键词清单以本条为准（机试用例逐词断言）。"},
+    {"criterion_id": "AC-12", "strength": "must",
+     "text": "派活卡渲染：非 In Progress 任务（Draft/Ready）的详情页渲染可直接复制的派活提示块——含任务 id、工作区指引、aidev-agent skill 入口指引与不 push/不动远端的边界声明；与 Implemented 任务的交接卡（T4）形成对称交接面。"}
+  ],
+  "verify_notes": "验收前置：1) 被测服务在线（SIGNET_BASE_URL）且为 T5 交付版本（含 T2 授权与 T4 读面），指向可弃置的状态仓克隆；2) 服务进程环境自带 SIGNET_PLATFORM_REPO（平台仓工作副本）与 SIGNET_BASE_URL（机器用例由服务端执行）；3) SIGNET_STATE_REPO 指向同一克隆；4) 默认端口 8000 须空闲；5) 编排账号 t5* 前缀随机后缀；6) AC-04/AC-07 的 CLI 子进程经 runner 白名单环境执行，SIGNET_BASE_URL 指向被测服务；7) 任务包编排使用带资产的钉扎契约（fixtures 含真实资产文件，供 AC-02 下载校验）；8) v2 增补：状态仓根须含 hints.md（AC-10 注入源，编排克隆自带）；AC-11 关键词清单以卡条目为准，SKILL.md 经 SIGNET_PLATFORM_REPO 定位读取；AC-12 从状态仓任取一个 Ready 任务断言派活块。"
+}
