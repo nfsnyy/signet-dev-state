@@ -2,10 +2,10 @@
 {
   "created_at": "2026-11-11T04:38:31.805Z",
   "lease": {
-    "claimed_at": "2026-11-11T05:06:02.347Z",
+    "claimed_at": "2026-11-11T05:10:19.017Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-12T05:06:02.347Z",
-    "proposal_id": "proposal-f74ac6fe-fa11-40ac-b6fc-9b20c4cb43be"
+    "expires_at": "2026-11-12T05:10:19.017Z",
+    "proposal_id": null
   },
   "owner": "nfsnyy",
   "requirement": "page-product-grade",
@@ -28,7 +28,7 @@
   "state": "In Progress",
   "task_id": "task-ac411844-6c45-4f79-9dc9-54b2244a063f",
   "title": "T8 页面产品化呈现（统一视觉版式 + 任务说明分区渲染）",
-  "updated_at": "2026-11-11T05:06:02.347Z"
+  "updated_at": "2026-11-11T05:10:19.019Z"
 }
 ---
 # T8 页面产品化呈现（统一视觉版式 + 任务说明分区渲染）
