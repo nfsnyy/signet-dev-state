@@ -1,11 +1,11 @@
 ---
 requirement_id: page-product-grade
 title: 页面产品化呈现：统一视觉版式与任务说明分区渲染
-status: draft
+status: confirmed
 priority: P1
 owner: nfsnyy
 created_at: 2026-11-11T10:30:00.000Z
-updated_at: 2026-11-11T10:30:00.000Z
+updated_at: 2026-11-11T10:45:00.000Z
 ---
 
 # 页面产品化呈现
