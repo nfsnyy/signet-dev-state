@@ -1,0 +1,11 @@
+case_id: case-t7-frozen
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-t7-frozen.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "results": {"case-caption-coverage.py": "pass", "case-render-fields.py": "pass", "case-api-stable.py": "pass", "case-timeline-render.py": "pass"}}
+
+
+--- stderr ---
+
