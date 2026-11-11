@@ -1,11 +1,11 @@
 ---
 requirement_id: req-ac07-walkthrough
 title: AC-07 走查造数：PAT 全动线验证
-status: submitted
+status: confirmed
 priority: P1
 owner: nfsnyy
 created_at: 2026-11-11T09:57:09.462Z
-updated_at: 2026-11-11T09:57:12.169Z
+updated_at: 2026-11-11T09:59:27.262Z
 ---
 
 # 目标
