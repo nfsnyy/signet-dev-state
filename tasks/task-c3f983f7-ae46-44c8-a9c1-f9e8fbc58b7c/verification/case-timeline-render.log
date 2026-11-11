@@ -1,0 +1,11 @@
+case_id: case-timeline-render
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-timeline-render.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "timeline_events": 7}
+
+
+--- stderr ---
+
