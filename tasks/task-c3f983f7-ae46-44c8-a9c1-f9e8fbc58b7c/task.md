@@ -2,10 +2,10 @@
 {
   "created_at": "2026-11-11T00:45:10.019Z",
   "lease": {
-    "claimed_at": "2026-11-11T02:49:45.240Z",
+    "claimed_at": "2026-11-11T03:17:01.346Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-12T02:49:45.240Z",
-    "proposal_id": "proposal-7e956c7b-aed9-4d17-a9b2-8472d80ba6cb"
+    "expires_at": "2026-11-12T03:17:01.346Z",
+    "proposal_id": null
   },
   "owner": "nfsnyy",
   "requirement": "page-human-readable",
@@ -28,7 +28,7 @@
   "state": "In Progress",
   "task_id": "task-c3f983f7-ae46-44c8-a9c1-f9e8fbc58b7c",
   "title": "T7 页面事件流人读渲染（概况页事件流 + 任务详情时间线）",
-  "updated_at": "2026-11-11T02:49:45.240Z"
+  "updated_at": "2026-11-11T03:17:01.351Z"
 }
 ---
 # T7 页面事件流人读渲染（概况页事件流 + 任务详情时间线）
