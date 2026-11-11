@@ -1,11 +1,11 @@
 ---
 requirement_id: evidence-store
 title: 证据入库：提交证据内容持久化到状态仓，审计链闭环
-status: draft
+status: confirmed
 priority: P1
 owner: nfsnyy
 created_at: 2026-11-11T11:20:00.000Z
-updated_at: 2026-11-11T11:20:00.000Z
+updated_at: 2026-11-11T12:10:00.000Z
 ---
 
 # 证据入库

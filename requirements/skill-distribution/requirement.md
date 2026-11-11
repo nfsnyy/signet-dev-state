@@ -1,11 +1,11 @@
 ---
 requirement_id: skill-distribution
 title: skill 分发与首次接入：agent 随任务包拿、人随页面下载
-status: draft
+status: confirmed
 priority: P1
 owner: nfsnyy
 created_at: 2026-11-11T11:40:00.000Z
-updated_at: 2026-11-11T11:40:00.000Z
+updated_at: 2026-11-11T12:10:00.000Z
 ---
 
 # skill 分发与首次接入
