@@ -1,0 +1,94 @@
+{
+ "contract_id": "t7-event-caption-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP"
+  ],
+  "dependency_files": [],
+  "endpoints": {}
+ },
+ "assets": {
+  "events_fixture.py": "c58667673a58c68def122ef413e9a7e6342eb964a1d47900ee7b9d99a8fc7263",
+  "case-caption-coverage.py": "75d080a305b400ca0cb65c97f830d959156ed8d3448d542ea99f63273ff83c02",
+  "case-render-fields.py": "896c813add598fbf55de6325cf5a4209a1a82d9e8f4facd58ca91afe9364b962",
+  "case-api-stable.py": "95b25ee6d1b28b4350a18747f218b4be1df3ffdee5c9c53b6ca9c5bad76dfdf7",
+  "case-timeline-render.py": "c446002e9f6d6ef918369665ceeb7541b82f40c57d4f0ef4c8a4d414e226ab20"
+ },
+ "cases": [
+  {
+   "case_id": "case-caption-coverage",
+   "title": "人读渲染覆盖集全覆盖（夹具 22 类）：中文句式、payload 关键字段入句、无裸 event_type/UUID",
+   "command": [
+    "python",
+    "case-caption-coverage.py"
+   ],
+   "fixtures": [
+    "case-caption-coverage.py",
+    "events_fixture.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-render-fields",
+   "title": "任务引用 #短码+标题+详情链接+#timeline 锚点，时间相对化，事件区无裸 UUID/裸 event_type",
+   "command": [
+    "python",
+    "case-render-fields.py"
+   ],
+   "fixtures": [
+    "case-render-fields.py",
+    "events_fixture.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-api-stable",
+   "title": "recent_events 字段集不缺失、project_snapshot 既有键完整（账本/API 零变更）",
+   "command": [
+    "python",
+    "case-api-stable.py"
+   ],
+   "fixtures": [
+    "case-api-stable.py",
+    "events_fixture.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-timeline-render",
+   "title": "任务详情页事件时间线：一行摘要+可展开结构化负载（判据表/报告/证据/commit/理由），无裸 event_type/UUID/JSON",
+   "command": [
+    "python",
+    "case-timeline-render.py"
+   ],
+   "fixtures": [
+    "case-timeline-render.py",
+    "events_fixture.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}

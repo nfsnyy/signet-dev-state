@@ -1,0 +1,15 @@
+{
+ "mapping_id": "t7-event-caption-mapping",
+ "rows": [
+  {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-1"],
+   "case_ids": ["case-caption-coverage"]},
+  {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-2", "REQ-3"],
+   "case_ids": ["case-render-fields"]},
+  {"criterion_id": "AC-03", "manual": false, "reqs": ["REQ-4"],
+   "case_ids": ["case-api-stable"]},
+  {"criterion_id": "AC-04", "manual": true,  "reqs": ["REQ-1", "REQ-2", "REQ-3"],
+   "case_ids": []},
+  {"criterion_id": "AC-05", "manual": false, "reqs": ["REQ-1", "REQ-2"],
+   "case_ids": ["case-timeline-render"]}
+ ]
+}

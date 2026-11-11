@@ -1,0 +1,16 @@
+{
+ "card_id": "t7-event-caption-card",
+ "title": "T7 页面事件流人读渲染（page-human-readable REQ-1–4：概况页事件流 + 任务详情时间线）",
+ "criteria": [
+  {"criterion_id": "AC-01", "strength": "must", "reqs": ["REQ-1"],
+   "text": "概况页「最近事件」对账本事件全覆盖中文人读渲染（覆盖集以 contract/events_fixture.py 的 FIXTURE_EVENTS 为准，当前 22 类）：每类事件映射为一句人话，payload 关键字段（驳回理由、判据通过数、入库 commit 短码、规格版本、租约到期、代表关系）进入句子；渲染输出不得出现裸 event_type 串或 36 位 UUID（悬停 title 除外）；覆盖集之外的新事件类型须有兜底人读句，不得退化为裸 event_type。"},
+  {"criterion_id": "AC-02", "strength": "must", "reqs": ["REQ-2", "REQ-3"],
+   "text": "任务引用以「#短码 + 标题」渲染并链接到任务详情页（短码 = task_id 去 task- 前缀取前 8 位）；列表时间相对化（x 分钟/x 小时/天前），悬停 title 为完整绝对时间；UUID 全串只允许出现在悬停 title 或详情页技术区。"},
+  {"criterion_id": "AC-03", "strength": "must", "reqs": ["REQ-4"],
+   "text": "账本 events.jsonl 结构与事件记录字段零变更，/api 事件字段零变更；改动仅限：新增 aidev/web/eventcaption.py 渲染层、pages 渲染接线（render_overview / render_task_detail）、readmodel 组装扩充（project_snapshot 增 task_titles、task_detail 增 events）。"},
+  {"criterion_id": "AC-04", "strength": "must", "reqs": ["REQ-1", "REQ-2", "REQ-3"],
+   "text": "人面走查：从真实账本随机抽 10 条事件，人读句子无需对照任何表即可理解发生了什么（覆盖任务引用与时间形态的理解）。"},
+  {"criterion_id": "AC-05", "strength": "must", "reqs": ["REQ-1", "REQ-2"],
+   "text": "任务详情页「事件时间线」人读渲染（基准 doc/prototype/task-detail-done.html 时间线注解块）：每条事件默认只显一行人读摘要，与概况页事件流同一套句式；点摘要可展开结构化负载——报告摘要、判据结果表、commit/指纹、完整理由以字段化形式呈现，裸 JSON 不出现在页面；时间线区无裸 event_type、无 36 位 UUID（悬停 title 与页头技术区除外）；概况页事件流只放摘要、每行带「详情 →」直达 /tasks/{task_id}#timeline，完整故事在时间线查看。"}
+ ]
+}
