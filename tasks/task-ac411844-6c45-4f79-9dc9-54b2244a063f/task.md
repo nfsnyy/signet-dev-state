@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-11-11T04:38:43.298Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-12T04:38:43.298Z",
+    "expires_at": "2026-11-12T04:44:11.886Z",
     "proposal_id": "proposal-53fa120f-4e06-46bd-aca9-b618dbf5c921"
   },
   "owner": "nfsnyy",
@@ -14,7 +14,7 @@
   "state": "In Progress",
   "task_id": "task-ac411844-6c45-4f79-9dc9-54b2244a063f",
   "title": "T8 页面产品化呈现（统一视觉版式 + 任务说明分区渲染）",
-  "updated_at": "2026-11-11T04:38:43.298Z"
+  "updated_at": "2026-11-11T04:44:11.908Z"
 }
 ---
 # T8 页面产品化呈现（统一视觉版式 + 任务说明分区渲染）
