@@ -20,7 +20,7 @@ updated_at: 2026-11-10T00:00:00.000Z
 
 ## 判据条目
 
-- REQ-1：需求录入以「起草流」为主路径（与人配合 agent 产生需求的现实一致）：人签发 sigt（scope=requirement）→ agent 凭令牌调需求接口，与人对话澄清 → 生成 requirement.md + 判据条目草案 → `submit` 提请确认 → 人 `confirm` 生效。表单直录为辅（已有成稿时）。动作集仅 5 个动词：create / update / submit / confirm / archive；sigt 扩展 scope 字段（task / requirement），复用提案+sync 与事件链，不新建机制。
+- REQ-1：需求录入以「起草流」为主路径（与人配合 agent 产生需求的现实一致）：人开 session 给起草 agent（agent 用自有账号登录调需求接口，无需 sigt——起草是新建不是交接既有资源）→ 与人对话澄清 → 生成 requirement.md + 判据条目草案 → `submit` 提请确认 → 人 `confirm` 生效。表单直录为辅（已有成稿时）。动作集仅 5 个动词：create / update / submit / confirm / archive；起草类动作任何登录账号可做（actor 即归属），confirm 是人的闸门（confirm ≠ 起草者）。sigt 维持 task 作用域不变。
 - REQ-2：条目不设独立状态机：条目的「已确认 / 已派生 / 已覆盖」由「需求确认状态 + 承载任务状态」推导展示；条目确认并入需求 confirm 动作（页面逐条打勾，落一个事件）。修订草案期可反复，确认后修订走 git 留痕。
 - REQ-3：条目关联反查：init-task 记录 req_item 引用；条目页可反查承载任务及其验收卡 AC 与条目的对应关系。
 - REQ-4：进度与收口：需求进度 = 条目覆盖率（非任务数口径）；需求收口 = 全部条目 Done + 人确认动作（落事件）。
