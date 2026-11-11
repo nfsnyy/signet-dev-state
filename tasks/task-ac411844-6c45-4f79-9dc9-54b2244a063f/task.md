@@ -20,10 +20,10 @@
     },
     "spec_id": "spec-3da700d7-98ba-4f14-894e-eee1db20ff9f"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-ac411844-6c45-4f79-9dc9-54b2244a063f",
   "title": "T8 页面产品化呈现（统一视觉版式 + 任务说明分区渲染）",
-  "updated_at": "2026-11-11T06:20:32.733Z"
+  "updated_at": "2026-11-11T06:22:33.179Z"
 }
 ---
 # T8 页面产品化呈现（统一视觉版式 + 任务说明分区渲染）
