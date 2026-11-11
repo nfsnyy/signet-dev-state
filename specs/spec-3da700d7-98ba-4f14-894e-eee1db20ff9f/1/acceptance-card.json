@@ -1,0 +1,16 @@
+{
+ "card_id": "t8-page-grade-card",
+ "title": "T8 页面产品化呈现（page-product-grade REQ-1–5：统一视觉版式 + 任务说明分区渲染）",
+ "criteria": [
+  {"criterion_id": "AC-01", "strength": "must", "reqs": ["REQ-1"],
+   "text": "统一设计系统落地：原型 style.css 移植为平台服务静态资源，固定 URL /static/style.css 可 GET 200 且含原型关键设计 token（至少 .topbar/.page/.task-card/.task-brief/.feed/.badge/.chip 与 --accent/--ink/--line 等变量）；全部既有页面（登录/概况/任务列表/任务详情/需求列表/需求详情/新建任务）的响应 <head> 均引用同一 stylesheet，消灭默认浏览器样式暴露的「文档感」。"},
+  {"criterion_id": "AC-02", "strength": "must", "reqs": ["REQ-2"],
+   "text": "统一版式骨架：每页具备导航区（class=\"topbar\"：项目名 brand、主导航 概况/任务/需求 三项、当前用户位）与页面头（<h1> 页标题 + 紧随其后 <p class=\"muted\"> 一句话说明）；正文为卡片化分区（至少一种卡片容器类名落地：task-card/stat-card/op-area/handoff-card/dispatch-card/task-brief 等）；导航与正文链接可达全部既有入口（/、/tasks、/tasks/new、/requirements、/tasks/{id}、/requirements/{id}）；全站响应无 <script>（无 JS v1，交互仅原生 details/form/link）。"},
+  {"criterion_id": "AC-03", "strength": "must", "reqs": ["REQ-3"],
+   "text": "任务说明分区渲染：task.md 按分区规范（contract/fixture-task.md 为成稿样例）渲染——背景/目标在 .task-brief 内以可见标题主体展示（不折进任何 <details>）；范围/不做折叠进 <details>；参考默认折叠（所在 <details> 无 open）；判据卡等合同文本精确优先、默认折叠；不符合分区规范的 task.md 原稿优雅降级（渲染不抛异常、原稿正文可见）。需求详情页正文分区渲染同一规范。"},
+  {"criterion_id": "AC-04", "strength": "must", "reqs": ["REQ-4"],
+   "text": "人读性不回退：T7 已验收的人读渲染在新版式 HTML 中保持——概况页事件流保留 #短码+标题+/tasks/{id} 链接+「详情 →」#timeline 锚点+相对时间+悬停完整绝对时间，事件区无裸 event_type/裸 36 位 UUID；任务详情页时间线保留 id=\"timeline\" 锚点、一行摘要+<details>/<summary> 可展开结构化负载、紧凑绝对时间（MM-DD HH:MM）、悬停完整绝对时间；且 T7 冻结四用例（spec-adcae170-8686-405a-928a-20d5dc154c67 v2，原样拷贝为本契约资产）在本任务改动后全部跑绿。"},
+  {"criterion_id": "AC-05", "strength": "must", "reqs": ["REQ-5"],
+   "text": "可用性基本盘【人工】：常见窗口宽度（1280+）下逐页走查无错位破损；表格/卡片/折叠交互可用；浏览器控制台无渲染错误。owner 走查全部既有页面并签署，验证人以 --manual-results 落证据（带 sha256）。"}
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "contract_id": "t8-page-grade-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP"
+  ],
+  "dependency_files": [],
+  "endpoints": {}
+ },
+ "assets": {
+  "events_fixture.py": "c58667673a58c68def122ef413e9a7e6342eb964a1d47900ee7b9d99a8fc7263",
+  "case-caption-coverage.py": "75d080a305b400ca0cb65c97f830d959156ed8d3448d542ea99f63273ff83c02",
+  "case-render-fields.py": "896c813add598fbf55de6325cf5a4209a1a82d9e8f4facd58ca91afe9364b962",
+  "case-api-stable.py": "95b25ee6d1b28b4350a18747f218b4be1df3ffdee5c9c53b6ca9c5bad76dfdf7",
+  "case-timeline-render.py": "c446002e9f6d6ef918369665ceeb7541b82f40c57d4f0ef4c8a4d414e226ab20",
+  "case-static-style.py": "36a47b53db599e384d078df2dd4d0fc01d85fc0a264ede0781fd2171a6c80bb8",
+  "case-skeleton.py": "adefb4685b5c6456d533e955b7b23f5d66149947cec328c9c73143ef6530e347",
+  "case-task-brief.py": "bc4ec31ecef251a0b302e73d34941a7593b07b843eddb97f8f4ad041a55ccf12",
+  "case-caption-intact.py": "a7f83be4cd39be7c55361589fbba2709b12c22f939baffef56c5c5ec57f0864d",
+  "case-t7-frozen.py": "28c2c9c2f54d57f76ec9f89fa6d539f82bfde678d7f9504778ce35cbd0b44691",
+  "fixture-task.md": "1d1a4f1f2872182580e81ca2dee8e4f52910c6c47ee7145a8dc1d70063c25cc3"
+ },
+ "cases": [
+  {
+   "case_id": "case-static-style",
+   "title": "设计系统落地：/static/style.css 静态资源 200 且含原型 tokens；7 个既有页面响应均引用同一 stylesheet",
+   "command": [
+    "python",
+    "case-static-style.py"
+   ],
+   "fixtures": [
+    "case-static-style.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skeleton",
+   "title": "版式骨架：每页 topbar 导航区（brand/三项主导航/用户位）+ 页面头（h1+muted 说明句）+ 卡片化分区；入口全可达；全站无 <script>",
+   "command": [
+    "python",
+    "case-skeleton.py"
+   ],
+   "fixtures": [
+    "case-skeleton.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-task-brief",
+   "title": "任务说明分区渲染：背景/目标 .task-brief 主体可见、范围折叠、参考默认折叠、验收卡合同文本默认折叠、非规范原稿降级不崩",
+   "command": [
+    "python",
+    "case-task-brief.py"
+   ],
+   "fixtures": [
+    "case-task-brief.py",
+    "fixture-task.md"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-caption-intact",
+   "title": "T7 人读能力不回退：事件流 #短码/标题/相对时间/详情锚点 + 时间线 details 标记在新版式 HTML 中保持",
+   "command": [
+    "python",
+    "case-caption-intact.py"
+   ],
+   "fixtures": [
+    "case-caption-intact.py",
+    "events_fixture.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-t7-frozen",
+   "title": "T7 冻结四用例（spec-adcae170 v2 原样拷贝）全部 exit 0 且 ok",
+   "command": [
+    "python",
+    "case-t7-frozen.py"
+   ],
+   "fixtures": [
+    "case-t7-frozen.py",
+    "events_fixture.py",
+    "case-caption-coverage.py",
+    "case-render-fields.py",
+    "case-api-stable.py",
+    "case-timeline-render.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}
