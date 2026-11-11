@@ -1,0 +1,64 @@
+{
+  "card_id": "t9-req-loop-card",
+  "title": "T9 需求起草流闭环（切片一：settings/PAT 签发 + 需求起草三动词 + 条目逐条确认 + 派生/冻结门禁）",
+  "verify_notes": "字面环境：机测用例全部为 in-proc 直调（ASGI 直调端点 / 直调渲染函数与领域函数），不监听任何端口，故无端口占用前置；编排副作用声明：用例自建临时 git 仓（tempfile）与进程内临时 HOME（用例内 os.environ['HOME'] 指向临时目录，~/.signet 落临时目录），不触碰开发主状态仓 signet-dev-state、不触碰真实 HOME 下 ~/.signet；SIGNET_STATE_REPO / SIGNET_PLATFORM_REPO / SIGNET_BASE_URL 三变量仅适用于服务端执行场景，本契约 in-proc 模式不用，但 allowed_env 仍按标准 9 项白名单收敛（债务 #21）。被测能力尚未实现：本卡为规格目标，新特性用例允许红（failures 即完成定义），实现后须全绿。",
+  "criteria": [
+    {
+      "criterion_id": "AC-01",
+      "strength": "must",
+      "reqs": [
+        "REQ-1"
+      ],
+      "text": "settings 签发面：登录后全部既有页面 topbar 的用户位含「用户设置」入口（链至 /settings，照原型 ⚙ 动线）；GET /settings（未登录 302 至 /login）为 T8 版式（topbar 导航 + <h1> 页面头 + <p class=\"muted\"> 说明 + 卡片化分区 + 引用 /static/style.css），含「生成新 PAT」表单——执行者标签（必填，归属落账用）、scope 勾选组（仅 requirement:create / requirement:update / requirement:submit 三项可勾，message:send 预留项不可勾选提交）、有效期选择（24 小时/7 天/30 天）——及「我的 PAT」列表（标签/scope/创建/过期/最近使用/状态列）；POST /api/pats 生成后完整令牌仅在当次响应显示一次、平台侧只存散列（GET /api/pats 列表永不完整回显令牌）；POST /api/pats/{pat_id}/revoke 吊销后该令牌立即失效（再凭该令牌调用返回 401 auth.pat_revoked）；仅本人可见本人 PAT。表单直录说明文字须体现凭证模型不变量（confirm/签署类闸门只认本人交互登录，凭证不可代过）。"
+    },
+    {
+      "criterion_id": "AC-02",
+      "strength": "must",
+      "reqs": [
+        "REQ-1"
+      ],
+      "text": "PAT 凭证模型与接口隔离：PAT 为 pat- 前缀 HMAC 能力令牌，与 sigt 同构（b64url(payload) + HMAC-SHA256 签名），payload 含 v / user（签发人，问责）/ scope / obo（执行者标签，归属）/ exp（过期时刻）；服务端按凭据类型做接口隔离（照 sigt 授权矩阵扩展）：Bearer PAT 仅可调用需求起草动词端点 POST /api/requirements（create）、POST /api/requirements/{id}（update）、POST /api/requirements/{id}/submission（submit），三动词调用成功的事件归因恒为 actor=签发人、on_behalf_of=执行者标签；PAT 调 confirm 一律 403（authz.pat_scope_denied——confirm 永不进 PAT 范围，凭证模型不变量）；PAT 调 operator 域端点（POST /api/tasks、/freeze 等）一律 403；sigt 令牌调需求动词端点一律 403；过期 PAT 返回 401（auth.pat_expired）。"
+    },
+    {
+      "criterion_id": "AC-03",
+      "strength": "must",
+      "reqs": [
+        "REQ-1"
+      ],
+      "text": "需求起草三动词与存储约定：需求存储沿用 requirements/<id>/requirement.md（frontmatter 状态）——create 生成该文件（frontmatter 含 requirement_id/title/status=draft/owner=签发人/created_at）并 git commit 到状态仓 + 落 requirement.created 事件；update 在 draft/submitted 期可反复修订正文与判据条目（每次落 git 痕迹 + requirement.updated 事件），需求 confirmed 后 update 一律拒绝（requirement.not_editable；修订改由人直改文件走 git 留痕，不走 API）；submit 将 frontmatter status 翻转为 submitted 并落 requirement.submitted 事件；判据条目在正文「判据条目」节以「- REQ-<n>」列表项定义，编号 REQ-1 起连续或跳号均可、同一需求内不得重复。"
+    },
+    {
+      "criterion_id": "AC-04",
+      "strength": "must",
+      "reqs": [
+        "REQ-2"
+      ],
+      "text": "confirm 双通道与逐条打勾：confirm 只认人本人的交互登录（会话 cookie）——submitted 状态需求详情页渲染逐条打勾清单（每条 REQ 一个勾选位）与条目状态推导区（条目的 草案/已确认/已派生/已覆盖 由「需求确认状态 + 承载任务状态」推导展示，条目无独立状态机）；本人会话 POST /api/requirements/{id}/confirm 一次提交全部条目的勾选清单：清单与需求当前条目集合完全一致则 status 翻转为 confirmed、恰好落一个 requirement.confirmed 事件（payload 含逐条勾选清单与确认人），事件归因 actor=on_behalf_of=登录人；清单与条目集合不一致（缺条/多条/编号不存在）一律拒绝（requirement.entries_mismatch）；PAT 或 sigt 调 confirm 一律 403；requirement.* 新事件类型在事件流/时间线渲染不得退化为裸 event_type（eventcaption 兜底人读句，覆盖集外可补样例进夹具）。"
+    },
+    {
+      "criterion_id": "AC-05",
+      "strength": "must",
+      "reqs": [
+        "REQ-6"
+      ],
+      "text": "门禁①派生闸门：init-task 派生端点（POST /api/tasks，页面 /tasks 表单同一条创建路径）校验需求状态——requirement 引用在状态仓 requirements/ 下不存在 → 拒绝 requirement.not_found（404）；status 为 draft 或 submitted（未确认）→ 一律拒绝 requirement.not_confirmed（4xx 平台错误码，响应 error.code 可诊断）；status=confirmed → 放行创建任务（任务 metadata.requirement 记录引用，照常进入 Draft）。未确认需求（draft/submitted 两形态）与已确认需求（放行）均须机验。"
+    },
+    {
+      "criterion_id": "AC-06",
+      "strength": "must",
+      "reqs": [
+        "REQ-6"
+      ],
+      "text": "门禁②③freeze 追溯对账：freeze 的 C 校验新增 AC↔条目追溯对账，先于规格目录写盘执行，任一脱节即整次拒绝（不写规格目录、不改任务状态、不落 freeze 相关事件，平台错误码 c6.traceability_mismatch，details 列全部脱节项）——①任务 metadata.requirement 引用的需求必须存在且 frontmatter status=confirmed；②验收卡每条 AC 的 reqs 非空，且每个锚点（REQ-x）须在需求 requirement.md 正文「判据条目」节命中存在的条目编号（编号失配/锚点指向不存在条目/AC 无 reqs 锚点均为脱节）；对账全量通过（全部锚点命中已确认需求条目）→ 放行冻结，既有 freeze 行为（H1/H2 事件、Ready 迁移、规格落盘）不变。拒绝与放行双形态均须机验。"
+    },
+    {
+      "criterion_id": "AC-07",
+      "strength": "must",
+      "reqs": [
+        "REQ-1",
+        "REQ-2"
+      ],
+      "text": "新动线观感基本盘【人工】：1280+ 常见窗口宽度下走查 settings（签发 PAT）→ 需求详情（逐条打勾 confirm）→ 需求列表新状态徽标 动线，无错位破损、表格/表单/徽章可用、浏览器控制台无渲染错误；owner 走查并签署，验证人以 --manual-results 落证据（带 sha256）。"
+    }
+  ]
+}

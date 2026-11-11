@@ -1,0 +1,19 @@
+{
+ "mapping_id": "t9-req-loop-mapping",
+ "rows": [
+  {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-1"],
+   "case_ids": ["case-settings-pat"]},
+  {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-1"],
+   "case_ids": ["case-pat-scope"]},
+  {"criterion_id": "AC-03", "manual": false, "reqs": ["REQ-1"],
+   "case_ids": ["case-req-verbs"]},
+  {"criterion_id": "AC-04", "manual": false, "reqs": ["REQ-2"],
+   "case_ids": ["case-confirm-channel"]},
+  {"criterion_id": "AC-05", "manual": false, "reqs": ["REQ-6"],
+   "case_ids": ["case-derive-gate"]},
+  {"criterion_id": "AC-06", "manual": false, "reqs": ["REQ-6"],
+   "case_ids": ["case-freeze-trace"]},
+  {"criterion_id": "AC-07", "manual": true,  "reqs": ["REQ-1", "REQ-2"],
+   "case_ids": []}
+ ]
+}

@@ -1,0 +1,124 @@
+{
+  "contract_id": "t9-req-loop-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "dependency_files": [],
+    "endpoints": {}
+  },
+  "assets": {
+    "events_fixture.py": "384f0bbe32e1e9c9d2a4eff858ac5788b072491c5cdd735525f7662ae58da453",
+    "case-settings-pat.py": "d09ada28f0228bc70117365213a7518a2ed91836e0bf3938d662fcac6611fd5d",
+    "case-pat-scope.py": "13bda4fbbae97bfde1399adcb2b19518f8bac43cae44477e56c597116a049907",
+    "case-req-verbs.py": "922d01247097a85967d382b90cfc1c105b10d9f08b99da58a377ca1fed70cf84",
+    "case-confirm-channel.py": "15d489cded32d009faf37700b2ff5113d457b5181eaeffe8c93c169894c26fdc",
+    "case-derive-gate.py": "b1756c8f5d7a2d5da5fafdf73ed076d251936c395382f95dfa61d3976ea7d5a3",
+    "case-freeze-trace.py": "73377948f5dfa912b160db85d117d81ba85d0064b0084b29cfd77b310b9c08e8",
+    "task-draft.md": "cb733ff9f1eff517e55dd6a4328c1dea9cbddc25766eb39e29d5ed04934f7823"
+  },
+  "cases": [
+    {
+      "case_id": "case-settings-pat",
+      "title": "settings 签发面：topbar ⚙ 入口 + /settings 版式表单（scope 勾选/有效期/凭证模型说明）+ PAT 生成只显一次 + 列表不回显 + 吊销即失效（401 auth.pat_revoked）+ 过期拒绝（401 auth.pat_expired）",
+      "command": [
+        "python",
+        "case-settings-pat.py"
+      ],
+      "fixtures": [
+        "case-settings-pat.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-pat-scope",
+      "title": "PAT scope enforcement 与接口隔离：三动词（create/update/submit）凭 PAT 成功且归因 actor=签发人/on_behalf_of=执行者标签；confirm 403 authz.pat_scope_denied；operator 域 403；sigt 不可用于需求面 403；不存在需求 404 requirement.not_found",
+      "command": [
+        "python",
+        "case-pat-scope.py"
+      ],
+      "fixtures": [
+        "case-pat-scope.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-req-verbs",
+      "title": "需求起草三动词语义：create 落 requirements/<id>/requirement.md（frontmatter status=draft）+commit+事件；重复 create 400 requirement.exists；update 草案期可反复（draft/submitted）+git 痕迹；submit 翻 submitted；confirmed 后 update 400 requirement.not_editable",
+      "command": [
+        "python",
+        "case-req-verbs.py"
+      ],
+      "fixtures": [
+        "case-req-verbs.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-confirm-channel",
+      "title": "confirm 双通道：PAT/sigt confirm 一律 403；勾选清单缺条/多条/假编号 400 requirement.entries_mismatch；本人会话 confirm 翻 confirmed + 恰好一个 requirement.confirmed 事件（payload 逐条清单，归因 actor=on_behalf_of=登录人）；详情页逐条打勾与条目状态推导渲染；requirement.* 事件 caption 不退化",
+      "command": [
+        "python",
+        "case-confirm-channel.py"
+      ],
+      "fixtures": [
+        "case-confirm-channel.py",
+        "events_fixture.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-derive-gate",
+      "title": "门禁①派生闸门：draft/submitted 需求派生 400 requirement.not_confirmed；不存在需求 404 requirement.not_found；confirmed 放行建任务（metadata 记录引用）；页面表单 /tasks 同路径拒绝",
+      "command": [
+        "python",
+        "case-derive-gate.py"
+      ],
+      "fixtures": [
+        "case-derive-gate.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-freeze-trace",
+      "title": "门禁②③freeze 追溯对账：全锚点命中已确认需求放行（规格落盘/Ready/frozen 事件）；缺锚点 REQ-9、空 reqs、需求 draft 三形态均整次拒绝 c6.traceability_mismatch（零副作用：不动状态/规格目录/无 frozen 事件，details 列脱节项）",
+      "command": [
+        "python",
+        "case-freeze-trace.py"
+      ],
+      "fixtures": [
+        "case-freeze-trace.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    }
+  ]
+}
