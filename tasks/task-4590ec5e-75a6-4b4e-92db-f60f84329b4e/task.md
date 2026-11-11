@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-11-11T06:27:30.691Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-12T06:27:30.691Z",
+    "expires_at": "2026-11-12T06:30:42.152Z",
     "proposal_id": "proposal-03f703c2-d50e-4341-864c-3b39eb4b00f0"
   },
   "owner": "nfsnyy",
@@ -14,7 +14,7 @@
   "state": "In Progress",
   "task_id": "task-4590ec5e-75a6-4b4e-92db-f60f84329b4e",
   "title": "T9 需求起草流闭环（settings/PAT 签发 + 需求五动词 + 条目确认 + 派生冻结门禁）",
-  "updated_at": "2026-11-11T06:27:30.691Z"
+  "updated_at": "2026-11-11T06:30:42.161Z"
 }
 ---
 # T9 需求起草流闭环（settings/PAT 签发 + 需求五动词 + 条目确认 + 派生冻结门禁）
