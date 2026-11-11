@@ -5,11 +5,11 @@ status: draft
 priority: P1
 owner: nfsnyy
 created_at: 2026-11-11T09:57:09.462Z
-updated_at: 2026-11-11T09:57:09.462Z
+updated_at: 2026-11-11T09:57:10.805Z
 ---
 
 # 目标
-验证 PAT 签发→使用→归因→confirm 全动线。
+验证 PAT 签发→使用→归因→confirm 全动线（修订：补充失败场景观察）。
 
 ## 判据条目
 
