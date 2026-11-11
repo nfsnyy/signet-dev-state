@@ -1,11 +1,11 @@
 ---
 requirement_id: task-collab-mailbox
 title: 任务级协作信箱：session 间异步沟通与人在环决策
-status: draft
+status: confirmed
 priority: P1
 owner: nfsnyy
 created_at: 2026-11-10T00:00:00.000Z
-updated_at: 2026-11-10T00:00:00.000Z
+updated_at: 2026-11-10T12:00:00.000Z
 ---
 
 # 任务级协作信箱

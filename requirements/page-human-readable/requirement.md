@@ -1,11 +1,11 @@
 ---
 requirement_id: page-human-readable
 title: 页面人面可读性：事件流人读渲染与全站任务引用规范化
-status: draft
+status: confirmed
 priority: P1
 owner: nfsnyy
 created_at: 2026-11-10T00:00:00.000Z
-updated_at: 2026-11-10T00:00:00.000Z
+updated_at: 2026-11-10T12:00:00.000Z
 ---
 
 # 页面人面可读性

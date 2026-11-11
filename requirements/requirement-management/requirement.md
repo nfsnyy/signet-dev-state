@@ -1,11 +1,11 @@
 ---
 requirement_id: requirement-management
 title: 需求管理闭环：录入、判据条目生命周期与进度口径
-status: draft
+status: confirmed
 priority: P1
 owner: nfsnyy
 created_at: 2026-11-10T00:00:00.000Z
-updated_at: 2026-11-10T00:00:00.000Z
+updated_at: 2026-11-10T12:00:00.000Z
 ---
 
 # 需求管理闭环
