@@ -1,0 +1,154 @@
+{
+  "contract_id": "t10-req-pages-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "dependency_files": [],
+    "endpoints": {}
+  },
+  "assets": {
+    "case-req-items.py": "1a9c2bf61de86f56ae577b1094a349258b7a955af4bfc8d28bba23e5479ff37f",
+    "case-entry-trace.py": "cfee2cf53568cd02aa6b3dfefe131e701ff10bb253c7577eddee5880c1ecb865",
+    "case-entry-progress.py": "030517634cb40f0f6511a5ca089a57d54af852b9ba48a199c74f45377a9f98fb",
+    "case-req-closeout.py": "3fe679002dcb84c38cca97f3801d4c06115b192c21995bc757792fab351df864",
+    "case-req-source.py": "f39f8f84d2a985d2b1943f9d2caab27318330c5cbf54335810c4e27c8eca64b1",
+    "case-backlog-merge.py": "93a4dce6a56d60e585a0d3ea721b240446f276e46362372360eae816fa6895ea",
+    "case-single-table.py": "056795ad88fd0462824b9e940c829bec8b5fbe89c3bc269b12cb177fbfb9f18f",
+    "case-read-fresh.py": "14d91e55bed99e2c8b0b355c7057d08cf6c15504aded813cdee27d8f6857e401",
+    "task-draft.md": "0ecb51fcc45741eb878bc9362438778e726ec8f53d922f636b615bd57a28fe06"
+  },
+  "cases": [
+    {
+      "case_id": "case-req-items",
+      "title": "REQ-3 派生记录 req_item：init_task req_items 落账 metadata（缺省 []、去重升序）、未知编号 requirement.entry_not_found（零副作用）、未确认需求先吃 requirement.not_confirmed、任务详情页渲染承载条目",
+      "command": [
+        "python",
+        "case-req-items.py"
+      ],
+      "fixtures": [
+        "case-req-items.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-entry-trace",
+      "title": "REQ-3 条目反查与 AC 对应：requirement_detail.entries_trace 两来源并集（metadata.req_items + 钉扎卡 reqs 锚点）task_id 升序、未钉扎任务 ac_ids 空、详情页 entry-trace 渲染任务链接与 AC 编号",
+      "command": [
+        "python",
+        "case-entry-trace.py"
+      ],
+      "fixtures": [
+        "case-entry-trace.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-entry-progress",
+      "title": "REQ-4 进度=条目覆盖率：已覆盖=承载任务非空且全非 Void Done；无承载 0、覆盖半数 0.5、Void 不计、条目状态 已确认/已派生/已覆盖 推导；回归：任务全 Done 未全覆盖条目 progress 不得为 1；列表同口径",
+      "command": [
+        "python",
+        "case-entry-progress.py"
+      ],
+      "fixtures": [
+        "case-entry-progress.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-req-closeout",
+      "title": "REQ-4 收口：closeout 仅本人会话（未登录 401/PAT 403/sigt 403 authz.session_required）、覆盖率不足 requirement.not_closable 零副作用、成功翻 closed + 恰一个 requirement.closed 事件（payload 清单+确认人）、重复 invalid_state、closed 派生/freeze 双拒、closed 徽标 + caption 不退化",
+      "command": [
+        "python",
+        "case-req-closeout.py"
+      ],
+      "fixtures": [
+        "case-req-closeout.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-req-source",
+      "title": "REQ-5 来源留痕：source 四枚举落 frontmatter（缺省讨论沉淀）、非法 requirement.invalid_source 零副作用、created 事件 payload 带 source、confirmed 锁定 not_editable、列表/详情渲染来源且转义、旧需求 None 显示占位",
+      "command": [
+        "python",
+        "case-req-source.py"
+      ],
+      "fixtures": [
+        "case-req-source.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-backlog-merge",
+      "title": "REQ-5 backlog 归并：backlog-merge 端点（PAT/sigt 403）404 task.not_found / 400 requirement.entry_not_found、成功恰一个 requirement.merged 事件（四字段 payload）、详情页行锚点 entry-REQ-x + 归并徽标链 backlog 任务、caption 含需求条目锚点链接",
+      "command": [
+        "python",
+        "case-backlog-merge.py"
+      ],
+      "fixtures": [
+        "case-backlog-merge.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-single-table",
+      "title": "#7 三列表合一：条目区恰一张 entry-table（表头恰 编号/内容/状态/操作）、旧「条目状态推导」「逐条确认」独立区块缺席、submitted 态两 checkbox 默认勾选 + confirm action、其余三态操作列无 checkbox、每行编号与状态徽标",
+      "command": [
+        "python",
+        "case-single-table.py"
+      ],
+      "fixtures": [
+        "case-single-table.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-read-fresh",
+      "title": "#28 读面缓存失效：直改仓（status 翻转/条目增删/source 改写）后同进程下一次读（详情/列表/进度三读面）立即反映新内容无需重启；现行无缓存即绿，引入缓存须读前 mtime 失效校验（回归护栏）",
+      "command": [
+        "python",
+        "case-read-fresh.py"
+      ],
+      "fixtures": [
+        "case-read-fresh.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    }
+  ]
+}

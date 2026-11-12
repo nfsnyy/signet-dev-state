@@ -1,0 +1,23 @@
+{
+ "mapping_id": "t10-req-pages-mapping",
+ "rows": [
+  {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-3"],
+   "case_ids": ["case-req-items"]},
+  {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-3"],
+   "case_ids": ["case-entry-trace"]},
+  {"criterion_id": "AC-03", "manual": false, "reqs": ["REQ-4"],
+   "case_ids": ["case-entry-progress"]},
+  {"criterion_id": "AC-04", "manual": false, "reqs": ["REQ-4"],
+   "case_ids": ["case-req-closeout"]},
+  {"criterion_id": "AC-05", "manual": false, "reqs": ["REQ-5"],
+   "case_ids": ["case-req-source"]},
+  {"criterion_id": "AC-06", "manual": false, "reqs": ["REQ-5"],
+   "case_ids": ["case-backlog-merge"]},
+  {"criterion_id": "AC-07", "manual": false, "reqs": ["REQ-2", "REQ-3"],
+   "case_ids": ["case-single-table"]},
+  {"criterion_id": "AC-08", "manual": false, "reqs": ["REQ-2", "REQ-4"],
+   "case_ids": ["case-read-fresh"]},
+  {"criterion_id": "AC-09", "manual": true,  "reqs": ["REQ-3", "REQ-4", "REQ-5"],
+   "case_ids": []}
+ ]
+}

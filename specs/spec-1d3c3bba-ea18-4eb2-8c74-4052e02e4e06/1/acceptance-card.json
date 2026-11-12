@@ -1,0 +1,83 @@
+{
+  "card_id": "t10-req-pages-card",
+  "title": "T10 需求页切片二（REQ-3 条目反查 / REQ-4 进度收口 / REQ-5 来源留痕 + #7 三列表合一 + #28 读面缓存失效）",
+  "verify_notes": "字面环境：机测用例全部为 in-proc 直调（ASGI 直调端点 / 直调 service 领域函数 / readmodel 读模型 / pages 渲染函数），不监听任何端口，无端口占用前置；编排副作用声明：用例自建临时 git 仓（tempfile）与进程内临时 HOME（os.environ['HOME'/'USERPROFILE'] 指向临时目录，~/.signet 落临时目录），不触碰开发主状态仓 signet-dev-state、不触碰真实 HOME 下 ~/.signet；SIGNET_STATE_REPO / SIGNET_PLATFORM_REPO / SIGNET_BASE_URL 三变量仅适用于服务端执行场景，本契约 in-proc 模式不用，但 allowed_env 仍按标准 9 项白名单收敛（债务 #21）。被测能力尚未实现：新特性用例允许红（failures 即完成定义），实现后须全绿；其中 case-read-fresh 为既有行为回归护栏（读面当前无缓存、现行即绿），防实现引入缓存后读面变陈旧。凭证模型不变量（负约束，见需求边界节）：收口确认与 backlog 归并只认本人交互登录（cookie），PAT/sig 一律 403——用例以 ASGI 直调端点断言拒绝语义。",
+  "criteria": [
+    {
+      "criterion_id": "AC-01",
+      "strength": "must",
+      "reqs": [
+        "REQ-3"
+      ],
+      "text": "派生任务记录条目引用：建任务（页面表单 POST /tasks 与 API 同源）可携带 req_items（承载条目编号列表，可空）；service.init_task 将引用落入任务 metadata.req_items（缺省 []，重复编号去重、升序存放）；会话路径（页面表单 + cookie 会话 API）在既有派生闸门（requirement.not_confirmed）之后校验每个编号须命中该已确认需求「判据条目」节的现存条目，未知编号一律拒绝 requirement.entry_not_found（4xx，details 列全部非法编号，零副作用）；operator CLI（Bearer 用户令牌）保留自由引用不校验条目。任务详情页任务信息区展示承载条目编号（无引用显示「无」）。"
+    },
+    {
+      "criterion_id": "AC-02",
+      "strength": "must",
+      "reqs": [
+        "REQ-3"
+      ],
+      "text": "条目反查与 AC↔条目对应展示：需求详情 API 负载与详情页条目区为每条目给出结构化反查——承载任务列表与该任务钉扎验收卡中 reqs 锚定本条目的 AC 编号列表（未钉扎任务 AC 列表为空）；承载任务判定 = 任务 metadata.req_items 含该条目 或 其钉扎验收卡 reqs 含该条目（两来源并集，按 task_id 升序，T9 前旧任务经卡锚点自动纳入反查）；无承载任务的条目反查为空列表。详情页每行渲染承载任务链接（/tasks/{id}）与 AC 编号文本，AC 编号与钉扎验收卡一致。"
+    },
+    {
+      "criterion_id": "AC-03",
+      "strength": "must",
+      "reqs": [
+        "REQ-4"
+      ],
+      "text": "进度口径改为条目覆盖率：需求进度 progress = 已覆盖条目数 / 条目总数（条目总数为 0 时 progress=0）；条目已覆盖 = 存在承载任务（口径同 AC-02）且全部非 Void 承载任务 state=Done；列表页、详情页与 /api/requirements(/id) 负载同一口径；条目状态推导徽标同步细化：需求未确认→草案、已确认且无承载任务→已确认、有承载任务且未覆盖→已派生、已覆盖→已覆盖；旧「Done 任务数 / 非 Void 任务总数」口径不得再用于需求进度（回归断言：任务全 Done 但未覆盖全部条目时 progress 不得为 1）。"
+    },
+    {
+      "criterion_id": "AC-04",
+      "strength": "must",
+      "reqs": [
+        "REQ-4"
+      ],
+      "text": "需求收口：status=confirmed 且条目覆盖率=100% 时，本人会话的需求详情页渲染「收口确认」操作（其余状态不渲染）；POST /api/requirements/{id}/closeout 仅接受本人交互登录（未登录 401；PAT/sig 一律 403——凭证模型不变量，端点层 authz.session_required）；成功收口将 frontmatter status 翻 closed、恰落一个 requirement.closed 事件（payload 含 requirement_id、逐条条目清单、确认人，归因 actor=on_behalf_of=登录人）并 git commit；覆盖率不足 100% 调用一律拒绝 requirement.not_closable（零副作用：不改状态/不落事件/不 commit）；已 closed 再调拒绝 requirement.invalid_state；status=closed 的需求视同未确认——派生闸门拒绝（requirement.not_confirmed）且 freeze 追溯对账拒绝（c6.traceability_mismatch）；列表与详情渲染 closed 状态徽标（badge css 类 closed）；requirement.closed 事件 caption 人读句不退化为裸 event_type。"
+    },
+    {
+      "criterion_id": "AC-05",
+      "strength": "must",
+      "reqs": [
+        "REQ-5"
+      ],
+      "text": "来源留痕：需求 frontmatter 记录来源 source 字段（枚举四值：走查反馈 / backlog 归并 / 讨论沉淀 / 外部输入）；需求 create / update 接受 source（缺省「讨论沉淀」，旧无 source 需求读面返回 None、页面显示「-」），非枚举值一律拒绝 requirement.invalid_source（4xx，零副作用）；requirement.created 事件 payload 含 source；需求 confirmed 后来源随正文锁定（修订走 git 留痕，API 拒绝 requirement.not_editable 语义不变）；需求列表页与详情页元信息区渲染来源文字且经 HTML 转义。"
+    },
+    {
+      "criterion_id": "AC-06",
+      "strength": "must",
+      "reqs": [
+        "REQ-5"
+      ],
+      "text": "backlog 归并/立项留痕：本人会话 POST /api/requirements/{id}/backlog-merge（body 含 backlog_task_id 与 entry_id）将 backlog 条目归并到需求条目——backlog_task_id 须为状态仓现存任务（否则 404 task.not_found）、entry_id 须命中该需求现存条目（否则 400 requirement.entry_not_found）、PAT/sig 调用一律 403（端点层 authz.session_required）；成功恰落一个 requirement.merged 事件（payload 含 requirement_id / entry_id / backlog_task_id / 操作人）并 git commit；需求详情页条目行渲染「归并自 #短码」徽标（链接 /tasks/{backlog_task_id}），条目区行锚点 id=\"entry-{REQ-x}\"；backlog 任务时间线的 requirement.merged caption 人读句含需求页条目链接（/requirements/{id}#entry-{REQ-x}），不退化为裸 event_type。"
+    },
+    {
+      "criterion_id": "AC-07",
+      "strength": "must",
+      "reqs": [
+        "REQ-2",
+        "REQ-3"
+      ],
+      "text": "需求详情页条目区三列表合一（#7）：判据条目（内容）/ 条目状态推导（状态）/ 逐条确认（操作）三副面孔合并为单表（<table class=\"entry-table\">，表头恰四列：编号 / 内容 / 状态 / 操作）；行内状态列为条目状态推导徽标（口径同 AC-03，草案 / 已确认 / 已派生 / 已覆盖）；submitted 态操作列渲染可勾选确认框（name=\"entries\"，默认勾选，全量清单一次提交，既有 requirement.entries_mismatch 语义不变），其余状态操作列只读（无 checkbox 输入）；确认提交按钮并入该表分区；页面不再渲染独立的「条目状态推导」表与「逐条确认」清单区块（旧区块标题缺席断言）；条目内容与反查信息（AC-02）在同一行内呈现。"
+    },
+    {
+      "criterion_id": "AC-08",
+      "strength": "must",
+      "reqs": [
+        "REQ-2",
+        "REQ-4"
+      ],
+      "text": "需求读面缓存失效（#28）：requirements 读面（列表 / 详情 / 进度）不得向请求方返回陈旧数据——人直改仓（改写 requirements/<id>/requirement.md 的 status / 判据条目 / source 后）同一服务端进程内的下一次页面 / API 读立即反映新内容，无需重启服务；若实现引入进程内缓存，读前必须以文件 mtime（或等价版本号）校验失效，校验不通过即回源重读；用例覆盖 status 翻转、条目增删、来源改写三种直改形态在列表 / 详情 / 进度三个读面上的即时可见性。"
+    },
+    {
+      "criterion_id": "AC-09",
+      "strength": "must",
+      "reqs": [
+        "REQ-3",
+        "REQ-4",
+        "REQ-5"
+      ],
+      "text": "切片二动线观感基本盘【人工】：1280+ 常见窗口宽度下走查 需求详情（合一表 + 条目反查 + 来源徽标）→ 条目全 Done 后收口确认（closed 徽标 + 时间线事件）→ 需求列表（进度=条目覆盖率 + 来源 + closed）动线，无错位破损、表格/表单/徽标/链接可用、浏览器控制台无渲染错误；owner 走查并签署，验证人以 --manual-results 落证据（带 sha256）。"
+    }
+  ]
+}
