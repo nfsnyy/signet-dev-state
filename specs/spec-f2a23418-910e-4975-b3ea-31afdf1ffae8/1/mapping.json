@@ -1,0 +1,21 @@
+{
+  "mapping_id": "t11-evidence-store-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-1"],
+     "case_ids": ["case-evidence-store"]},
+    {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-2"],
+     "case_ids": ["case-evidence-download"]},
+    {"criterion_id": "AC-03", "manual": false, "reqs": ["REQ-3"],
+     "case_ids": ["case-evidence-render"]},
+    {"criterion_id": "AC-04", "manual": false, "reqs": ["REQ-4"],
+     "case_ids": ["case-evidence-guard"]},
+    {"criterion_id": "AC-05", "manual": false, "reqs": ["REQ-5"],
+     "case_ids": ["case-evidence-legacy"]},
+    {"criterion_id": "AC-06", "manual": true,
+     "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-4", "REQ-5"],
+     "case_ids": []},
+    {"criterion_id": "AC-07", "manual": false,
+     "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-4"],
+     "case_ids": ["case-evidence-regression"]}
+  ]
+}

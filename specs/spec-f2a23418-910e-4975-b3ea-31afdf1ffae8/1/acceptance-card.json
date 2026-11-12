@@ -1,0 +1,49 @@
+{
+  "card_id": "t11-evidence-store-card",
+  "title": "T11 evidence-store：submit 证据入库 / 下载端点 / 时间线仓内路径渲染 / 防膨胀护栏（REQ-1~5 全做，REQ-5 为不追溯声明）",
+  "verify_notes": "字面环境：机测用例全部为 in-proc 直调（service 领域函数 / ASGI 直调端点 / eventcaption 与 pages 渲染函数），不监听任何端口、无端口占用前置；用例自建临时 git 仓（tempfile）与进程内临时 HOME（os.environ['HOME'/'USERPROFILE'/'HOMEDRIVE'/'HOMEPATH'] 指向临时目录，~/.signet 落临时目录），不触碰开发主状态仓 signet-dev-state、不触碰真实 HOME 下 ~/.signet；其中 case-evidence-download 与 case-evidence-regression 的账号经进程内 /api/login 自建（t11dl-auditor / t11rg-auditor），随临时 HOME 销毁。SIGNET_STATE_REPO / SIGNET_PLATFORM_REPO / SIGNET_BASE_URL 三变量仅适用于服务端执行场景，本契约 in-proc 模式不用（用例内 PLATFORM 路径为本机平台仓工作副本定位，与 t10 冻结件同口径），allowed_env 仍按标准 9 项白名单收敛（债务 #21）。被测能力尚未实现：REQ-1~5 用例（case-evidence-store / -download / -render / -guard / -legacy）红态交付（failures 即完成定义），setup 保证每条断言路径被执行到；case-evidence-regression 为现行行为回归护栏（must-not），起草态当场绿。REQ-4 上限值入本契约 environment 声明（evidence_size_limit_bytes=1048576 / evidence_total_limit_bytes=10485760），调整经 refreeze 留痕可审计。AC-06 为人工走查条款（owner 签署，验证人 --manual-results 落证据带 sha256）。",
+  "criteria": [
+    {
+      "criterion_id": "AC-01",
+      "strength": "must",
+      "reqs": ["REQ-1"],
+      "text": "证据入库（提案通道与 sigt 直回流通道行为一致）：submit 落账时把每份证据字节写入状态仓 tasks/{task_id}/evidence/（原文件名落盘；同任务内重名自动加短后缀，多份内容各自保留、引用互不覆盖），证据文件与该次提交的 task.md、events.jsonl 进同一 git commit（git show HEAD --name-only 含全部证据仓内相对路径）；task.submitted 事件 payload 的证据清单（即提交报告的证据引用）每项以仓内相对路径 tasks/{task_id}/evidence/<name> + sha256 表示，无本机绝对路径，且 sha256 与仓内落盘文件内容哈希一致；任务详情读面的时间线事件证据 path 同为仓内相对路径。"
+    },
+    {
+      "criterion_id": "AC-02",
+      "strength": "must",
+      "reqs": ["REQ-2"],
+      "text": "证据下载端点：GET /api/tasks/{task_id}/evidence/{name} 落地——登录用户 Bearer 令牌/会话 cookie 可读任意任务证据（200，响应字节与仓内文件逐字节一致）；本任务 sigt 可下载（200），他任务 sigt 一律 403（sigt 限定本任务）；未带凭据 401；证据名不在本任务清单 404；穿越防护与资产端点同构（绝对路径、..、目录逃逸一律 4xx 拒绝且不读取仓外文件）；响应 Content-Type 非空（媒体类型处理复用资产端点）。"
+    },
+    {
+      "criterion_id": "AC-03",
+      "strength": "must",
+      "reqs": ["REQ-3"],
+      "text": "时间线/详情渲染一律仓内相对路径：task.submitted 事件详情行渲染 basename + sha256 短码（≥8 位）+ 悬停完整仓内相对路径（title 属性或等价呈现）；新提交证据的渲染输出中不得出现提交者本地工作区绝对路径（盘符形态/临时目录串）；历史遗留的本地绝对路径引用渲染时标注「外部引用（未入库）」；caption 人读句（证据 N 件）不退化为裸 event_type。"
+    },
+    {
+      "criterion_id": "AC-04",
+      "strength": "must",
+      "reqs": ["REQ-4"],
+      "text": "防膨胀护栏：单证据默认上限 1MB——超出拒绝（PlatformError code=submit.evidence_too_large，提示语含「裁剪」）且零副作用（不入库/不落 task.submitted 事件/任务状态不变/HEAD 不变）；单任务证据总量默认上限 10MB——使总量超限的提交同样拒绝（code=submit.evidence_total_exceeded）且零副作用；限额内正常提交不受误伤；上限值入 contract environment 声明（evidence_size_limit_bytes=1048576 / evidence_total_limit_bytes=10485760，调整经 refreeze 留痕可审计）。"
+    },
+    {
+      "criterion_id": "AC-05",
+      "strength": "must",
+      "reqs": ["REQ-5"],
+      "text": "历史任务不追溯：本能力落地前的既有 task.submitted 事件证据引用维持原状——事件流水字节不被改写、任务 task.md 不被改动、不补建 tasks/{id}/evidence/ 文件、任务状态不受影响（读面渲染动作不得触发迁移）；其本地绝对路径引用按 AC-03 兜底标注「外部引用（未入库）」渲染。"
+    },
+    {
+      "criterion_id": "AC-06",
+      "strength": "must",
+      "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-4", "REQ-5"],
+      "text": "审计链闭环走查【人工】：owner 以真实工作区经提案通道或 sigt 直回流提交一份含证据的实现，另会话（或 fresh clone 视角）经下载端点拉取证据内容、核对字节与 sha256 和事件 payload 一致、直读仓内 tasks/{task_id}/evidence/ 文件；时间线/详情渲染 basename+短码+悬停仓内全路径、无本地绝对路径；超限提交被拒提示裁剪；owner 走查并签署，验证人以 --manual-results 落证据（带 sha256）。"
+    },
+    {
+      "criterion_id": "AC-07",
+      "strength": "must-not",
+      "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-4"],
+      "text": "不得回归的既有行为：提案通道 submit 的 pin 校验/五段报告校验（缺段拒绝 submit.invalid_report）/租约语义不变；sigt 直回流 submit 的宽松报告归一化（ran/skipped 段）不变；既有 GET /api/tasks/{task_id}/assets/{name} 资产端点行为不变（冻结资产 200、缺文件 404、穿越 4xx）；task.submitted payload 证据结构含 {path, sha256, size} 三键；caption 人读句（证据 N 件）不退化。"
+    }
+  ]
+}
