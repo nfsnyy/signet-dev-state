@@ -36,3 +36,12 @@
 - **状态机硬规则**：`reject --category input` 落 **Void 终态**，claim/freeze/refreeze/verify/close 全部无出路；input 类返场的唯一路径是**新建任务实体**（init-task → 原三件套 freeze），旧实体保留作审计，不要试图在 Void 实体上重开。
 - **verify 前对平台仓先 `git add -A`**：`workspace_fingerprint` 只钉跟踪文件（`git ls-files`），新增文件漏 add 会导致 verify 与 ship 之间指纹漂移（ship 比对 409）。
 - **close --ship 客户端超时 ≠ 失败**：CLI 默认 60s 超时可能小于服务端 commit+push 耗时；超时后先查账本（task 状态 + task.shipped 事件 + 远端提交）再决定是否补救，状态机本身保证幂等。
+
+## 起草与验收经验（T9 批次，agent-t9 上报 operator 合入）
+
+- **能力令牌（sigt/PAT）严禁经聊天粘贴传输**：T9 入场 sigt 后半段在传递中被改写成不可解码垃圾（本地验签 sigt.invalid 才发现）。正解=operator 文件直传（workspaces/<ws>.sigt）+ 接收端 `handoff-inspect` 本地验签后再 claim，单行勿折行。
+- **机测用例「红态交付」会掩盖代码路径**：冻结用例 case-settings-pat.py 第 204 行对 3 元组按 2 值解包的缺陷，因 else 分支不可达而未暴露。起草三件套后应做一次「直调冒烟」让每条断言路径至少被执行一次（哪怕以红预期）——与 #12g「refreeze 前 fixture 冒烟」同族。
+- **给 freeze 加全局限门前，先 grep 既有测试的 fixture 走向**：本平台基线测试的任务 requirement 全是自由文本（"test"/"y"），硬门禁会全灭。T9 解法=门禁挂交互会话面（cookie），operator CLI（Bearer）保留自由引用。
+- **需求 requirement.md 重写时务先剥旧「判据条目」节再随参数重建**：否则提交/确认会把条目节重复追加，confirm 全量比对直接 entries_mismatch。
+- **平台仓全量回归很慢**（PBKDF2 登录 + 子进程 CLI，>10 分钟）：收尾前尽早后台起跑并给足超时（SIGNET_REQUEST_TIMEOUT），别放交付前才跑。
+- **驳回弹回微修复的标准回合**：reject --category implementation（Implemented→Ready）→ 重 login 校正身份 → claim（核事件 actor/obo）→ resubmit；代码零变更也能干净重交（T9 归因修正回合实证）。
