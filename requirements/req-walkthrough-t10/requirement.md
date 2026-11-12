@@ -1,12 +1,12 @@
 ---
 requirement_id: req-walkthrough-t10
 title: AC-09 走查造数：单表与条目反查观感
-status: submitted
+status: confirmed
 priority: P1
 owner: nfsnyy
 source: 走查反馈
 created_at: 2026-11-12T07:34:30.281Z
-updated_at: 2026-11-12T07:34:32.886Z
+updated_at: 2026-11-12T07:35:56.415Z
 ---
 
 # 目标
