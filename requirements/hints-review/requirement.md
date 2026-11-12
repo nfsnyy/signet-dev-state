@@ -1,7 +1,7 @@
 ---
 requirement_id: hints-review
 title: 经验教训人审流（提案进仓/页面接受拒绝/注入分离）
-status: draft
+status: submitted
 owner: nfsnyy
 priority: P2
 created_at: 2026-11-12T01:00:00Z
