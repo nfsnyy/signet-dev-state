@@ -1,0 +1,11 @@
+case_id: case-req-verbs
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-req-verbs.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true}
+
+
+--- stderr ---
+
