@@ -1,0 +1,7 @@
+=== py_compile ===
+OK
+=== 三件套+资产校验 ===
+three_piece OK
+interfaces_presence OK
+assets OK (10)
+copy_contract_assets OK

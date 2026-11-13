@@ -1,0 +1,7 @@
+{
+ "ok": false,
+ "failures": [
+  "[全集外id] verify_task 未接线 review_report_file 参数: verify_task() got an unexpected keyword argument 'review_report_file'",
+  "[缺且重] verify_task 未接线 review_report_file 参数: verify_task() got an unexpected keyword argument 'review_report_file'"
+ ]
+}

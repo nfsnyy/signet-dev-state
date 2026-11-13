@@ -1,0 +1,6 @@
+{
+ "ok": false,
+ "failures": [
+  "verify_task 未接线 review_report_file 参数（ai_review 阶段缺失）: verify_task() got an unexpected keyword argument 'review_report_file'"
+ ]
+}

@@ -1,0 +1,12 @@
+case_id | exit | duration_s
+case-ai-review-wiring | 1 | 20
+case-ai-review-schema | 1 | 13
+case-ai-review-coverage | 1 | 14
+case-ai-review-threshold | 1 | 18
+case-ai-review-provenance | 1 | 13
+case-ai-review-block | 1 | 15
+case-verify-flow-main | 0 | 17
+case-verify-flow-self-review | 0 | 14
+case-verify-flow-manual | 0 | 12
+case-conformance-diff | 0 | 2
+case-current-semantics | 0 | 11

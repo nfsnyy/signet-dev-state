@@ -1,0 +1,7 @@
+{
+ "ok": false,
+ "failures": [
+  "[缺model_identity] verify_task 未接线 review_report_file 参数: verify_task() got an unexpected keyword argument 'review_report_file'",
+  "[spec_pin不符] verify_task 未接线 review_report_file 参数: verify_task() got an unexpected keyword argument 'review_report_file'"
+ ]
+}
