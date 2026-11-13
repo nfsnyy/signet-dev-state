@@ -45,3 +45,4 @@
 - **需求 requirement.md 重写时务先剥旧「判据条目」节再随参数重建**：否则提交/确认会把条目节重复追加，confirm 全量比对直接 entries_mismatch。
 - **平台仓全量回归很慢**（PBKDF2 登录 + 子进程 CLI，>10 分钟）：收尾前尽早后台起跑并给足超时（SIGNET_REQUEST_TIMEOUT），别放交付前才跑。
 - **驳回弹回微修复的标准回合**：reject --category implementation（Implemented→Ready）→ 重 login 校正身份 → claim（核事件 actor/obo）→ resubmit；代码零变更也能干净重交（T9 归因修正回合实证）。
+- **常驻 8000 服务实例的代码版本会漂移**：平台仓工作副本在任务执行期间持续被改，常驻实例不重载——执行 session 的写动词经 HTTP 命中的是旧码（T11 首交证据未入库事故：实例为 15:14 启动的 pre-T11 旧码，submit 走了无入库的旧路径）。operator 处置验收前：① 确认被测/常驻实例启动时间晚于本轮首个代码改动；② 探针翻转实证（T11 用例：匿名打证据端点，旧码 401 / 新码 404）；③ 根治候选=api  verb-ready 的服务编排纪律（单实例守护+版本自省端点，入设计稿 #25④）。
