@@ -1,0 +1,7 @@
+warning: in the working copy of 'requirements/hygiene-placeholder-probe/requirement.md', LF will be replaced by CRLF the next time Git touches it
+{
+ "ok": false,
+ "failures": [
+  "占位正文任务详情应渲染「历史任务无说明存档」提示（渲染分支未实现）"
+ ]
+}

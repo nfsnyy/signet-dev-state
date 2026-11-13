@@ -1,0 +1,7 @@
+{
+ "case_id": "case-verify-flow-main",
+ "expected": "green",
+ "actual": "green",
+ "exit_code": 0,
+ "first_run_error": "OSError: [Errno 28] No space left on device"
+}

@@ -1,0 +1,18 @@
+{
+ "ok": false,
+ "failures": [
+  "三件套编写规范: 缺env 名锚 SIGNET_CASE_TIMEOUT",
+  "三件套编写规范: 缺缺省上限锚 60s",
+  "三件套编写规范: 缺拆案阈值锚 45s",
+  "三件套编写规范: 缺拆案动作锚 拆案",
+  "三件套编写规范: 缺拆分理由锚 理由",
+  "三件套编写规范: 缺示例用例锚 case-interfaces-schema",
+  "operator skill: 缺env 名锚 SIGNET_CASE_TIMEOUT",
+  "operator skill: 缺缺省上限锚 60s",
+  "operator skill: 缺拆案阈值锚 45s",
+  "operator skill: 缺估算依据锚 子进程",
+  "operator skill: 缺拆案动作锚 拆案",
+  "operator skill: 缺示例用例锚 case-interfaces-schema",
+  "operator skill: 缺argv 分部范式锚 argv"
+ ]
+}
