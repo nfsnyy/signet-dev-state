@@ -20,10 +20,10 @@
     },
     "spec_id": "spec-f2a23418-910e-4975-b3ea-31afdf1ffae8"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-b4b10a73-f2e5-4d79-8773-3743ef18ed10",
   "title": "T11 evidence-store：submit 证据入库 / 下载端点 / 时间线仓内路径渲染 / 防膨胀护栏",
-  "updated_at": "2026-11-13T00:35:52.589Z",
+  "updated_at": "2026-11-13T00:48:35.915Z",
   "void_reason": null
 }
 ---
