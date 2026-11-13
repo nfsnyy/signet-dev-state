@@ -1,0 +1,11 @@
+case_id: case-interfaces-schema-auth-b
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-interfaces-schema.py', 'auth-b']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true}
+
+
+--- stderr ---
+

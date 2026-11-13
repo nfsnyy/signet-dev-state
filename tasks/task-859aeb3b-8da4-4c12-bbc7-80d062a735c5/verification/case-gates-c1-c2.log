@@ -1,0 +1,11 @@
+case_id: case-gates-c1-c2
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-gates-regression.py', 'c1-c2']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true}
+
+
+--- stderr ---
+
