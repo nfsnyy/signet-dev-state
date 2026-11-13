@@ -2,10 +2,10 @@
 {
   "created_at": "2026-11-13T02:02:37.898Z",
   "lease": {
-    "claimed_at": "2026-11-13T02:02:40.275Z",
+    "claimed_at": "2026-11-13T02:04:53.860Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-14T02:02:40.275Z",
-    "proposal_id": "proposal-d8f97ee8-fb2a-4e70-9a0f-b3443298aaad"
+    "expires_at": "2026-11-14T02:04:53.860Z",
+    "proposal_id": null
   },
   "owner": "nfsnyy",
   "req_items": [
@@ -21,7 +21,7 @@
   "state": "In Progress",
   "task_id": "task-4112326d-a12d-438b-ac56-be49da4e0ee8",
   "title": "T12 契约机检化：interfaces 声明 schema + verify conformance 阶段 + 三件套规范/skill 条款",
-  "updated_at": "2026-11-13T02:02:40.275Z"
+  "updated_at": "2026-11-13T02:04:53.869Z"
 }
 ---
 # T12 契约机检化：interfaces 声明 schema + verify conformance 阶段 + 三件套规范/skill 条款
