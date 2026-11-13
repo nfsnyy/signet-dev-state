@@ -1,12 +1,12 @@
 ---
 requirement_id: contract-conformance
 title: 契约机检化：interfaces 声明 + verify conformance 阶段 + 三件套编写规范新条款
-status: submitted
+status: confirmed
 priority: P1
 owner: nfsnyy
 source: 讨论沉淀
 created_at: 2026-11-13T01:58:15.070Z
-updated_at: 2026-11-13T01:58:19.206Z
+updated_at: 2026-11-13T02:00:46.311Z
 ---
 
 # 契约机检化
