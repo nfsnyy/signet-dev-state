@@ -1,0 +1,18 @@
+warning: in the working copy of 'requirements/hygiene-merge-probe/requirement.md', LF will be replaced by CRLF the next time Git touches it
+{
+ "ok": false,
+ "failures": [
+  "specification.frozen: 权威正文应等于 task-draft.md，实际 '# 吞并探针\\n\\n## 任务说明\\n\\n待补充。\\n'",
+  "specification.frozen: 工作区正文未同步，实际 '# 吞并探针\\n\\n## 任务说明\\n\\n待补充。\\n'",
+  "specification.frozen: 任务包 task_md 未携带吞并正文",
+  "specification.frozen: payload.task_draft 应为 {'path': 'task-draft.md', 'sha256': 'd4de39bfc1840bd0beca173b8377659b1b50fb11974de5cbfdedc257b439be78'}，实际 None",
+  "specification.refrozen: 权威正文应等于 task-draft.md，实际 '# 吞并探针\\n\\n## 任务说明\\n\\n待补充。\\n'",
+  "specification.refrozen: 工作区正文未同步，实际 '# 吞并探针\\n\\n## 任务说明\\n\\n待补充。\\n'",
+  "specification.refrozen: 任务包 task_md 未携带吞并正文",
+  "specification.refrozen: payload.task_draft 应为 {'path': 'task-draft.md', 'sha256': 'f1571eafefe6b3387406986d0e1e0249bc23c32b683a3335774500083ff24000'}，实际 None",
+  "specification.refrozen: 权威正文应等于 task-draft.md，实际 '# 吞并探针\\n\\n## 任务说明\\n\\n待补充。\\n'",
+  "specification.refrozen: 工作区正文未同步，实际 '# 吞并探针\\n\\n## 任务说明\\n\\n待补充。\\n'",
+  "specification.refrozen: 任务包 task_md 未携带吞并正文",
+  "specification.refrozen: payload.task_draft 应为 {'path': 'task-draft.md', 'sha256': 'f1571eafefe6b3387406986d0e1e0249bc23c32b683a3335774500083ff24000'}，实际 None"
+ ]
+}

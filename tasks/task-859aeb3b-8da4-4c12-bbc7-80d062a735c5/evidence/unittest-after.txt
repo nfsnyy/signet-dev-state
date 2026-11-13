@@ -1,0 +1,16 @@
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\websockets\legacy\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+  warnings.warn(  # deprecated in 14.0 - 2024-11-09
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\uvicorn\protocols\websockets\websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+  from websockets.server import WebSocketServerProtocol
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x00000200DB3A19C0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...............C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x00000200DB40DD80>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................................
+----------------------------------------------------------------------
+Ran 51 tests in 1499.855s
+
+OK
+exit=0

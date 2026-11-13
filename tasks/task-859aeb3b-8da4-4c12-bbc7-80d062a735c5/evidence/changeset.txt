@@ -1,0 +1,14 @@
+# T13 变更面（git diff --stat，未 commit）
+ aidev/runner.py                                    | 32 +++++++++++++++---
+ aidev/specs.py                                     | 38 ++++++++++++++++++++--
+ aidev/web/pages.py                                 | 14 ++++++++
+ ...274\226\345\206\231\350\247\204\350\214\203.md" |  7 ++++
+ skills/aidev-operator/SKILL.md                     |  1 +
+ 5 files changed, 86 insertions(+), 6 deletions(-)
+
+# 工作区状态
+ M aidev/runner.py
+ M aidev/specs.py
+ M aidev/web/pages.py
+ M "doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md"
+ M skills/aidev-operator/SKILL.md

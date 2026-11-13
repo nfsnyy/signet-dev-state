@@ -1,0 +1,7 @@
+{
+ "ok": false,
+ "failures": [
+  "cases[].timeout_seconds=7 应覆盖 env=120，实际 60",
+  "未声明单案覆盖应回落 SIGNET_CASE_TIMEOUT=120，实际 60"
+ ]
+}

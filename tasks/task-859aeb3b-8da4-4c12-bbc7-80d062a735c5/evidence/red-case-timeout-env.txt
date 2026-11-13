@@ -1,0 +1,6 @@
+{
+ "ok": false,
+ "failures": [
+  "SIGNET_CASE_TIMEOUT=120 应传 120，实际 subprocess timeout=60"
+ ]
+}
