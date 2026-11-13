@@ -53,3 +53,16 @@
 - **平台仓全量回归很慢**（PBKDF2 登录 + 子进程 CLI，>10 分钟）：收尾前尽早后台起跑并给足超时（SIGNET_REQUEST_TIMEOUT），别放交付前才跑。
 - **驳回弹回微修复的标准回合**：reject --category implementation（Implemented→Ready）→ 重 login 校正身份 → claim（核事件 actor/obo）→ resubmit；代码零变更也能干净重交（T9 归因修正回合实证）。
 - **常驻 8000 服务实例的代码版本会漂移**：平台仓工作副本在任务执行期间持续被改，常驻实例不重载——执行 session 的写动词经 HTTP 命中的是旧码（T11 首交证据未入库事故：实例为 15:14 启动的 pre-T11 旧码，submit 走了无入库的旧路径）。operator 处置验收前：① 确认被测/常驻实例启动时间晚于本轮首个代码改动；② 探针翻转实证（T11 用例：匿名打证据端点，旧码 401 / 新码 404）；③ 根治候选=api  verb-ready 的服务编排纪律（单实例守护+版本自省端点，入设计稿 #25④）。
+
+## 起草与验收经验（T12 批次，agent-t12/spec-t12 上报 operator 合入）
+
+- **实现入场先全量读完冻结用例再动手**——用例注释就是精确规格（auth_mismatch 与 status_mismatch 的区分方向、非 2xx 拒绝体宽松 diff、findings 按 code+declaration_id+field 去重），比卡面自然语言更细。
+- **改平台代码前先跑基线并等其进程结束再动 aidev/ 既有文件**——否则后启动的用例进程 import 到半成品，基线被静默污染（T12 实证）。
+- **verify 挂新阶段的位置=既有所有门之后**（self_review 之后、materialize 之前），旧门语义零扰动是不回归护栏过关的关键。
+- **页面会话只认 cookie**：conformance 探测表单页优先用会话 cookie 而非 Bearer，否则 /tasks/new 匿名 302 会被误判删字段。
+- **dogfood 自验用可弃置克隆 + 进程内 create_session/mint_sigt 合成凭据**——不碰开发主状态仓、不碰真实 HOME。
+- **起草 interfaces 范式须逐字段与活体面代码对齐后再落笔**（/api/health 非 ok() 包装、input 无 type 默认 text、sigt 正向探针须签发给在验任务都翻过车）——声明写错会在本任务验收时被 conformance 对自身打红。
+- **门族探针 fixture 两坑**：safety-veto manual 探针必须另配一行 must 挂用例（否则先撞 c1.orphan_case）；资产探针文件必须与 contract.json 同目录（校验按 contract 所在目录解析相对路径），放错目录 c3 对缺失 fixture 静默跳过、探针永远绿不了也红不了。
+- **红态用例冒烟后逐条抄红理由进 submit 报告**（"应拒 X 实际冻结成功"式），operator 对账不必重跑即可核对每条断言路径被执行到。
+- **改任何资产后当场重算 assets 清单哈希再冒烟**——漏改即 freeze/refreeze 撞 c3.asset_hash_mismatch（#12f 运行时版）。
+- **fixture 任务要加 init_task 尚不认识的 metadata**（如 interface_class）时，init_task 后 read_task/write_task 补写 task.md，不要猜 init_task 参数。
