@@ -1,0 +1,192 @@
+{
+  "contract_id": "t12-contract-conformance-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "dependency_files": [],
+    "endpoints": {}
+  },
+  "interfaces": {
+    "version": 1,
+    "endpoints": [
+      {
+        "id": "EP-01",
+        "method": "GET",
+        "path": "/api/tasks/{task_id}/events",
+        "auth": {"anonymous": [401], "user_token": [200], "sigt": [200], "session_cookie": [200]},
+        "responses": {
+          "success": {
+            "type": "object",
+            "required": ["ok", "result"],
+            "properties": {
+              "ok": {"const": true},
+              "result": {"type": "object", "required": ["events"], "properties": {"events": {"type": "array"}}}
+            }
+          },
+          "rejection": {
+            "type": "object",
+            "required": ["ok", "error"],
+            "properties": {
+              "ok": {"const": false},
+              "error": {"type": "object", "required": ["code"], "properties": {"code": {"type": "string"}}}
+            }
+          }
+        }
+      },
+      {
+        "id": "EP-02",
+        "method": "GET",
+        "path": "/api/inbox",
+        "auth": {"anonymous": [401], "user_token": [200], "sigt": [403], "session_cookie": [200]},
+        "responses": {
+          "success": {
+            "type": "object",
+            "required": ["ok", "result"],
+            "properties": {
+              "ok": {"const": true},
+              "result": {"type": "object"}
+            }
+          },
+          "rejection": {
+            "type": "object",
+            "required": ["ok", "error"],
+            "properties": {
+              "ok": {"const": false},
+              "error": {"type": "object", "required": ["code"], "properties": {"code": {"type": "string"}}}
+            }
+          }
+        }
+      },
+      {
+        "id": "EP-03",
+        "method": "GET",
+        "path": "/api/health",
+        "auth": {"anonymous": [200], "user_token": [200], "sigt": [200], "session_cookie": [200]},
+        "responses": {
+          "success": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {"status": {"type": "string"}}
+          },
+          "rejection": {
+            "type": "object",
+            "required": ["ok", "error"],
+            "properties": {
+              "ok": {"const": false},
+              "error": {"type": "object", "required": ["code"], "properties": {"code": {"type": "string"}}}
+            }
+          }
+        }
+      }
+    ],
+    "forms": [
+      {
+        "id": "FORM-01",
+        "page": "/login",
+        "fields": [
+          {"name": "user", "type": "text", "required": true},
+          {"name": "password", "type": "password", "required": true}
+        ]
+      },
+      {
+        "id": "FORM-02",
+        "page": "/tasks/new",
+        "fields": [
+          {"name": "title", "type": "text", "required": true},
+          {"name": "requirement", "type": "text", "required": true},
+          {"name": "req_items", "type": "text", "required": false}
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "EVT-01",
+        "event_type": "task.submitted",
+        "payload": {
+          "type": "object",
+          "required": ["report", "evidence"],
+          "properties": {
+            "report": {"type": "object"},
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["path", "sha256", "size"],
+                "properties": {
+                  "path": {"type": "string"},
+                  "sha256": {"type": "string"},
+                  "size": {"type": "integer"}
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assets": {
+    "task-draft.md": "5f1294354187e2b15fabc3aa9a4723d50f431f604b429aa889cbef716248a8ba",
+    "case-interfaces-schema.py": "00045f4334ce2a457c7e52b89d78fbd578780d9c4cbc4ada7956e170aa7abd04",
+    "case-conformance-diff.py": "7633256be50c3569ecf67fdf178cd496c0260c101dcd73544200956d8f6a76d1",
+    "case-freeze-gate.py": "5aa41a5a1ab33491eba00e1b3449dbfc26bb61033a66f1472e7ede0ba0ed222a",
+    "case-t9-form-pinning.py": "d5c8ab6181316d8556ab9d53bcf75e644d12285a2befb1cd5ecce78cbdbb2d95",
+    "case-verify-flow-unchanged.py": "e27921dc7f4008ad1a7b43bbd84ff0e1f13dbde62b457ffee7ac8bb71f4f96a1",
+    "case-gates-regression.py": "f4470bbf4234efc0a8e31db28d97494725e5759de7d1a7f16e95ded0718c7486"
+  },
+  "cases": [
+    {
+      "case_id": "case-interfaces-schema",
+      "title": "REQ-1 声明 schema：合法范式声明冻结成功（现行即过、新门落地后必须继续过）；19 个非法/冲突变体拒冻——结构非法 c2.interfaces_invalid（类型/version/method/path/auth 键族与取值/responses 双形态/schema 子集/required⊆properties/表单字段三键/事件 payload）、声明间冲突 c2.interfaces_conflict（id/(method,path)/page/event_type 重复）",
+      "command": ["python", "case-interfaces-schema.py"],
+      "fixtures": ["case-interfaces-schema.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-conformance-diff",
+      "title": "REQ-2 conformance diff：stub 对账面钉扎五类错误码（field_missing/field_unexpected/type_drift/status_mismatch/auth_inversion）+ 表单三不符 + 事件全量校验与零事件跳过 + null 零输出跳过 + 全合面零 findings；入口 aidev.conformance.check_contract(interfaces, surface, repository=None)",
+      "command": ["python", "case-conformance-diff.py"],
+      "fixtures": ["case-conformance-diff.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-freeze-gate",
+      "title": "REQ-3 门禁与规范：interface_class=true 缺省/为 null → c2.interfaces_missing 拒冻；非接口类显式 null 与接口类携带合法声明均放行（现行即绿）；三件套编写规范.md 与 operator SKILL.md 增补条款机测锚（interfaces/接口类/T12 示例指引）",
+      "command": ["python", "case-freeze-gate.py"],
+      "fixtures": ["case-freeze-gate.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-t9-form-pinning",
+      "title": "REQ-4 T9 事故钉扎：Part A stub 对账面复演「冻结两字段表单、实现删一字段」→ 恰 1 条 c8.conformance_field_missing 指向 FORM-01/label；Part B 真实 verify 端到端（冻结多报 otp 字段的 /login 声明）→ verify 红且 details 指向 FORM-99/otp",
+      "command": ["python", "case-t9-form-pinning.py"],
+      "fixtures": ["case-t9-form-pinning.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-verify-flow-unchanged",
+      "title": "REQ-5 verify 流程不回归（现行即绿）：null-interfaces 任务全生命周期 verify --execute 原样通过 + workspace_fingerprint 落账 + self_review 双探针 + manual 行缺 manual-results 拒",
+      "command": ["python", "case-verify-flow-unchanged.py"],
+      "fixtures": ["case-verify-flow-unchanged.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    },
+    {
+      "case_id": "case-gates-regression",
+      "title": "AC-07 回归护栏（must-not，现行即绿）：c1-c7 门族 12 项现行拒收码逐项锚定（c1×3/c2×2/c3×5/c4×1/c6×1），operation_set/endpoints/allowed_env 语义不变",
+      "command": ["python", "case-gates-regression.py"],
+      "fixtures": ["case-gates-regression.py"],
+      "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+    }
+  ]
+}

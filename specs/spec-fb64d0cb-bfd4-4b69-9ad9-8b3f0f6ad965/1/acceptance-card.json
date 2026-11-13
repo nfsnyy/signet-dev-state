@@ -1,0 +1,49 @@
+{
+  "card_id": "t12-contract-conformance-card",
+  "title": "T12 契约机检化：interfaces 声明 schema + verify conformance 阶段 + 三件套规范/skill 条款（REQ-1~5 全做）",
+  "verify_notes": "字面环境：机测用例全部为 in-proc 直调（service/lifecycle/specs 领域函数 / ASGI 直调端点 / stub ASGI 对账面），不监听任何端口、无端口占用前置；用例自建临时 git 仓（tempfile）与进程内临时 HOME（os.environ['HOME'/'USERPROFILE'/'HOMEDRIVE'/'HOMEPATH'] 指向临时目录，~/.signet 落临时目录），不触碰开发主状态仓 signet-dev-state、不触碰真实 HOME 下 ~/.signet。SIGNET_STATE_REPO / SIGNET_PLATFORM_REPO / SIGNET_BASE_URL 三变量仅适用于服务端执行场景，本契约 in-proc 模式不用（用例内 PLATFORM 路径为本机平台仓工作副本定位，与 t11 冻结件同口径），allowed_env 仍按标准 9 项白名单收敛（债务 #21）。被测能力尚未实现：REQ-1~4 用例（case-interfaces-schema / case-conformance-diff / case-freeze-gate / case-t9-form-pinning）红态交付（failures 即完成定义，红态理由逐条写入 submit 报告与 handoff.md）；case-verify-flow-unchanged / case-gates-regression 为现行行为回归护栏，起草态当场绿。本任务 contract.json 自带完整 interfaces 段（对照现行活体面真实声明的编写范式示例），本任务验收时 conformance 阶段对其自身实跑（首个 dogfood 样板）；其探测凭据由验收场境在进程内合成（operator 场境令牌 / 为在验任务签发的 sigt / 临时探测会话）。AC-06 为人工走查条款（owner 签署，验证人 --manual-results 落证据带 sha256）。",
+  "criteria": [
+    {
+      "criterion_id": "AC-01",
+      "strength": "must",
+      "reqs": ["REQ-1"],
+      "text": "interfaces 声明 schema 落地且良构校验入 freeze：contract.json 新增 interfaces 段——version 固定 1；endpoints[]（id 全声明唯一 EP-NN 形态 + method + path + auth 四系授权矩阵（键恰好为 anonymous/user_token/sigt/session_cookie，值为 100–599 状态码或其列表）+ responses.success/rejection 响应 JSON schema，覆盖成功与拒绝形态）；forms[]（id + page + fields[]（字段名/类型/必填））；events[]（id + event_type + payload 事件负载形态声明）。schema 子集：type∈{object,array,string,integer,number,boolean,null}、required（必须 ⊆ properties 键）、properties、items、const。良构校验并入 freeze 既有 c1-c7 门链路（validate_three_piece）：结构非法（类型错/缺键/version≠1/auth 键族缺失或越界/状态码越界/schema 子集违规）→ c2.interfaces_invalid；声明间冲突（id 重复、endpoint 的 (method,path) 重复、form 的 page 重复、event_type 重复）→ c2.interfaces_conflict；既有键（operation_set/endpoints/allowed_env 等）语义不变。本任务 contract.json 自带按此 schema 的完整 interfaces 段（EP-01 GET /api/tasks/{task_id}/events、EP-02 GET /api/inbox、EP-03 GET /api/health；FORM-01 /login、FORM-02 /tasks/new；EVT-01 task.submitted），即声明编写范式示例。"
+    },
+    {
+      "criterion_id": "AC-02",
+      "strength": "must",
+      "reqs": ["REQ-2"],
+      "text": "verify conformance 阶段落地：verify --execute 在冻结用例之外新增 conformance 步（对账入口 aidev.conformance.check_contract(interfaces, surface, repository=None)，surface 为 in-proc ASGI app 或 base URL，repository 为状态仓路径；verify 场境用环境默认对账面，机测用例可注入 fixture 对账面）。按冻结 interfaces 逐项 diff：端点按 auth 矩阵逐凭据族探测（anonymous=无凭据、user_token=验收场境操作者令牌、sigt=为在验任务现场签发、session_cookie=临时探测会话）——实际状态 ∉ 声明集合（允许/拒绝位不变）→ c8.conformance_status_mismatch（详情含声明 id/method/path/credential_family/expected/actual）；允许/拒绝位反转 → c8.conformance_auth_mismatch；2xx 对照 responses.success、非 2xx 对照 responses.rejection 逐字段 diff：缺字段 c8.conformance_field_missing、多字段 c8.conformance_field_unexpected、类型漂移 c8.conformance_type_drift（详情含字段路径与期望/实际类型）。表单：GET page 解析表单控件，字段名/类型/必填不符走同组字段级错误码且详情指向表单声明 id 与字段。事件：repository 内 events.jsonl 全部该 event_type 事件 payload 逐项校验，零事件则该项零输出跳过。全部通过零输出；任一不合即 verify 红（抛首个 finding 错误码，全部 findings 入 details）。interfaces 为 null/缺省的任务本步零输出跳过，不产生任何 conformance 记录、不影响 verify 其余阶段。"
+    },
+    {
+      "criterion_id": "AC-03",
+      "strength": "must",
+      "reqs": ["REQ-3"],
+      "text": "门禁与规范条款：任务判型信号为 task.md frontmatter interface_class（operator 建任务/派生时按「新增/变更端点、表单、事件负载」标注，缺省 false）。接口类任务 freeze 时 contract 必须含非空 interfaces 段——缺省或为 null → c2.interfaces_missing 拒冻（c2 族新校验并入既有 c1-c7 门）；非接口类 interfaces 可显式 null（亦容许携带声明）。三件套编写规范（doc/三件套编写规范.md）增补强制条款与编写范式（含指向 T12 冻结契约 interfaces 段为示例的指引），operator skill（skills/aidev-operator/SKILL.md）同步增补同条款，两文件机测锚定落盘。"
+    },
+    {
+      "criterion_id": "AC-04",
+      "strength": "must",
+      "reqs": ["REQ-4"],
+      "text": "T9 事故类回归钉扎：表单字段级出入必抓。fixture 冻结声明两字段表单（FORM-01：label(text,必填)、scope(select,必填)，忠实缩小自 T9 PAT 表单事故），对账活体面只渲染一字段（=实现删一字段）→ conformance 恰出 1 条 c8.conformance_field_missing，指向 declaration_id=FORM-01 与 field=label；端到端 wiring：fixture 任务冻结较真实 /login 活体面多报一字段的表单声明（FORM-99 多报 otp），verify --execute 必须红（c8.conformance_field_missing）且错误详情指向 FORM-99/otp。起草期本用例对现行平台为规格目标红，红态理由写入 submit 报告。"
+    },
+    {
+      "criterion_id": "AC-05",
+      "strength": "must",
+      "reqs": ["REQ-5"],
+      "text": "既有 verify 流程语义不回归（interfaces 缺省任务 = 历史任务形态样板）：null-interfaces fixture 任务全生命周期 init→freeze→claim→submit→sync→verify --execute 原样通过——冻结用例照常执行、verification.initial/confirm 事件与 workspace_fingerprint（ship 指纹）落账不变、任务状态正常流转 Verified；self_review 归因不变（实现者任 verifier 或 confirmed_by 均 verify.self_review 拒绝）；人审落证不变（manual 行缺 --manual-results 照常 verify.manual_results_required 拒绝）。operation_set/endpoints/allowed_env 语义不变由 AC-07 机测锚定。"
+    },
+    {
+      "criterion_id": "AC-06",
+      "strength": "must",
+      "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-4", "REQ-5"],
+      "text": "审计闭环走查【人工】：owner 以真实接口类任务（或本任务自身验收现场）走查「声明入冻结件 → 实现偏离（删/改字段）→ verify conformance 红且错误指向声明条目 → refreeze 修正 → 复验绿」全旅程，核对错误信息人读性（端点/字段/声明条目号一眼可定位）；走查并签署，验证人以 --manual-results 落证据（带 sha256）。"
+    },
+    {
+      "criterion_id": "AC-07",
+      "strength": "must-not",
+      "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-4"],
+      "text": "不得回归的既有行为：c1-c7 门族逐项现行拒收语义不变——c1.unknown_criterion/c1.manual_with_cases/c1.safety_veto_manual、c2.operation_set_missing/c2.operation_source_missing、c3.invalid_environment（runner/endpoints/allowed_env 三口径）/c3.invalid_expectation/c3.asset_hash_mismatch、c4.invalid_contract_type、c6.traceability_mismatch；operation_set/endpoints/allowed_env 校验语义不变。起草态现行即绿；conformance/接口类新门并入时误伤旧门即转红。"
+    }
+  ]
+}
