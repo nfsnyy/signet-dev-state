@@ -25,10 +25,10 @@
     },
     "spec_id": "spec-fcdddcd3-7523-49e1-8a09-cc8df331489d"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-859aeb3b-8da4-4c12-bbc7-80d062a735c5",
   "title": "T13 验收环境卫生：任务说明吞并回填 + verify 用例时长治理（#30①/#41）",
-  "updated_at": "2026-11-13T09:18:38.677Z"
+  "updated_at": "2026-11-13T09:24:16.949Z"
 }
 ---
 # T13 验收环境卫生：任务说明吞并回填 + verify 用例时长治理
