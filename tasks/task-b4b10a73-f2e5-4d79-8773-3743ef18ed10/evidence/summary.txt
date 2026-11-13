@@ -1,0 +1,31 @@
+=== case-evidence-store ===
+exit_code: 0
+--- stdout ---
+{"ok": true}
+
+=== case-evidence-download ===
+exit_code: 0
+--- stdout ---
+{"ok": true}
+
+=== case-evidence-render ===
+exit_code: 0
+--- stdout ---
+{"ok": true}
+
+=== case-evidence-guard ===
+exit_code: 0
+--- stdout ---
+{"ok": true}
+
+=== case-evidence-legacy ===
+exit_code: 0
+--- stdout ---
+{"ok": true}
+
+=== case-evidence-regression ===
+exit_code: 0
+--- stdout ---
+{"ok": true}
+
+=== DONE ===

@@ -1,0 +1,50 @@
+{
+ "ok": true,
+ "wanted": [
+  "run.log",
+  "run.log"
+ ],
+ "trials": [
+  {
+   "layout": [
+    "run-2.log",
+    "run.log"
+   ],
+   "len_files_eq_2": true,
+   "on_disk_eq_wanted": false
+  },
+  {
+   "layout": [
+    "run.log",
+    "run.log-2"
+   ],
+   "len_files_eq_2": true,
+   "on_disk_eq_wanted": false
+  },
+  {
+   "layout": [
+    "run-2.log",
+    "run.log"
+   ],
+   "len_files_eq_2": true,
+   "on_disk_eq_wanted": false
+  },
+  {
+   "layout": [
+    "run-2.copy.log",
+    "run.log"
+   ],
+   "len_files_eq_2": true,
+   "on_disk_eq_wanted": false
+  },
+  {
+   "layout": [
+    "2-run.log",
+    "run.log"
+   ],
+   "len_files_eq_2": true,
+   "on_disk_eq_wanted": false
+  }
+ ],
+ "invariant": "同一目录两个目录项名称必然不同；wanted 要求两个同名元组同时存在 => 数学上不可满足"
+}
