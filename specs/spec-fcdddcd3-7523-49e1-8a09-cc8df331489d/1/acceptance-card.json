@@ -1,0 +1,49 @@
+{
+ "card_id": "t13-verify-hygiene-card",
+ "title": "T13 验收环境卫生：任务说明吞并回填 + verify 用例时长治理（REQ-1~3）",
+ "verify_notes": "字面环境：全部用例为 in-proc 直调，不监听端口、无端口占用前置；用例自建 tempfile 临时 git 仓与进程内临时 HOME（HOME/USERPROFILE/HOMEDRIVE/HOMEPATH），不触碰开发主状态仓 signet-dev-state、不触碰真实 HOME。SIGNET_STATE_REPO / SIGNET_PLATFORM_REPO / SIGNET_BASE_URL 不适用于本契约；脚本内 PLATFORM 仅定位本机平台仓工作副本。allowed_env 为标准 9 项加 SIGNET_CASE_TIMEOUT。起草期红态交付：case-task-draft-merge、case-task-draft-placeholder、case-timeout-env、case-timeout-per-case、case-duration-lint 必须红且逐条抄录 failures；回归绿态：T12 v2 原九案先全量跑绿；其中实测 >45s 的 auth/verify-flow/gates 再按 argv 分部，本契约十四组 T12 分部案与 case-current-semantics 必须当场绿。所有案净室预估均不超过 45s；T12 schema 保持 argv 分部并细分 auth。interface_class 缺省 false，contract.interfaces=null；本任务不声明新端点、表单或事件类型。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "任务说明吞并：freeze/refreeze 将经 environment.dependency_files 声明并随 assets 钉哈希的 contract/task-draft.md 全文写入权威 task.md 正文，覆盖占位而非追加；工作区 task.md 与 build_task_package.task_md 同步携带该正文。既有 specification.frozen 与 specification.refrozen 事件 payload 扩展 task_draft={path:'task-draft.md',sha256:<正文 SHA-256>}，不新增事件类型；无 draft 时省略该键。同一内容再次 refreeze 仍只保留一份正文，更新 draft 后 refreeze 全文替换旧正文；冻结目录保留对应 task-draft.md。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "无 draft 的历史口径：无 task-draft.md 资产的任务 freeze/refreeze 后保留原占位正文，任务详情页在占位正文分支渲染「历史任务无说明存档」提示；已有非占位正文（包括 annex 回填）不得误报。该提示只是既有详情页渲染分支，不新增端点、表单或事件；annex 附页机制保持原样。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "env 超时可调：verify runner 每案默认上限由 SIGNET_CASE_TIMEOUT 控制，缺省 60 秒保持现行回归；run_clean_command 传给 subprocess.run 的 timeout 必须采用该有效值。该变量读取 runner 所在服务进程环境，契约 allowed_env 可显式透传。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "单案覆盖：cases[].timeout_seconds 声明单案超时秒数，优先于 SIGNET_CASE_TIMEOUT；未声明的案回落 SIGNET_CASE_TIMEOUT，再缺省回落 60。除 timeout 取值外，cases 的 exit_code/stdout_contains 判定、case_results 与证据文件结构均不改变。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "起草期时长 lint 条款落盘：doc/三件套编写规范.md 与 skills/aidev-operator/SKILL.md 均增补——按探针数/子进程调用逐案估算净室时长，SIGNET_CASE_TIMEOUT 缺省 60s 下预估 >45s 必须主动拆案并写明理由；附 T12 case-interfaces-schema 以 argv 分 core/auth/shape/conflict 四部为示例。提高 env 或单案上限不取消缺省口径下的 45s 拆案纪律；本条是编写与派活对账规范，不新增运行期门禁。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must-not",
+   "reqs": ["REQ-1", "REQ-2", "REQ-3"],
+   "text": "不得回归 T12 已冻结能力：T12 v2 原九案（interfaces schema 四部、conformance diff、freeze gate、T9 form pinning、verify flow unchanged、gates regression）在本任务起草态全部当场绿；实测 >45s 的 auth/verify-flow/gates 继续按 argv 分部，探针全集不变，本契约十四组 T12 分部案也全部当场绿。吞并与超时改动不得使 interfaces、c1-c7 门族、conformance 或 verify 既有流程转红。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must-not",
+   "reqs": ["REQ-1", "REQ-2"],
+   "text": "不得回归无 draft 与 runner 现行语义：无 draft 的 freeze/refreeze 正文不变、无 task_draft 负载，重复 freeze 仍 freeze.invalid_state、空 reason 仍 refreeze.reason_required，refreeze 版本递增且旧版保留；缺省 subprocess timeout=60，run_clean_command 的 returncode/stdout/stderr 透传不变。case-current-semantics 起草态当场绿。"
+  }
+ ]
+}

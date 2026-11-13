@@ -1,0 +1,62 @@
+{
+ "mapping_id": "t13-verify-hygiene-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-1"],
+   "case_ids": ["case-task-draft-merge"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-1"],
+   "case_ids": ["case-task-draft-placeholder"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-2"],
+   "case_ids": ["case-timeout-env"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-2"],
+   "case_ids": ["case-timeout-per-case"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-3"],
+   "case_ids": ["case-duration-lint"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": ["REQ-1", "REQ-2", "REQ-3"],
+   "case_ids": [
+    "case-interfaces-schema-auth-a",
+    "case-interfaces-schema-auth-b",
+    "case-interfaces-schema-shape",
+    "case-interfaces-schema-conflict",
+    "case-interfaces-schema",
+    "case-conformance-diff",
+    "case-freeze-gate",
+    "case-t9-form-pinning",
+    "case-verify-flow-main",
+    "case-verify-flow-self-review",
+    "case-verify-flow-manual",
+    "case-gates-c1-c2",
+    "case-gates-c3-c4",
+    "case-gates-c6"
+   ]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": false,
+   "reqs": ["REQ-1", "REQ-2"],
+   "case_ids": ["case-current-semantics"]
+  }
+ ]
+}

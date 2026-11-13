@@ -1,0 +1,180 @@
+{
+ "contract_id": "t13-verify-hygiene-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "SIGNET_CASE_TIMEOUT"
+  ],
+  "dependency_files": ["task-draft.md"],
+  "endpoints": {}
+ },
+ "interfaces": null,
+ "assets": {
+  "task-draft.md": "d3490aaf6d36818622a44a9135065e9b3f9122ea61ef63f284e24f30a36a4fc7",
+  "case-task-draft-merge.py": "e808a1c146aae5978da2af1ab719c8724e85fa1d43b23ba873fd60d9bb4a0146",
+  "case-task-draft-placeholder.py": "957ee88820c4cce5f968818169d01e8ca2af9a209af6cb4f237594b3fc5083d6",
+  "case-timeout-env.py": "efcffa01c3ad3b2d458594bfcf50192e29129c92606ee01691962d7dea88bc82",
+  "case-timeout-per-case.py": "7d12ced380568f9c555f7510c903f91a6fcf445ae26ba78a6eade617dc456aab",
+  "case-duration-lint.py": "336102025a8ba5d62ca796af7db1d26ad60c5ea263b498dfa8b89837f61b0a94",
+  "case-current-semantics.py": "62cc5244bfca18ff5098f2b760efb10c557f7220c4d817f32f1bb1df47f34112",
+  "case-interfaces-schema.py": "5355f083cf84a673c9d43b04306419f49008439b7bad2b631920de5662acb61e",
+  "case-conformance-diff.py": "7633256be50c3569ecf67fdf178cd496c0260c101dcd73544200956d8f6a76d1",
+  "case-freeze-gate.py": "5aa41a5a1ab33491eba00e1b3449dbfc26bb61033a66f1472e7ede0ba0ed222a",
+  "case-t9-form-pinning.py": "d5c8ab6181316d8556ab9d53bcf75e644d12285a2befb1cd5ecce78cbdbb2d95",
+  "case-verify-flow-unchanged.py": "bf9780f4375444c30e9c434f6c487c5addd976de636f965ae3f27e5d6db5be96",
+  "case-gates-regression.py": "d8f7071fd4c158c58c365433949bc3f998782629355a0cd987be5c22aa0b48ae"
+ },
+ "cases": [
+  {
+   "case_id": "case-task-draft-merge",
+   "title": "REQ-1 吞并正文/事件/任务包/幂等（净室预估 35s，规格目标红）",
+   "command": ["python", "case-task-draft-merge.py"],
+   "fixtures": ["case-task-draft-merge.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-task-draft-placeholder",
+   "title": "REQ-1 无 draft 占位与存档提示（净室预估 20s，规格目标红）",
+   "command": ["python", "case-task-draft-placeholder.py"],
+   "fixtures": ["case-task-draft-placeholder.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-timeout-env",
+   "title": "REQ-2 SIGNET_CASE_TIMEOUT 与缺省 60（净室预估 5s，规格目标红）",
+   "command": ["python", "case-timeout-env.py"],
+   "fixtures": ["case-timeout-env.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-timeout-per-case",
+   "title": "REQ-2 cases[].timeout_seconds 覆盖与回落（净室预估 5s，规格目标红）",
+   "command": ["python", "case-timeout-per-case.py"],
+   "fixtures": ["case-timeout-per-case.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-duration-lint",
+   "title": "REQ-3 规范/skill 45s 时长 lint 锚（净室预估 5s，规格目标红）",
+   "command": ["python", "case-duration-lint.py"],
+   "fixtures": ["case-duration-lint.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-current-semantics",
+   "title": "AC-07 无 draft freeze/refreeze/runner 现行护栏（净室预估 35s，当场绿）",
+   "command": ["python", "case-current-semantics.py"],
+   "fixtures": ["case-current-semantics.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-interfaces-schema-auth-a",
+   "title": "T12 schema 授权矩阵 3 探针（净室预估 30s，当场绿；原 auth 58s 拆分）",
+   "command": ["python", "case-interfaces-schema.py", "auth-a"],
+   "fixtures": ["case-interfaces-schema.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-interfaces-schema-auth-b",
+   "title": "T12 schema 响应形态 3 探针（净室预估 30s，当场绿；原 auth 58s 拆分）",
+   "command": ["python", "case-interfaces-schema.py", "auth-b"],
+   "fixtures": ["case-interfaces-schema.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-interfaces-schema-shape",
+   "title": "T12 schema shape 部 6 探针（净室预估 40s，当场绿）",
+   "command": ["python", "case-interfaces-schema.py", "shape"],
+   "fixtures": ["case-interfaces-schema.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-interfaces-schema-conflict",
+   "title": "T12 schema conflict 部 5 探针（净室预估 30s，当场绿）",
+   "command": ["python", "case-interfaces-schema.py", "conflict"],
+   "fixtures": ["case-interfaces-schema.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-interfaces-schema",
+   "title": "T12 schema core 部 6 探针（净室预估 35s，当场绿）",
+   "command": ["python", "case-interfaces-schema.py"],
+   "fixtures": ["case-interfaces-schema.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-conformance-diff",
+   "title": "T12 conformance diff 全集（净室预估 10s，当场绿）",
+   "command": ["python", "case-conformance-diff.py"],
+   "fixtures": ["case-conformance-diff.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-freeze-gate",
+   "title": "T12 接口门禁与规范锚（净室预估 35s，当场绿）",
+   "command": ["python", "case-freeze-gate.py"],
+   "fixtures": ["case-freeze-gate.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-t9-form-pinning",
+   "title": "T9 表单字段删除钉扎双段（净室预估 45s，当场绿）",
+   "command": ["python", "case-t9-form-pinning.py"],
+   "fixtures": ["case-t9-form-pinning.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-verify-flow-main",
+   "title": "T12 verify 主流程（净室预估 35s，当场绿；原案 90s 拆分）",
+   "command": ["python", "case-verify-flow-unchanged.py", "main"],
+   "fixtures": ["case-verify-flow-unchanged.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-verify-flow-self-review",
+   "title": "T12 verify self_review 双探针（净室预估 35s，当场绿；原案 90s 拆分）",
+   "command": ["python", "case-verify-flow-unchanged.py", "self-review"],
+   "fixtures": ["case-verify-flow-unchanged.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-verify-flow-manual",
+   "title": "T12 verify 人审落证（净室预估 35s，当场绿；原案 90s 拆分）",
+   "command": ["python", "case-verify-flow-unchanged.py", "manual"],
+   "fixtures": ["case-verify-flow-unchanged.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-gates-c1-c2",
+   "title": "T12 c1/c2 五探针（净室预估 35s，当场绿；原案 79s 拆分）",
+   "command": ["python", "case-gates-regression.py", "c1-c2"],
+   "fixtures": ["case-gates-regression.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-gates-c3-c4",
+   "title": "T12 c3/c4 六探针（净室预估 40s，当场绿；原案 79s 拆分）",
+   "command": ["python", "case-gates-regression.py", "c3-c4"],
+   "fixtures": ["case-gates-regression.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-gates-c6",
+   "title": "T12 c6 追溯探针（净室预估 10s，当场绿；原案 79s 拆分）",
+   "command": ["python", "case-gates-regression.py", "c6"],
+   "fixtures": ["case-gates-regression.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  }
+ ]
+}
