@@ -2,10 +2,10 @@
 {
   "created_at": "2026-11-13T06:49:54.441Z",
   "lease": {
-    "claimed_at": "2026-11-13T08:13:01.016Z",
+    "claimed_at": "2026-11-13T08:15:38.887Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-14T08:13:01.016Z",
-    "proposal_id": "proposal-095e3a15-4597-422d-859a-7278da98a2db"
+    "expires_at": "2026-11-14T08:15:38.887Z",
+    "proposal_id": null
   },
   "owner": "nfsnyy",
   "req_items": [
@@ -33,7 +33,7 @@
   "state": "In Progress",
   "task_id": "task-859aeb3b-8da4-4c12-bbc7-80d062a735c5",
   "title": "T13 验收环境卫生：任务说明吞并回填 + verify 用例时长治理（#30①/#41）",
-  "updated_at": "2026-11-13T08:13:01.016Z"
+  "updated_at": "2026-11-13T08:15:38.904Z"
 }
 ---
 # T13 验收环境卫生：任务说明吞并回填 + verify 用例时长治理
