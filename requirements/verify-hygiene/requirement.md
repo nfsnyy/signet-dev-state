@@ -1,12 +1,12 @@
 ---
 requirement_id: verify-hygiene
 title: 验收环境卫生：任务说明吞并回填 + verify 用例时长治理
-status: submitted
+status: confirmed
 priority: P1
 owner: nfsnyy
 source: 讨论沉淀
 created_at: 2026-11-13T06:46:22.491Z
-updated_at: 2026-11-13T06:46:31.226Z
+updated_at: 2026-11-13T06:48:42.321Z
 ---
 
 ## 背景
