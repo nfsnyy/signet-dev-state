@@ -66,3 +66,10 @@
 - **红态用例冒烟后逐条抄红理由进 submit 报告**（"应拒 X 实际冻结成功"式），operator 对账不必重跑即可核对每条断言路径被执行到。
 - **改任何资产后当场重算 assets 清单哈希再冒烟**——漏改即 freeze/refreeze 撞 c3.asset_hash_mismatch（#12f 运行时版）。
 - **fixture 任务要加 init_task 尚不认识的 metadata**（如 interface_class）时，init_task 后 read_task/write_task 补写 task.md，不要猜 init_task 参数。
+
+## 起草与验收经验（T13 批次，agent-t13 上报 operator 合入）
+
+- **冻结用例的 PLATFORM 路径硬编码**（`C:\myFolder\...\iteration-1`）：实现会话必须在这个路径的工作副本改代码——改任何同名克隆用例看不到；in-proc 直调用例的改动生效面=被测文件本身，无需重启服务。
+- **handoff-inspect 的 sigt 是位置参数不是 stdin**：正解 `handoff-inspect "$(cat <sigt文件>)"`（单行勿折行）——派活卡写 `< 文件` 重定向是错的，执行 session 已两次自行勘误。
+- **Edit 类工具"在函数定义行插入新函数"会吃掉定义行换行**（函数体被挤进定义行，py_compile 立刻暴露）——结构性改动后先 py_compile 再跑用例。
+- **全量回归（>10 分钟）与冻结用例（~8 分钟）后台并行起跑**，收尾前等两者都结束再 submit，别等不及先交。
