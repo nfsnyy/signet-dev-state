@@ -1,0 +1,70 @@
+T7/T8/T9 冻结 19 案复跑（T12 改动后，全部 rc=0 且 ok:true）
+范围：spec-3da700d7/1（T7，9 件含 events_fixture 辅助件）、spec-adcae170/2（T8，4 件）、spec-3f4a77a8/3（T9，6 件）
+注：case-skeleton 一行页面名为控制台代码页显示噪声，用例本身 rc=0 通过。
+--- 原始日志 ---
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/case-api-stable.py ===
+{"ok": true, "events": 22}
+rc=0
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/case-caption-coverage.py ===
+{"ok": true, "covered": 22}
+rc=0
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/case-caption-intact.py ===
+{"ok": true}
+rc=0
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/case-render-fields.py ===
+{"ok": true}
+rc=0
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/case-skeleton.py ===
+{"ok": true, "pages": ["���񿴰�", "��������", "�½�����", "�ſ�ҳ", "�����б�", "��������"]}
+rc=0
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/case-static-style.py ===
+{"ok": true, "pages": ["board", "overview", "requirement_detail", "requirements", "task_detail", "task_form"]}
+rc=0
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/case-t7-frozen.py ===
+{"ok": true, "results": {"case-caption-coverage.py": "pass", "case-render-fields.py": "pass", "case-api-stable.py": "pass", "case-timeline-render.py": "pass"}}
+rc=0
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/case-task-brief.py ===
+{"ok": true}
+rc=0
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/case-timeline-render.py ===
+{"ok": true, "timeline_events": 7}
+rc=0
+=== spec-3da700d7-98ba-4f14-894e-eee1db20ff9f/1/events_fixture.py ===
+{"count": 22}
+rc=0
+=== spec-adcae170-8686-405a-928a-20d5dc154c67/2/case-api-stable.py ===
+{"ok": true, "events": 22}
+rc=0
+=== spec-adcae170-8686-405a-928a-20d5dc154c67/2/case-caption-coverage.py ===
+{"ok": true, "covered": 22}
+rc=0
+=== spec-adcae170-8686-405a-928a-20d5dc154c67/2/case-render-fields.py ===
+{"ok": true}
+rc=0
+=== spec-adcae170-8686-405a-928a-20d5dc154c67/2/case-timeline-render.py ===
+{"ok": true, "timeline_events": 7}
+rc=0
+=== spec-adcae170-8686-405a-928a-20d5dc154c67/2/events_fixture.py ===
+{"count": 22}
+rc=0
+=== spec-3f4a77a8-e5af-403a-9d39-3432f7745d07/3/case-confirm-channel.py ===
+{"ok": true}
+rc=0
+=== spec-3f4a77a8-e5af-403a-9d39-3432f7745d07/3/case-derive-gate.py ===
+{"ok": true}
+rc=0
+=== spec-3f4a77a8-e5af-403a-9d39-3432f7745d07/3/case-freeze-trace.py ===
+{"ok": true}
+rc=0
+=== spec-3f4a77a8-e5af-403a-9d39-3432f7745d07/3/case-pat-scope.py ===
+{"ok": true}
+rc=0
+=== spec-3f4a77a8-e5af-403a-9d39-3432f7745d07/3/case-req-verbs.py ===
+{"ok": true}
+rc=0
+=== spec-3f4a77a8-e5af-403a-9d39-3432f7745d07/3/case-settings-pat.py ===
+{"ok": true}
+rc=0
+=== spec-3f4a77a8-e5af-403a-9d39-3432f7745d07/3/events_fixture.py ===
+{"ok": true, "events": 6}
+rc=0

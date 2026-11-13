@@ -1,0 +1,3 @@
+T12 dogfood：自身冻结 interfaces 对活体面实跑（可弃置克隆 + 进程内合成凭据）
+findings: []
+DOGFOOD PASS
