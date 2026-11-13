@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-11-13T06:15:44.485Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-14T06:15:44.485Z",
+    "expires_at": "2026-11-14T06:16:06.886Z",
     "proposal_id": null
   },
   "owner": "nfsnyy",
@@ -35,7 +35,7 @@
   "state": "In Progress",
   "task_id": "task-4112326d-a12d-438b-ac56-be49da4e0ee8",
   "title": "T12 契约机检化：interfaces 声明 schema + verify conformance 阶段 + 三件套规范/skill 条款",
-  "updated_at": "2026-11-13T06:15:44.485Z",
+  "updated_at": "2026-11-13T06:16:06.914Z",
   "void_reason": null
 }
 ---
