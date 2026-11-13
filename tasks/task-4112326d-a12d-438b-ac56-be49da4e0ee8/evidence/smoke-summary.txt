@@ -1,0 +1,9 @@
+T12 三件套净室冒烟结算（起草态：REQ-1~4 用例红态即完成定义；AC-05/AC-07 回归护栏现行即绿）
+环境：仅 allowed_env 标准 9 项白名单；资产拷入临时目录后执行 python <case>.py（模拟 runner 执行形态）
+case-interfaces-schema: exit=1 红（符合预期——新能力用例，failures 即完成定义）
+case-conformance-diff: exit=1 红（符合预期——新能力用例，failures 即完成定义）
+case-freeze-gate: exit=1 红（符合预期——新能力用例，failures 即完成定义）
+case-t9-form-pinning: exit=1 红（符合预期——新能力用例，failures 即完成定义）
+case-verify-flow-unchanged: 绿（回归护栏现行即绿，符合预期）
+case-gates-regression: 绿（回归护栏现行即绿，符合预期）
+总结：6 用例，红 4，绿 2，颜色异常 0

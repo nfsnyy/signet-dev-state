@@ -1,0 +1,31 @@
+{
+ "ok": true,
+ "card_criteria": [
+  "AC-01",
+  "AC-02",
+  "AC-03",
+  "AC-04",
+  "AC-05",
+  "AC-06",
+  "AC-07"
+ ],
+ "contract_cases": [
+  "case-interfaces-schema",
+  "case-conformance-diff",
+  "case-freeze-gate",
+  "case-t9-form-pinning",
+  "case-verify-flow-unchanged",
+  "case-gates-regression"
+ ],
+ "mapping_rows": [
+  "AC-01",
+  "AC-02",
+  "AC-03",
+  "AC-04",
+  "AC-05",
+  "AC-06",
+  "AC-07"
+ ],
+ "asset_count": 7,
+ "problems": []
+}
