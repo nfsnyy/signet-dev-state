@@ -27,10 +27,10 @@
     },
     "spec_id": "spec-fb64d0cb-bfd4-4b69-9ad9-8b3f0f6ad965"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-4112326d-a12d-438b-ac56-be49da4e0ee8",
   "title": "T12 契约机检化：interfaces 声明 schema + verify conformance 阶段 + 三件套规范/skill 条款",
-  "updated_at": "2026-11-13T06:35:56.983Z",
+  "updated_at": "2026-11-13T06:39:16.296Z",
   "void_reason": null
 }
 ---
