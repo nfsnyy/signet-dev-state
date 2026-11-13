@@ -1,12 +1,7 @@
 ---
 {
   "created_at": "2026-11-12T01:01:17.941Z",
-  "lease": {
-    "claimed_at": "2026-11-13T00:30:21.125Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-14T00:30:21.125Z",
-    "proposal_id": null
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "requirement": "evidence-store",
   "spec_id": "spec-f2a23418-910e-4975-b3ea-31afdf1ffae8",
@@ -25,10 +20,10 @@
     },
     "spec_id": "spec-f2a23418-910e-4975-b3ea-31afdf1ffae8"
   },
-  "state": "In Progress",
+  "state": "Implemented",
   "task_id": "task-b4b10a73-f2e5-4d79-8773-3743ef18ed10",
   "title": "T11 evidence-store：submit 证据入库 / 下载端点 / 时间线仓内路径渲染 / 防膨胀护栏",
-  "updated_at": "2026-11-13T00:30:21.125Z",
+  "updated_at": "2026-11-13T00:35:52.589Z",
   "void_reason": null
 }
 ---
