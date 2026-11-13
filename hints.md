@@ -15,6 +15,13 @@
 - **服务进程只在启动时加载代码**：改完平台仓代码必须重启被测/簿记实例，否则验的是旧代码（白跑一整轮 verify 的教训）。
 - **验收/编排用的状态仓克隆，origin 必须挂 bare 汇仓**（如 `git init --bare t6-sink.git` 再 clone）：直接 clone 带检出分支的工作副本，push 回 origin 会被拒。
 
+## 本机部署坐标（2026-11-13 补录——session 无关的自举信息，新 session 照此定位）
+
+- 平台仓（signet）：`C:/myFolder/dsh/ai-registry/辅助开发平台/iteration-1`——CLI 在仓根（aidev-operator.py / aidev-agent.py / aidev-admin.py），operator/agent skill 在仓内 `skills/`。
+- 状态仓（权威账本）：`C:/myFolder/dsh/ai-registry/辅助开发平台/signet-dev-state`——operator CLI 多数动词要 `--repo` 指它；设计稿在 `design/`，经验在根 `hints.md`。
+- 工作区根：`C:/myFolder/dsh/ai-registry/辅助开发平台/workspaces/`——派活 sigt 存 `workspaces/<名>.sigt`，任务工作区为 `workspaces/<名>/`。
+- 8000 常驻服务启动：`SIGNET_STATE_REPO=<状态仓> SIGNET_PLATFORM_REPO=<平台仓> python -m aidev.web.server --port 8000`（env 用 `C:/` 形态；平台仓代码变更后必须重启才生效）。
+
 ## 端口惯例（本项目单机现状）
 
 - `8000`：开发/验收默认端口；**验收类用例断言它不可达时必须是空闲的**，不要留实例。
