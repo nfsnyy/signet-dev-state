@@ -2,10 +2,10 @@
 {
   "created_at": "2026-11-13T09:42:11.040Z",
   "lease": {
-    "claimed_at": "2026-11-13T09:42:15.191Z",
+    "claimed_at": "2026-11-13T09:43:31.480Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-14T09:42:15.191Z",
-    "proposal_id": "proposal-22c18862-ba49-4869-8aac-ccc16f6ab785"
+    "expires_at": "2026-11-14T09:43:31.480Z",
+    "proposal_id": null
   },
   "owner": "nfsnyy",
   "req_items": [
@@ -19,7 +19,7 @@
   "state": "In Progress",
   "task_id": "task-be1fc635-dac6-49e0-b11c-70d434f94f85",
   "title": "T14 异源 AI 评审阶段：verify 流水线的独立第二意见（cross-review）",
-  "updated_at": "2026-11-13T09:42:15.191Z"
+  "updated_at": "2026-11-13T09:43:31.509Z"
 }
 ---
 # T14 异源 AI 评审阶段：verify 流水线的独立第二意见（cross-review）
