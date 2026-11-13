@@ -1,0 +1,124 @@
+{
+  "contract_id": "t11-evidence-store-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP"
+    ],
+    "evidence_size_limit_bytes": 1048576,
+    "evidence_total_limit_bytes": 10485760,
+    "dependency_files": [],
+    "endpoints": {}
+  },
+  "assets": {
+    "task-draft.md": "de6d01b69836df32cdee53cad0c5a58e776f5bafb267653a6809dd3d0bb06ac4",
+    "case-evidence-store.py": "7f2526dc6c5fd9009539f8d09dda461ea89edb1ae610179bca33b7d7d8dc8be7",
+    "case-evidence-download.py": "b690f2f8d269c9a3505cf2b40da4a6a8c264d27fb68f2be24e6e2786a5d48dcd",
+    "case-evidence-render.py": "0c34f08fc6bebebe80b92dad75676066cf8a95f71ac1afd840d751788d739c8b",
+    "case-evidence-guard.py": "073936ccca8fd58461edf5fedef01983ef9ac0c72e4ef296f4b60891319a3e48",
+    "case-evidence-legacy.py": "976a56aa8f76ca20489814a7486336383edcc0f534964f6a54f47070e9d5a191",
+    "case-evidence-regression.py": "eae685658edb38869aa9e0a2f0b72ca5015fa77e17dacdc706aabb07305fa5ef"
+  },
+  "cases": [
+    {
+      "case_id": "case-evidence-store",
+      "title": "REQ-1 双通道证据入库：提案通道（init/freeze/claim/submit/sync）与 sigt 直回流（submit_authoritative）一致——字节落盘 tasks/{id}/evidence/（同 basename 两份各自保留）、与 task.md+events.jsonl 同 commit、payload 仓内相对路径+sha256 与落盘一致、读面时间线 path 同口径",
+      "command": [
+        "python",
+        "case-evidence-store.py"
+      ],
+      "fixtures": [
+        "case-evidence-store.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-evidence-download",
+      "title": "REQ-2 下载端点：用户令牌/cookie 200 字节一致、本任务 sigt 200、他任务 sigt 403、未登录 401、清单外 404、穿越（编码与原始 ../）4xx 且读不到 events.jsonl、Content-Type 非空",
+      "command": [
+        "python",
+        "case-evidence-download.py"
+      ],
+      "fixtures": [
+        "case-evidence-download.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-evidence-render",
+      "title": "REQ-3 渲染：新形态事件详情行 basename+sha256 短码（≥8 位）+完整仓内相对路径、无本地绝对路径；详情页整页同口径；遗留绝对路径引用标注「外部引用（未入库）」；caption「证据 1 件」不退化",
+      "command": [
+        "python",
+        "case-evidence-render.py"
+      ],
+      "fixtures": [
+        "case-evidence-render.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-evidence-guard",
+      "title": "REQ-4 护栏：单证据 >1MB 拒绝 submit.evidence_too_large（提示含裁剪）零副作用；总量 >10MB 拒绝 submit.evidence_total_exceeded 零副作用；限额内提交成功；contract environment 声明两上限值",
+      "command": [
+        "python",
+        "case-evidence-guard.py"
+      ],
+      "fixtures": [
+        "case-evidence-guard.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-evidence-legacy",
+      "title": "REQ-5 不追溯：走读面后事件流水/task.md 字节不变、不补建 evidence 目录、状态不变；遗留绝对路径引用渲染标注「外部引用（未入库）」",
+      "command": [
+        "python",
+        "case-evidence-legacy.py"
+      ],
+      "fixtures": [
+        "case-evidence-legacy.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-evidence-regression",
+      "title": "AC-07 回归护栏（must-not，现行即绿）：提案通道五段报告校验/端到端落账、payload {path,sha256,size} 结构、宽松报告归一化、资产端点 200/404/穿越 4xx、caption 人读句不退化",
+      "command": [
+        "python",
+        "case-evidence-regression.py"
+      ],
+      "fixtures": [
+        "case-evidence-regression.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    }
+  ]
+}
