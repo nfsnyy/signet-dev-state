@@ -1,0 +1,420 @@
+{
+ "contract_id": "t15-skill-distribution-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO"
+  ],
+  "dependency_files": [],
+  "endpoints": {}
+ },
+ "interfaces": {
+  "version": 1,
+  "endpoints": [
+   {
+    "id": "EP-01",
+    "method": "GET",
+    "path": "/api/skill",
+    "auth": {
+     "anonymous": [
+      200
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      200
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "string"
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-02",
+    "method": "GET",
+    "path": "/api/norms/三件套编写规范.md",
+    "auth": {
+     "anonymous": [
+      200
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      200
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "string"
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-03",
+    "method": "GET",
+    "path": "/api/tasks/{task_id}/package",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      200
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "skill",
+         "materials",
+         "workspace_files"
+        ],
+        "properties": {
+         "skill": {
+          "type": "object",
+          "required": [
+           "version",
+           "content"
+          ],
+          "properties": {
+           "version": {
+            "type": "string"
+           },
+           "content": {
+            "type": "string"
+           }
+          }
+         },
+         "materials": {
+          "type": "array"
+         },
+         "workspace_files": {
+          "type": "object",
+          "required": [
+           ".signet-skill.md"
+          ],
+          "properties": {
+           ".signet-skill.md": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "forms": [],
+  "events": []
+ },
+ "assets": {
+  "task-draft.md": "51b1f3155de4ec34af2e4cf730f5df834ac6ea35b8bf919f29e90e27689fad70",
+  "case-skill-source.py": "96f0df0eedadf5fd3fb06d48432850fb93fa9a34df349214525597b90b96c6a9",
+  "case-skill-package.py": "ad15fae0b31b7e441e41e15ccc9e07dfd0498cb472bc21429ef18129b4dc928a",
+  "case-skill-onboard.py": "a41ed516439e647c5ef6785918b6e63613c080648e18a97d6143148784d288b9",
+  "case-skill-version.py": "fa91910a71c5e78f86132b41d0c2af9f66c9fb5cb3aa66968525b50bd24f16d1",
+  "case-skill-norms.py": "b3638c8c269ea06c6aff842def5521769454439ca40119f71e64050dc178e8cd",
+  "case-skill-regression.py": "84225ff52ba6aca51ad97cdeaf5079b2ee6e1774b1233841050b15038ca48cdb",
+  "case-conformance-diff.py": "7633256be50c3569ecf67fdf178cd496c0260c101dcd73544200956d8f6a76d1",
+  "case-current-semantics.py": "62cc5244bfca18ff5098f2b760efb10c557f7220c4d817f32f1bb1df47f34112"
+ },
+ "cases": [
+  {
+   "case_id": "case-skill-source",
+   "title": "REQ-1 唯一事实源：read_skill 输出=标识行+仓内原文字节；三处分发（/api/skill、任务包 skill 字段、.signet-skill.md）逐字节同源；平台仓/状态仓 git ls-files 无第二份 SKILL.md",
+   "command": [
+    "python",
+    "case-skill-source.py"
+   ],
+   "fixtures": [
+    "case-skill-source.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skill-package",
+   "title": "REQ-2 任务包自举（package 部）：claims 响应 package.skill 恰含 version/content 且带标识首行；workspace_files 含 .signet-skill.md 同字节；land_handoff_workspace 落地；GET /api/tasks/{task_id}/package 匿名 401、三凭据族 200 且含 skill/materials",
+   "command": [
+    "python",
+    "case-skill-package.py",
+    "package"
+   ],
+   "fixtures": [
+    "case-skill-package.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skill-materials",
+   "title": "REQ-6 任务包材料清单（materials 部）：materials 为 [{name,via}] 非空列表，覆盖 skill/requirement/三件套编写规范；via=绝对路径逐项 GET 200；via=package 对应包键存在",
+   "command": [
+    "python",
+    "case-skill-package.py",
+    "materials"
+   ],
+   "fixtures": [
+    "case-skill-package.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skill-onboard",
+   "title": "REQ-3 接入指南（guide 部）：GET /guide 匿名 200、T8 骨架（topbar/h1+muted/无 script）、六内容锚点逐字、/login 与登录后导航含 /guide 入口",
+   "command": [
+    "python",
+    "case-skill-onboard.py",
+    "guide"
+   ],
+   "fixtures": [
+    "case-skill-onboard.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skill-channel",
+   "title": "REQ-1/REQ-6 渠道红线（channel 部）：/guide 与 /api/skill 分发全文不得含 git clone 指引（本地路径不作分发渠道）",
+   "command": [
+    "python",
+    "case-skill-onboard.py",
+    "channel"
+   ],
+   "fixtures": [
+    "case-skill-onboard.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skill-anchor",
+   "title": "REQ-4 标识锚点（anchor 部）：真仓 SKILL.md 不自带标识行（注入解 commit 自指）；模拟标识行 v{__version__}@{HEAD7} 格式锚定且通过一致性校验",
+   "command": [
+    "python",
+    "case-skill-version.py",
+    "anchor"
+   ],
+   "fixtures": [
+    "case-skill-version.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skill-guard",
+   "title": "REQ-4 自检纯函数（guard 部，safety-veto 机测）：check_skill_version_alignment 四类漂移（版本/commit/缺失/不可解析）返回含 reason 报告、一致返回 None；startup_skill_check 漂移打 WARNING 不静默、一致无告警；server.py 接线锚",
+   "command": [
+    "python",
+    "case-skill-version.py",
+    "guard"
+   ],
+   "fixtures": [
+    "case-skill-version.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skill-norms",
+   "title": "REQ-6 规范读端点（norms 部）：v1 名册（3 规范 md + prototype 全部 html）read_norm 与 GET /api/norms/{name} 内容=文件原文字节、X-Signet-Norm 头 v@commit；未知名 404 norm.not_found、穿越/白名单外/绝对路径 400 norm_invalid",
+   "command": [
+    "python",
+    "case-skill-norms.py",
+    "norms"
+   ],
+   "fixtures": [
+    "case-skill-norms.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skill-anchors",
+   "title": "REQ-5 机测锚点（anchors 部）：分发 skill 全文含「动词表」「工作区纪律」「收尾协议」逐字锚点；GET /api/skill 与 /api/norms/三件套编写规范.md 匿名 200",
+   "command": [
+    "python",
+    "case-skill-norms.py",
+    "anchors"
+   ],
+   "fixtures": [
+    "case-skill-norms.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-skill-regression",
+   "title": "AC-09 不回归护栏（must-not，现行即绿）：接口类缺省 interfaces → c2.interfaces_missing 拒冻、非接口类 null 放行；匿名门稳定（health 200 / tasks 401 / events 401）；事件流无新事件类型",
+   "command": [
+    "python",
+    "case-skill-regression.py"
+   ],
+   "fixtures": [
+    "case-skill-regression.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-conformance-diff",
+   "title": "T12 抽样回归（现行即绿）：conformance diff 五类错误码 + 表单三不符 + 事件校验 + null 跳过（T12 冻结件原样）",
+   "command": [
+    "python",
+    "case-conformance-diff.py"
+   ],
+   "fixtures": [
+    "case-conformance-diff.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-current-semantics",
+   "title": "T13/T14 抽样回归（现行即绿）：freeze/refreeze/runner 现行语义护栏（T14 冻结件原样）",
+   "command": [
+    "python",
+    "case-current-semantics.py"
+   ],
+   "fixtures": [
+    "case-current-semantics.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}
