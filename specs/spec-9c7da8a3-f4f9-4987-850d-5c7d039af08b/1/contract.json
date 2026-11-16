@@ -1,0 +1,113 @@
+{
+ "contract_id": "t14-cross-review-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP"
+  ],
+  "dependency_files": ["task-draft.md"],
+  "endpoints": {}
+ },
+ "interfaces": null,
+ "assets": {
+  "task-draft.md": "a5616824c31274c84b3db6d4b8f8521abc1490dfb033945a1f190d1c1a51126c",
+  "case-ai-review-wiring.py": "d3f2f584ca44694aa7566311a4dd0242465174e2e5d1e7eb09faaa3b2987fdc6",
+  "case-ai-review-schema.py": "94ca1e226fe3c8be87ff3f2db8121781597a8c5e6980e0d6978fefc9e51e72a9",
+  "case-ai-review-coverage.py": "8b837ee57dc4ea112fe1e4ae2b82863869ef410f47fe2e35f8a6c38f640a5332",
+  "case-ai-review-threshold.py": "96d389ca18a09891c2c6e4b4a41d5969aea02f22615abb23d7e3fd8a20c27122",
+  "case-ai-review-provenance.py": "d13614a55237b8c9558257fdef4711d4418e1c181c0563bcbf184438066a2c6b",
+  "case-ai-review-block.py": "9331fdcabcc591964913e4de04eb47baf7197700693f657235af8eb1cece3adb",
+  "case-verify-flow-unchanged.py": "bf9780f4375444c30e9c434f6c487c5addd976de636f965ae3f27e5d6db5be96",
+  "case-conformance-diff.py": "7633256be50c3569ecf67fdf178cd496c0260c101dcd73544200956d8f6a76d1",
+  "case-current-semantics.py": "62cc5244bfca18ff5098f2b760efb10c557f7220c4d817f32f1bb1df47f34112"
+ },
+ "cases": [
+  {
+   "case_id": "case-ai-review-wiring",
+   "title": "REQ-1 阶段接线与落证（净室预估 33s，规格目标红）",
+   "command": ["python", "case-ai-review-wiring.py"],
+   "fixtures": ["case-ai-review-wiring.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-ai-review-schema",
+   "title": "REQ-1 报告 schema 与 subject 比对（净室预估 39s，规格目标红）",
+   "command": ["python", "case-ai-review-schema.py"],
+   "fixtures": ["case-ai-review-schema.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-ai-review-coverage",
+   "title": "REQ-1 verdicts 逐条覆盖对账（净室预估 39s，规格目标红）",
+   "command": ["python", "case-ai-review-coverage.py"],
+   "fixtures": ["case-ai-review-coverage.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-ai-review-threshold",
+   "title": "REQ-3 质量门槛与 pass 降级（净室预估 39s，规格目标红）",
+   "command": ["python", "case-ai-review-threshold.py"],
+   "fixtures": ["case-ai-review-threshold.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-ai-review-provenance",
+   "title": "REQ-2 异源标识忠实落账（净室预估 33s，规格目标红）",
+   "command": ["python", "case-ai-review-provenance.py"],
+   "fixtures": ["case-ai-review-provenance.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-ai-review-block",
+   "title": "AC-06 fail 阻断与恢复（净室预估 37s，规格目标红）",
+   "command": ["python", "case-ai-review-block.py"],
+   "fixtures": ["case-ai-review-block.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-verify-flow-main",
+   "title": "T12 verify 主流程（净室预估 33s，当场绿）",
+   "command": ["python", "case-verify-flow-unchanged.py", "main"],
+   "fixtures": ["case-verify-flow-unchanged.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-verify-flow-self-review",
+   "title": "T12 verify self_review 双探针（净室预估 30s，当场绿）",
+   "command": ["python", "case-verify-flow-unchanged.py", "self-review"],
+   "fixtures": ["case-verify-flow-unchanged.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-verify-flow-manual",
+   "title": "T12 verify 人审落证（净室预估 22s，当场绿）",
+   "command": ["python", "case-verify-flow-unchanged.py", "manual"],
+   "fixtures": ["case-verify-flow-unchanged.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-conformance-diff",
+   "title": "T12 conformance diff 全集（净室预估 10s，当场绿）",
+   "command": ["python", "case-conformance-diff.py"],
+   "fixtures": ["case-conformance-diff.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-current-semantics",
+   "title": "T13 无 draft 与 runner 现行护栏（净室预估 35s，当场绿）",
+   "command": ["python", "case-current-semantics.py"],
+   "fixtures": ["case-current-semantics.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  }
+ ]
+}
