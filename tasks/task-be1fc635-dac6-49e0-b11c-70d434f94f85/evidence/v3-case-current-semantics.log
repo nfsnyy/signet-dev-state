@@ -1,0 +1,4 @@
+== v3 case-current-semantics ==
+warning: in the working copy of 'requirements/hygiene-current-probe/requirement.md', LF will be replaced by CRLF the next time Git touches it
+{"ok": true}
+exit=0

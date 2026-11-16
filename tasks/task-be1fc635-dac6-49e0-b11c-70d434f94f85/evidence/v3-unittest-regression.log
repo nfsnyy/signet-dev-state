@@ -1,0 +1,7 @@
+....................................
+----------------------------------------------------------------------
+Ran 51 tests in 774.910s
+
+OK
+command: python -m unittest discover -s tests
+result: Ran 51 tests in 774.910s — OK（v3 复跑全绿）
