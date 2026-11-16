@@ -1,6 +1,7 @@
 ---
 {
   "created_at": "2026-11-16T08:50:06.732Z",
+  "interface_class": true,
   "lease": null,
   "owner": "nfsnyy",
   "req_items": [
