@@ -82,3 +82,4 @@
 - **refreeze 内建 Implemented→Ready 效果**：合同一变，refreeze 直接把已实现任务打回就绪（等于内建 reject），此时 reject verb 不可用（reject.invalid_state）——整改记录落 refreeze reason + 返场派活卡。
 - **收官 `git add -A` 前先 `git status` 看脏面**：verify 跑过的 spec 目录会留 `__pycache__/`，一揽子 add 直接入库（T14 末班车 operator 自己违反 §7-6，事后补清理提交 + .gitignore）；状态仓已加 .gitignore，其它仓照此办理。
 - **修冻结用例只改工作区副本，绝不直改 `specs/<spec_id>/<v>/` 冻结目录**：refreeze 被门拦住时尤其容易手滑改错对象（T15 operator 自踩：修复混入无关提交并推远端，事后恢复钉扎原状+撤回重提案，代价=冷静期重计 25 分钟）；提交前 `git show --stat HEAD` 核对文件清单是最后防线。
+- **复用派活/返场卡模板时，账号、任务号、归因别名必须逐任务核对**：operator 把 T14 返场卡的 agent-t14 / on_behalf_of=agent-t14 抄进 T15 返场卡（用户当场抓到）；模板复用省力，但身份行抄错=归因污染指令。
