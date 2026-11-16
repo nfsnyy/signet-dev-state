@@ -1,9 +1,11 @@
 """case-ai-review-threshold：判定质量门槛与 pass 降级（REQ-3/AC-04，规格目标红）。
 
-in-proc 直调（临时 git 仓 + 进程内临时 HOME）。三判据 fixture 任务两次附报告
+in-proc 直调（临时 git 仓 + 进程内临时 HOME）。三判据 fixture 任务三次附报告
 verify --execute：
   · fail 判定 evidence_refs 为空 → verify.ai_review_invalid_report（拒签，
     任务保持 Implemented）；
+  · doubt 判定 evidence_refs 为空 → verify.ai_review_invalid_report（拒签，
+    与 fail 同门槛）；
   · pass 无引用 + doubt 有引用混合报告 → verify 通过（doubt 不阻断），
     payload ai_review.degraded 记降级条目、summary 按降级后口径统计。
 现行平台无 review_report_file 参数：调用点 TypeError → 本案红。
@@ -203,6 +205,25 @@ def main():
             code = getattr(error, "code", type(error).__name__)
             if not bool(code == "verify.ai_review_invalid_report"):
                 failures.append(f"[fail无引用] 应 verify.ai_review_invalid_report，实际 {code}")
+
+        doubt_no_refs = base_report(task_id, spec_pin)
+        doubt_no_refs["verdicts"] = [
+            {"criterion_id": "AC-C1", "verdict": "pass", "rationale": "一致", "evidence_refs": ["probe:1"]},
+            {"criterion_id": "AC-C2", "verdict": "doubt", "rationale": "证据未附", "evidence_refs": []},
+            {"criterion_id": "AC-C3", "verdict": "pass", "rationale": "一致", "evidence_refs": ["probe:3"]},
+        ]
+        report_path_doubt = Path(temporary) / "thresh-doubt-no-refs.json"
+        write_json(report_path_doubt, doubt_no_refs)
+        try:
+            verify_task(str(repo), task_id, VERIFIER, CONFIRMER, execute=True,
+                        review_report_file=str(report_path_doubt))
+            failures.append("[doubt无引用] 应被 verify.ai_review_invalid_report 拒签，实际通过")
+        except TypeError as error:
+            failures.append(f"[doubt无引用] verify_task 未接线 review_report_file 参数: {error}")
+        except Exception as error:  # noqa: BLE001
+            code = getattr(error, "code", type(error).__name__)
+            if not bool(code == "verify.ai_review_invalid_report"):
+                failures.append(f"[doubt无引用] 应 verify.ai_review_invalid_report，实际 {code}")
 
         mixed = base_report(task_id, spec_pin)
         mixed["verdicts"] = [

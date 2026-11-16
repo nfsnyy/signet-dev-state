@@ -73,3 +73,10 @@
 - **handoff-inspect 的 sigt 是位置参数不是 stdin**：正解 `handoff-inspect "$(cat <sigt文件>)"`（单行勿折行）——派活卡写 `< 文件` 重定向是错的，执行 session 已两次自行勘误。
 - **Edit 类工具"在函数定义行插入新函数"会吃掉定义行换行**（函数体被挤进定义行，py_compile 立刻暴露）——结构性改动后先 py_compile 再跑用例。
 - **全量回归（>10 分钟）与冻结用例（~8 分钟）后台并行起跑**，收尾前等两者都结束再 submit，别等不及先交。
+
+## 起草与验收经验（T14 批次，operator 自记 + agent-t14 上报合入）
+
+- **卡面"钉名"条款缺失不接受解释性放行**：operator 对实现自揭偏差按"解释分歧"放行，被异源评审依卡面钉名条款推翻（AC-01"verify_task 与 build_executed_document 链路新增可选参数"，实现只加其一）——#26 三分法从严口径：卡面点名了名字/路径的，缺一个就是实现侧违约。
+- **卡面"全部入冻结用例"条款要逐条点名核对**：AC-04 写"门槛与降级规则的机器断言全部入冻结用例"，实际用例漏了 doubt 空引用拒收探针——起草验收时把条款拆成枚举清单逐条对用例，别用"覆盖了"这种整体感觉。
+- **异源评审 headless 可行做法**：`kimi -m <模型别名> -p "<提示词>"`（不能配 --auto/-y），`--skills-dir <空目录>` 隔离 skill 防角色串台，材料全给绝对路径只读、唯一写文件指名 output 路径；评审报告 subject 钉 spec_pin 防串题，7 条判据一轮约 7 分钟。
+- **refreeze 内建 Implemented→Ready 效果**：合同一变，refreeze 直接把已实现任务打回就绪（等于内建 reject），此时 reject verb 不可用（reject.invalid_state）——整改记录落 refreeze reason + 返场派活卡。
