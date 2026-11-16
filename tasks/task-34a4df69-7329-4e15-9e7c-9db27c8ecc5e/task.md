@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-11-16T08:53:48.418Z",
     "claimed_by": "spec-t16",
-    "expires_at": "2026-11-17T08:53:48.418Z",
+    "expires_at": "2026-11-17T08:54:10.718Z",
     "proposal_id": "proposal-8461469d-34c9-4d6b-a8be-d8bd337ca119"
   },
   "owner": "nfsnyy",
@@ -21,7 +21,7 @@
   "state": "In Progress",
   "task_id": "task-34a4df69-7329-4e15-9e7c-9db27c8ecc5e",
   "title": "T16 api-remote-ready：repo 逻辑化、内容上传、投影拉取（CLI 与服务解耦）",
-  "updated_at": "2026-11-16T08:53:48.418Z"
+  "updated_at": "2026-11-16T08:54:10.741Z"
 }
 ---
 # T16 api-remote-ready：repo 逻辑化、内容上传、投影拉取（CLI 与服务解耦）
