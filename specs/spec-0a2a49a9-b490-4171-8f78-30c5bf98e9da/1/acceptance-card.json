@@ -1,0 +1,79 @@
+{
+ "card_id": "t16-api-remote-ready-card",
+ "title": "T16 api-remote-ready 验收卡：repo 逻辑化、内容上传、投影拉取（CLI 与服务解耦）",
+ "verify_notes": "验收字面环境：1) 被测服务在线（SIGNET_BASE_URL=8124 段自引用，机器用例由服务端执行、取服务端进程环境），指向可弃置状态仓克隆（origin 挂 bare 汇仓，编排真实写入：建任务/冻结/事件/证据，验收后弃置）；2) 服务进程环境自带 SIGNET_STATE_REPO（同一克隆）与 SIGNET_PLATFORM_REPO（平台仓工作副本根，C:/ 形态）；3) 默认端口 8000 必须空闲；4) 编排账号 t16-orch（t16* 前缀，口令随用例夹具，验收人事先用 aidev-admin.py 建立、close 后 disable）；5) 本卡机测用例全部为目标形态（contract_type=target）：起草态红=规格目标，实现完成后 verify --execute 跑绿；case-agent-regression/case-public-gates-regression 两案为现行即绿的回归护栏；6) AC-12 为人工条款（双实例模拟走查 + 全量回归），验证人 --manual-results 落证据（manual-review-ac12.md + manual-results.json，含 sha256）；7) 实现须先全量读完冻结用例再动手（用例注释即精确规格）；8) 本任务自身为接口类任务（interface_class），其冻结 interfaces 段将在本任务 verify 时经 conformance 阶段对活体面逐项校验——声明必须与实现后活体面完全一致。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "repo 路径形态拒绝（变更面全端点）：以文件系统路径形态传 repo 的下列端点一律 400 平台错误 repo.invalid_identifier（拒绝体 {\"ok\": false, \"error\": {\"code\": \"repo.invalid_identifier\"}}）且零副作用——GET /api/tasks/{task_id}/events（查询参数）、GET /api/inbox（查询参数）、POST /api/tasks、POST /api/repositories、POST /api/tasks/{task_id}/freeze（表单）、POST /api/tasks/{task_id}/refreeze（表单）、POST /api/tasks/{task_id}/verify（表单）、POST /api/sync（请求体）、POST /api/tasks/{task_id}/reject、POST /api/tasks/{task_id}/close、POST /api/tasks/{task_id}/ship、POST /api/tasks/{task_id}/void、POST /api/tasks/{task_id}/adjudication、POST /api/vetoes（表单）。路径形态判定覆盖盘符（C:\\...）、POSIX 绝对（/...）、相对（a/b、../..）四类。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "repo 逻辑 id 解析：repo 省略 → 一律落服务端绑定存储（SIGNET_STATE_REPO）；repo=绑定仓 project.json 的 project_id → 接受并解析到绑定存储（读写行为与不传 repo 完全一致）；repo=其它逻辑 id（如 project-0000deadbeef）→ 404 repo.not_found 零副作用（被作用任务状态不变、不落事件）。新 resolve_repo 解析次序：省略→绑定；路径形态→400 repo.invalid_identifier；未知逻辑 id→404 repo.not_found；命中→绑定存储。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "冻结件完整性运行期校验（设计稿 #34 并入项）：claim（编排 POST claims 与 sigt 接管两通道）与 verify --execute 在业务执行前重算 specs/{spec_id}/{v}/ 全部钉扎文件字节 sha256 对 spec_pin；任一不符 → 拒绝，错误码恰为 c7.spec_tampered，并落 specification.tamper_detected 安全事件（payload 恰含五键：spec_id、version、file、expected、actual）；恢复字节后同任务 claim/verify 恢复正常（无误报）；校验先于冻结用例执行（篡改件不进入净室）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "三件套签署/冻结全内容上传：freeze/refreeze/veto-propose 的 acceptance-card/contract/mapping 与用例资产一律经 multipart 内容上传；服务端按上传字节写入 specs/{spec_id}/{v}/（acceptance-card.json、contract.json、mapping.json 与资产文件逐一 sha256 与上传内容相等），请求形态中不再存在任何三件套/资产的服务端侧路径参数；服务端不按 client 传来的路径读三件套。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "内容摘要随件校验：冻结请求随件携带 card_sha256/contract_sha256/mapping_sha256 三个表单摘要，asset_manifest 形态演进为对象列表 [{\"path\": <相对路径>, \"sha256\": <64 位十六进制>}...]（旧纯字符串列表形态一律 c3.invalid_fixture 拒绝；条目缺 path/sha256 键同码拒绝）；任一摘要值与上传字节不符 → c3.content_hash_mismatch 整次拒绝且零副作用（不写规格目录、不落事件、不 commit、任务状态不变）。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "冻结用例资产路径去耦合目标形态（自指闭环）：本任务冻结用例资产（全部 .py 夹具）一律从 SIGNET_PLATFORM_REPO 环境变量取值定位被测平台仓（sys.path 注入用 env 值），资产内容零平台仓路径硬编码——结构探针：冻结 spec 目录内每个 .py 资产不得含字面量 sys.path 注入（sys.path.insert(0, \"...\"/r\"...\" 形态，env/变量派生允许）且不得含平台仓目录名字面量（iteration-N）；注入链路自身可运行：用例子进程仅凭净室 allowed_env 即可经 env 路径 import aidev。起草态本条款为红（规格目标），实现完成后绿。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "服务端零写 client 工作区：freeze/refreeze/reject/adjudicate 的 workspace 参数语义移除——携带 workspace（即使指向服务端不存在路径）时动词仍 2xx 成功，服务端不读、不写、不创建该路径、不报错；服务端全部 client 工作区写面删除（含 reject/adjudicate 响应中的 workspace_refreshed 键）；验证方式：四动词分别携带服务端不存在路径执行，断言路径未出现于服务端文件系统。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "sync 提案内容上传：POST /api/sync 请求体 {repo?: 逻辑 id, actor, push, proposals}（proposals 缺失 → 400 request.invalid）；服务端按 proposal_id 幂等应用提案（重复提交标记 duplicate:true 且不重复落事件）；submit 类提案的证据字节经随件 multipart 文件上传（按文件名匹配提案引用），服务端不按 client 路径读证据——证据未随件提供 → 该提案拒收 submit.evidence_missing；全程不读 client 工作区路径；响应保持 {commit, results, pushed}。"
+  },
+  {
+   "criterion_id": "AC-09",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "投影客户端拉取：投影读面 GET /api/tasks/{task_id}/package 返回完整投影（task_md 为权威正文、资产清单 name+sha256 覆盖冻结三件套与用例资产，资产经 /assets/{name} 下载字节与上传一致）；operator CLI（aidev-operator.py，子进程真实执行）freeze --task-id <id> --acceptance-card/--contract/--mapping <本地路径> --h1-actor/--h2-actor <签名人> [--repo <逻辑 id>] [--workspace <本地目录>] 在服务端不存在、CWD 异构的客户端目录端到端成功，且 --workspace 目录收到 task.md 与 contract/ 冻结三件套（字节与本地送审文件一致）；--workspace 自此纯客户端本地使用、不出网（服务端日志/事件/存储均不可见其值）。"
+  },
+  {
+   "criterion_id": "AC-10",
+   "strength": "must-not",
+   "reqs": ["REQ-4"],
+   "text": "agent 远程能力不回归（现行语义逐项保持）：sigt 接管（POST claims，sigt 鉴权）响应含完整任务包（workspace_files/skill/version+content/assets 清单/lease）；submit 直回流（sigt + 无 workspace multipart 提交 → Implemented 直改权威账本，事件归因正确）；资产下载（GET /api/tasks/{task_id}/assets/{name} 按名+sha256 字节一致，穿越名 4xx）；handoff 本地验签（aidev-agent.py handoff-inspect 输出 valid:true）；GET package 匿名 401、user_token/sigt/session_cookie 200；公开面与守卫不回归（/api/health 匿名 200、/api/tasks 匿名 401、读面匿名语义、/api/norms 前缀公开、PAT/sigt 通道隔离）。"
+  },
+  {
+   "criterion_id": "AC-11",
+   "strength": "must",
+   "reqs": ["REQ-5"],
+   "text": "落地同步修订清单（验收组成部分，非可选）：① skills/aidev-operator/SKILL.md §3「单机假设声明」整段改写为远程就绪表述（旧锚 \"单机假设声明（api-remote-ready 落地前）\" 与 \"仅当 CLI 与服务同机\" 消失；新锚 \"repo 逻辑 id\" 出现），§5 freeze 命令模板同步（旧锚 \"freeze --repo <状态仓> --task-id\" 与 \"CWD 必须在 contract/ 上级\" 消失；新锚 card_sha256 出现），§6 派活卡模板中服务端路径相关示例同步（\"<状态仓>\" 不再作为 operator 动词参数示例出现）；② tests/test_operator_skill.py 护栏同步更新且 python -m unittest tests.test_operator_skill 全绿；③ doc/operator手册.md 环境约定与命令模板章节同步（同上旧锚消失、card_sha256 出现）；④ doc/三件套编写规范.md 增补用例编写条款：\"平台仓路径一律从环境变量取值，禁止硬编码绝对路径\"（SIGNET_PLATFORM_REPO 与禁止硬编码锚同时出现）。"
+  },
+  {
+   "criterion_id": "AC-12",
+   "strength": "must",
+   "reqs": ["REQ-1", "REQ-2", "REQ-3"],
+   "text": "【人工】双实例模拟走查 + 全量回归：以 8124 段被测服务 + 异目录客户端（客户端目录在服务端文件系统不存在、CWD 与 base env 均异构）完整走 operator 关键链路——login → init-task → freeze（内容上传+摘要校验，不带任何服务端路径）→ 签发 sigt → agent claim --handoff 落地工作区 → submit 直回流 → verify --execute，全程服务端不依赖 client 路径；另由验证人执行全量回归（python -m unittest discover -s tests，基线只增不减）并落执行记录。owner 走查签署，验证人 --manual-results 落证据（manual-review-ac12.md + manual-results.json，含 sha256）。"
+  }
+ ]
+}
