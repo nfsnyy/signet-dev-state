@@ -1,7 +1,12 @@
 ---
 {
   "created_at": "2026-11-16T05:56:31.861Z",
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-11-16T10:33:35.994Z",
+    "claimed_by": "nfsnyy",
+    "expires_at": "2026-11-17T10:33:35.994Z",
+    "proposal_id": null
+  },
   "owner": "nfsnyy",
   "req_items": [
     "REQ-1",
@@ -28,10 +33,10 @@
     },
     "spec_id": "spec-5f9fee46-a3ed-40e1-a630-f4df922d7888"
   },
-  "state": "Ready",
+  "state": "In Progress",
   "task_id": "task-0174a4de-dca2-4298-8468-e2f007b76bec",
   "title": "T15 skill 分发与平台可获取性：任务包自举、接入指南、版本护栏",
-  "updated_at": "2026-11-16T10:19:47.553Z",
+  "updated_at": "2026-11-16T10:33:35.994Z",
   "void_reason": null
 }
 ---
