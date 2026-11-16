@@ -1,0 +1,1 @@
+{"h1_actor":"nfsnyy","h2_actor":"nfsnyy","previous_contract_sha256":"be0b4b949963dbf207ed504f9207b03f13fe13fe809fb725dbc8ac22a85d666e","reason":"v2 簿记重冻：初冻时 8000 簿记服务代码滞后（pre-T13），吞并未点火；服务已重启加载现行代码，同内容重冻触发吞并（三件套字节不变）","refrozen_at":"2026-11-16T01:02:04.865Z","spec_id":"spec-9c7da8a3-f4f9-4987-850d-5c7d039af08b","supersedes":"1","version":"2"}
