@@ -1,0 +1,6 @@
+{
+ "ok": false,
+ "failures": [
+  "缺 aidev.distribution 模块（read_skill 未落地）: No module named 'aidev.distribution'"
+ ]
+}

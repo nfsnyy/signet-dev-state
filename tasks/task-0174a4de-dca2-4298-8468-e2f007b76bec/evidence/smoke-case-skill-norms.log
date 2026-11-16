@@ -1,0 +1,9 @@
+{
+ "ok": false,
+ "failures": [
+  "缺 aidev.distribution 模块（read_norm 未落地）: No module named 'aidev.distribution'",
+  "缺 aidev.distribution 模块（read_skill 未落地）: No module named 'aidev.distribution'",
+  "GET /api/skill 匿名应 200（REQ-5 端点存在性），实际 401",
+  "GET /api/norms/三件套编写规范.md 匿名应 200（REQ-5），实际 401"
+ ]
+}

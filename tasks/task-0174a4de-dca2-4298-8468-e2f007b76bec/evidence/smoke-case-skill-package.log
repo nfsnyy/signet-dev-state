@@ -1,0 +1,12 @@
+{
+ "ok": false,
+ "failures": [
+  "claims 响应 package.skill 应恰含 version/content，实际 None",
+  "package.workspace_files 应含非空 \".signet-skill.md\"",
+  "落地工作区应含 .signet-skill.md",
+  "package 端点 user_token 应 200，实际 404",
+  "package 端点 sigt 应 200，实际 404",
+  "package 端点 session_cookie 应 200，实际 404",
+  "package.materials 应为非空列表，实际 None"
+ ]
+}

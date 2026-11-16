@@ -1,0 +1,9 @@
+{
+ "ok": false,
+ "failures": [
+  "缺 aidev/skillguard 模块（自检纯函数未落地）: No module named 'aidev.skillguard'",
+  "注入模拟标识行格式应匹配 signet-skill v0.2.0@3e7e033",
+  "aidev.web.server 缺 startup_skill_check（启动自检未落地）",
+  "server.py 启动路径未引用 startup_skill_check（接线缺失）"
+ ]
+}

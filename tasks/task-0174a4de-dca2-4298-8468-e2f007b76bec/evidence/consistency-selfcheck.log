@@ -1,0 +1,4 @@
+PASS c1 validate_mapping
+PASS c2 validate_interfaces
+PASS c2 interfaces_presence
+ALL CONSISTENT

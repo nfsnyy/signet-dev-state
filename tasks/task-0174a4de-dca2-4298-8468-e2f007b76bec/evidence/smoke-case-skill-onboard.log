@@ -1,0 +1,15 @@
+{
+ "ok": false,
+ "failures": [
+  "GET /guide 匿名应 200，实际 404",
+  "/guide 应含内容锚点 '/api/skill'",
+  "/guide 应含内容锚点 'kimi-code'",
+  "/guide 应含内容锚点 '.kimi-code/skills'",
+  "/guide 应含内容锚点 '获取 skill'",
+  "/guide 应含内容锚点 '登录并开启 session'",
+  "/guide 应含内容锚点 '凭任务令牌'",
+  "登录页应含「接入指南」入口链接（/guide）",
+  "登录后顶栏导航应含「接入指南」入口链接（/guide）",
+  "GET /api/skill 匿名应 200，实际 401"
+ ]
+}
