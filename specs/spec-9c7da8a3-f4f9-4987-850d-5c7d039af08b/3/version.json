@@ -1,0 +1,1 @@
+{"h1_actor":"nfsnyy","h2_actor":"nfsnyy","previous_contract_sha256":"be0b4b949963dbf207ed504f9207b03f13fe13fe809fb725dbc8ac22a85d666e","reason":"v3：评审 fail 2 整改（起草侧缺陷）——AC-04 门槛断言补全，case-ai-review-threshold 增 doubt 空引用拒收探针，卡面/合同条款不变，仅该用例文件与哈希钉值更新","refrozen_at":"2026-11-16T02:47:08.541Z","spec_id":"spec-9c7da8a3-f4f9-4987-850d-5c7d039af08b","supersedes":"2","version":"3"}

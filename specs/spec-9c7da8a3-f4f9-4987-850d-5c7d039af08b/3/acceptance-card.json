@@ -1,0 +1,49 @@
+{
+ "card_id": "t14-cross-review-card",
+ "title": "T14 异源 AI 评审阶段：verify 流水线的独立第二意见（REQ-1~3）",
+ "verify_notes": "字面环境：全部用例为 in-proc 直调，不监听端口、无端口占用前置；用例自建 tempfile 临时 git 仓与进程内临时 HOME（HOME/USERPROFILE/HOMEDRIVE/HOMEPATH），不触碰开发主状态仓 signet-dev-state、不触碰真实 HOME。SIGNET_STATE_REPO / SIGNET_PLATFORM_REPO / SIGNET_BASE_URL 不适用于本契约；脚本内 PLATFORM 仅定位本机平台仓工作副本。allowed_env 为标准 9 项。起草期红态交付：case-ai-review-wiring、case-ai-review-schema、case-ai-review-coverage、case-ai-review-threshold、case-ai-review-provenance、case-ai-review-block 必须红且逐条抄录 failures；回归绿态：T12/T13 抽样冻结案（case-verify-flow 三部、case-conformance-diff、case-current-semantics）必须当场绿。所有案净室预估均不超过 45s。interface_class 缺省 false，contract.interfaces=null；本任务不声明新端点、表单或事件类型（verify 既有端点仅增可选 review_report 上传字段，纯输入侧、响应形貌与状态码不变）。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "ai_review 阶段接线：verify --execute 在冻结机测与 conformance 之后、Verified 状态流转之前执行 ai_review 阶段。阶段输入为随 verify 附带的评审报告——operator CLI 新增 --review-report <path>，服务端 verify_task 与 build_executed_document 链路新增可选参数 review_report_file（钉名）。未附报告时阶段零输出跳过（无记录、不影响其余阶段，对齐 conformance null-interfaces 先例）。附全 pass 有效报告时 verify 照常通过 Verified：verification.initial 事件 payload 增加 ai_review 键（report_sha256、report_path、model_identity、summary 逐档统计、degraded 降级清单），报告原文带 sha256 落盘 tasks/{task_id}/verification/ai-review-report.json，与机测用例日志同链。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "评审报告 schema 钉名：报告为 JSON 对象，顶层必须含 model_identity、subject、verdicts 三键（多余键忽略）。model_identity 为对象且含非空字符串键 model 与 harness；subject 含 task_id（须等于在验任务）与 spec_pin（须深等于任务 spec_pin），不符即 verify.ai_review_invalid_report；verdicts 为对象列表，元素必须含 criterion_id（字符串）、verdict（取值仅 pass/fail/doubt，存疑=doubt）、rationale（非空字符串）、evidence_refs（字符串列表）；以上结构、取值或 subject 比对任一不符一律 verify.ai_review_invalid_report。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "逐条覆盖对账：verdicts 的 criterion_id 集合必须恰好等于冻结卡 criteria 全集且无一重复。出现全集外 id → verify.ai_review_unknown_criterion；缺失或重复 → verify.ai_review_incomplete。覆盖判定在结构校验之后、权重裁定之前执行。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "判定质量门槛机器断言（防评审橡皮图章）：verdict 为 fail 或 doubt 而 evidence_refs 为空列表 → verify.ai_review_invalid_report（阶段拒收该报告）；verdict 为 pass 且 evidence_refs 为空 → 不拒收，降级为 doubt 并记入 payload ai_review.degraded（元素含 criterion_id 与 from:\"pass\"），统计按降级后口径。fail/doubt 的证据引用机器只断非空（文件:行 或 账本事件 id 的格式纪律为评审侧义务，人审核对）。以上门槛与降级规则的机器断言全部入冻结用例。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "异源标识落账：报告头 model_identity 原样落入 verification.initial payload 的 ai_review.model_identity（含 model/harness 及会话标识类附加键，浅结构忠实拷贝）并随事件落账，operator 与人审据此核对是否同源。平台不内置模型登记、不强制同源校验；评审与起草/实现同源（同人同模型同时代）时判定无效、operator 须重派异源评审——该判定与重派为 operator 人裁动作，机测只保证标识进报告头并忠实落账。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "评审权重分档（起草提案 B，operator 可裁）：阶段验收后的 fail 判定 → verify.ai_review_failed 阻断 verify，任务保持 Implemented，错误 details 含 fail 判定清单；doubt（含 AC-04 降级所得）不阻断 verify，仅经 payload ai_review 报告 operator 供 close 人审参考。未附报告不产出任何判定（阶段跳过）。若 operator 裁为全量阻断或全量仅报告，本条 AC、case-ai-review-block 与 task-draft 须同步 refreeze。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must-not",
+   "reqs": ["REQ-1", "REQ-2", "REQ-3"],
+   "text": "不回归、不越界：close 人签不变；机测用例与 conformance 照旧（null-interfaces 零输出语义不变）；评审 session 不直写账本——无新事件类型、无新端点/表单（verify 既有端点仅增可选 review_report 上传字段，响应形貌与状态码不变）；verify 既有错误码与门序（invalid_state/self_review/manual_results_required/failed_criterion 等）不变，未附报告的 verify --execute 行为与现行完全一致。T12/T13 抽样冻结案 case-verify-flow-main、case-verify-flow-self-review、case-verify-flow-manual、case-conformance-diff、case-current-semantics 在本任务起草态全部当场绿。"
+  }
+ ]
+}
