@@ -1,0 +1,3 @@
+MARKER.match(simulated) -> None
+MARKER.match(first_line) -> True
+re.MULTILINE -> True

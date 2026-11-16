@@ -1,0 +1,61 @@
+=== case-skill-source (all) ===
+{
+ "ok": false,
+ "failures": [
+  "缺 aidev.distribution 模块（read_skill 未落地）: No module named 'aidev.distribution'"
+ ]
+}
+exit=1
+=== case-skill-onboard (all) ===
+{
+ "ok": false,
+ "failures": [
+  "GET /guide 匿名应 200，实际 404",
+  "/guide 应含内容锚点 '/api/skill'",
+  "/guide 应含内容锚点 'kimi-code'",
+  "/guide 应含内容锚点 '.kimi-code/skills'",
+  "/guide 应含内容锚点 '获取 skill'",
+  "/guide 应含内容锚点 '登录并开启 session'",
+  "/guide 应含内容锚点 '凭任务令牌'",
+  "登录页应含「接入指南」入口链接（/guide）",
+  "登录后顶栏导航应含「接入指南」入口链接（/guide）",
+  "GET /api/skill 匿名应 200，实际 401"
+ ]
+}
+exit=1
+=== case-skill-version (all) ===
+{
+ "ok": false,
+ "failures": [
+  "缺 aidev/skillguard 模块（自检纯函数未落地）: No module named 'aidev.skillguard'",
+  "注入模拟标识行格式应匹配 signet-skill v0.2.0@3e7e033",
+  "aidev.web.server 缺 startup_skill_check（启动自检未落地）",
+  "server.py 启动路径未引用 startup_skill_check（接线缺失）"
+ ]
+}
+exit=1
+=== case-skill-norms (all) ===
+{
+ "ok": false,
+ "failures": [
+  "缺 aidev.distribution 模块（read_norm 未落地）: No module named 'aidev.distribution'",
+  "缺 aidev.distribution 模块（read_skill 未落地）: No module named 'aidev.distribution'",
+  "GET /api/skill 匿名应 200（REQ-5 端点存在性），实际 401",
+  "GET /api/norms/三件套编写规范.md 匿名应 200（REQ-5），实际 401"
+ ]
+}
+exit=1
+=== case-skill-package (all) ===
+{
+ "ok": false,
+ "failures": [
+  "claims 响应 package.skill 应恰含 version/content，实际 None",
+  "package.workspace_files 应含非空 \".signet-skill.md\"",
+  "落地工作区应含 .signet-skill.md",
+  "package 端点 user_token 应 200，实际 404",
+  "package 端点 sigt 应 200，实际 404",
+  "package 端点 session_cookie 应 200，实际 404",
+  "package.materials 应为非空列表，实际 None"
+ ]
+}
+exit=1
