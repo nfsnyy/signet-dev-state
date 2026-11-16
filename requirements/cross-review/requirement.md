@@ -1,12 +1,12 @@
 ---
 requirement_id: cross-review
 title: 异源 AI 评审阶段：验收流水线的独立第二意见
-status: confirmed
+status: closed
 priority: P1
 owner: nfsnyy
 source: 讨论沉淀
 created_at: 2026-11-13T09:39:59.783Z
-updated_at: 2026-11-13T09:41:40.711Z
+updated_at: 2026-11-16T05:47:38.724Z
 ---
 
 ## 背景
