@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-11-16T07:06:06.568Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-17T07:06:06.568Z",
+    "expires_at": "2026-11-17T07:18:21.873Z",
     "proposal_id": "proposal-5af0ee93-90e2-4310-b338-6513675cac9b"
   },
   "owner": "nfsnyy",
@@ -36,7 +36,7 @@
   "state": "In Progress",
   "task_id": "task-0174a4de-dca2-4298-8468-e2f007b76bec",
   "title": "T15 skill 分发与平台可获取性：任务包自举、接入指南、版本护栏",
-  "updated_at": "2026-11-16T07:06:06.568Z"
+  "updated_at": "2026-11-16T07:18:21.899Z"
 }
 ---
 # T15 skill 分发与平台可获取性：任务包自举、接入指南、版本护栏（skill-distribution）
