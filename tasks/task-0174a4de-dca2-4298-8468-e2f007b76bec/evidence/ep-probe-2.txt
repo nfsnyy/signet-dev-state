@@ -1,0 +1,10 @@
+EP-01 /api/skill anonymous: 200 (want 200)
+EP-02 /api/norms anonymous: 200 (want 200)
+EP-01 /api/skill user_token: 200 (want 200)
+EP-02 /api/norms user_token: 200 (want 200)
+EP-01 /api/skill sigt: 200 (want 200)
+EP-02 /api/norms sigt: 200 (want 200)
+EP-01 /api/skill cookie: 200 (want 200)
+EP-02 /api/norms cookie: 200 (want 200)
+/guide anonymous: 200 (want 200)
+EP-02 header: 'prototype/index.html v0.2.0@3e7e033' status 200

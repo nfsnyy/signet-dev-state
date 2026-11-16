@@ -1,0 +1,15 @@
+test_handoff_flow_documented (test_skill.SkillDriftTests.test_handoff_flow_documented) ... ok
+test_operator_verbs_flagged_as_not_agent_usable (test_skill.SkillDriftTests.test_operator_verbs_flagged_as_not_agent_usable) ... ok
+test_report_sections_documented (test_skill.SkillDriftTests.test_report_sections_documented) ... ok
+test_workspace_layout_documented (test_skill.SkillDriftTests.test_workspace_layout_documented) ... ok
+test_sync_rejects_when_local_repository_is_behind_remote (test_sync_conflicts.SyncConflictTests.test_sync_rejects_when_local_repository_is_behind_remote) ... ok
+test_sync_rejects_when_repository_history_diverged (test_sync_conflicts.SyncConflictTests.test_sync_rejects_when_repository_history_diverged) ... ok
+test_refreeze_touching_safety_surface_requires_veto (test_veto.VetoTests.test_refreeze_touching_safety_surface_requires_veto) ... ok
+test_veto_approve_then_refreeze_applies_invalidation (test_veto.VetoTests.test_veto_approve_then_refreeze_applies_invalidation) ... ok
+test_veto_expired_effective_settles_on_next_operator_command (test_veto.VetoTests.test_veto_expired_effective_settles_on_next_operator_command) ... ok
+test_veto_withdraw_and_reject_rules (test_veto.VetoTests.test_veto_withdraw_and_reject_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 1091.840s
+
+OK
