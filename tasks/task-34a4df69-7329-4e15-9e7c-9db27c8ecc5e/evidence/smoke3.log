@@ -1,0 +1,97 @@
+case-repo-id-reject.py: rc=1 green=False 8.3s
+case-repo-id-resolve.py: rc=1 green=False 13.2s
+case-frozen-integrity.py: rc=1 green=False 15.8s
+case-freeze-upload.py: rc=1 green=False 2.6s
+case-freeze-digest.py: rc=1 green=False 16.6s
+case-self-target-form.py: rc=1 green=False 1.5s
+case-no-server-workspace-write-a.py: rc=1 green=False 21.3s
+case-no-server-workspace-write-b.py: rc=1 green=False 15.3s
+case-sync-proposals-upload.py: rc=1 green=False 18.4s
+case-client-pull-projection.py: rc=1 green=False 2.5s
+case-agent-regression.py: rc=0 green=True 17.9s
+case-public-gates-regression.py: rc=0 green=True 10.5s
+case-doc-sync.py: rc=1 green=False 2.5s
+{
+ "verdicts": {
+  "case-repo-id-reject.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 8.3,
+   "last": "{\"ok\": false, \"failures\": [\"events?repo=C_no-such-state-re: 期望 400，实际 200 | actual={'ok': True, 'result': {'events': [{'actor': 't16-orch', 'after': 'Draft', 'before': None, 'entrypoint': 'operator', 'event_id': 'event-6f969f53-0373-42f1-8188-4570fd512e4c', 'event_type': 'task.initialized', 'on_beha"
+  },
+  "case-repo-id-resolve.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 13.2,
+   "last": "{\"ok\": false, \"failures\": [\"events?repo=未知逻辑 id 应 404，实际 200 | actual={'ok': True, 'result': {'events': [{'actor': 't16-orch', 'after': 'Draft', 'before': None, 'entrypoint': 'operator', 'event_id': 'event-e15c8890-f3d1-4228-bc45-31ddcec93e0f', 'event_type': 'task.initialized', 'on_behalf_of': 't16-"
+  },
+  "case-frozen-integrity.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 15.8,
+   "last": "{\"ok\": false, \"failures\": [\"[claim] 篡改件应 400，实际 200 | actual={'ok': True, 'result': {'task_id': 'task-011653be-0711-4e77-9acb-781cb193fb2a', 'state': 'In Progress', 'lease': {'claimed_by': 't16-orch', 'claimed_at': '2026-11-16T10:04:42.248Z', 'expires_at': '2026-11-17T10:04:42.248Z', 'proposal_id': "
+  },
+  "case-freeze-upload.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 2.6,
+   "last": "FAIL: freeze 内容上传应成功，实际 400 | actual={'ok': False, 'error': {'code': 'c3.invalid_fixture', 'message': 'asset path must be a non-empty relative string', 'details': {}}}"
+  },
+  "case-freeze-digest.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 16.6,
+   "last": "{\"ok\": false, \"failures\": [\"card 错摘要应 400，实际 200 | actual={'ok': True, 'result': {'task_id': 'task-26c470ce-628a-4acf-b44b-13ce58ad442d', 'spec_id': 'spec-fff25629-4b56-480f-a67e-d33a0ef46024', 'version': '1', 'spec_pin': {'spec_id': 'spec-fff25629-4b56-480f-a67e-d33a0ef46024', 'acceptance_card': {'"
+  },
+  "case-self-target-form.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 1.5,
+   "last": "{\"ok\": false, \"failures\": [\"应能找到本任务冻结 spec 目录（吞并后存在）\"]}"
+  },
+  "case-no-server-workspace-write-a.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 21.3,
+   "last": "{\"ok\": false, \"failures\": [\"服务端不得创建 C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Temp\\\\aidev-t16-smoke-446dd21i\\\\t16-ghost-freeze-r5imz5\", \"服务端不得创建 C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Temp\\\\aidev-t16-smoke-446dd21i\\\\t16-ghost-refreeze-7emqmm\", \"reject 响应不得再含 workspace_refreshed | actual={'commit': '7ccbbaf"
+  },
+  "case-no-server-workspace-write-b.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 15.3,
+   "last": "{\"ok\": false, \"failures\": [\"adjudicate 响应不得再含 workspace_refreshed | actual={'commit': 'c22fa4649d7a221ba0d52a858a9184ec86dc3b68', 'pushed': False, 'workspace_refreshed': True}\"]}"
+  },
+  "case-sync-proposals-upload.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 18.4,
+   "last": "{\"ok\": false, \"failures\": [\"sync 应用 claim 提案应 200，实际 400 | actual={'ok': False, 'error': {'code': 'request.invalid', 'message': \\\"1 validation error:\\\\n  {'type': 'missing', 'loc': ('body', 'workspace'), 'msg': 'Field required', 'input': {'actor': 't16-orch', 'push': 'false', 'proposals': [{'proposa"
+  },
+  "case-client-pull-projection.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 2.5,
+   "last": "{\"ok\": false, \"failures\": [\"CLI init-task 应成功: usage: aidev-operator init-task [-h] --repo REPO --workspace WORKSPACE --title\\n                                TITLE --requirement REQUIREMENT --owner OWNER\\n                                --actor ACTOR\\naidev-operator init-task: error: the following "
+  },
+  "case-agent-regression.py": {
+   "rc": 0,
+   "green": true,
+   "seconds": 17.9,
+   "last": "{\"ok\": true}"
+  },
+  "case-public-gates-regression.py": {
+   "rc": 0,
+   "green": true,
+   "seconds": 10.5,
+   "last": "{\"ok\": true}"
+  },
+  "case-doc-sync.py": {
+   "rc": 1,
+   "green": false,
+   "seconds": 2.5,
+   "last": "{\"ok\": false, \"failures\": [\"SKILL.md 旧锚应消失: 单机假设声明（api-remote-ready 落地前）\", \"SKILL.md 旧锚应消失: 仅当 CLI 与服务同机\", \"SKILL.md 旧锚应消失: freeze --repo <状态仓> --task-id\", \"SKILL.md 旧锚应消失: CWD 必须在 contract/ 上级\", \"SKILL.md 新锚应出现: repo 逻辑 id\", \"SKILL.md 新锚应出现: card_sha256\", \"operator手册.md freeze 旧模板应消失\", \"operator手册."
+  }
+ }
+}
+SUMMARY green=2 ['case-agent-regression.py', 'case-public-gates-regression.py']
+SUMMARY red=11 ['case-repo-id-reject.py', 'case-repo-id-resolve.py', 'case-frozen-integrity.py', 'case-freeze-upload.py', 'case-freeze-digest.py', 'case-self-target-form.py', 'case-no-server-workspace-write-a.py', 'case-no-server-workspace-write-b.py', 'case-sync-proposals-upload.py', 'case-client-pull-projection.py', 'case-doc-sync.py']
