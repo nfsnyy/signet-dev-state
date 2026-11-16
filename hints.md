@@ -80,3 +80,4 @@
 - **卡面"全部入冻结用例"条款要逐条点名核对**：AC-04 写"门槛与降级规则的机器断言全部入冻结用例"，实际用例漏了 doubt 空引用拒收探针——起草验收时把条款拆成枚举清单逐条对用例，别用"覆盖了"这种整体感觉。
 - **异源评审 headless 可行做法**：`kimi -m <模型别名> -p "<提示词>"`（不能配 --auto/-y），`--skills-dir <空目录>` 隔离 skill 防角色串台，材料全给绝对路径只读、唯一写文件指名 output 路径；评审报告 subject 钉 spec_pin 防串题，7 条判据一轮约 7 分钟。
 - **refreeze 内建 Implemented→Ready 效果**：合同一变，refreeze 直接把已实现任务打回就绪（等于内建 reject），此时 reject verb 不可用（reject.invalid_state）——整改记录落 refreeze reason + 返场派活卡。
+- **收官 `git add -A` 前先 `git status` 看脏面**：verify 跑过的 spec 目录会留 `__pycache__/`，一揽子 add 直接入库（T14 末班车 operator 自己违反 §7-6，事后补清理提交 + .gitignore）；状态仓已加 .gitignore，其它仓照此办理。
