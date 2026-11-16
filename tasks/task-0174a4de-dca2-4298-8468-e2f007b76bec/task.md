@@ -28,10 +28,10 @@
     },
     "spec_id": "spec-5f9fee46-a3ed-40e1-a630-f4df922d7888"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-0174a4de-dca2-4298-8468-e2f007b76bec",
   "title": "T15 skill 分发与平台可获取性：任务包自举、接入指南、版本护栏",
-  "updated_at": "2026-11-16T10:36:25.320Z",
+  "updated_at": "2026-11-16T10:56:12.498Z",
   "void_reason": null
 }
 ---
