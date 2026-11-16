@@ -28,7 +28,7 @@ PLATFORM = r"C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1"
 sys.path.insert(0, PLATFORM)
 
 SKILL_REL = Path("skills") / "aidev-agent" / "SKILL.md"
-MARKER = re.compile(r"^<!-- signet-skill v([^@]+)@([0-9a-f]{7,40}) -->\n?$", re.MULTILINE)
+MARKER = re.compile(r"^<!-- signet-skill v([^@]+)@([0-9a-f]{7,40}) -->\n?$")
 
 
 def git(repo, *arguments, check=True):
