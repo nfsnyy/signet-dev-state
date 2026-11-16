@@ -1,0 +1,8 @@
+ aidev/lifecycle.py | 94 ++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ aidev/web/app.py   |  4 ++-
+ signet_client.py   |  3 ++
+ 3 files changed, 98 insertions(+), 3 deletions(-)
+---
+ M aidev/lifecycle.py
+ M aidev/web/app.py
+ M signet_client.py
