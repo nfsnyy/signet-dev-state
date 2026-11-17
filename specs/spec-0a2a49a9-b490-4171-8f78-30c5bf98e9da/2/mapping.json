@@ -1,0 +1,89 @@
+{
+ "mapping_id": "t16-api-remote-ready-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "case_ids": [
+    "case-repo-id-reject"
+   ]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "case_ids": [
+    "case-repo-id-resolve"
+   ]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "case_ids": [
+    "case-frozen-integrity"
+   ]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "case_ids": [
+    "case-freeze-upload"
+   ]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "case_ids": [
+    "case-freeze-digest"
+   ]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "case_ids": [
+    "case-self-target-form"
+   ]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": false,
+   "case_ids": [
+    "case-no-server-workspace-write-a",
+    "case-no-server-workspace-write-b"
+   ]
+  },
+  {
+   "criterion_id": "AC-08",
+   "manual": false,
+   "case_ids": [
+    "case-sync-proposals-upload"
+   ]
+  },
+  {
+   "criterion_id": "AC-09",
+   "manual": false,
+   "case_ids": [
+    "case-client-pull-projection"
+   ]
+  },
+  {
+   "criterion_id": "AC-10",
+   "manual": false,
+   "case_ids": [
+    "case-agent-regression",
+    "case-public-gates-regression"
+   ]
+  },
+  {
+   "criterion_id": "AC-11",
+   "manual": false,
+   "case_ids": [
+    "case-doc-sync"
+   ]
+  },
+  {
+   "criterion_id": "AC-12",
+   "manual": true,
+   "case_ids": []
+  }
+ ]
+}

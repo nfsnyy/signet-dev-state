@@ -16,22 +16,23 @@
   "spec_pin": {
     "acceptance_card": {
       "sha256": "880173d5938bb4bc5a6689109bc2a4e7545d90733077dea5e4d2c7a0047be10a",
-      "version": "1"
+      "version": "2"
     },
     "contract": {
-      "sha256": "e40f9c9db7826ee36d62ad4a678c018238d3c03647184c538b98bad7fbf55c40",
-      "version": "1"
+      "sha256": "10218017fd4dbfe1bdc38ad1f8555f744a694dbb9b5f5c01d407825730855c05",
+      "version": "2"
     },
     "mapping": {
       "sha256": "01f9357a05755514d21067411a6bc089b3e87df6cdca72c84a458f9e7f3e7c7d",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-34a4df69-7329-4e15-9e7c-9db27c8ecc5e",
   "title": "T16 api-remote-ready：repo 逻辑化、内容上传、投影拉取（CLI 与服务解耦）",
-  "updated_at": "2026-11-17T04:16:05.054Z"
+  "updated_at": "2026-11-17T04:26:56.199Z",
+  "void_reason": null
 }
 ---
 # T16 api-remote-ready 任务说明（起草草案，随 freeze 吞并进账本正文）

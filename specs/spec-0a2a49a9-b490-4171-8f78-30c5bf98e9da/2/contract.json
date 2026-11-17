@@ -1,0 +1,1346 @@
+{
+ "contract_id": "t16-api-remote-ready-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL 指向被测服务自引用（机器用例由服务端执行，取服务端进程环境）",
+   "state_repo": "SIGNET_STATE_REPO 指向可弃置状态仓克隆（编排真实写入；fixture 可经 git 直接造数/断言落盘）",
+   "platform_repo": "SIGNET_PLATFORM_REPO 指向平台仓工作副本根——冻结用例一律经该 env 定位被测代码（禁止硬编码绝对路径）",
+   "os_vars": "PATH/SYSTEMROOT/USERPROFILE 等 OS 变量供 CLI 子进程、临时 HOME 与本机 git 使用"
+  },
+  "setup_command": null
+ },
+ "interfaces": {
+  "version": 1,
+  "endpoints": [
+   {
+    "id": "EP-01",
+    "method": "GET",
+    "path": "/api/tasks/{task_id}/events",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      200
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "events"
+        ],
+        "properties": {
+         "events": {
+          "type": "array"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-02",
+    "method": "GET",
+    "path": "/api/inbox",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "messages"
+        ],
+        "properties": {
+         "messages": {
+          "type": "array"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-03",
+    "method": "GET",
+    "path": "/api/tasks/{task_id}/package",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      200
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object"
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-04",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/freeze",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "task_id",
+         "spec_id",
+         "version",
+         "spec_pin",
+         "state",
+         "commit"
+        ],
+        "properties": {
+         "task_id": {
+          "type": "string"
+         },
+         "spec_id": {
+          "type": "string"
+         },
+         "version": {
+          "type": "string"
+         },
+         "spec_pin": {
+          "type": "object"
+         },
+         "state": {
+          "type": "string"
+         },
+         "commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-05",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/refreeze",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "task_id",
+         "spec_id",
+         "old_version",
+         "version",
+         "supersedes",
+         "spec_pin",
+         "state",
+         "commit"
+        ],
+        "properties": {
+         "task_id": {
+          "type": "string"
+         },
+         "spec_id": {
+          "type": "string"
+         },
+         "old_version": {
+          "type": "string"
+         },
+         "version": {
+          "type": "string"
+         },
+         "supersedes": {
+          "type": "string"
+         },
+         "spec_pin": {
+          "type": "object"
+         },
+         "state": {
+          "type": "string"
+         },
+         "commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-06",
+    "method": "POST",
+    "path": "/api/sync",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "commit",
+         "results",
+         "pushed"
+        ],
+        "properties": {
+         "commit": {},
+         "results": {
+          "type": "array"
+         },
+         "pushed": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-07",
+    "method": "POST",
+    "path": "/api/repositories",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "repository",
+         "project",
+         "commit"
+        ],
+        "properties": {
+         "repository": {
+          "type": "string"
+         },
+         "project": {
+          "type": "object"
+         },
+         "commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-08",
+    "method": "POST",
+    "path": "/api/tasks",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "task_id",
+         "spec_id",
+         "state",
+         "commit"
+        ],
+        "properties": {
+         "task_id": {
+          "type": "string"
+         },
+         "spec_id": {
+          "type": "string"
+         },
+         "state": {
+          "type": "string"
+         },
+         "commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-09",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/verify",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "commit",
+         "pushed"
+        ],
+        "properties": {
+         "commit": {},
+         "pushed": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-10",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/reject",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object"
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-11",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/close",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object"
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-12",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/ship",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object"
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-13",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/void",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object"
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-14",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/adjudication",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object"
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-15",
+    "method": "POST",
+    "path": "/api/vetoes",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object"
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "events": [
+   {
+    "id": "EVT-01",
+    "event_type": "specification.tamper_detected",
+    "payload": {
+     "type": "object",
+     "required": [
+      "spec_id",
+      "version",
+      "file",
+      "expected",
+      "actual"
+     ],
+     "properties": {
+      "spec_id": {
+       "type": "string"
+      },
+      "version": {
+       "type": "string"
+      },
+      "file": {
+       "type": "string"
+      },
+      "expected": {
+       "type": "string"
+      },
+      "actual": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "assets": {
+  "task-draft.md": "8fef41abb46ef4f2148d05ae30fb8b1af8017449e2521e6dad69ce461572e1ea",
+  "case_t16_common.py": "41ee45cf9e055db9a29d37f60a182a80061d46afd52b0e90275d6309a145f96d",
+  "case-repo-id-reject.py": "d238a03b5fb3fd536774dc39371740f6b96e051817b9f96dcce3ebadab8f812c",
+  "case-repo-id-resolve.py": "c6a42104f7225331a85c7a9688ae8d8c1a5dcb7774d3f6b0afde5a534f20eb8e",
+  "case-frozen-integrity.py": "cdb7d557e16ebf075457290e2db78ae4a165c8974fa6d75586d42459f2478550",
+  "case-freeze-upload.py": "08fae9b85d2dce8c3d899283649983636c11414d1743b0ab8784808a1d83aea6",
+  "case-freeze-digest.py": "7c0ea6cd7e66c5c280e14ab6464d4eaf03c320ac4e417cf23c667d2c28d17a40",
+  "case-self-target-form.py": "87a8dd05aeb5624850528885fc9454ecb4f7c537e29e93a5d8cf303a92488114",
+  "case-no-server-workspace-write-a.py": "1de34afbf87e01827452883b400ff63f97a007c9e248e5533b149c33ecbec5c3",
+  "case-no-server-workspace-write-b.py": "74d9ef58d24a7e68cafdd85edbc979325e09c30de59786a028b23c773c38142a",
+  "case-sync-proposals-upload.py": "35011d1d9400cebe8ae56e87765dc94bf2a22c0ccdc7cf5e5d796b00dfc911c4",
+  "case-client-pull-projection.py": "2a1378dfeb7a99e1a7828859fce31718b764517163d5db2bda5a9b9718b85352",
+  "case-agent-regression.py": "b201b3abd8cb89d4214c088bc99fc8fe45e130905e3f5db98cb004e2fa5aec36",
+  "case-public-gates-regression.py": "b1256165e7109377d30325c555edad9a2f3a7104686cc3550fec8d74f6c6cfb1",
+  "case-doc-sync.py": "9edd332e7ffe079ab14dc5ca2cf544208e13093ebdccd8a450300b60ab8644f7"
+ },
+ "cases": [
+  {
+   "case_id": "case-repo-id-reject",
+   "title": "AC-01 repo 路径形态拒绝（16 端点全拒绝 + 零副作用）",
+   "command": [
+    "python",
+    "case-repo-id-reject.py"
+   ],
+   "fixtures": [
+    "case-repo-id-reject.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-repo-id-resolve",
+   "title": "AC-02 repo 逻辑 id 解析（project_id 命中/省略/未知 404 零副作用）",
+   "command": [
+    "python",
+    "case-repo-id-resolve.py"
+   ],
+   "fixtures": [
+    "case-repo-id-resolve.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-frozen-integrity",
+   "title": "AC-03 冻结件完整性运行期校验（双通道 c7.spec_tampered + 安全事件五键 + 无误报）",
+   "command": [
+    "python",
+    "case-frozen-integrity.py"
+   ],
+   "fixtures": [
+    "case-frozen-integrity.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-freeze-upload",
+   "title": "AC-04 三件套/资产全内容上传成功路径（specs 字节==上传字节，含 veto-propose）",
+   "command": [
+    "python",
+    "case-freeze-upload.py"
+   ],
+   "fixtures": [
+    "case-freeze-upload.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-freeze-digest",
+   "title": "AC-05 内容摘要校验拒绝全集（错摘要/旧清单/缺键，零副作用）",
+   "command": [
+    "python",
+    "case-freeze-digest.py"
+   ],
+   "fixtures": [
+    "case-freeze-digest.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-self-target-form",
+   "title": "AC-06 冻结用例资产零硬编码路径结构探针 + 净室 env 注入证明（自指闭环）",
+   "command": [
+    "python",
+    "case-self-target-form.py"
+   ],
+   "fixtures": [
+    "case-self-target-form.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-no-server-workspace-write-a",
+   "title": "AC-07a 服务端零写 client 工作区（freeze/refreeze/reject 部；拆分见案头）",
+   "command": [
+    "python",
+    "case-no-server-workspace-write-a.py"
+   ],
+   "fixtures": [
+    "case-no-server-workspace-write-a.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-sync-proposals-upload",
+   "title": "AC-08 sync 提案内容上传（应用/幂等/证据随件/缺证据拒收）",
+   "command": [
+    "python",
+    "case-sync-proposals-upload.py"
+   ],
+   "fixtures": [
+    "case-sync-proposals-upload.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-client-pull-projection",
+   "title": "AC-09 投影客户端拉取（package 读面字节级 + 真实 CLI 异目录端到端）",
+   "command": [
+    "python",
+    "case-client-pull-projection.py"
+   ],
+   "fixtures": [
+    "case-client-pull-projection.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-agent-regression",
+   "title": "AC-10a agent 远程能力不回归（任务包/直回流/资产下载/验签/package 矩阵）",
+   "command": [
+    "python",
+    "case-agent-regression.py"
+   ],
+   "fixtures": [
+    "case-agent-regression.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-public-gates-regression",
+   "title": "AC-10b 公开面与门族不回归（公开面/守卫/c2/c1 门抽查）",
+   "command": [
+    "python",
+    "case-public-gates-regression.py"
+   ],
+   "fixtures": [
+    "case-public-gates-regression.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-doc-sync",
+   "title": "AC-11 四文档同步修订条款探针 + test_operator_skill 护栏全绿",
+   "command": [
+    "python",
+    "case-doc-sync.py"
+   ],
+   "fixtures": [
+    "case-doc-sync.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-no-server-workspace-write-b",
+   "title": "AC-07b 服务端零写 client 工作区（adjudicate 部；拆分见案头）",
+   "command": [
+    "python",
+    "case-no-server-workspace-write-b.py"
+   ],
+   "fixtures": [
+    "case-no-server-workspace-write-b.py",
+    "case_t16_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}
