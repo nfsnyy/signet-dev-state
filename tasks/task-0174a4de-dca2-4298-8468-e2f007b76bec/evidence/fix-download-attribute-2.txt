@@ -1,0 +1,3 @@
+render_guide() 含 download 属性: True
+
+...需任何本机先验文件。</p><div class="card"><h2>第一步：获取 skill</h2><p>下载 <a href="/api/skill" download="SKILL.md">SKILL.md（GET /api/sk...

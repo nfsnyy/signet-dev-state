@@ -1,0 +1,9 @@
+=== case-skill-version anchor (v2) ===
+{"ok": true}
+exit=0
+=== case-skill-version guard (v2) ===
+{"ok": true}
+exit=0
+=== case-skill-version all (v2) ===
+{"ok": true}
+exit=0

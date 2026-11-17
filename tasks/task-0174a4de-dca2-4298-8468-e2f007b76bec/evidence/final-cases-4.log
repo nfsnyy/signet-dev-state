@@ -1,0 +1,42 @@
+=== case-skill-source  ===
+{"ok": true}
+exit=0
+=== case-skill-package package ===
+{"ok": true}
+exit=0
+=== case-skill-package materials ===
+{"ok": true}
+exit=0
+=== case-skill-onboard guide ===
+{"ok": true}
+exit=0
+=== case-skill-onboard channel ===
+{"ok": true}
+exit=0
+=== case-skill-version anchor ===
+{
+ "ok": false,
+ "failures": [
+  "注入模拟标识行格式应匹配 signet-skill v0.2.0@3e7e033"
+ ]
+}
+exit=1
+=== case-skill-version guard ===
+{"ok": true}
+exit=0
+=== case-skill-norms norms ===
+{"ok": true}
+exit=0
+=== case-skill-norms anchors ===
+{"ok": true}
+exit=0
+=== case-skill-regression  ===
+{"ok": true}
+exit=0
+=== case-conformance-diff  ===
+{"ok": true}
+exit=0
+=== case-current-semantics  ===
+warning: in the working copy of 'requirements/hygiene-current-probe/requirement.md', LF will be replaced by CRLF the next time Git touches it
+{"ok": true}
+exit=0
