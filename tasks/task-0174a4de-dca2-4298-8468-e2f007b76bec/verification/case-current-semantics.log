@@ -1,0 +1,12 @@
+case_id: case-current-semantics
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-current-semantics.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true}
+
+
+--- stderr ---
+warning: in the working copy of 'requirements/hygiene-current-probe/requirement.md', LF will be replaced by CRLF the next time Git touches it
+
