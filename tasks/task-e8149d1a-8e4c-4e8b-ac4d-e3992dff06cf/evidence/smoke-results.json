@@ -1,0 +1,233 @@
+{
+ "total": 18,
+ "green": 3,
+ "red": 15,
+ "unsettled": 0,
+ "regression_surprises": [],
+ "results": [
+  {
+   "case": "case-project-register.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 2.7,
+   "failures": [
+    "注册应 200 ok | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "project 应恰含八键 | actual=[]",
+    "project_id 应 project- 前缀",
+    "name 应回显",
+    "status 应 active",
+    "builtin 应 false",
+    "created_at 应非空",
+    "缺 code_repo: 应 400 project.code_repo_required | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "缺 state_repo: 应 400 project.state_repo_required | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "state_repo 盘符形态: 应 400 project.repo_path_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "code_repo 盘符形态: 应 400 project.repo_path_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "state_repo POSIX 绝对: 应 400 project.repo_path_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}"
+   ]
+  },
+  {
+   "case": "case-platform-repo-guard.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 2.0,
+   "failures": [
+    "code_repo=PLATFORM env 原值: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "state_repo=PLATFORM env 原值: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "code_repo=PLATFORM env 反斜杠形态: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "state_repo=PLATFORM env 反斜杠形态: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "code_repo=PLATFORM 子路径派生: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "state_repo=PLATFORM 子路径派生: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "code_repo=PLATFORM 尾随斜杠: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "state_repo=PLATFORM 尾随斜杠: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "code_repo=平台 project_id: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "state_repo=平台 project_id: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "code_repo=绑定仓路径: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "state_repo=绑定仓路径: 应 400 project.platform_repo_forbidden | actual={'status': 404, 'payload': {'detail': 'Not Found'}}"
+   ]
+  },
+  {
+   "case": "case-project-lifecycle.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 1.6,
+   "failures": [
+    "注册应返回 project_id | actual={'detail': 'Not Found'}",
+    "生命周期: 注册端点未实现（起草红），依赖项目的后续探针跳过 | actual={'project_id': None}"
+   ]
+  },
+  {
+   "case": "case-builtin-project.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 1.5,
+   "failures": [
+    "注册表应恰含一个内置项目 | actual=[]",
+    "内置项目详情应可读 | actual={'status': 404}",
+    "停用内置项目应 409 project.builtin_protected | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "改绑内置项目应 409 project.builtin_protected | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "内置项目应仍 active | actual=[]"
+   ]
+  },
+  {
+   "case": "case-isolation.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 3.1,
+   "failures": [
+    "iso-a 注册应成功 | actual={'detail': 'Not Found'}",
+    "iso-b 注册应成功 | actual={'detail': 'Not Found'}",
+    "隔离边界 A: 注册端点未实现（起草红），依赖项目的后续探针跳过 | actual={'project_id': None}"
+   ]
+  },
+  {
+   "case": "case-state-fetch.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 1.7,
+   "failures": [
+    "注册应成功 | actual={'detail': 'Not Found'}",
+    "读前 fetch: 注册端点未实现（起草红），依赖项目的后续探针跳过 | actual={'project_id': None}"
+   ]
+  },
+  {
+   "case": "case-state-push.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 1.5,
+   "failures": [
+    "注册应成功 | actual={'detail': 'Not Found'}",
+    "写后 push: 注册端点未实现（起草红），依赖项目的后续探针跳过 | actual={'project_id': None}"
+   ]
+  },
+  {
+   "case": "case-state-conflict.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 1.5,
+   "failures": [
+    "注册应成功 | actual={'detail': 'Not Found'}",
+    "冲突处理: 注册端点未实现（起草红），依赖项目的后续探针跳过 | actual={'project_id': None}"
+   ]
+  },
+  {
+   "case": "case-cross-project-denial.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 11.5,
+   "failures": [
+    "deny-a 注册应成功 | actual={'detail': 'Not Found'}",
+    "deny-b 注册应成功 | actual={'detail': 'Not Found'}",
+    "A-PAT 读 B 应 403 authz.project_denied | actual={'status': 403, 'payload': {'ok': False, 'error': {'code': 'authz.pat_scope_denied', 'message': 'PAT 仅可用于需求起草动词端点（create/update/submit），其余端点一律拒绝', 'details': {}}}}",
+    "A-PAT 写 B 应 403 authz.project_denied | actual={'status': 403, 'payload': {'ok': False, 'error': {'code': 'authz.pat_scope_denied', 'message': 'PAT 仅可用于需求起草动词端点（create/update/submit），其余端点一律拒绝', 'details': {}}}}",
+    "A-PAT 读 A 应 200（正对照） | actual={'status': 403, 'payload': {'ok': False, 'error': {'code': 'authz.pat_scope_denied', 'message': 'PAT 仅可用于需求起草动词端点（create/update/submit），其余端点一律拒绝', 'details': {}}}}",
+    "A sigt 打 B 任务 status 应 403/404 | actual={'status': 200, 'payload': {'ok': True, 'result': {'task': {'created_at': '2026-11-17T04:00:45.955Z', 'lease': None, 'owner': 't17-orch', 'req_items': [], 'requirement': 't17-fixture', 'spec_id': 'spec-da76d53f-9e9e-480e-a205-f148745a250a', 'spec_pin': None, 'state': 'Draft', 'task_id': 'task-e6a3cfb1-092f-49ad-b5b6-8842c8046f39', 'title': 't17-deny-task-b-2i2x5k', 'updated_at': '2026-11-17T04:00:45.955Z'}, 'inbox': [], 'outbox_collab': [], 'authoritative': True, 'task_id': 'task-e6a3cfb1-092f-49ad-b5b6-8842c8046f39'}}}",
+    "持 A-PAT 为 B 签发应 403 | actual={'status': 403, 'payload': {'ok': False, 'error': {'code': 'authz.pat_scope_denied', 'message': 'PAT 仅可用于需求起草动词端点（create/update/submit），其余端点一律拒绝', 'details': {}}}}"
+   ]
+  },
+  {
+   "case": "case-credentials-issue.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 17.0,
+   "failures": [
+    "注册应成功 | actual={'detail': 'Not Found'}",
+    "缺 project_id 应 400 project.required | actual={'status': 200, 'payload': {'ok': True, 'result': {'pat_id': 'pat-f7e1e824', 'label': 't17-cred-ivoa85', 'scope': ['requirement:create'], 'expires_at': '2026-11-18T04:00:51Z', 'token': 'pat-eyJleHAiOiIyMDI2LTExLTE4VDA0OjAwOjUxWiIsIm9ibyI6InQxNy1jcmVkLWl2b2E4NSIsInNjb3BlIjpbInJlcXVpcmVtZW50OmNyZWF0ZSJdLCJ1c2VyIjoidDE3LW9yY2giLCJ2IjoxfQ-a31eab9e69d7fd2be50c74412e4168ca'}}}",
+    "repo_kind 越界应 400 pat.invalid_scope | actual={'status': 200, 'payload': {'ok': True, 'result': {'pat_id': 'pat-34f92fbe', 'label': 't17-cred-126w8a', 'scope': ['requirement:create'], 'expires_at': '2026-11-18T04:00:54Z', 'token': 'pat-eyJleHAiOiIyMDI2LTExLTE4VDA0OjAwOjU0WiIsIm9ibyI6InQxNy1jcmVkLTEyNnc4YSIsInNjb3BlIjpbInJlcXVpcmVtZW50OmNyZWF0ZSJdLCJ1c2VyIjoidDE3LW9yY2giLCJ2IjoxfQ-29e66d33163e69525eb4e3083f4ac53e'}}}",
+    "未知项目签发应 404 project.not_found | actual={'status': 200, 'payload': {'ok': True, 'result': {'pat_id': 'pat-534a8c6b', 'label': 't17-cred-beexkd', 'scope': ['requirement:create'], 'expires_at': '2026-11-18T04:00:56Z', 'token': 'pat-eyJleHAiOiIyMDI2LTExLTE4VDA0OjAwOjU2WiIsIm9ibyI6InQxNy1jcmVkLWJlZXhrZCIsInNjb3BlIjpbInJlcXVpcmVtZW50OmNyZWF0ZSJdLCJ1c2VyIjoidDE3LW9yY2giLCJ2IjoxfQ-4dc1179e1eddbebbe3d9667ad9a8301b'}}}",
+    "停用应成功（夹具准备） | actual={'detail': 'Not Found'}",
+    "停用项目签发应 409 project.disabled | actual={'status': 200, 'payload': {'ok': True, 'result': {'pat_id': 'pat-bdb9ee11', 'label': 't17-cred-b0y951', 'scope': ['requirement:create'], 'expires_at': '2026-11-18T04:00:58Z', 'token': 'pat-eyJleHAiOiIyMDI2LTExLTE4VDA0OjAwOjU4WiIsIm9ibyI6InQxNy1jcmVkLWIweTk1MSIsInNjb3BlIjpbInJlcXVpcmVtZW50OmNyZWF0ZSJdLCJ1c2VyIjoidDE3LW9yY2giLCJ2IjoxfQ-5bc58b38961e6e126d8526c4845fa68e'}}}",
+    "state 响应应恰含八键 | actual=['expires_at', 'label', 'pat_id', 'scope', 'token']",
+    "state 应回显 project_id/repo_kind | actual={'project_id': None, 'repo_kind': None}",
+    "code 响应应恰含八键 | actual=['expires_at', 'label', 'pat_id', 'scope', 'token']",
+    "code 应回显 project_id/repo_kind | actual={'project_id': None, 'repo_kind': None}",
+    "项目远端应有 events.jsonl"
+   ]
+  },
+  {
+   "case": "case-credentials-revoke.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 10.6,
+   "failures": [
+    "吊销前 A-PAT 读 A 应 200 | actual={'status': 403}",
+    "A 远端应有 events.jsonl",
+    "credentials 应含 status=revoked 记录 | actual=[]",
+    "B-PAT 仍应 200（互不影响） | actual={'status': 403}"
+   ]
+  },
+  {
+   "case": "case-bootstrap.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 1.9,
+   "failures": [
+    "注册应成功 | actual={'detail': 'Not Found'}",
+    "引导骨架: 注册端点未实现（起草红），依赖项目的后续探针跳过 | actual={'project_id': None}"
+   ]
+  },
+  {
+   "case": "case-bootstrap-clean.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 1.6,
+   "failures": [
+    "注册应成功 | actual={'detail': 'Not Found'}",
+    "零债务骨架: 注册端点未实现（起草红），依赖项目的后续探针跳过 | actual={'project_id': None}"
+   ]
+  },
+  {
+   "case": "case-unreachable-repo.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 1.5,
+   "failures": [
+    "不存在远端应 400 project.state_repo_unreachable | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "非 git 远端应 400 project.state_repo_unreachable | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "code_repo 形态非法应 400 project.code_repo_invalid | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "回退禁应优先于可达性（state 不可达 + code=平台 → platform_repo_forbidden） | actual={'status': 404, 'payload': {'detail': 'Not Found'}}",
+    "拒绝后同远端重注册应成功（无半成品残留） | actual={'detail': 'Not Found'}"
+   ]
+  },
+  {
+   "case": "case-regression-remote.py",
+   "exit_code": 0,
+   "ok": true,
+   "seconds": 3.1,
+   "failures": []
+  },
+  {
+   "case": "case-gates-regression.py",
+   "exit_code": 0,
+   "ok": true,
+   "seconds": 26.8,
+   "failures": []
+  },
+  {
+   "case": "case-self-target-form.py",
+   "exit_code": 0,
+   "ok": true,
+   "seconds": 1.6,
+   "failures": []
+  },
+  {
+   "case": "case-pages-target.py",
+   "exit_code": 1,
+   "ok": false,
+   "seconds": 1.1,
+   "failures": [
+    "/projects 应 200 | actual=404",
+    "/projects 控件应恰为 name/state_repo/code_repo | actual=[]",
+    "name 应 text required | actual={}",
+    "state_repo 应 text required | actual={}",
+    "code_repo 应 text required | actual={}",
+    "/settings 控件应恰为 label/scope/expires_in/project | actual=['expires_in', 'label', 'scope']",
+    "project 应 select required=True | actual={}",
+    "/ 应含 .topbar/.card tokens",
+    "/ 顶栏应含切换器入口 | actual='<div class=\"topbar\"><span class=\"brand\">signet</span><nav><a href=\"/\" class=\"active\">概况</a><a href=\"/tasks\">任务</a><a href=\"/requirements\">需求</a><a href=\"/guide\">接入指南</a></nav><span class=\"user\">t17-orch\\u3000<a href=\"/settings\" title=\"用户设置\">⚙ 用户设置</a></span>'",
+    "/tasks 应含 .topbar/.card tokens",
+    "/tasks 顶栏应含切换器入口 | actual='<div class=\"topbar\"><span class=\"brand\">signet</span><nav><a href=\"/\">概况</a><a href=\"/tasks\" class=\"active\">任务</a><a href=\"/requirements\">需求</a><a href=\"/guide\">接入指南</a></nav><span class=\"user\">t17-orch\\u3000<a href=\"/settings\" title=\"用户设置\">⚙ 用户设置</a></span>'",
+    "/requirements 应含 .topbar/.card tokens"
+   ]
+  }
+ ]
+}
