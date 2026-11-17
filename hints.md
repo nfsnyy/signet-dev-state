@@ -84,3 +84,8 @@
 - **修冻结用例只改工作区副本，绝不直改 `specs/<spec_id>/<v>/` 冻结目录**：refreeze 被门拦住时尤其容易手滑改错对象（T15 operator 自踩：修复混入无关提交并推远端，事后恢复钉扎原状+撤回重提案，代价=冷静期重计 25 分钟）；提交前 `git show --stat HEAD` 核对文件清单是最后防线。
 - **复用派活/返场卡模板时，账号、任务号、归因别名必须逐任务核对**：operator 把 T14 返场卡的 agent-t14 / on_behalf_of=agent-t14 抄进 T15 返场卡（用户当场抓到）；模板复用省力，但身份行抄错=归因污染指令。
 - **8000 常驻服务的孤儿进程形态（11-16 起）**：经 PowerShell Start-Process 拉起的实例与任何 session 无父子关系（关 session 不杀服务）；日志在 `workspaces/signet-8000.log` / `.err.log`；若服务没了，按本节启动命令重启即可（重启=全量 token 失效，CLI 重新 login）。
+
+## 起草与验收经验（T15 范围闸复盘，2026-11-17）
+
+- **范围分类是人（走查人/需求 owner）的职责，agent 与 operator 只提供证据和分类建议**：验收只能以冻结三件套为判据；operator 自创的走查步骤、预装工具假设或理想用户旅程不得升格为额外 AC。走查发现不违反冻结 must 的新能力缺口，一律登记 enhancement/新需求且不挡 close；确需改变当前范围，必须由人明确决定后另走起草/refreeze。T15 实证：下载链接不触发下载违反 AC-03，属实现缺陷；CLI 客户端本体如何分发未被冻结卡要求，应登记 `cli-client-distribution`，不能据此扩大 T15 或拒验。
+- **skill 修订避开在飞任务指纹**：T15 交付面包含 `skills/aidev-agent/SKILL.md`，范围闸条款先落本文件与设计稿；T15 ship 后再对 operator/agent skill 做独立提交，避免混入任务交付与异源评审钉值。
