@@ -1,0 +1,4 @@
+$ cd <平台仓> && PYTHONUTF8=1 python -m unittest discover -s tests
+Ran 52 tests in 870.865s
+
+OK

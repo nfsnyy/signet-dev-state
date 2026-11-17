@@ -1,0 +1,3 @@
+FAIL: [claim] payload 应恰五键，实际 ['actual', 'expected', 'file', 'spec_id', 'version'] | actual=['actual', 'expected', 'file', 'spec_id', 'version']
+FAIL: [verify] payload 应恰五键，实际 ['actual', 'expected', 'file', 'spec_id', 'version'] | actual=['actual', 'expected', 'file', 'spec_id', 'version']
+{"ok": false, "failures": ["[claim] payload 应恰五键，实际 ['actual', 'expected', 'file', 'spec_id', 'version'] | actual=['actual', 'expected', 'file', 'spec_id', 'version']", "[verify] payload 应恰五键，实际 ['actual', 'expected', 'file', 'spec_id', 'version'] | actual=['actual', 'expected', 'file', 'spec_id', 'version']"]}
