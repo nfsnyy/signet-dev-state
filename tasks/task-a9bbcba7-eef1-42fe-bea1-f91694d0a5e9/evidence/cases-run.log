@@ -1,0 +1,23 @@
+# T17-MOCK 机测案执行日志（contract/ 目录直接执行，字面环境）
+# date: 2026-11-17T10:18:59Z
+# cwd: /c/myFolder/dsh/ai-registry/辅助开发平台/workspaces/t17-mock-draft/contract
+
+=== case-mock-nav ===
+{"ok": true, "pages": {"mock/projects.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/project-detail.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/topbar-switcher.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/settings-pat.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}}}
+(exit=0)
+
+=== case-mock-ia ===
+{"ok": true, "ia": {"registration_fields": ["name", "state_repo", "code_repo"], "table_columns": 8, "detail_sections": ["meta-card", "config-form", "credentials", "recent-events"], "pat_controls": ["label", "scope", "expires_in", "project_id", "submit"]}}
+(exit=0)
+
+=== case-mock-flow ===
+{"ok": true, "steps": ["注册", "切换", "配置", "停用"], "hints": {"mock/projects.html": {"hint": "操作顺序：注册 → 切换 → 配置 → 停用；完成去向：注册 → 回到 <a href=\"/projects\">项目列表</a> 且表格新增一行；切换 → 303 回来源页且顶栏标识变化；配置 → 项目详情元信息更新；停用 → 状态列变为「"}, "mock/project-detail.html": {"hint": "操作顺序：注册 → 切换 → 配置 → 停用；完成去向：配置 → 回到 <a href=\"/projects/alpha\">项目详情</a> 元信息已更新；停用 → 返回 <a href=\"/projects\">项目列表</a> 状态列变为"}, "mock/topbar-switcher.html": {"hint": "操作顺序：注册 → 切换 → 配置 → 停用；完成去向：切换 → 写会话活动项目后 303 回来源页（演示：<a href=\"/\">概况页</a>），顶栏项目标识随之变化。"}, "mock/settings-pat.html": {"hint": "操作顺序：注册 → 切换 → 配置 → 停用；完成去向：签发 PAT → 回到 <a href=\"/settings\">设置页</a> 表格新增一行（项目列已填）。"}}}
+(exit=0)
+
+=== case-mock-states ===
+{"ok": true, "states": ["empty", "failure", "readonly"]}
+(exit=0)
+
+=== case-mock-data ===
+{"ok": true, "projects": ["signet", "alpha", "beta"], "pats": ["pat-alpha-state-01", "pat-alpha-code-01"]}
+(exit=0)

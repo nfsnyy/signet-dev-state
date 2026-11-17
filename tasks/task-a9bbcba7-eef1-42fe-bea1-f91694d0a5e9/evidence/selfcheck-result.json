@@ -1,0 +1,54 @@
+{
+ "py_compile": [
+  "case-mock-data.py ok",
+  "case-mock-flow.py ok",
+  "case-mock-ia.py ok",
+  "case-mock-nav.py ok",
+  "case-mock-states.py ok"
+ ],
+ "structure": [
+  "one-case-one-row/manual/coverage ok"
+ ],
+ "assets": {
+  "task-draft.md": "ee6acef997fdb23c1e7729e8679e387f241dde04a1848b8f41b93109d24a7652",
+  "case-mock-nav.py": "e64b74a14dea31d11527a16843537871cff583ffbbfe902d18925e4e6006da1e",
+  "mock/projects.html": "9e2596a75c70aea41a107d2ec9907bd88e1f97326a7eeca7ba6f974aeed5ec17",
+  "mock/project-detail.html": "ffa4e0f39bd00dbc615384239a7250e63338e904b8cee8f7bdc9423f4a3363d2",
+  "mock/topbar-switcher.html": "ccc6d4e04f9dc5edd864515fd3e22454a97b09f373edb04248263b8b7c88aeb6",
+  "mock/settings-pat.html": "94b2cbf4244bddce5cefdac0772c7d536479ec934236cca734d57de12738e5f1",
+  "mock/fixtures.json": "3421c979bb75585e0d154d954e6eb4b11253fc5cc71ef59a96b8546f73b7b0c6",
+  "case-mock-ia.py": "beef13e013857c3d0f903a820524d35dedbc800a2a87ceaecd2faeebecbfafb6",
+  "case-mock-flow.py": "d0d8f780a9c85b92c673c3680c706ef7f293a3cebb38ead11cf60f684cafa527",
+  "case-mock-states.py": "62725c692fb933c83aff0e83829f20907920af64092e5bc8c29fb19f2a8f3957",
+  "case-mock-data.py": "53753e61bf1ce47251346452632aa22125623d114b628aef852596d3b3126f82"
+ },
+ "cleanroom": {
+  "case-mock-nav": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"pages\": {\"mock/projects.html\": {\"nav\": [\"/\", \"/projects\", \"/requirements\", \"/tasks\"]}, \"mock/project-detail.html\": {\"nav\": [\"/\", \"/projects\", \"/requirements\", \"/tasks\"]}, \"mock/topbar-sw"
+  },
+  "case-mock-ia": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"ia\": {\"registration_fields\": [\"name\", \"state_repo\", \"code_repo\"], \"table_columns\": 8, \"detail_sections\": [\"meta-card\", \"config-form\", \"credentials\", \"recent-events\"], \"pat_controls\": [\"l"
+  },
+  "case-mock-flow": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"steps\": [\"注册\", \"切换\", \"配置\", \"停用\"], \"hints\": {\"mock/projects.html\": {\"hint\": \"操作顺序：注册 → 切换 → 配置 → 停用；完成去向：注册 → 回到 <a href=\\\"/projects\\\">项目列表</a> 且表格新增一行；切换 → 303 回来源页且顶栏标识变化；配置 → 项目详情元信息更新"
+  },
+  "case-mock-states": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"states\": [\"empty\", \"failure\", \"readonly\"]}"
+  },
+  "case-mock-data": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"projects\": [\"signet\", \"alpha\", \"beta\"], \"pats\": [\"pat-alpha-state-01\", \"pat-alpha-code-01\"]}"
+  }
+ },
+ "ok": true,
+ "failures": []
+}
