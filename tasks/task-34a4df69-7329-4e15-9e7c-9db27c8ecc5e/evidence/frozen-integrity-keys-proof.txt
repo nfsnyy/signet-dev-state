@@ -1,0 +1,5 @@
+$ python  # 证明 sorted 输出与冻结字面量不可相等
+sorted(payload.keys()) = ['actual', 'expected', 'file', 'spec_id', 'version']
+frozen literal          = ['expected', 'actual', 'file', 'spec_id', 'version']
+equal                   = False
+set equal               = True
