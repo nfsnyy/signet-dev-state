@@ -16,22 +16,22 @@
   "spec_pin": {
     "acceptance_card": {
       "sha256": "a412219f440a1ce1262be89d221aeb908d861b6f9fb4c799b033666f86e77d03",
-      "version": "2"
+      "version": "3"
     },
     "contract": {
-      "sha256": "0cadd3a96c6e9ab87e181470cfbe79bb9ca8ebae78ba2fcb4f2ddf0b23823ea3",
-      "version": "2"
+      "sha256": "c6fe53a9f2dd33e64eb4a68483afac653618e1adbfb8261bd06f59392ef94da2",
+      "version": "3"
     },
     "mapping": {
       "sha256": "79b5f7c7c807cc8a933ae663eed14946538ff0b2b602e1641fe751414f320dfc",
-      "version": "2"
+      "version": "3"
     },
     "spec_id": "spec-5f9fee46-a3ed-40e1-a630-f4df922d7888"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-0174a4de-dca2-4298-8468-e2f007b76bec",
   "title": "T15 skill 分发与平台可获取性：任务包自举、接入指南、版本护栏",
-  "updated_at": "2026-11-16T11:00:18.644Z",
+  "updated_at": "2026-11-17T01:37:03.618Z",
   "void_reason": null
 }
 ---

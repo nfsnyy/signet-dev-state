@@ -1,0 +1,75 @@
+{
+ "mapping_id": "t15-skill-distribution-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-1"],
+   "case_ids": ["case-skill-source"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-2"],
+   "case_ids": ["case-skill-package"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-3"],
+   "case_ids": ["case-skill-onboard"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-4"],
+   "case_ids": ["case-skill-anchor"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-4"],
+   "case_ids": ["case-skill-guard"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": ["REQ-5"],
+   "case_ids": ["case-skill-anchors"]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": false,
+   "reqs": ["REQ-6"],
+   "case_ids": ["case-skill-norms"]
+  },
+  {
+   "criterion_id": "AC-08",
+   "manual": false,
+   "reqs": ["REQ-6"],
+   "case_ids": ["case-skill-materials"]
+  },
+  {
+   "criterion_id": "AC-09",
+   "manual": false,
+   "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-5", "REQ-6"],
+   "case_ids": [
+    "case-skill-regression",
+    "case-conformance-diff",
+    "case-current-semantics"
+   ]
+  },
+  {
+   "criterion_id": "AC-10",
+   "manual": false,
+   "reqs": ["REQ-1", "REQ-6"],
+   "case_ids": ["case-skill-channel"]
+  },
+  {
+   "criterion_id": "AC-11",
+   "manual": true,
+   "reqs": ["REQ-3", "REQ-6"],
+   "case_ids": []
+  }
+ ]
+}

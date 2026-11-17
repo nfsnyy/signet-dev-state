@@ -1,0 +1,73 @@
+{
+ "card_id": "t15-skill-distribution-card",
+ "title": "T15 skill 分发与平台可获取性：任务包自举、接入指南、版本护栏（REQ-1~6）",
+ "verify_notes": "字面环境：全部用例为 in-proc 直调（进程内 asyncio.run 驱动 ASGI 面 + service/lifecycle 领域函数直调），不监听端口、无端口占用前置。用例自建 tempfile 临时 git 仓（状态仓夹具）与临时平台仓夹具（从本机平台仓工作副本复制 skills/aidev-agent/SKILL.md 与 doc/ 材料），并设进程内临时 HOME（HOME/USERPROFILE/HOMEDRIVE/HOMEPATH）与 SIGNET_STATE_REPO/SIGNET_PLATFORM_REPO 指向上述临时夹具；PLATFORM 路径硬编码 C:\\myFolder\\dsh\\ai-registry\\辅助开发平台\\iteration-1 仅用于 import 被测平台代码与对照真仓原稿/真仓 git ls-files（只读）。不触碰开发主状态仓 signet-dev-state（只读 ls-files 除外）、不触碰真实 HOME；编排副作用=临时目录内 git 仓与 fixture 任务实体，零平台账号创建、零对 8000 常驻实例写入。SIGNET_BASE_URL 不适用于本契约（无网络探针）。allowed_env=标准 9 项 + SIGNET_STATE_REPO + SIGNET_PLATFORM_REPO。起草期红态交付：case-skill-source、case-skill-package、case-skill-onboard、case-skill-version、case-skill-norms 必须红且逐条抄录 failures（现行平台无 aidev/distribution.py、aidev/skillguard.py、无 /api/skill、/api/norms、/guide、任务包无 skill/materials 字段）；case-skill-regression、case-conformance-diff、case-current-semantics 现行即绿。所有案净室预估均不超过 45s（SIGNET_CASE_TIMEOUT 缺省 60s 口径）。interface_class=true：contract.interfaces 非空（EP-01~EP-03），freeze 时缺省/null 应被 c2.interfaces_missing 拒冻。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "唯一事实源：skill 分发三处——GET /api/skill 响应体、任务包 skill 字段（version+content）、workspace_files 的 .signet-skill.md——逐字节一致，且均等于 aidev.distribution.read_skill(platform_root) 的输出（钉名函数）；read_skill 输出 = 头部标识行（见 AC-04）+ 平台仓 skills/aidev-agent/SKILL.md 文件原文字节，非标识部分与仓内文件完全一致。平台仓与状态仓 git ls-files 全量不得出现第二份 SKILL.md（禁止拷贝漂移）；分发通道不得自建私有副本。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "任务包自举（钉名）：sigt 领取通路 POST /api/tasks/{task_id}/claims 的响应 result.package 含 skill 字段（对象，恰含 version:string 与 content:string 两键，content 为全文含标识行）；package.workspace_files 含键 \".signet-skill.md\"（值=content）；agent CLI 落地例程把 workspace_files 原样写入工作区（现行 land_handoff_workspace 语义不变），agent 凭 sigt 自举、零本机先验文件。另新增只读端点 GET /api/tasks/{task_id}/package（钉名）：返回同一任务包（含 skill/materials 字段），幂等可读——匿名 401，user_token/sig t/session_cookie 均 200。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "人通道接入指南：新增页面 GET /guide（钉名，匿名 200）；登录页 /login 与登录后全局导航（顶栏）均含「接入指南」入口链接。页面内容锚点（机测逐字断言）：① SKILL.md 原文下载链接指向 /api/skill；② 主流 coder agent 放置说明——含 \"kimi-code\" 与 \".kimi-code/skills\" 字样的放置路径说明；③ 三步接入步骤文案锚点：\"获取 skill\"、\"登录并开启 session\"、\"凭任务令牌\"。呈现断言按 T8 页面呈现规范骨架：顶栏（topbar 类名）存在、页面含 h1 且伴随 muted 元信息行、全页无 <script>（v1 无 JS）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-4"],
+   "text": "版本标识锚点：分发形态 skill 全文首行含标识注释行，格式 <!-- signet-skill v{version}@{commit} -->，其中 version=aidev.__version__ 当前值、commit=平台仓 HEAD commit 短哈希（>=7 位十六进制）；GET /api/skill 与任务包 skill.content 均含该锚点。标识行由 read_skill 读取时注入（解决 commit 自指悖论），仓内文件不强制含标识。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "safety-veto",
+   "reqs": ["REQ-4"],
+   "text": "版本自检纯函数（钉名，safety-veto：漂移不得静默）：aidev/skillguard.py 的纯函数 check_skill_version_alignment(skill_text, version, commit)（钉名）——标识与入参一致时返回 None；漂移返回漂移报告 dict（含 reason 及 expected/actual 描述），漂移类别至少覆盖：版本不符、commit 不符、标识缺失、标识不可解析。服务端启动自检 aidev/web/server.py 的 startup_skill_check(platform_root=None)（钉名）调用该纯函数校验仓内 skill 与运行版本（aidev.__version__+平台仓 HEAD），漂移时打 WARNING 级日志（不得静默通过），与启动流程解耦——用例直调函数验证，不依赖真实启动副作用。机测跑本行；验证时另交 manual_rerun：以漂移夹具平台仓真实启动服务实例目志确认告警。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-5"],
+   "text": "机测护栏入回归：① skill 内容关键章节锚点「动词表」「工作区纪律」「收尾协议」逐字存在于分发全文中（实现侧需将 SKILL.md 相应章节标题/锚点对齐此三词）；② 下载端点存在性——GET /api/skill 匿名 200、GET /api/norms/三件套编写规范.md 匿名 200；③ 任务包含 skill 字段（同 AC-02 断言）。以上机器断言全部入本任务冻结用例（平台回归载体）。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": ["REQ-6"],
+   "text": "规范读端点（钉名）：GET /api/norms/{name}（钉名 aidev.distribution.read_norm(platform_root, name)）——事实源=平台仓 doc/，name 为 doc/ 内相对路径；v1 名册：三件套编写规范.md、页面呈现规范.md、operator手册.md、prototype/index.html 及 prototype/ 下全部原型页；响应体=文件原文字节、匿名 200，响应头 X-Signet-Norm 携版本标识（格式 X-Signet-Norm: {name} v{version}@{commit}，版本随 commit）；未知名 → 404 norm.not_found；绝对路径、.. 穿越及非白名单路径 → 400 norm.invalid（不读仓外文件）。登录前后均可读（规范非机密）。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": ["REQ-6"],
+   "text": "任务包材料清单：package 增 materials 字段（钉名）——对象列表，元素恰含 name:string 与 via:string；via=\"package\" 表示该材料已含于本任务包，via 为绝对路径（如 /api/skill、/api/norms/三件套编写规范.md、/api/requirements/{id}、/api/norms/prototype/index.html）表示经该读端点获取。清单覆盖该任务 session 执行所需材料全集：skill、需求正文、验收卡与冻结资产、hints（状态仓存在时）及 AC-07 名册内规范材料；机测对每项 via=绝对路径者发 in-proc GET 断言 200，对 via=\"package\" 者断言对应包键存在。"
+  },
+  {
+   "criterion_id": "AC-09",
+   "strength": "must-not",
+   "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-5", "REQ-6"],
+   "text": "不回归、不越界：无新事件类型、无新凭据族；既有端点状态码与响应形貌不变（唯一允许的响应变化=claims/package 任务包新增 skill、materials 键与 workspace_files 增 .signet-skill.md）；匿名门 PUBLIC_PATHS 仅新增 /api/skill、/api/norms 前缀与页面 /guide，其余端点匿名行为不变；freeze 门族（c2.interfaces_missing 等）语义不变；T12/T13/T14 抽样冻结案 case-conformance-diff、case-current-semantics 在本任务起草态及实现后全部当场绿；任务状态机与各 CLI 动词行为不变。"
+  },
+  {
+   "criterion_id": "AC-10",
+   "strength": "must-not",
+   "reqs": ["REQ-1", "REQ-6"],
+   "text": "本地路径不作分发渠道：接入指南页面与 /api/skill、/api/norms 分发内容不得把克隆平台仓/本地文件路径作为材料获取指引（页面与 skill 全文不得含 \"git clone\" 字样；skill 全文不得指引读者经平台仓相对路径自取材料）；放置说明仅允许指向 coder agent 的本机 skills 目录（下载后的落点），获取动作一律经 API/任务包。"
+  },
+  {
+   "criterion_id": "AC-11",
+   "strength": "must",
+   "reqs": ["REQ-3", "REQ-6"],
+   "text": "【人工】首次接入走查与材料抽验：以全新用户视角复演接入旅程——登录页→接入指南→下载 SKILL.md（内容与标识行 intact）→按页面说明放入 kimi-code skills 目录→登录开 session→凭签发的 sigt 领取一个 Draft 任务并确认工作区含 .signet-skill.md，全程不依赖平台仓本地路径；抽验 AC-07 名册各材料经 /api/norms 下载内容与 doc/ 原稿一致、X-Signet-Norm 标识正确。owner 走查并签署，验证人 --manual-results 落证据（manual-review-ac11.md + manual-results.json，含 sha256）。"
+  }
+ ]
+}
