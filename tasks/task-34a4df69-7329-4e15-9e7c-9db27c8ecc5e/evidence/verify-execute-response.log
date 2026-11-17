@@ -1,0 +1,19 @@
+# T16 正式 verify --execute 响应固化（8124 自引用 + 可弃置克隆，agent-t16）
+
+## 运行 A（修复后首跑，带 SIGNET_CASE_DUMP_DIR 转储调试）
+- 命令：aidev-operator.py verify --task-id task-34a4df69-7329-4e15-9e7c-9db27c8ecc5e --execute --verifier t16-verifier --confirmed-by t16-confirmer --manual-results .tmp/manual-results-ac12.json
+- 环境：8124 服务（SIGNET_BASE_URL/SIGNET_STATE_REPO/SIGNET_PLATFORM_REPO 三件套齐全）+ 可弃置克隆
+- 响应：{"ok": true, "result": {"commit": "5fb72ced62153ef4f4c20b47ba0cc49ede3ede57", "pushed": false}}
+
+## 运行 B（双跑 round-1，全新 sink-1/state-1）
+- 响应：{"ok": true, "result": {"commit": "ecbd4a15fe9b5cce774063a5149c80c1c2d4ef80", "pushed": false}}
+- 13 机测冻结案全绿 + AC-12 人审占位；case-*.log 已固化于本目录（与 state-1 verification 目录一致）。
+
+## 运行 C（双跑 round-2，env 缺陷，仅记录定性）
+- submit 401：服务端以 verifier-home 启动重新生成 server-secret 所致（详见 async-wiring-fix-note.md），非平台缺陷。
+
+## 运行 D（round-3，修正 env 后全新 sink-3/state-3）
+- 响应：{"ok": true, "result": {"commit": "6dabbfbf6fd9cc7b435f2d7187357a03a75a1f13", "pushed": false}}
+- 13 机测冻结案全绿（verify-formal-r3-case-logs/，exit_code 全 0）+ AC-12 人审占位。
+- 至此修复后共三轮全新克隆正式 verify 全绿（5fb72ced / ecbd4a15 / 6dabbfbf），
+  异步接线修复稳定性确认。

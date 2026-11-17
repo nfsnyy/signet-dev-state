@@ -1,0 +1,116 @@
+test_definition_doubt_requires_blocked_and_new_scope_only_closes (test_collaboration.CollaborationTests.test_definition_doubt_requires_blocked_and_new_scope_only_closes) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\websockets\legacy\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+  warnings.warn(  # deprecated in 14.0 - 2024-11-09
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\uvicorn\protocols\websockets\websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+  from websockets.server import WebSocketServerProtocol
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF5DDAE0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_in_spec_request_negotiation_and_idempotent_sync (test_collaboration.CollaborationTests.test_in_spec_request_negotiation_and_idempotent_sync) ... ok
+test_in_spec_request_round_limit_and_escalate (test_collaboration.CollaborationTests.test_in_spec_request_round_limit_and_escalate) ... ok
+test_submit_report_must_reference_archived_messages (test_collaboration.CollaborationTests.test_submit_report_must_reference_archived_messages) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF5DFB50>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF63D5D0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF63D2D0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_concurrent_claims_are_atomic_and_sync_is_idempotent (test_core_workflow.CoreWorkflowTests.test_concurrent_claims_are_atomic_and_sync_is_idempotent) ... ok
+test_draft_task_cannot_be_claimed (test_core_workflow.CoreWorkflowTests.test_draft_task_cannot_be_claimed) ... ok
+test_baseline_freeze_saves_evidence_and_failed_baseline_is_cleaned (test_execution.ExecutionAndBaselineTests.test_baseline_freeze_saves_evidence_and_failed_baseline_is_cleaned) ... ok
+test_verify_execute_rejects_failed_case_and_tampered_asset (test_execution.ExecutionAndBaselineTests.test_verify_execute_rejects_failed_case_and_tampered_asset) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF63CB50>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF63C520>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_verify_execute_uses_frozen_assets_and_writes_machine_evidence (test_execution.ExecutionAndBaselineTests.test_verify_execute_uses_frozen_assets_and_writes_machine_evidence) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF5DF640>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_freeze_accepts_implemented_with_unfrozen_draft (test_freeze_submit_gates.FreezeSubmitGateTests.test_freeze_accepts_implemented_with_unfrozen_draft) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF579720>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_freeze_rejects_c1_c2_c3_asset_and_expectation_failures (test_freeze_submit_gates.FreezeSubmitGateTests.test_freeze_rejects_c1_c2_c3_asset_and_expectation_failures) ... ok
+test_submit_rejects_invalid_report_and_empty_evidence (test_freeze_submit_gates.FreezeSubmitGateTests.test_submit_rejects_invalid_report_and_empty_evidence) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF5790C0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_init_on_pre_created_git_repository (test_init_repository.InitRepositoryTests.test_init_on_pre_created_git_repository) ... ok
+test_non_git_non_empty_directory_is_refused (test_init_repository.InitRepositoryTests.test_non_git_non_empty_directory_is_refused) ... ok
+test_reinit_is_refused (test_init_repository.InitRepositoryTests.test_reinit_is_refused) ... ok
+test_block_verify_close_and_reject_paths (test_lifecycle.LifecycleTests.test_block_verify_close_and_reject_paths) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF5DDF30>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF5DE380>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py:1020: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF5DDB40>
+  self._tstate_lock = _set_sentinel()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\threading.py:1020: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF579480>
+  self._tstate_lock = _set_sentinel()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF63E230>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF63EC50>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF63E860>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF5DFDC0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_reject_input_is_allowed_from_ready_and_in_progress_only (test_lifecycle.LifecycleTests.test_reject_input_is_allowed_from_ready_and_in_progress_only) ... ok
+test_body_not_empty (test_operator_skill.OperatorSkillComplianceTests.test_body_not_empty) ... ok
+test_frontmatter_required_fields (test_operator_skill.OperatorSkillComplianceTests.test_frontmatter_required_fields) ... ok
+test_frontmatter_type_and_when_to_use (test_operator_skill.OperatorSkillComplianceTests.test_frontmatter_type_and_when_to_use) ... ok
+test_never_implement_boundary (test_operator_skill.OperatorSkillComplianceTests.test_never_implement_boundary) ... ok
+test_agent_verbs_flagged_as_not_operator_usable (test_operator_skill.OperatorSkillDriftTests.test_agent_verbs_flagged_as_not_operator_usable) ... ok
+test_card_template_sections_documented (test_operator_skill.OperatorSkillDriftTests.test_card_template_sections_documented) ... ok
+test_ceremony_commands_documented (test_operator_skill.OperatorSkillDriftTests.test_ceremony_commands_documented) ... ok
+test_freeze_door_semantics_documented (test_operator_skill.OperatorSkillDriftTests.test_freeze_door_semantics_documented) ... ok
+test_operator_verbs_match_cli (test_operator_skill.OperatorSkillDriftTests.test_operator_verbs_match_cli) ... ok
+test_reconcile_checklist_documented (test_operator_skill.OperatorSkillDriftTests.test_reconcile_checklist_documented) ... ok
+test_remote_ready_revision_documented (test_operator_skill.OperatorSkillDriftTests.test_remote_ready_revision_documented) ... ok
+test_sigt_machinery_documented (test_operator_skill.OperatorSkillDriftTests.test_sigt_machinery_documented) ... ok
+test_standard_allowed_env_documented (test_operator_skill.OperatorSkillDriftTests.test_standard_allowed_env_documented) ... ok
+test_actor_alias_validation (test_project.ProjectTests.test_actor_alias_validation) ... ok
+test_project_metadata_and_event_stamping (test_project.ProjectTests.test_project_metadata_and_event_stamping) ... ok
+test_refreeze_draft_task_without_pin_freezes_as_v2 (test_refreeze.RefreezeTests.test_refreeze_draft_task_without_pin_freezes_as_v2) ... ok
+test_refreeze_from_in_progress_supersedes_old_version_and_releases_lease (test_refreeze.RefreezeTests.test_refreeze_from_in_progress_supersedes_old_version_and_releases_lease) ... ok
+test_refreeze_rejects_final_states (test_refreeze.RefreezeTests.test_refreeze_rejects_final_states) ... ok
+test_refreeze_rejects_invalid_three_piece_and_keeps_old_version (test_refreeze.RefreezeTests.test_refreeze_rejects_invalid_three_piece_and_keeps_old_version) ... ok
+test_body_not_empty (test_skill.SkillComplianceTests.test_body_not_empty) ... ok
+test_frontmatter_required_fields (test_skill.SkillComplianceTests.test_frontmatter_required_fields) ... ok
+test_frontmatter_type_and_when_to_use (test_skill.SkillComplianceTests.test_frontmatter_type_and_when_to_use) ... ok
+test_actor_alias_regex_matches_domain (test_skill.SkillDriftTests.test_actor_alias_regex_matches_domain) ... ok
+test_agent_verbs_match_cli (test_skill.SkillDriftTests.test_agent_verbs_match_cli) ... ok
+test_collab_actions_documented (test_skill.SkillDriftTests.test_collab_actions_documented) ... ok
+test_handoff_flow_documented (test_skill.SkillDriftTests.test_handoff_flow_documented) ... ok
+test_operator_verbs_flagged_as_not_agent_usable (test_skill.SkillDriftTests.test_operator_verbs_flagged_as_not_agent_usable) ... ok
+test_report_sections_documented (test_skill.SkillDriftTests.test_report_sections_documented) ... ok
+test_workspace_layout_documented (test_skill.SkillDriftTests.test_workspace_layout_documented) ... ok
+test_sync_rejects_when_local_repository_is_behind_remote (test_sync_conflicts.SyncConflictTests.test_sync_rejects_when_local_repository_is_behind_remote) ... ok
+test_sync_rejects_when_repository_history_diverged (test_sync_conflicts.SyncConflictTests.test_sync_rejects_when_repository_history_diverged) ... ok
+test_verify_execute_keeps_service_responsive (test_verify_async_wiring.VerifyAsyncWiringTests.test_verify_execute_keeps_service_responsive) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F9DF63E4A0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_refreeze_touching_safety_surface_requires_veto (test_veto.VetoTests.test_refreeze_touching_safety_surface_requires_veto) ... ok
+test_veto_approve_then_refreeze_applies_invalidation (test_veto.VetoTests.test_veto_approve_then_refreeze_applies_invalidation) ... ok
+test_veto_expired_effective_settles_on_next_operator_command (test_veto.VetoTests.test_veto_expired_effective_settles_on_next_operator_command) ... ok
+test_veto_withdraw_and_reject_rules (test_veto.VetoTests.test_veto_withdraw_and_reject_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 1394.256s
+
+OK
