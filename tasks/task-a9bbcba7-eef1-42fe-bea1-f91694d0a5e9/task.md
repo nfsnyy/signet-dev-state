@@ -2,10 +2,10 @@
 {
   "created_at": "2026-11-17T10:01:34.385Z",
   "lease": {
-    "claimed_at": "2026-11-17T10:01:50.738Z",
+    "claimed_at": "2026-11-17T10:04:46.579Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-18T10:01:50.738Z",
-    "proposal_id": "proposal-8fdb8c91-ed50-4875-9ba5-18d5fedb4045"
+    "expires_at": "2026-11-18T10:04:46.579Z",
+    "proposal_id": null
   },
   "owner": "nfsnyy",
   "req_items": [],
@@ -15,7 +15,7 @@
   "state": "In Progress",
   "task_id": "task-a9bbcba7-eef1-42fe-bea1-f91694d0a5e9",
   "title": "T17-MOCK 多 project 页面原型：注册、详情、切换器与 PAT 设置",
-  "updated_at": "2026-11-17T10:01:50.738Z"
+  "updated_at": "2026-11-17T10:04:46.609Z"
 }
 ---
 # T17-MOCK 多 project 页面原型：注册、详情、切换器与 PAT 设置
