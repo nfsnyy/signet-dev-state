@@ -2,7 +2,12 @@
 {
   "created_at": "2026-11-16T08:50:06.732Z",
   "interface_class": true,
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-11-17T02:10:18.975Z",
+    "claimed_by": "nfsnyy",
+    "expires_at": "2026-11-18T02:10:18.975Z",
+    "proposal_id": "proposal-ed31387c-b8de-4e5c-a7ff-a3d671308466"
+  },
   "owner": "nfsnyy",
   "req_items": [
     "REQ-1",
@@ -28,10 +33,10 @@
     },
     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da"
   },
-  "state": "Ready",
+  "state": "In Progress",
   "task_id": "task-34a4df69-7329-4e15-9e7c-9db27c8ecc5e",
   "title": "T16 api-remote-ready：repo 逻辑化、内容上传、投影拉取（CLI 与服务解耦）",
-  "updated_at": "2026-11-16T10:14:30.733Z"
+  "updated_at": "2026-11-17T02:10:18.975Z"
 }
 ---
 # T16 api-remote-ready 任务说明（起草草案，随 freeze 吞并进账本正文）
