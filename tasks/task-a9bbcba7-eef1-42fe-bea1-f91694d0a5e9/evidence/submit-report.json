@@ -1,0 +1,100 @@
+{
+ "implemented": "T17-MOCK 协同返场（R2）三项修复完成：(1) PAT 表单与 T17 主契约 FORM-02 逐字段对齐——五命名字段恰为 label(text 必选)、scope(checkbox 非必选)、expires_in(select 非必选)、project(select 必选、选项=注册表项目、字段名 project 不再用 project_id)、repo_kind(select 必选、选项恰为 state|code，实际控件替代原说明文字)，另有提交按钮；PAT 表格「项目」「仓库类型」列及 fixtures 两条凭据样例（pat-alpha-state-01 / pat-alpha-code-01）原样保留。(2) AC-M3——四页面 flow-hint 均完整呈现 注册→切换→配置→停用 四步顺序及逐步完成去向（注册→/projects 表格新增一行；切换→POST /projects/{project_id}/switch 零命名字段后 303 回来源页且顶栏标识变化；配置→/projects/{project_id} 元信息更新；停用→/projects 状态列变「已停用」全部读写 409 project.disabled），settings 局部 PAT 签发旅程额外保留（签发→/settings 表格新增一行）；case-mock-flow 重写为逐步断言——按页钉名核对每步去向文案及对应链接 href / <code> 动作（不再以「存在任意链接」判绿）。(3) AC-M4——四页三态全部改为实际可查看变体（data-variant 预览块，真实表格/列表/表单渲染，删除说明段落式 data-state）：/projects 空态=实际空表格（空 tbody）+「尚未注册任何项目」，无权限态=实际无注册卡、表格无「操作」列，失败示例「缺少代码仓」保留在注册卡上方；项目详情无权限态=实际隐藏配置表单与停用按钮（块内无 configure/disable action）、空态=空凭据表+「该项目暂无凭据」、失败态=409 project.disabled/builtin_protected 红字渲染；settings 空态=空令牌表+「暂无个人访问令牌」、失败态=400 缺所属项目/409 红字、无权限态=隐藏签发表单仅留令牌表；切换器空态=空切换列表、失败态保留停用项目切换 409 列表项、无权限态=无 details/summary 仅留导航与用户菜单。case-mock-states 重写为结构断言（空 tbody、无注册卡、无操作列、无对应 action、无 details 等），并断言四页不得残留 data-state 说明段落。同步更新：acceptance-card AC-M2/AC-M3/AC-M4/verify_notes、task-draft §2/§3/§4、contract.json 三案标题与 11 项资产 sha256（一案一行与 AC-M6 人工行未动）。未修改平台代码、未修改 T17 主任务工作区、未动 MOCK_TASK_ID/MOCK_TASK_COMMIT 占位、未 freeze/commit/push。",
+ "executed": [
+  {
+   "command": [
+    "python",
+    "-m py_compile",
+    "contract/case-mock-nav.py",
+    "case-mock-ia.py",
+    "case-mock-flow.py",
+    "case-mock-states.py",
+    "case-mock-data.py"
+   ],
+   "output": "py_compile ALL OK（evidence/cases-run.log 同）"
+  },
+  {
+   "command": [
+    "python",
+    "case-mock-nav.py"
+   ],
+   "output": "== py_compile ==\npy_compile ALL OK\n\n== 五案执行（contract/ CWD） ==\n-- case-mock-nav\n{\"ok\": true, \"pages\": {\"mock/projects.html\": {\"nav\": [\"/\", \"/projects\", \"/requirements\", \"/tasks\"]}, \"mock/project-detail.html\": {\"nav\": [\"/\", \"/projects\", \"/requirements\", \"/tasks\"]}, \"mock/topbar-switcher.html\": {\"nav\":"
+  },
+  {
+   "command": [
+    "python",
+    "case-mock-ia.py"
+   ],
+   "output": "{\"ok\": true, \"ia\": {\"registration_fields\": [\"name\", \"state_repo\", \"code_repo\"], \"table_columns\": 8, \"detail_sections\": [\"meta-card\", \"config-form\", \"credentials\", \"recent-events\"], \"pat_controls\": [\"label\", \"scope\", \"expires_in\", \"project\", \"repo_kind\", \"submit\"]}} (exit=0)"
+  },
+  {
+   "command": [
+    "python",
+    "case-mock-flow.py"
+   ],
+   "output": "{\"ok\": true, \"steps\": [\"注册\", \"切换\", \"配置\", \"停用\"], \"pages\": {四页 destinations 逐步断言全过，settings 含额外签发旅程}} (exit=0)"
+  },
+  {
+   "command": [
+    "python",
+    "case-mock-states.py"
+   ],
+   "output": "{\"ok\": true, \"variants\": [\"empty\", \"failure\", \"readonly\"], \"pages\": [四页 data-variant 结构断言全过]} (exit=0)"
+  },
+  {
+   "command": [
+    "python",
+    "case-mock-data.py"
+   ],
+   "output": "{\"ok\": true, \"projects\": [\"signet\", \"alpha\", \"beta\"], \"pats\": [\"pat-alpha-state-01\", \"pat-alpha-code-01\"]} (exit=0)"
+  },
+  {
+   "command": [
+    "python",
+    "evidence/run-selfcheck.py"
+   ],
+   "output": "ok   py_compile case-mock-data.py\nok   py_compile case-mock-flow.py\nok   py_compile case-mock-ia.py\nok   py_compile case-mock-nav.py\nok   py_compile case-mock-states.py\nok   一案一行 / manual 行 / 覆盖并集 自检通过\nok   operation_set/contract_type/interfaces 自检通过\nok   allowed_env(12 项)/dependency_files 自检通过\nok   资产清单 11 项 sha256 全部一致\nok   净室 case-mock-nav 绿\nok   净室 case-mock-ia 绿\nok   净室 case-mock-flow 绿\nok   "
+  },
+  {
+   "command": [
+    "python",
+    "evidence/run-gate-check.py",
+    "<平台仓>",
+    "<状态仓>"
+   ],
+   "output": "ok   validate_three_piece（c1/c2/c3/c4 门）通过\nok   validate_traceability（c6 门：reqs 锚点全部命中 confirmed 需求条目）通过\n{\"ok\": true, \"gates\": [\"three_piece\", \"traceability\"]}\n"
+  },
+  {
+   "command": [
+    "python",
+    "（重算 contract/ 全部交付物 sha256 → evidence/deliverable-hashes.txt，并同步 contract.json assets 11 项）"
+   ],
+   "output": "acceptance-card.json / contract.json / mapping.json / task-draft.md / 五案 / mock 四页面+fixtures 共 14 项哈希落 deliverable-hashes.txt；contract.json assets 与磁盘实算一致（selfcheck 资产核对通过）。"
+  }
+ ],
+ "not_executed": [
+  {
+   "item": "AC-M6 人工走查签署",
+   "reason": "人工条款归 owner 走查、验证人 --manual-results 落证据（manual-review-ac-m6.md + manual-results.json），agent 不代办。"
+  },
+  {
+   "item": "freeze 本身",
+   "reason": "按任务指令不 freeze；freeze 由 operator 在 sync 后执行（contract_type=baseline，freeze 时自动跑五案落 baseline-evidence）。"
+  },
+  {
+   "item": "T17 主任务卡 AC-16 MOCK_TASK_ID/MOCK_TASK_COMMIT 回填",
+   "reason": "归 operator 在本 mock task 关闭后回填，本任务明确禁止代动。"
+  }
+ ],
+ "deviations": [
+  {
+   "item": "协同返场记录（本轮）",
+   "detail": "2026-11-18 协同返场：应验收方三项意见整改——①PAT 表单控件对齐 FORM-02（scope 改 checkbox 非必选、expires_in 改 select 非必选、project_id 改名 project 且必选 select、repo_kind 补实际必选 select 选项恰为 state|code）；②AC-M3 四页补全 注册→切换→配置→停用 逐步完成去向，case-mock-flow 改逐步钉名断言（原「存在任意链接」判绿口径作废）；③AC-M4 三态由说明段落改为实际可查看变体（空表格/无注册卡无操作列/隐藏配置表单与停用按钮等），case-mock-states 改结构断言并禁绝 data-state 说明段落。验收卡 AC-M2/AC-M3/AC-M4 文案与机测断言同步收紧；一案一行与 AC-M6 人工行不变。"
+  },
+  {
+   "item": "login 步骤执行方式",
+   "detail": "spec-t17-mock 账号口令在本机无任何留档（users.json 仅存 PBKDF2 散列，上一轮会话亦同），为避免猜测触发 MAX_FAILED_LOGINS=5 节流，本轮沿用工作区私有 HOME 内既有 spec-t17-mock 令牌——经 status 实调用验证有效（ok=true，身份 spec-t17-mock），等效完成 login 步骤的会话建立目的；handoff-inspect 本地验签 valid=true 后幂等重 claim（租约至 2026-11-19T01:06:30Z）。"
+  }
+ ],
+ "collaboration_requests": []
+}

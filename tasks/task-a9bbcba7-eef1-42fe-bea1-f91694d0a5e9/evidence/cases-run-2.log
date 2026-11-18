@@ -1,0 +1,19 @@
+== py_compile ==
+py_compile ALL OK
+
+== 五案执行（contract/ CWD） ==
+-- case-mock-nav
+{"ok": true, "pages": {"mock/projects.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/project-detail.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/topbar-switcher.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/settings-pat.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}}}
+exit=0
+-- case-mock-ia
+{"ok": true, "ia": {"registration_fields": ["name", "state_repo", "code_repo"], "table_columns": 8, "detail_sections": ["meta-card", "config-form", "credentials", "recent-events"], "pat_controls": ["label", "scope", "expires_in", "project", "repo_kind", "submit"]}}
+exit=0
+-- case-mock-flow
+{"ok": true, "steps": ["注册", "切换", "配置", "停用"], "pages": {"mock/projects.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "配置"]}, "mock/project-detail.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "配置"]}, "mock/topbar-switcher.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "配置"]}, "mock/settings-pat.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "签发", "配置"]}}}
+exit=0
+-- case-mock-states
+{"ok": true, "variants": ["empty", "failure", "readonly"], "pages": ["mock/projects.html", "mock/project-detail.html", "mock/topbar-switcher.html", "mock/settings-pat.html"]}
+exit=0
+-- case-mock-data
+{"ok": true, "projects": ["signet", "alpha", "beta"], "pats": ["pat-alpha-state-01", "pat-alpha-code-01"]}
+exit=0

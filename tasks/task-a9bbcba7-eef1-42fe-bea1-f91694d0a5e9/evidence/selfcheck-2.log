@@ -1,0 +1,15 @@
+ok   py_compile case-mock-data.py
+ok   py_compile case-mock-flow.py
+ok   py_compile case-mock-ia.py
+ok   py_compile case-mock-nav.py
+ok   py_compile case-mock-states.py
+ok   一案一行 / manual 行 / 覆盖并集 自检通过
+ok   operation_set/contract_type/interfaces 自检通过
+ok   allowed_env(12 项)/dependency_files 自检通过
+ok   资产清单 11 项 sha256 全部一致
+ok   净室 case-mock-nav 绿
+ok   净室 case-mock-ia 绿
+ok   净室 case-mock-flow 绿
+ok   净室 case-mock-states 绿
+ok   净室 case-mock-data 绿
+{"ok": true, "assets": 11, "cleanroom_passed": ["case-mock-data", "case-mock-flow", "case-mock-ia", "case-mock-nav", "case-mock-states"]}

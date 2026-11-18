@@ -1,0 +1,54 @@
+{
+ "py_compile": [
+  "case-mock-data.py ok",
+  "case-mock-flow.py ok",
+  "case-mock-ia.py ok",
+  "case-mock-nav.py ok",
+  "case-mock-states.py ok"
+ ],
+ "structure": [
+  "one-case-one-row/manual/coverage ok"
+ ],
+ "assets": {
+  "task-draft.md": "3069cce28e75b8b3175d32a8f138670baa99b6b1b14c51f826a799d88e41c07e",
+  "case-mock-nav.py": "e64b74a14dea31d11527a16843537871cff583ffbbfe902d18925e4e6006da1e",
+  "mock/projects.html": "7c654d228751a249aef32f445abfaec00e5dd85866e407ed00413735a05d12a2",
+  "mock/project-detail.html": "544e50715db5a760453f8163d11b2ac43f801e1032d0904c04107330aef9ce31",
+  "mock/topbar-switcher.html": "068064c7afae251dbc0bccf0c522c5b11ac24babace2bb50168189368ed45250",
+  "mock/settings-pat.html": "4ce34c20f85b47970c3f9f1adde1e369056b1483f4c86f15211e149cfe9e55ad",
+  "mock/fixtures.json": "3421c979bb75585e0d154d954e6eb4b11253fc5cc71ef59a96b8546f73b7b0c6",
+  "case-mock-ia.py": "3026a55f011fe0ed4df5122bad64eb9bc894af6b8d2a2e82336aa9c4d867bac1",
+  "case-mock-flow.py": "d96fdb514d0be2f33d8876648506ebe5d09282cda7b97b2c92203f10e3646bef",
+  "case-mock-states.py": "2260a072cd7976d08af42e3c94404e7fc40e312db9ce31ca20bc44467f80cb96",
+  "case-mock-data.py": "53753e61bf1ce47251346452632aa22125623d114b628aef852596d3b3126f82"
+ },
+ "cleanroom": {
+  "case-mock-nav": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"pages\": {\"mock/projects.html\": {\"nav\": [\"/\", \"/projects\", \"/requirements\", \"/tasks\"]}, \"mock/project-detail.html\": {\"nav\": [\"/\", \"/projects\", \"/requirements\", \"/tasks\"]}, \"mock/topbar-sw"
+  },
+  "case-mock-ia": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"ia\": {\"registration_fields\": [\"name\", \"state_repo\", \"code_repo\"], \"table_columns\": 8, \"detail_sections\": [\"meta-card\", \"config-form\", \"credentials\", \"recent-events\"], \"pat_controls\": [\"l"
+  },
+  "case-mock-flow": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"steps\": [\"注册\", \"切换\", \"配置\", \"停用\"], \"pages\": {\"mock/projects.html\": {\"steps\": [\"注册\", \"切换\", \"配置\", \"停用\"], \"destinations\": [\"停用\", \"切换\", \"注册\", \"配置\"]}, \"mock/project-detail.html\": {\"steps\": [\"注"
+  },
+  "case-mock-states": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"variants\": [\"empty\", \"failure\", \"readonly\"], \"pages\": [\"mock/projects.html\", \"mock/project-detail.html\", \"mock/topbar-switcher.html\", \"mock/settings-pat.html\"]}"
+  },
+  "case-mock-data": {
+   "exit_code": 0,
+   "passed": true,
+   "stdout": "{\"ok\": true, \"projects\": [\"signet\", \"alpha\", \"beta\"], \"pats\": [\"pat-alpha-state-01\", \"pat-alpha-code-01\"]}"
+  }
+ },
+ "ok": true,
+ "failures": []
+}
