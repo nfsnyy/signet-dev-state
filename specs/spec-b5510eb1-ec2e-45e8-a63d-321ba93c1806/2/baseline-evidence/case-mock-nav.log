@@ -1,0 +1,11 @@
+case_id: case-mock-nav
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-mock-nav.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "pages": {"mock/projects.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/project-detail.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/topbar-switcher.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/settings-pat.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}}}
+
+
+--- stderr ---
+

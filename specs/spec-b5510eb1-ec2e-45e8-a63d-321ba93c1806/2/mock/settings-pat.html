@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>设置 · 个人访问令牌 · signet</title>
+<style>
+:root{--ink:#1f2430;--muted:#6b7280;--accent:#2563eb;--bg-soft:#f3f4f6;--line:#e5e7eb;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-size:14px;line-height:1.6;color:var(--ink);font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;background:#fff}
+code{font-family:var(--mono);font-size:.92em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.topbar{border-bottom:1px solid var(--line);background:var(--bg-soft)}
+.topbar-row{display:flex;align-items:center;gap:16px;padding:8px 16px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--ink);text-decoration:none}
+.project-badge{color:var(--muted)}
+.topnav{display:flex;gap:4px;margin-left:auto}
+.topnav a{padding:4px 10px;border-radius:4px;color:var(--ink);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff}
+.user{color:var(--muted)}
+.breadcrumb{padding:8px 0;color:var(--muted);font-size:13px}
+.breadcrumb a{color:var(--accent);text-decoration:none}
+.page{padding:16px 0 32px}
+h1{font-size:20px;margin:8px 0 16px}
+h2{font-size:16px;margin:0 0 12px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px;background:#fff}
+.card h2{border-bottom:1px solid var(--line);padding-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft)}
+button{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:4px;padding:5px 12px;font-size:13px;cursor:pointer}
+form.inline{display:inline}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--bg-soft);border:1px solid var(--line)}
+.badge.badge-active{color:var(--accent);border-color:var(--accent)}
+.badge.badge-disabled{color:var(--muted)}
+.mock-note,.state-variants{background:var(--bg-soft);border:1px dashed var(--line);border-radius:6px;padding:12px 16px;margin:16px 0;color:var(--muted)}
+.mock-note h2,.state-variants h2{color:var(--ink)}
+.state-demo{border:1px dashed var(--line);border-radius:6px;padding:12px 16px;margin:12px 0;background:#fff}
+.state-demo>h3{font-size:14px;margin:0 0 8px;color:var(--accent)}
+.form-error{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:6px 10px}
+.flow-hint{color:var(--muted)}
+label{display:block;margin:8px 0}
+input,select{width:100%;max-width:420px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;font-size:13px}
+input[type="checkbox"]{width:auto}
+.empty-note{color:var(--muted);text-align:center;padding:16px 8px;border:1px dashed var(--line);border-radius:4px;background:var(--bg-soft)}
+.muted{color:var(--muted)}
+.topbar-demo{border:1px solid var(--line);border-radius:6px;background:var(--bg-soft);padding:8px 16px;display:flex;align-items:center;gap:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="brand" href="/">signet</a>
+    <span class="project-badge">当前项目 <code>project-e26e57cf-a3cb-4bdc-b773-b19940863d32</code></span>
+    <nav class="topnav" aria-label="全局导航">
+      <a href="/">概况</a>
+      <a href="/tasks">任务</a>
+      <a href="/requirements">需求</a>
+      <a href="/projects" class="active">项目</a>
+    </nav>
+    <span class="user">nfsnyy</span>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="breadcrumb"><a href="/">概况</a> / 设置</nav>
+</div>
+<main class="page wrap">
+  <h1>设置 · 个人访问令牌（平台 API PAT）</h1>
+
+  <p class="flow-hint">操作顺序：注册 → 切换 → 配置 → 停用；完成去向：注册 → 回到 <a href="/projects">项目列表</a> 且表格新增一行；切换 → <code>POST /projects/{project_id}/switch</code> 后 303 回 <a href="/settings">来源页</a> 且顶栏项目标识变化；配置 → 回到 <a href="/projects/project-7c1d9a40-2b7e-4f38-9c5a-1d8e6f0a9b3c">项目详情</a> 元信息已更新；停用 → 回到 <a href="/projects">项目列表</a> 状态列变为「已停用」（全部读写 409 <code>project.disabled</code>）。局部旅程：签发 → 回到 <a href="/settings">设置页</a> 表格新增一行（项目列已填）。</p>
+
+  <section class="card" id="pat-issue">
+    <h2>签发个人访问令牌</h2>
+    <p class="muted">平台 PAT <strong>仅用于调用 signet 项目 API</strong>，不授予任何 Git 仓权限；访问 Git 托管平台上的状态仓 / 代码仓须使用项目级 Git 凭据（录入见项目注册与项目详情），两者互不相通。</p>
+    <form method="post" action="/api/pats" id="pat-form">
+      <label>名称 <input type="text" name="label" required placeholder="如 alpha API 集成"></label>
+      <label>权限范围 <span class="muted">现有权限三项，可多选；非必选提交位，服务端校验至少勾一项（否则 400 <code>pat.invalid_scope</code>）。</span></label>
+      <label><input type="checkbox" name="scope" value="requirement:create"> <code>requirement:create</code>（新建需求）</label>
+      <label><input type="checkbox" name="scope" value="requirement:update"> <code>requirement:update</code>（更新需求）</label>
+      <label><input type="checkbox" name="scope" value="requirement:submit"> <code>requirement:submit</code>（提交需求）</label>
+      <label>有效期
+        <select name="expires_in">
+          <option value="24h">24 小时</option>
+          <option value="7d">7 天</option>
+          <option value="30d">30 天</option>
+        </select>
+        <span class="muted">三档可选，非必选。</span>
+      </label>
+      <label>所属项目
+        <select name="project" required>
+          <option value="project-e26e57cf-a3cb-4bdc-b773-b19940863d32">signet 平台（内置）</option>
+          <option value="project-7c1d9a40-2b7e-4f38-9c5a-1d8e6f0a9b3c">alpha 实验项目</option>
+          <option value="project-9b2e4c71-8d5a-4a6e-b3f7-2c9d4e6a8f1b">beta 归档项目（已停用）</option>
+        </select>
+      </label>
+      <button type="submit">签发</button>
+    </form>
+    <p class="muted">「所属项目」必选，决定该令牌可调用的项目 API 范围；表单字段 <code>project</code> 提交时映射 API 字段 <code>project_id</code>。令牌只在签发当次回显明文，存储仅存散列；向停用项目签发 → 409 <code>project.disabled</code>；调用时先校验项目边界、再校验 scope，跨项目 → 403 <code>authz.project_denied</code>、缺 scope → 403 <code>authz.pat_scope_denied</code>。</p>
+  </section>
+
+  <section class="card" id="pat-list">
+    <h2>我的令牌</h2>
+    <table id="pat-table">
+      <thead>
+        <tr><th>令牌标识</th><th>名称</th><th>项目</th><th>权限</th><th>状态</th><th>创建时间</th><th>操作</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>pat-alpha-01</code></td>
+          <td>alpha API 集成</td>
+          <td><code>project-7c1d9a40-2b7e-4f38-9c5a-1d8e6f0a9b3c</code></td>
+          <td><code>requirement:create</code>、<code>requirement:update</code>、<code>requirement:submit</code></td>
+          <td>有效</td>
+          <td>2026-11-15 09:00</td>
+          <td><form method="post" action="/api/pats/pat-alpha-01/revoke" class="inline"><button type="submit">吊销</button></form></td>
+        </tr>
+        <tr>
+          <td><code>pat-alpha-02</code></td>
+          <td>alpha 自动提交</td>
+          <td><code>project-7c1d9a40-2b7e-4f38-9c5a-1d8e6f0a9b3c</code></td>
+          <td><code>requirement:submit</code></td>
+          <td>有效</td>
+          <td>2026-11-15 09:05</td>
+          <td><form method="post" action="/api/pats/pat-alpha-02/revoke" class="inline"><button type="submit">吊销</button></form></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted">列表只显示令牌元数据，不回显明文；以上令牌均只能调用项目 API，不能用于 Git 仓读写。</p>
+  </section>
+
+  <section class="state-variants">
+    <h2>状态变体</h2>
+
+    <div class="state-demo" data-variant="empty">
+      <h3>空态预览（零令牌）</h3>
+      <table class="pat-table-empty">
+        <thead>
+          <tr><th>令牌标识</th><th>名称</th><th>项目</th><th>权限</th><th>状态</th><th>创建时间</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-note">暂无个人访问令牌</p>
+      <p class="muted">签发表单保持可用；签发成功后表格新增一行。</p>
+    </div>
+
+    <div class="state-demo" data-variant="failure">
+      <h3>失败态预览（校验失败 / 停用项目）</h3>
+      <p class="form-error">缺少所属项目：必须选择所属项目（400 表单校验）</p>
+      <p class="form-error">向已停用项目 project-9b2e4c71-8d5a-4a6e-b3f7-2c9d4e6a8f1b 签发被拒：409 <code>project.disabled</code></p>
+      <p class="muted">红字提示位于签发表单上方，签发按钮保持可用。</p>
+    </div>
+
+    <div class="state-demo" data-variant="readonly">
+      <h3>未登录 / API 拒绝态预览（真实拒绝行为）</h3>
+      <p class="muted">未登录访问 <code>/settings</code> → 302 跳转 <a href="/login">/login</a>，顶栏仅保留品牌与全局导航、显示「登录」入口：</p>
+      <div class="topbar-demo">
+        <span class="brand">signet</span>
+        <nav class="topnav" aria-label="全局导航">
+          <a href="/">概况</a>
+          <a href="/tasks">任务</a>
+          <a href="/requirements">需求</a>
+          <a href="/projects">项目</a>
+        </nav>
+        <a href="/login">登录</a>
+      </div>
+      <p class="form-error">平台 PAT 缺少相应 scope 时调用令牌签发 / 吊销接口 → 403 <code>authz.pat_scope_denied</code></p>
+      <p class="form-error">持其他项目的 PAT 调用本接口 → 403 <code>authz.project_denied</code></p>
+      <p class="muted">页面不按角色裁剪控件或列表；授权结果一律以 API 响应为准。</p>
+    </div>
+  </section>
+
+  <section class="mock-note">
+    <h2>走查备注</h2>
+    <p>本页为静态 mock：不接服务；签发/吊销退化为纯 <code>method="post"</code> 表单。PAT 表单四字段：<code>label</code>(text 必选)、<code>scope</code>(checkbox 非必选，现有权限三项恰为 <code>requirement:create</code> / <code>requirement:update</code> / <code>requirement:submit</code>)、<code>expires_in</code>(select 非必选，档位恰为 <code>24h</code> / <code>7d</code> / <code>30d</code>)、<code>project</code>(select 必选，选项＝注册表项目)；平台 PAT 只用于调用项目 API，不授予 Git 仓权限。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+ "card_id": "t17-mock-pages-card",
+ "title": "T17-MOCK 多 project 页面原型验收卡 v2+：注册、详情、顶栏切换器与 PAT 设置（静态 mock 设计放行·凭据模型修订·角色化视图移除）",
+ "verify_notes": "验收字面环境：1) 本任务机测用例为静态 mock 资产结构探针，由服务端净室在临时目录执行（CWD＝冻结资产落地临时目录，mock/*.html、mock/fixtures.json 与用例 .py 按相对路径就位），用例子进程仅见 allowed_env 白名单内 OS 变量；无需被测服务在线、无需状态仓写入、零编排副作用；2) contract_type=baseline——freeze 时执行全部用例并落 baseline-evidence，任一红即 c5.case_failed 拒冻；3) 四页面 mock HTML、fixtures.json 与五个用例 .py 作为设计判定依据列入 contract.assets 随 freeze 钉扎（asset_manifest 逐项 sha256 核对），不得引用不存在的文件；4) 全部页面纯静态：不接服务、不调用真实 API、全站零 <script>（无 JS v1，交互退化为链接/纯表单提交），中文排版与 CSS tokens（--ink/--muted/--accent/--bg-soft/--line/--mono）按页面呈现规范；5) AC-M6 为人工条款：owner 按四页面判据逐条走查签署（含三态实际变体在场与 fixtures 一致性复核），验证人 --manual-results 落证据（manual-review-ac-m6.md + manual-results.json，含 sha256）；6) 本任务 interface_class=false，不声明真实 API interfaces；7) 本任务不修改平台代码、不修改 T17 工作区、不动 T17 主任务卡 MOCK_TASK_ID/MOCK_TASK_COMMIT 占位（operator 后续回填）；8) v2 凭据模型修订（owner 协同返场口径）：平台 API PAT 移除 repo_kind 与一切 Git 权限暗示，仅用于调用项目 API；Git 凭据（state/code 服务端拉取/推送用）独立于注册与详情页录入，秘密只写不回显、列表仅元数据；仓库地址注册后不可改绑；项目标识采用真实 project- 前缀形态；v1 冻结记录保留作审计；9) v2+ 小返场两处修正：①删除虚构项目角色与角色化页面——移除「无项目写权限/无凭据管理权限/无项目读权限的账号」等表述，不再展示按角色隐藏控件或只读列表的页面，改为持平台 PAT 但缺少相应 scope 的 API 调用被拒绝（操作权限不足 → 403 authz.pat_scope_denied；跨项目 → 403 authz.project_denied；不得再出现 permission.denied），未登录 302 跳 /login 的真实状态保留，且不新增项目成员/角色管理入口；②Git 凭据类型统一为「Git 托管平台 PAT」，与单一 password/PAT 输入一致，删除「用户名 + 密码」表述、不引入用户名密码模型，fixtures、项目详情、说明文字与 case-mock-data 同步钉名断言。",
+ "criteria": [
+  {
+   "criterion_id": "AC-M1",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "入口与导航：/projects 页面可达（mock/projects.html 在场）；四页面顶栏导航链接集合逐页一致且恰含「项目」入口（/projects，与 / 概况、/tasks 任务、/requirements 需求并列）；每页面包屑在场（概况 / 当前页 / 实体短码）；全站零 <script>，交互退化为链接与纯表单提交。"
+  },
+  {
+   "criterion_id": "AC-M2",
+   "strength": "must",
+   "reqs": ["REQ-1", "REQ-3"],
+   "text": "信息架构（v2+ 凭据模型）：四页面区块与 §3 走查判据逐区块对应——/projects 注册卡控件名集合恰为 {name, state_repo, code_repo, state_credential, code_credential}（两仓库地址必填；两 Git 凭据为 type=password 只写控件，私有状态仓首次注册凭据在注册流程内填写，不得注册后才补；注册必须同时给出状态仓与代码仓）＋项目表格七列（名称|项目标识|状态|状态仓|代码仓|所有者|创建时间）及操作位（切换|配置|停用）；/projects/{project_id} 元信息卡（仓库地址只读展示）、配置表单（仅 name 一个控件，不提供 state_repo/code_repo 改绑输入）、Git 凭据区独立成块（是否已配置/凭据类型元数据列——凭据类型统一为 Git 托管平台 PAT，与单一 password 输入一致，不得出现用户名密码模型；＋两个只写更新表单；删除平台侧配置不等于吊销 Git 托管平台 PAT 的说明在场；agent 任务分支凭据仅作后续流程说明、不表现为已交付交互）、平台 PAT 凭据区（PAT 样例 2 条含 所属项目 列、无 仓库类型 列）、停用|启用按钮位、最近事件 5 条逐区块在场；顶栏切换器为 details/summary 结构（无 JS）＋每项目「切换」纯按钮表单；/settings 增量为 PAT 表单：四控件恰为 label(text 必选)、scope(三个现有权限 checkbox：requirement:create / requirement:update / requirement:submit，非必选)、expires_in(select 非必选，档位恰为 24h / 7d / 30d)、project(select 必选，选项＝注册表项目，字段名 project 不用 project_id)＋提交按钮——不得出现 repo_kind 控件、不得使用 read/read_write 权限模型与 90d/180d/never 档位；页面文案明确平台 PAT 只用于调用项目 API、不授予 Git 仓权限；PAT 表格保留「项目」列、无「仓库类型」列。"
+  },
+  {
+   "criterion_id": "AC-M3",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "操作顺序与完成去向：四页面均完整呈现 注册 → 切换 → 配置 → 停用 的操作顺序提示，且各步完成去向逐步在场、落点可点——注册 → 回到项目列表且表格新增一行（落点 /projects）；切换 → POST /projects/{project_id}/switch（零命名字段）后 303 回来源页且顶栏项目标识变化（该页来源页链接＋switch 动作在场）；配置 → 项目详情元信息更新（落点 /projects/{project_id}，project_id 为真实 project- 前缀形态）；停用 → 项目列表状态列变为「已停用」（落点 /projects，全部读写 409 project.disabled）；/settings 局部 PAT 签发旅程可额外保留（签发 → 回到设置页表格新增一行）。机测 case-mock-flow 逐步断言各步去向文案及对应链接或 form action，不得以「存在任意链接」判绿。"
+  },
+  {
+   "criterion_id": "AC-M4",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "空/失败/未登录·API 拒绝三态逐页提供实际可查看变体（data-variant 预览块：真实表格/列表/表单渲染或真实拒绝示例红字），不得以说明段落代替：/projects 空态＝实际空表格/列表＋文案「尚未注册任何项目」；失败态红字示例「缺少代码仓：必须提供代码仓远端地址」保留在注册卡上方；无权限态（v2+）＝真实未登录 / API 拒绝行为——未登录 302 跳转 /login 实际顶栏渲染保留，持平台 PAT 但缺少相应 scope 的调用 → 403 authz.pat_scope_denied 红字示例、跨项目 PAT → 403 authz.project_denied 红字示例在场，不得展示按项目角色隐藏控件或只读列表的页面；/projects/{project_id} 空态＝实际空凭据表＋「该项目暂无凭据」，失败态保留 409 project.disabled / project.builtin_protected 示例，无权限态（v2+）＝实际隐藏配置表单、Git 凭据更新表单与停用/启用按钮（块内无对应 action），未登录 302 渲染＋authz.pat_scope_denied / authz.project_denied 示例在场，不得残留 meta-grid 只读视图；/settings 空态＝实际空令牌表＋「暂无个人访问令牌」，失败态保留 400 缺所属项目 / 409 project.disabled 示例，无权限态（v2+）＝实际无签发表单（块内无 /api/pats）、未登录 302 渲染＋authz 拒绝示例在场，不得残留角色化只读令牌表；切换器空态＝实际空切换列表＋「尚未注册任何项目」，失败态保留停用项目切换 409 project.disabled 示例，无权限态（v2+）＝实际无切换器（块内无 details/summary）、未登录 302 渲染＋authz 拒绝示例在场，仅留全局导航与登录入口；不得新增项目成员/角色管理入口，不得残留虚构「项目只读角色」视图或「无项目写权限/无凭据管理权限/无项目读权限的账号」等角色表述，不得出现 permission.denied（已废弃，统一为 authz.pat_scope_denied / authz.project_denied）。机测 case-mock-states 以结构断言核对各变体（空 tbody、无注册卡、无操作列、无 configure/disable/credentials action、无 /api/pats、无 details/summary、无 <table>/meta-grid 角色化只读渲染、未登录 302 与 authz 拒绝示例在场、角色表述与 permission.denied 防回归等），不得仅匹配说明文字。"
+  },
+  {
+   "criterion_id": "AC-M5",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "fixtures 假数据一致性（v2+）：mock/fixtures.json 恰含 3 个项目（signet 内置 builtin=true ＋ alpha active ＋ beta disabled，disabled 标注齐全），project_id 均为真实形态 project-<uuid4>（如 project-e26e57cf-a3cb-4bdc-b773-b19940863d32），显示名称另列 name；恰含 2 条平台 PAT 样例（不得含 repo_kind 键，均挂 alpha 项目）；每条 PAT 的 project_id 命中 fixtures 项目标识；每条 PAT 的 scope 为非空数组且元素恰属于平台现有权限值 requirement:create / requirement:update / requirement:submit（不得使用 read/read_write 字符串）；恰含 2 条 Git 凭据元数据（state/code 各一，只存 configured 与 credential_type 等元数据，不得存秘密值；credential_type 统一为「Git 托管平台 PAT」，不得出现用户名密码模型）；页面权限列与 fixtures 同步；四页面引用的项目/PAT 标识与 fixtures 逐字一致，停用项目带「已停用」标注；防回归：read/read_write、90d、180d、never、「代码仓只读」「状态仓读写」「用户名」等废弃串不得入 fixtures 与四页面，任何页面不得出现 repo_kind 控件，平台 PAT 区不得含「仓库类型」列。"
+  },
+  {
+   "criterion_id": "AC-M6",
+   "strength": "must",
+   "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-4"],
+   "text": "【人工】owner 走查签署：按 §3 四页面判据（信息架构逐区块、操作顺序与完成去向、空/失败/未登录·API 拒绝三态、fixtures 一致性）逐条确认；复核无 JS 退化可用（全交互为链接/表单）、中文排版与 CSS tokens 一致、fixtures 与页面引用一致、凭据模型文案（平台 PAT 仅限项目 API / Git 凭据统一为 Git 托管平台 PAT且秘密只写 / 仓库不可改绑 / 删除配置≠吊销托管 PAT / 未授权行为一律 authz.pat_scope_denied 或 authz.project_denied）与实际控件一致；切换后顶栏标识变化走查口述确认。确认即验收，验证人 --manual-results 落证据（manual-review-ac-m6.md + manual-results.json，含 sha256）。"
+  }
+ ]
+}

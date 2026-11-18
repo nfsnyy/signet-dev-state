@@ -1,0 +1,11 @@
+case_id: case-mock-data
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-mock-data.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "projects": ["project-e26e57cf-a3cb-4bdc-b773-b19940863d32", "project-7c1d9a40-2b7e-4f38-9c5a-1d8e6f0a9b3c", "project-9b2e4c71-8d5a-4a6e-b3f7-2c9d4e6a8f1b"], "pats": ["pat-alpha-01", "pat-alpha-02"]}
+
+
+--- stderr ---
+

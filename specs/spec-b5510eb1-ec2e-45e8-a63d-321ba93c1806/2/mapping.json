@@ -1,0 +1,45 @@
+{
+ "mapping_id": "t17-mock-pages-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-M1",
+   "manual": false,
+   "case_ids": [
+    "case-mock-nav"
+   ]
+  },
+  {
+   "criterion_id": "AC-M2",
+   "manual": false,
+   "case_ids": [
+    "case-mock-ia"
+   ]
+  },
+  {
+   "criterion_id": "AC-M3",
+   "manual": false,
+   "case_ids": [
+    "case-mock-flow"
+   ]
+  },
+  {
+   "criterion_id": "AC-M4",
+   "manual": false,
+   "case_ids": [
+    "case-mock-states"
+   ]
+  },
+  {
+   "criterion_id": "AC-M5",
+   "manual": false,
+   "case_ids": [
+    "case-mock-data"
+   ]
+  },
+  {
+   "criterion_id": "AC-M6",
+   "manual": true,
+   "case_ids": []
+  }
+ ]
+}
