@@ -1,12 +1,7 @@
 ---
 {
   "created_at": "2026-11-17T03:12:48.739Z",
-  "lease": {
-    "claimed_at": "2026-11-18T09:07:09.022Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-19T09:07:09.022Z",
-    "proposal_id": null
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "multi-project-support",
@@ -26,10 +21,10 @@
     },
     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910"
   },
-  "state": "In Progress",
+  "state": "Implemented",
   "task_id": "task-e8149d1a-8e4c-4e8b-ac4d-e3992dff06cf",
   "title": "T17 multi-project-support：项目注册、状态隔离、项目级凭据与引导骨架",
-  "updated_at": "2026-11-18T09:07:09.045Z",
+  "updated_at": "2026-11-18T12:04:53.301Z",
   "void_reason": null
 }
 ---

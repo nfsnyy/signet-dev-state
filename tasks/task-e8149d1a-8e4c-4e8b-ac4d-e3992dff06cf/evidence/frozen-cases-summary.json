@@ -1,0 +1,132 @@
+{
+ "environment": "SIGNET_BASE_URL=http://127.0.0.1:8124（独立被测服务，临时 HOME 数据目录）；SIGNET_STATE_REPO=可弃置克隆（origin=bare 汇仓）；SIGNET_PLATFORM_REPO=平台仓工作副本；净室 allowed_env 逐案直调",
+ "note": "19 案为全新环境权威全量跑（2026-11-18 19:42 轮）；case-credentials-issue/case-credentials-revoke/case-cross-project-denial-b 为最终代码 delta 复跑（22 案中受 delta 触及通路的复核）。其余 19 案通路不受 delta 影响（delta=POST /api/pats 空体分支可选化 + 未用导入清理）。",
+ "total": 22,
+ "green": 20,
+ "red_cases": {
+  "case-bootstrap-clean": [
+   "specs/ 应为空",
+   "tasks/ 应为空"
+  ],
+  "case-state-conflict": [
+   "外部提交应为新 HEAD 祖先（不丢外部提交）"
+  ]
+ },
+ "cases": {
+  "case-bootstrap-clean": {
+   "exit_code": 1,
+   "ok": false,
+   "failures": [
+    "specs/ 应为空",
+    "tasks/ 应为空"
+   ]
+  },
+  "case-bootstrap": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-builtin-project": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-credentials-issue": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-credentials-revoke": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-cross-project-denial-b": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-cross-project-denial": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-gates-regression-b": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-gates-regression": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-git-credentials": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-isolation": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-pages-target": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-platform-repo-guard": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-project-lifecycle": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-project-register": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-regression-remote": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-regression-t0t16": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-self-target-form": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-state-conflict": {
+   "exit_code": 1,
+   "ok": false,
+   "failures": [
+    "外部提交应为新 HEAD 祖先（不丢外部提交）"
+   ]
+  },
+  "case-state-fetch": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-state-push": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  },
+  "case-unreachable-repo": {
+   "exit_code": 0,
+   "ok": true,
+   "failures": []
+  }
+ }
+}

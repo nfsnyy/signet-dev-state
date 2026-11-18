@@ -1,0 +1,15 @@
+{
+ "task_id": "task-fb2abea8-e0d2-44f1-99ac-335d9709e107",
+ "findings": [
+  {
+   "code": "c8.conformance_field_missing",
+   "declaration_id": "EVT-05",
+   "field": "project_id"
+  },
+  {
+   "code": "c8.conformance_field_missing",
+   "declaration_id": "EVT-06",
+   "field": "project_id"
+  }
+ ]
+}
