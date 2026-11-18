@@ -1,0 +1,43 @@
+{
+ "card_id": "t17-mock-pages-card",
+ "title": "T17-MOCK 多 project 页面原型验收卡：注册、详情、顶栏切换器与 PAT 设置（静态 mock 设计放行）",
+ "verify_notes": "验收字面环境：1) 本任务机测用例为静态 mock 资产结构探针，由服务端净室在临时目录执行（CWD＝冻结资产落地临时目录，mock/*.html、mock/fixtures.json 与用例 .py 按相对路径就位），用例子进程仅见 allowed_env 白名单内 OS 变量；无需被测服务在线、无需状态仓写入、零编排副作用；2) contract_type=baseline——freeze 时执行全部用例并落 baseline-evidence，任一红即 c5.case_failed 拒冻；3) 四页面 mock HTML、fixtures.json 与五个用例 .py 作为设计判定依据列入 contract.assets 随 freeze 钉扎（asset_manifest 逐项 sha256 核对），不得引用不存在的文件；4) 全部页面纯静态：不接服务、不调用真实 API、全站零 <script>（无 JS v1，交互退化为链接/纯表单提交），中文排版与 CSS tokens（--ink/--muted/--accent/--bg-soft/--line/--mono）按页面呈现规范；5) AC-M6 为人工条款：owner 按四页面判据逐条走查签署（含三态实际变体在场与 fixtures 一致性复核），验证人 --manual-results 落证据（manual-review-ac-m6.md + manual-results.json，含 sha256）；6) 本任务 interface_class=false，不声明真实 API interfaces；7) 本任务不修改平台代码、不修改 T17 工作区、不动 T17 主任务卡 MOCK_TASK_ID/MOCK_TASK_COMMIT 占位（operator 后续回填）。",
+ "criteria": [
+  {
+   "criterion_id": "AC-M1",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "入口与导航：/projects 页面可达（mock/projects.html 在场）；四页面顶栏导航链接集合逐页一致且恰含「项目」入口（/projects，与 / 概况、/tasks 任务、/requirements 需求并列）；每页面包屑在场（概况 / 当前页 / 实体短码）；全站零 <script>，交互退化为链接与纯表单提交。"
+  },
+  {
+   "criterion_id": "AC-M2",
+   "strength": "must",
+   "reqs": ["REQ-1", "REQ-3"],
+   "text": "信息架构：四页面区块与 §3 走查判据逐区块对应——/projects 注册卡控件名集合恰为 {name, state_repo, code_repo}（三字段＋提交按钮，注册必须同时给出状态仓与代码仓）＋项目表格七列（名称|项目标识|状态|状态仓|代码仓|所有者|创建时间）及操作位（切换|配置|停用）；/projects/{project_id} 元信息卡、配置表单（同名字段）、凭据区（PAT 样例 2 条含 所属项目/仓库类型 列）、停用|启用按钮位、最近事件 5 条四区块＋生命周期位在场；顶栏切换器为 details/summary 结构（无 JS）＋每项目「切换」纯按钮表单；/settings 增量为 PAT 表单与 T17 主契约 FORM-02 逐字段一致：五控件恰为 label(text 必选)、scope(三个现有权限 checkbox：requirement:create / requirement:update / requirement:submit，非必选)、expires_in(select 非必选，档位恰为 24h / 7d / 30d)、project(select 必选，选项＝注册表项目，字段名 project 不用 project_id)、repo_kind(select 必选，选项恰为 state|code)＋提交按钮（不得以说明文字代替实际控件；不得使用 read/read_write 权限模型与 90d/180d/never 档位）；PAT 表格保留「项目」「仓库类型」列。"
+  },
+  {
+   "criterion_id": "AC-M3",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "操作顺序与完成去向：四页面均完整呈现 注册 → 切换 → 配置 → 停用 的操作顺序提示，且各步完成去向逐步在场、落点可点——注册 → 回到项目列表且表格新增一行（落点 /projects）；切换 → POST /projects/{project_id}/switch（零命名字段）后 303 回来源页且顶栏项目标识变化（该页来源页链接＋switch 动作在场）；配置 → 项目详情元信息更新（落点 /projects/{project_id}）；停用 → 项目列表状态列变为「已停用」（落点 /projects，全部读写 409 project.disabled）；/settings 局部 PAT 签发旅程可额外保留（签发 → 回到设置页表格新增一行）。机测 case-mock-flow 逐步断言各步去向文案及对应链接或 form action，不得以「存在任意链接」判绿。"
+  },
+  {
+   "criterion_id": "AC-M4",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "空/失败/无权限三态逐页提供实际可查看变体（data-variant 预览块：真实表格/列表/表单渲染），不得以说明段落代替：/projects 空态＝实际空表格/列表＋文案「尚未注册任何项目」；失败态红字示例「缺少代码仓：必须提供代码仓远端地址」保留在注册卡上方；无权限态＝实际无注册卡、表格无「操作」列的只读视图；/projects/{project_id} 空态＝实际空凭据表＋「该项目暂无凭据」，失败态保留 409 project.disabled / project.builtin_protected 示例，无权限态＝实际隐藏配置表单与停用按钮、仅留元信息与凭据列表；/settings 空态＝实际空令牌表＋「暂无个人访问令牌」，失败态保留 400 缺所属项目 / 409 project.disabled 示例，无权限态＝实际隐藏签发表单仅留令牌表；切换器空态＝实际空切换列表＋「尚未注册任何项目」，失败态保留停用项目切换 409 project.disabled 示例，无权限态＝实际无切换器（仅留全局导航与用户菜单）。机测 case-mock-states 以结构断言核对各变体（空 tbody、无注册卡、无操作列、无 configure/disable action、无 details/summary 等），不得仅匹配说明文字。"
+  },
+  {
+   "criterion_id": "AC-M5",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "fixtures 假数据一致性：mock/fixtures.json 恰含 3 个项目（signet 内置 builtin=true ＋ alpha active ＋ beta disabled，disabled 标注齐全）与 2 条 PAT 样例（repo_kind 恰为 state/code 各一，均挂 alpha 项目）；每条 PAT 的 project_id 命中 fixtures 项目标识；每条 PAT 的 scope 为非空数组且元素恰属于平台现有权限值 requirement:create / requirement:update / requirement:submit（不得使用 read/read_write 字符串），页面权限列与 fixtures 同步；四页面引用的项目/PAT 标识（signet/alpha/beta、pat-alpha-state-01/pat-alpha-code-01）与 fixtures 逐字一致，停用项目带「已停用」标注。"
+  },
+  {
+   "criterion_id": "AC-M6",
+   "strength": "must",
+   "reqs": ["REQ-1", "REQ-2", "REQ-3", "REQ-4"],
+   "text": "【人工】owner 走查签署：按 §3 四页面判据（信息架构逐区块、操作顺序与完成去向、空/失败/无权限三态、fixtures 一致性）逐条确认；复核无 JS 退化可用（全交互为链接/表单）、中文排版与 CSS tokens 一致、fixtures 与页面引用一致；切换后顶栏标识变化走查口述确认。确认即验收，验证人 --manual-results 落证据（manual-review-ac-m6.md + manual-results.json，含 sha256）。"
+  }
+ ]
+}

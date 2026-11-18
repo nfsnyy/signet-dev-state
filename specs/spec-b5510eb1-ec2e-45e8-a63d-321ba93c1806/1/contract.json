@@ -1,0 +1,148 @@
+{
+ "contract_id": "t17-mock-pages-contract",
+ "contract_type": "baseline",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {
+   "service": "无需被测服务在线——本任务机器用例为静态 mock 资产结构探针，不接服务、不调用真实 API",
+   "state_repo": "无需状态仓——零编排副作用（不注册项目/不建任务/不写状态仓）",
+   "platform_repo": "无需平台仓——探针只读冻结资产落地临时目录内 mock/*.html 与 mock/fixtures.json（相对 CWD）",
+   "os_vars": "PATH/SYSTEMROOT/USERPROFILE 等 OS 变量供 python 子进程使用；allowed_env 同主契约"
+  },
+  "setup_command": null
+ },
+ "interfaces": null,
+ "assets": {
+  "task-draft.md": "d19a92df6644f20e17be3b3e06b5d75350e710f938c4406e1a5600a41f60b02e",
+  "case-mock-nav.py": "e64b74a14dea31d11527a16843537871cff583ffbbfe902d18925e4e6006da1e",
+  "case-mock-ia.py": "ebf8fe4749f5d0bd68d073fd39146f7e3318fdc81a2cbf2e07f76c700be8786f",
+  "case-mock-flow.py": "d96fdb514d0be2f33d8876648506ebe5d09282cda7b97b2c92203f10e3646bef",
+  "case-mock-states.py": "2260a072cd7976d08af42e3c94404e7fc40e312db9ce31ca20bc44467f80cb96",
+  "case-mock-data.py": "4fc958f341127d6e49fd1a6536ab74585cacf5f2f1b2aa44b148044f8b6c02c2",
+  "mock/projects.html": "7c654d228751a249aef32f445abfaec00e5dd85866e407ed00413735a05d12a2",
+  "mock/project-detail.html": "705020125f11c59e72a335d4151cb422889981e72929f3a4528325434652cc0a",
+  "mock/topbar-switcher.html": "068064c7afae251dbc0bccf0c522c5b11ac24babace2bb50168189368ed45250",
+  "mock/settings-pat.html": "3738dd33887c93ee3c4cb47bffd8250bd8399a5a34f483c07f9d1032200ec87c",
+  "mock/fixtures.json": "222d849b255df8a898cb7672b4e93e3ee4ca4cd94fac8db64c35c0da0801a446"
+ },
+ "cases": [
+  {
+   "case_id": "case-mock-nav",
+   "title": "AC-M1 导航结构探针（四 HTML 顶栏 nav 链接集合一致且含 /projects 项目入口、面包屑在场、CSS tokens 落地、全站零 <script>）",
+   "command": [
+    "python",
+    "case-mock-nav.py"
+   ],
+   "fixtures": [
+    "case-mock-nav.py",
+    "mock/projects.html",
+    "mock/project-detail.html",
+    "mock/topbar-switcher.html",
+    "mock/settings-pat.html",
+    "mock/fixtures.json"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-mock-ia",
+   "title": "AC-M2 信息架构探针（注册卡控件名集合={name,state_repo,code_repo}、项目表格七列＋操作列、详情四区块＋停启用按钮位、切换器 details/summary、PAT 表单与 FORM-02 逐字段一致：label text 必选/scope 三个现有权限 checkbox（requirement:create、requirement:update、requirement:submit）精确断言且非必选/expires_in select 非必选且档位恰为 24h、7d、30d/project select 必选且选项=注册表项目/repo_kind select 必选且选项恰为 state|code——禁 read/read_write 与 90d/180d/never；PAT 表格项目、仓库类型列）",
+   "command": [
+    "python",
+    "case-mock-ia.py"
+   ],
+   "fixtures": [
+    "case-mock-ia.py",
+    "mock/projects.html",
+    "mock/project-detail.html",
+    "mock/topbar-switcher.html",
+    "mock/settings-pat.html",
+    "mock/fixtures.json"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-mock-flow",
+   "title": "AC-M3 操作顺序与完成去向锚点（四页操作提示文案顺序：注册→切换→配置→停用；完成去向逐步断言各步文案及对应链接或 form action——注册→/projects 新增行、切换→POST switch＋来源页链接、配置→/projects/{project_id} 元信息、停用→/projects「已停用」＋409；settings 额外签发→/settings 新增行；不以「存在任意链接」判绿）",
+   "command": [
+    "python",
+    "case-mock-flow.py"
+   ],
+   "fixtures": [
+    "case-mock-flow.py",
+    "mock/projects.html",
+    "mock/project-detail.html",
+    "mock/topbar-switcher.html",
+    "mock/settings-pat.html",
+    "mock/fixtures.json"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-mock-states",
+   "title": "AC-M4 三态实际变体锚点（data-variant 变体块结构断言：/projects 空 tbody＋「尚未注册任何项目」、无权限变体无注册卡无操作列、失败示例位于注册表单上方；详情无权限变体无 configure/disable action；settings 无权限变体无 /api/pats、空态空令牌表；切换器空列表、停用切换 409 列表项、无权限变体无 details/summary；四页不得残留 data-state 说明段落）",
+   "command": [
+    "python",
+    "case-mock-states.py"
+   ],
+   "fixtures": [
+    "case-mock-states.py",
+    "mock/projects.html",
+    "mock/project-detail.html",
+    "mock/topbar-switcher.html",
+    "mock/settings-pat.html",
+    "mock/fixtures.json"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-mock-data",
+   "title": "AC-M5 fixtures.json 结构探针（恰 3 项目 2 PAT、builtin/active/disabled 标注齐全、repo_kind state/code 各一、scope 为非空数组且元素恰属于 requirement:create/update/submit（禁 read/read_write）、页面权限列与 fixtures 同步、四页引用标识与 fixtures 一致、防回归：read/read_write、90d、180d、never 不得入 mock）",
+   "command": [
+    "python",
+    "case-mock-data.py"
+   ],
+   "fixtures": [
+    "case-mock-data.py",
+    "mock/projects.html",
+    "mock/project-detail.html",
+    "mock/topbar-switcher.html",
+    "mock/settings-pat.html",
+    "mock/fixtures.json"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}

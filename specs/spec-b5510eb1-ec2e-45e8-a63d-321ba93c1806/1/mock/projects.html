@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>项目管理 · signet</title>
+<style>
+:root{--ink:#1f2430;--muted:#6b7280;--accent:#2563eb;--bg-soft:#f3f4f6;--line:#e5e7eb;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-size:14px;line-height:1.6;color:var(--ink);font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;background:#fff}
+code{font-family:var(--mono);font-size:.92em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.topbar{border-bottom:1px solid var(--line);background:var(--bg-soft)}
+.topbar-row{display:flex;align-items:center;gap:16px;padding:8px 16px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--ink);text-decoration:none}
+.project-badge{color:var(--muted)}
+.topnav{display:flex;gap:4px;margin-left:auto}
+.topnav a{padding:4px 10px;border-radius:4px;color:var(--ink);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff}
+.user{color:var(--muted)}
+.breadcrumb{padding:8px 0;color:var(--muted);font-size:13px}
+.breadcrumb a{color:var(--accent);text-decoration:none}
+.page{padding:16px 0 32px}
+h1{font-size:20px;margin:8px 0 16px}
+h2{font-size:16px;margin:0 0 12px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px;background:#fff}
+.card h2{border-bottom:1px solid var(--line);padding-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft)}
+button{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:4px;padding:5px 12px;font-size:13px;cursor:pointer}
+form.inline{display:inline}
+.form-error{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:6px 10px}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--bg-soft);border:1px solid var(--line)}
+.badge.badge-active{color:var(--accent);border-color:var(--accent)}
+.badge.badge-disabled{color:var(--muted)}
+.badge.badge-builtin{color:#7c3aed;border-color:#7c3aed}
+.mock-note,.state-variants{background:var(--bg-soft);border:1px dashed var(--line);border-radius:6px;padding:12px 16px;margin:16px 0;color:var(--muted)}
+.mock-note h2,.state-variants h2{color:var(--ink)}
+.state-demo{border:1px dashed var(--line);border-radius:6px;padding:12px 16px;margin:12px 0;background:#fff}
+.state-demo>h3{font-size:14px;margin:0 0 8px;color:var(--accent)}
+.empty-note{color:var(--muted);text-align:center;padding:16px 8px;border:1px dashed var(--line);border-radius:4px;background:var(--bg-soft)}
+.flow-hint{color:var(--muted)}
+label{display:block;margin:8px 0}
+input{width:100%;max-width:420px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;font-size:13px}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="brand" href="/">signet</a>
+    <span class="project-badge">当前项目 <code>signet</code></span>
+    <nav class="topnav" aria-label="全局导航">
+      <a href="/">概况</a>
+      <a href="/tasks">任务</a>
+      <a href="/requirements">需求</a>
+      <a href="/projects" class="active">项目</a>
+    </nav>
+    <span class="user">nfsnyy</span>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="breadcrumb"><a href="/">概况</a> / 项目</nav>
+</div>
+<main class="page wrap">
+  <h1>项目管理</h1>
+
+  <p class="flow-hint">操作顺序：注册 → 切换 → 配置 → 停用；完成去向：注册 → 回到 <a href="/projects">项目列表</a> 且表格新增一行；切换 → <code>POST /projects/{project_id}/switch</code>（零命名字段）后 303 回 <a href="/projects">本页（项目列表）</a> 且顶栏项目标识变化；配置 → 打开 <a href="/projects/alpha">项目详情</a> 保存后元信息已更新；停用 → 回到 <a href="/projects">项目列表</a> 状态列变为「已停用」（全部读写 409 <code>project.disabled</code>）。</p>
+
+  <section class="card" id="registration-card">
+    <h2>注册新项目</h2>
+    <p class="form-error">缺少代码仓：必须提供代码仓远端地址</p>
+    <form method="post" action="/projects">
+      <label>项目名称 <input type="text" name="name" required></label>
+      <label>状态仓远端地址 <input type="text" name="state_repo" required placeholder="https://…/xxx-state.git"></label>
+      <label>代码仓远端地址 <input type="text" name="code_repo" required placeholder="https://…/xxx.git"></label>
+      <button type="submit">注册</button>
+    </form>
+    <p class="muted">注册必须同时给出状态仓与代码仓；任何形态都不得回退到平台自身仓。成功 → 列表新增一行并初始化引导骨架。</p>
+  </section>
+
+  <section class="card" id="project-list">
+    <h2>项目列表</h2>
+    <table id="project-table">
+      <thead>
+        <tr><th>名称</th><th>项目标识</th><th>状态</th><th>状态仓</th><th>代码仓</th><th>所有者</th><th>创建时间</th><th>操作</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>signet 平台 <span class="badge badge-builtin">内置</span></td>
+          <td><code>signet</code></td>
+          <td><span class="badge badge-active">活跃</span></td>
+          <td><code>https://git.example.com/nfsnyy/signet-dev-state.git</code></td>
+          <td><code>https://git.example.com/nfsnyy/signet.git</code></td>
+          <td>nfsnyy</td>
+          <td>2026-11-10 03:10</td>
+          <td>
+            <form method="post" action="/projects/signet/switch" class="inline"><button type="submit">切换</button></form>
+            <a href="/projects/signet">配置</a>
+            <form method="post" action="/projects/signet/disable" class="inline"><button type="submit">停用</button></form>
+          </td>
+        </tr>
+        <tr>
+          <td>alpha 实验项目</td>
+          <td><code>alpha</code></td>
+          <td><span class="badge badge-active">活跃</span></td>
+          <td><code>https://git.example.com/nfsnyy/alpha-state.git</code></td>
+          <td><code>https://git.example.com/nfsnyy/alpha.git</code></td>
+          <td>nfsnyy</td>
+          <td>2026-11-15 08:30</td>
+          <td>
+            <form method="post" action="/projects/alpha/switch" class="inline"><button type="submit">切换</button></form>
+            <a href="/projects/alpha">配置</a>
+            <form method="post" action="/projects/alpha/disable" class="inline"><button type="submit">停用</button></form>
+          </td>
+        </tr>
+        <tr>
+          <td>beta 归档项目</td>
+          <td><code>beta</code></td>
+          <td><span class="badge badge-disabled">已停用</span></td>
+          <td><code>https://git.example.com/nfsnyy/beta-state.git</code></td>
+          <td><code>https://git.example.com/nfsnyy/beta.git</code></td>
+          <td>nfsnyy</td>
+          <td>2026-11-16 09:00</td>
+          <td>
+            <form method="post" action="/projects/beta/switch" class="inline"><button type="submit">切换</button></form>
+            <a href="/projects/beta">配置</a>
+            <form method="post" action="/projects/beta/enable" class="inline"><button type="submit">启用</button></form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="state-variants">
+    <h2>状态变体</h2>
+
+    <div class="state-demo" data-variant="empty">
+      <h3>空态预览（零项目）</h3>
+      <table class="project-table-empty">
+        <thead>
+          <tr><th>名称</th><th>项目标识</th><th>状态</th><th>状态仓</th><th>代码仓</th><th>所有者</th><th>创建时间</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-note">尚未注册任何项目</p>
+      <p class="muted">注册卡保持可用；注册成功后表格新增一行并初始化引导骨架。</p>
+    </div>
+
+    <div class="state-demo" data-variant="failure">
+      <h3>失败态预览（注册校验失败）</h3>
+      <p class="form-error">缺少代码仓：必须提供代码仓远端地址</p>
+      <p class="muted">红字提示位于注册卡内、注册表单上方（默认视图已按此呈现，见上方注册卡）。</p>
+    </div>
+
+    <div class="state-demo" data-variant="readonly">
+      <h3>无权限态预览（只读视图）</h3>
+      <p class="muted">无项目写权限的账号看到只读视图——不显示「注册新项目」卡片，表格无「操作」列：</p>
+      <table class="project-table-readonly">
+        <thead>
+          <tr><th>名称</th><th>项目标识</th><th>状态</th><th>状态仓</th><th>代码仓</th><th>所有者</th><th>创建时间</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>signet 平台 <span class="badge badge-builtin">内置</span></td>
+            <td><code>signet</code></td>
+            <td><span class="badge badge-active">活跃</span></td>
+            <td><code>https://git.example.com/nfsnyy/signet-dev-state.git</code></td>
+            <td><code>https://git.example.com/nfsnyy/signet.git</code></td>
+            <td>nfsnyy</td>
+            <td>2026-11-10 03:10</td>
+          </tr>
+          <tr>
+            <td>alpha 实验项目</td>
+            <td><code>alpha</code></td>
+            <td><span class="badge badge-active">活跃</span></td>
+            <td><code>https://git.example.com/nfsnyy/alpha-state.git</code></td>
+            <td><code>https://git.example.com/nfsnyy/alpha.git</code></td>
+            <td>nfsnyy</td>
+            <td>2026-11-15 08:30</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mock-note">
+    <h2>走查备注</h2>
+    <p>本页为静态 mock：不接服务，表单退化为纯 <code>method="post"</code> 提交；「切换」为无命名字段的纯按钮表单，不污染既有表单控件集。</p>
+  </section>
+</main>
+</body>
+</html>

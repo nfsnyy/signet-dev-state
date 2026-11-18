@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>顶栏项目切换器 · signet</title>
+<style>
+:root{--ink:#1f2430;--muted:#6b7280;--accent:#2563eb;--bg-soft:#f3f4f6;--line:#e5e7eb;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-size:14px;line-height:1.6;color:var(--ink);font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;background:#fff}
+code{font-family:var(--mono);font-size:.92em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.topbar{border-bottom:1px solid var(--line);background:var(--bg-soft)}
+.topbar-row{display:flex;align-items:center;gap:16px;padding:8px 16px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--ink);text-decoration:none}
+.project-badge{color:var(--muted)}
+.topnav{display:flex;gap:4px;margin-left:auto}
+.topnav a{padding:4px 10px;border-radius:4px;color:var(--ink);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff}
+.user{color:var(--muted)}
+.breadcrumb{padding:8px 0;color:var(--muted);font-size:13px}
+.breadcrumb a{color:var(--accent);text-decoration:none}
+.page{padding:16px 0 32px}
+h1{font-size:20px;margin:8px 0 16px}
+h2{font-size:16px;margin:0 0 12px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px;background:#fff}
+.card h2{border-bottom:1px solid var(--line);padding-bottom:8px}
+button{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:4px;padding:5px 12px;font-size:13px;cursor:pointer}
+form.inline{display:inline}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--bg-soft);border:1px solid var(--line)}
+.badge.badge-active{color:var(--accent);border-color:var(--accent)}
+.badge.badge-disabled{color:var(--muted)}
+.badge.badge-builtin{color:#7c3aed;border-color:#7c3aed}
+.mock-note,.state-variants{background:var(--bg-soft);border:1px dashed var(--line);border-radius:6px;padding:12px 16px;margin:16px 0;color:var(--muted)}
+.mock-note h2,.state-variants h2{color:var(--ink)}
+.state-demo{border:1px dashed var(--line);border-radius:6px;padding:12px 16px;margin:12px 0;background:#fff}
+.state-demo>h3{font-size:14px;margin:0 0 8px;color:var(--accent)}
+.empty-note{color:var(--muted);text-align:center;padding:16px 8px;border:1px dashed var(--line);border-radius:4px;background:var(--bg-soft)}
+.flow-hint{color:var(--muted)}
+.project-switcher{position:relative}
+.project-switcher summary{cursor:pointer;list-style:none}
+.project-switcher[open] summary{color:var(--accent)}
+ul.switch-list{list-style:none;padding:0;margin:12px 0 0}
+ul.switch-list li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.topbar-demo{border:1px solid var(--line);border-radius:6px;background:var(--bg-soft);padding:8px 16px;display:flex;align-items:center;gap:16px}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="brand" href="/">signet</a>
+    <details class="project-switcher" open>
+      <summary>当前项目 <code>signet</code> ▾</summary>
+      <ul class="switch-list">
+        <li>
+          <span><code>signet</code> signet 平台 <span class="badge badge-builtin">内置</span></span>
+          <span class="muted">状态仓 <code>signet-dev-state.git</code></span>
+          <form method="post" action="/projects/signet/switch" class="inline"><button type="submit">切换</button></form>
+        </li>
+        <li>
+          <span><code>alpha</code> alpha 实验项目 <span class="badge badge-active">活跃</span></span>
+          <span class="muted">状态仓 <code>alpha-state.git</code></span>
+          <form method="post" action="/projects/alpha/switch" class="inline"><button type="submit">切换</button></form>
+        </li>
+        <li>
+          <span><code>beta</code> beta 归档项目 <span class="badge badge-disabled">已停用</span></span>
+          <span class="muted">切换被拒：409 <code>project.disabled</code></span>
+          <form method="post" action="/projects/beta/switch" class="inline"><button type="submit">切换</button></form>
+        </li>
+      </ul>
+    </details>
+    <nav class="topnav" aria-label="全局导航">
+      <a href="/">概况</a>
+      <a href="/tasks">任务</a>
+      <a href="/requirements">需求</a>
+      <a href="/projects">项目</a>
+    </nav>
+    <span class="user">nfsnyy</span>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="breadcrumb"><a href="/">概况</a> / 顶栏项目切换器</nav>
+</div>
+<main class="page wrap">
+  <h1>顶栏项目切换器</h1>
+
+  <p class="flow-hint">操作顺序：注册 → 切换 → 配置 → 停用；完成去向：注册 → 回到 <a href="/projects">项目列表</a> 且表格新增一行；切换 → <code>POST /projects/{project_id}/switch</code>（零命名字段）后 303 回 <a href="/">来源页（演示：概况页）</a> 且顶栏项目标识变化；配置 → 打开 <a href="/projects/alpha">项目详情</a> 保存后元信息已更新；停用 → 回到 <a href="/projects">项目列表</a> 状态列变为「已停用」（全部读写 409 <code>project.disabled</code>）。</p>
+
+  <section class="card" id="switcher-structure">
+    <h2>切换器结构</h2>
+    <p>顶栏左侧为「当前项目」标识；点击展开切换列表（<code>&lt;details&gt;/&lt;summary&gt;</code> 实现，无 JS）。每个项目一行：项目标识（mono 短码）＋名称＋状态徽章＋状态仓短名＋「切换」按钮。</p>
+    <p class="muted">「切换」为纯按钮表单：<code>POST /projects/{project_id}/switch</code>，零命名字段，不污染既有表单控件集；切换成功后服务端 303 回来源页。</p>
+  </section>
+
+  <section class="card" id="global-pages">
+    <h2>全局页面在项目上下文下的变化</h2>
+    <ul>
+      <li>概况 / 任务 / 需求各页顶栏均显示当前项目标识（mono 短码），位置与本页顶栏一致；</li>
+      <li>项目上下文空态说明：任务看板空态显示「<code>alpha</code> 暂无任务」，需求列表空态显示「<code>alpha</code> 暂无需求」，概况指标条归零并附当前项目名；</li>
+      <li>未登录或未设置活动项目时落内置项目 <code>signet</code>。</li>
+    </ul>
+  </section>
+
+  <section class="state-variants">
+    <h2>状态变体</h2>
+
+    <div class="state-demo" data-variant="empty">
+      <h3>空态预览（无可切换项目）</h3>
+      <details class="project-switcher" open>
+        <summary>当前项目 <code>—</code> ▾</summary>
+        <ul class="switch-list switch-list-empty"></ul>
+      </details>
+      <p class="empty-note">尚未注册任何项目</p>
+      <p class="muted">注册第一个项目后，切换列表新增一行。</p>
+    </div>
+
+    <div class="state-demo" data-variant="failure">
+      <h3>失败态预览（停用项目切换被拒）</h3>
+      <ul class="switch-list">
+        <li>
+          <span><code>beta</code> beta 归档项目 <span class="badge badge-disabled">已停用</span></span>
+          <span class="form-error">切换被拒：409 <code>project.disabled</code></span>
+          <form method="post" action="/projects/beta/switch" class="inline"><button type="submit">切换</button></form>
+        </li>
+      </ul>
+      <p class="muted">提交后列表状态不变，当前项目保持原值（默认视图已在上方列表中呈现该失败示例）。</p>
+    </div>
+
+    <div class="state-demo" data-variant="readonly">
+      <h3>无权限态预览（无项目读权限）</h3>
+      <p class="muted">无项目读权限的账号顶栏不显示切换器，仅保留品牌与全局导航、用户菜单：</p>
+      <div class="topbar-demo">
+        <span class="brand">signet</span>
+        <nav class="topnav" aria-label="全局导航">
+          <a href="/">概况</a>
+          <a href="/tasks">任务</a>
+          <a href="/requirements">需求</a>
+          <a href="/projects">项目</a>
+        </nav>
+        <span class="user">nfsnyy</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mock-note">
+    <h2>走查备注</h2>
+    <p>本页为静态 mock：不接服务；展开/收起退化为 <code>&lt;details&gt;/&lt;summary&gt;</code>，切换退化为纯 <code>method="post"</code> 表单。切换后的顶栏标识变化由走查口述确认。</p>
+  </section>
+</main>
+</body>
+</html>

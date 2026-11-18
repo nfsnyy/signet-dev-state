@@ -1,0 +1,11 @@
+case_id: case-mock-states
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-mock-states.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "variants": ["empty", "failure", "readonly"], "pages": ["mock/projects.html", "mock/project-detail.html", "mock/topbar-switcher.html", "mock/settings-pat.html"]}
+
+
+--- stderr ---
+

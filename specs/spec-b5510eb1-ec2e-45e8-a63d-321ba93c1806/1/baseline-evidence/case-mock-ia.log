@@ -1,0 +1,11 @@
+case_id: case-mock-ia
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-mock-ia.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "ia": {"registration_fields": ["name", "state_repo", "code_repo"], "table_columns": 8, "detail_sections": ["meta-card", "config-form", "credentials", "recent-events"], "pat_controls": ["label", "scope", "expires_in", "project", "repo_kind", "submit"]}}
+
+
+--- stderr ---
+
