@@ -1,0 +1,29 @@
+# T17-MOCK v2+ 资产 SHA-256 核对日志（contract.json.assets 重算后）
+# task_id: task-a9bbcba7-eef1-42fe-bea1-f91694d0a5e9  spec_id: spec-b5510eb1-ec2e-45e8-a63d-321ba93c1806  v2+ 小返场
+# 时间(UTC): 2026-11-18T04:37:48Z
+
+## contract.assets 逐项核对（共 11 项，全部与磁盘一致）
+task-draft.md: MATCH
+  sha256: 96c98432b8a99b6c3d6d146f40ef135ada0675876084038f64ba98f61c075df6
+case-mock-nav.py: MATCH
+  sha256: e64b74a14dea31d11527a16843537871cff583ffbbfe902d18925e4e6006da1e
+case-mock-ia.py: MATCH
+  sha256: ec09f861ce15270da9340af24547a6a0c83418612fcf4a672bb9df4299f97550
+case-mock-flow.py: MATCH
+  sha256: c499ce6f0f862ad8963941c6b6fa13fa801f7d420fa3aec34fec556b1cf06424
+case-mock-states.py: MATCH
+  sha256: 5b0561431f691204375d5ad491cf0bbdd9ddeca8569f4cf6b4e0bb89ab5c1cb6
+case-mock-data.py: MATCH
+  sha256: 69321a67d7d62c3ae3470dee54f2a0c7166804a14c31c4b6126f12d965864784
+mock/projects.html: MATCH
+  sha256: 8bb77f64eabc3a9919d67ff6d19b464fae2c2cc4e80f7ea4c9798ba7730a3a4c
+mock/project-detail.html: MATCH
+  sha256: 351fc8d8ee189674927f2a9b1e59ec7fc55c49fd8312c043b5913572a25f6a8c
+mock/topbar-switcher.html: MATCH
+  sha256: 3e003299d662fe61d0b708ed02452e79375fc8b3320b8d49d5df9793380bcf0b
+mock/settings-pat.html: MATCH
+  sha256: 74f3ea77306219fd6bc7a9b06ae0477578a971f9675f3f104d0c4d42e47c19f0
+mock/fixtures.json: MATCH
+  sha256: 46b539f1b58c81e56d7e8409a58c60b32cc0f71eff1eb428d5f9986ab68e6f19
+
+结论: 11 项资产哈希已按 v2+ 内容重算并回写 contract.json.assets，逐项与磁盘一致。
