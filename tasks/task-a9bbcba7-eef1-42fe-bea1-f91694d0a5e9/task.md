@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-b5510eb1-ec2e-45e8-a63d-321ba93c1806"
   },
-  "state": "Implemented",
+  "state": "Verified",
   "task_id": "task-a9bbcba7-eef1-42fe-bea1-f91694d0a5e9",
   "title": "T17-MOCK 多 project 页面原型：注册、详情、切换器与 PAT 设置",
-  "updated_at": "2026-11-18T04:54:30.584Z",
+  "updated_at": "2026-11-18T08:29:39.658Z",
   "void_reason": null
 }
 ---

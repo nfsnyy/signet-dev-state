@@ -1,0 +1,11 @@
+case_id: case-mock-flow
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-mock-flow.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "steps": ["注册", "切换", "配置", "停用"], "pages": {"mock/projects.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "配置"]}, "mock/project-detail.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "配置"]}, "mock/topbar-switcher.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "配置"]}, "mock/settings-pat.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "签发", "配置"]}}}
+
+
+--- stderr ---
+
