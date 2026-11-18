@@ -7,10 +7,11 @@
   "requirement": "multi-project-support",
   "spec_id": "spec-b5510eb1-ec2e-45e8-a63d-321ba93c1806",
   "spec_pin": null,
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-a9bbcba7-eef1-42fe-bea1-f91694d0a5e9",
   "title": "T17-MOCK 多 project 页面原型：注册、详情、切换器与 PAT 设置",
-  "updated_at": "2026-11-17T10:20:38.265Z"
+  "updated_at": "2026-11-18T00:51:15.283Z",
+  "void_reason": null
 }
 ---
 # T17-MOCK 多 project 页面原型：注册、详情、切换器与 PAT 设置
