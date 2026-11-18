@@ -7,10 +7,10 @@
   "requirement": "multi-project-support",
   "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
   "spec_pin": null,
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-e8149d1a-8e4c-4e8b-ac4d-e3992dff06cf",
   "title": "T17 multi-project-support：项目注册、状态隔离、项目级凭据与引导骨架",
-  "updated_at": "2026-11-18T01:12:08.829Z",
+  "updated_at": "2026-11-18T03:07:52.342Z",
   "void_reason": null
 }
 ---
