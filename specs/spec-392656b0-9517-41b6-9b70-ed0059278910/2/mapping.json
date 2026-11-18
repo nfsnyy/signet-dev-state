@@ -1,0 +1,100 @@
+{
+ "mapping_id": "t17-multi-project-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "case_ids": ["case-project-register"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "case_ids": ["case-platform-repo-guard"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "case_ids": ["case-project-lifecycle"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "case_ids": ["case-builtin-project"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "case_ids": ["case-isolation"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "case_ids": ["case-state-fetch"]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": false,
+   "case_ids": ["case-state-push"]
+  },
+  {
+   "criterion_id": "AC-08",
+   "manual": false,
+   "case_ids": ["case-state-conflict"]
+  },
+  {
+   "criterion_id": "AC-09",
+   "manual": false,
+   "case_ids": ["case-cross-project-denial", "case-cross-project-denial-b"]
+  },
+  {
+   "criterion_id": "AC-10",
+   "manual": false,
+   "case_ids": ["case-credentials-issue"]
+  },
+  {
+   "criterion_id": "AC-11",
+   "manual": false,
+   "case_ids": ["case-credentials-revoke"]
+  },
+  {
+   "criterion_id": "AC-12",
+   "manual": false,
+   "case_ids": ["case-bootstrap"]
+  },
+  {
+   "criterion_id": "AC-13",
+   "manual": false,
+   "case_ids": ["case-bootstrap-clean"]
+  },
+  {
+   "criterion_id": "AC-14",
+   "manual": false,
+   "case_ids": ["case-unreachable-repo"]
+  },
+  {
+   "criterion_id": "AC-15",
+   "manual": false,
+   "case_ids": ["case-regression-remote", "case-gates-regression", "case-gates-regression-b", "case-self-target-form", "case-regression-t0t16"]
+  },
+  {
+   "criterion_id": "AC-16",
+   "manual": true,
+   "case_ids": []
+  },
+  {
+   "criterion_id": "AC-17",
+   "manual": false,
+   "case_ids": ["case-pages-target"]
+  },
+  {
+   "criterion_id": "AC-18",
+   "manual": true,
+   "case_ids": []
+  },
+  {
+   "criterion_id": "AC-19",
+   "manual": false,
+   "case_ids": ["case-git-credentials"]
+  }
+ ]
+}

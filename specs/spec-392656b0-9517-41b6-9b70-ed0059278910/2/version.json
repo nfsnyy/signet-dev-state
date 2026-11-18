@@ -1,0 +1,1 @@
+{"h1_actor":"nfsnyy","h2_actor":"nfsnyy","previous_contract_sha256":"05ce6300315e751fe237b67f86e8f347b84695fcd661a29f1c305750b576e916","reason":"owner 签署 v2 冻结件最小修复：AC-13 specs/tasks 恰好仅含 .gitkeep；AC-08 祖先断言前补 git fetch。两案最终代码复跑绿，平台实现与其余判据零变化。","refrozen_at":"2026-11-18T12:15:17.235Z","spec_id":"spec-392656b0-9517-41b6-9b70-ed0059278910","supersedes":"1","version":"2"}

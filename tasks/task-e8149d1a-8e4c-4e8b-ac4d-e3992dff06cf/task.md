@@ -9,22 +9,22 @@
   "spec_pin": {
     "acceptance_card": {
       "sha256": "57efbf936f065589238408ef2eb6a7984bb66765801ddea63fc9c1841f37aa79",
-      "version": "1"
+      "version": "2"
     },
     "contract": {
-      "sha256": "05ce6300315e751fe237b67f86e8f347b84695fcd661a29f1c305750b576e916",
-      "version": "1"
+      "sha256": "04c1eb18949522548e3c7230668d889f566a4de50de92203c00c96b5d109451f",
+      "version": "2"
     },
     "mapping": {
       "sha256": "1c8e8cb581c004e5e6afb0d28f5ee3e553395cf1677573c9d402f442a50945c3",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-e8149d1a-8e4c-4e8b-ac4d-e3992dff06cf",
   "title": "T17 multi-project-support：项目注册、状态隔离、项目级凭据与引导骨架",
-  "updated_at": "2026-11-18T12:04:53.301Z",
+  "updated_at": "2026-11-18T12:15:17.235Z",
   "void_reason": null
 }
 ---
