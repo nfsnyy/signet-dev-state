@@ -1,0 +1,3 @@
+ok   validate_three_piece（c1/c2/c3/c4 门）通过
+ok   validate_traceability（c6 门：reqs 锚点全部命中 confirmed 需求条目）通过
+{"ok": true, "gates": ["three_piece", "traceability"]}
