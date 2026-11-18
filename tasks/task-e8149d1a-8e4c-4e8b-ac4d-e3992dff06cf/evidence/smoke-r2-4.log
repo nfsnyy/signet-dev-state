@@ -1,0 +1,28 @@
+seeded state repo: C:/aidev-t17-smoke-r2/state
+{"ok": true, "result": {"created_at": "2026-11-17T09:52:29.027Z", "user": "t17-orch"}}
+server started pid=6624
+healthy after 4s
+{"status":"ok"}
+case-project-register.py: exit=1 ok=False (2.1s) failures=12
+case-platform-repo-guard.py: exit=1 ok=False (2.2s) failures=12
+case-project-lifecycle.py: exit=1 ok=False (1.8s) failures=2
+case-builtin-project.py: exit=1 ok=False (1.6s) failures=5
+case-isolation.py: exit=1 ok=False (3.2s) failures=3
+case-state-fetch.py: exit=1 ok=False (2.3s) failures=2
+case-state-push.py: exit=1 ok=False (1.7s) failures=2
+case-state-conflict.py: exit=1 ok=False (1.6s) failures=2
+case-cross-project-denial.py: exit=1 ok=False (33.5s) failures=12
+case-credentials-issue.py: exit=1 ok=False (20.9s) failures=12
+case-credentials-revoke.py: exit=1 ok=False (10.1s) failures=4
+case-bootstrap.py: exit=1 ok=False (1.6s) failures=2
+case-bootstrap-clean.py: exit=1 ok=False (1.7s) failures=2
+case-unreachable-repo.py: exit=1 ok=False (1.4s) failures=5
+case-regression-remote.py: exit=0 ok=True (3.7s) failures=0
+case-gates-regression.py: exit=0 ok=True (27.3s) failures=0
+case-self-target-form.py: exit=0 ok=True (1.0s) failures=0
+case-regression-t0t16.py: exit=0 ok=True (12.6s) failures=0
+case-pages-target.py: exit=1 ok=False (1.5s) failures=12
+{"total": 19, "green": 4, "red": 15, "unsettled": 0, "regression_surprises": []}
+smoke rc=0
+SUCCESS: The process with PID 35400 has been terminated.
+8127 已释放
