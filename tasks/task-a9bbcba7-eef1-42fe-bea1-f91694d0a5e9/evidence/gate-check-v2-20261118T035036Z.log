@@ -1,0 +1,14 @@
+# T17-MOCK v2 平台门预检日志（run-gate-check.py）
+# 时间(UTC): 2026-11-18T03:50:36Z
+# 命令: python evidence/run-gate-check.py <平台仓> <状态仓>
+ok   validate_three_piece（c1/c2/c3/c4 门）通过
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t17-mock-draft\evidence\run-gate-check.py", line 31, in <module>
+    specs.validate_traceability(str(state_repo), metadata, card)
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\aidev\specs.py", line 483, in validate_traceability
+    raise PlatformError(
+aidev.errors.PlatformError: AC↔条目追溯对账未通过，冻结被拒绝（零副作用）
+gate_exit=1
+# 注：validate_three_piece（c1/c2/c3/c4）通过；validate_traceability（c6）因需求
+# multi-project-support status=submitted（owner 2026-11-18 03:34 凭据模型修订待页面确认）未过——
+# 确认只能人在页面逐条打勾，非本任务实现偏差；卡面 reqs 锚点 REQ-1/REQ-3/REQ-4 已全部命中新判据条目。

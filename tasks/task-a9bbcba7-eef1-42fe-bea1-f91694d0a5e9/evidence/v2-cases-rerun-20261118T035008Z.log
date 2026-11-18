@@ -1,0 +1,18 @@
+# T17-MOCK v2 五案复跑日志（协同返场整改后）
+# task_id: task-a9bbcba7-eef1-42fe-bea1-f91694d0a5e9  spec_id: spec-b5510eb1-ec2e-45e8-a63d-321ba93c1806  v2 凭据模型修订
+# 时间(UTC): 2026-11-18T03:50:09Z  CWD: contract/
+===== case-mock-nav.py =====
+{"ok": true, "pages": {"mock/projects.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/project-detail.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/topbar-switcher.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}, "mock/settings-pat.html": {"nav": ["/", "/projects", "/requirements", "/tasks"]}}}
+exit_code=0
+===== case-mock-ia.py =====
+{"ok": true, "ia": {"registration_fields": ["name", "state_repo", "code_repo", "state_credential", "code_credential"], "table_columns": 8, "detail_sections": ["meta-card", "config-form", "git-credentials", "credentials", "recent-events"], "pat_controls": ["label", "scope", "expires_in", "project", "submit"]}}
+exit_code=0
+===== case-mock-flow.py =====
+{"ok": true, "steps": ["注册", "切换", "配置", "停用"], "pages": {"mock/projects.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "配置"]}, "mock/project-detail.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "配置"]}, "mock/topbar-switcher.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "配置"]}, "mock/settings-pat.html": {"steps": ["注册", "切换", "配置", "停用"], "destinations": ["停用", "切换", "注册", "签发", "配置"]}}}
+exit_code=0
+===== case-mock-states.py =====
+{"ok": true, "variants": ["empty", "failure", "readonly"], "pages": ["mock/projects.html", "mock/project-detail.html", "mock/topbar-switcher.html", "mock/settings-pat.html"]}
+exit_code=0
+===== case-mock-data.py =====
+{"ok": true, "projects": ["project-e26e57cf-a3cb-4bdc-b773-b19940863d32", "project-7c1d9a40-2b7e-4f38-9c5a-1d8e6f0a9b3c", "project-9b2e4c71-8d5a-4a6e-b3f7-2c9d4e6a8f1b"], "pats": ["pat-alpha-01", "pat-alpha-02"]}
+exit_code=0
