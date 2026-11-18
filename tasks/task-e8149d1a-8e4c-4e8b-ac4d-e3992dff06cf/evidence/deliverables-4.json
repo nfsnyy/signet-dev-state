@@ -1,0 +1,18 @@
+{
+ "acceptance-card.json": {
+  "sha256": "0194ffe6c79d46bb65c1e48920546b89bb0282faf4f4e6bebcf7a7d1d6d4b201",
+  "bytes": 16028
+ },
+ "contract.json": {
+  "sha256": "4b8e66ab9540114747f122cad2d954fc2005ec0bc3f509f7e90cf974eb58c344",
+  "bytes": 39793
+ },
+ "mapping.json": {
+  "sha256": "6bf04ada2a0be0ce3fd78650c0a6783484d3d20df2b43f9c5356e41993d36025",
+  "bytes": 1831
+ },
+ "task-draft.md": {
+  "sha256": "3886d32d6b5a6e61c3c385a607eb64cb5111898ccc53f5fc7835fc35c4d2a7b3",
+  "bytes": 19230
+ }
+}
