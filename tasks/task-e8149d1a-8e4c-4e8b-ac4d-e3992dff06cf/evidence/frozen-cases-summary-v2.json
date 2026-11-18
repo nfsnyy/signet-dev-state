@@ -1,0 +1,132 @@
+{
+ "case_id": {
+  "case-project-register": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-platform-repo-guard": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-project-lifecycle": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-builtin-project": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-isolation": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-state-fetch": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-state-push": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-state-conflict": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-cross-project-denial": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-cross-project-denial-b": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-credentials-issue": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-credentials-revoke": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-bootstrap": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-bootstrap-clean": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-unreachable-repo": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-regression-remote": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-gates-regression": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-gates-regression-b": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-self-target-form": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-regression-t0t16": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-pages-target": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  },
+  "case-git-credentials": {
+   "ok": true,
+   "exit_code": 0,
+   "fail_lines": []
+  }
+ },
+ "round": "v2-authoritative",
+ "generated_at": "2026-11-18T12:49:17.712090+00:00",
+ "contract_version": "2",
+ "contract_sha256": {
+  "acceptance_card": "57efbf936f065589238408ef2eb6a7984bb66765801ddea63fc9c1841f37aa79",
+  "contract": "04c1eb18949522548e3c7230668d889f566a4de50de92203c00c96b5d109451f",
+  "mapping": "1c8e8cb581c004e5e6afb0d28f5ee3e553395cf1677573c9d402f442a50945c3"
+ },
+ "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+ "dev_state_head_at_clone": "0c0d5f468ad1fa8bb0c3f0e46520248de4ed1ae3 2026-11-18T20:19:50+08:00",
+ "environment": {
+  "service": "python -m aidev.web.server --port 8124（自有实例，env/logs/service-v2final.log）",
+  "state_repo": "env/state-clone（克隆自 signet-dev-state，origin=env/state-sink.git bare 汇仓，全新重建）",
+  "home": "env/home（临时 HOME，t17-orch 编排账号）",
+  "case_env": "净室 allowed_env（run_cases.py clean_env 白名单）"
+ },
+ "total": 22,
+ "green": 22
+}
