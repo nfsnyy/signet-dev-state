@@ -1,12 +1,12 @@
 ---
 requirement_id: multi-project-support
 title: 多 project 支持与真实项目代码闭环
-status: draft
+status: submitted
 priority: P1
 owner: nfsnyy
 source: 讨论沉淀
 created_at: 2026-11-17T03:10:51.000Z
-updated_at: 2026-11-23T06:20:45.194Z
+updated_at: 2026-11-23T06:20:47.164Z
 ---
 
 ## 背景
