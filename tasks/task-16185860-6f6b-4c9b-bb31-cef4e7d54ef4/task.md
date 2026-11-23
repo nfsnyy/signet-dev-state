@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-16185860-6f6b-4c9b-bb31-cef4e7d54ef4",
   "title": "T18 multi-project-support：任务分支提交、精确 commit 验收与项目代码入库",
-  "updated_at": "2026-11-23T11:12:15.191Z",
+  "updated_at": "2026-11-23T11:25:57.437Z",
   "void_reason": null
 }
 ---
