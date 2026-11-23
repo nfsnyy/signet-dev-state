@@ -2,10 +2,10 @@
 {
   "created_at": "2026-11-23T06:25:51.251Z",
   "lease": {
-    "claimed_at": "2026-11-23T07:59:04.108Z",
+    "claimed_at": "2026-11-23T08:03:45.105Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-24T07:59:04.108Z",
-    "proposal_id": "proposal-bbabc877-f3e5-4106-b8b5-69aa5d798d4d"
+    "expires_at": "2026-11-24T08:03:45.105Z",
+    "proposal_id": null
   },
   "owner": "nfsnyy",
   "req_items": [],
@@ -29,7 +29,7 @@
   "state": "In Progress",
   "task_id": "task-16185860-6f6b-4c9b-bb31-cef4e7d54ef4",
   "title": "T18 multi-project-support：任务分支提交、精确 commit 验收与项目代码入库",
-  "updated_at": "2026-11-23T07:59:04.108Z"
+  "updated_at": "2026-11-23T08:03:45.128Z"
 }
 ---
 # T18 multi-project-support 任务说明（起草草案，随 freeze 吞并进账本正文）
