@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910"
   },
-  "state": "Implemented",
+  "state": "Verified",
   "task_id": "task-e8149d1a-8e4c-4e8b-ac4d-e3992dff06cf",
   "title": "T17 multi-project-support：项目注册、状态隔离、项目级凭据与引导骨架",
-  "updated_at": "2026-11-23T05:22:49.507Z",
+  "updated_at": "2026-11-23T05:36:16.667Z",
   "void_reason": null
 }
 ---

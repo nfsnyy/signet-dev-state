@@ -1,0 +1,12 @@
+case_id: case-regression-t0t16
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-regression-t0t16.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+PROBE: {"spec_dirs": 43, "cases": 465}
+{"ok": true, "summary": {"spec_dirs": 43, "cases": 465}}
+
+
+--- stderr ---
+
