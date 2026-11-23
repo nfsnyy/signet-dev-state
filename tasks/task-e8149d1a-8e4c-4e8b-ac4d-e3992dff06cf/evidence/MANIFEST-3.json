@@ -1,0 +1,124 @@
+{
+ "candidate": "v4-frozen-assets",
+ "prepared_by": "agent-t17 (actor=nfsnyy, on_behalf_of=agent-t17)",
+ "note": "candidate only: contract/ 冻结件与平台实现零改动；待 operator 对账并组织签署 refreeze",
+ "files": {
+  "contract/acceptance-card.json": {
+   "bytes": 19189,
+   "sha256": "786604fc24fd7e8374068505cd5e32be42105bea2951aed9730ec3e3dd2855d4"
+  },
+  "contract/case-bootstrap-clean.py": {
+   "bytes": 3143,
+   "sha256": "c10cee9aaf8d3808a30bf49508d6251b52ca1b56622aed269c6608051313a8ac"
+  },
+  "contract/case-bootstrap.py": {
+   "bytes": 3520,
+   "sha256": "42d33e6cde9e6c89de007f8ab185dfb280b058097a520ffe5a2c871adf67213c"
+  },
+  "contract/case-builtin-project.py": {
+   "bytes": 3387,
+   "sha256": "b443f21f375ed46b7d04541143036d7ff4e9d7f2fce95d5cd84c05aec4805d2b"
+  },
+  "contract/case-credentials-issue.py": {
+   "bytes": 7790,
+   "sha256": "7a8c90fdd1d66e9e013def3d471f533d08c8634e592c357593d8c9878d5e2f3f"
+  },
+  "contract/case-credentials-revoke.py": {
+   "bytes": 6060,
+   "sha256": "02f21d09b53cb21758ac2fd43ea029bd5e7ed5d9be89aff64b0c709cb0f9125a"
+  },
+  "contract/case-cross-project-denial-b.py": {
+   "bytes": 6959,
+   "sha256": "9fd45e8b0f5f584ddb3b8453aafbc4fed55aebf613e56f11767b0c9bfa1ad9bb"
+  },
+  "contract/case-cross-project-denial.py": {
+   "bytes": 8047,
+   "sha256": "372839fa17226ae3b4777ee1c87af54c2bdcb549aa8d94c94c6bd3a14d737215"
+  },
+  "contract/case-gates-regression-b.py": {
+   "bytes": 8739,
+   "sha256": "97e40e574553d1502a2dad0eb5d982e1d6d04d2ca2b2f45b770cece7db7223cd"
+  },
+  "contract/case-gates-regression.py": {
+   "bytes": 10055,
+   "sha256": "c8434a0f8e952a23b04e1329533552b50d1e7e5e6fcb2d6198b81e47f0ae568c"
+  },
+  "contract/case-git-credentials-a.py": {
+   "bytes": 7706,
+   "sha256": "4f44320cb5b421cb843f91e91ff196aa3e65efb83c093357a038188d2bc6a803"
+  },
+  "contract/case-git-credentials-b.py": {
+   "bytes": 9617,
+   "sha256": "2a5499a855587c7bf575e8a284a56469a9d6fc864a761c381fa1048ada655f0c"
+  },
+  "contract/case-git-credentials-c.py": {
+   "bytes": 6813,
+   "sha256": "aa4707253861ffbf4a40a3457f3673436c69f291993174f181866d30a57d61e4"
+  },
+  "contract/case-isolation.py": {
+   "bytes": 7980,
+   "sha256": "5f5bb468f58c9caa056c8beaa717ae98c3083299b633aca16cea7058d447fc95"
+  },
+  "contract/case-pages-target.py": {
+   "bytes": 5758,
+   "sha256": "8f17e8fc87ed3cbc312c6144b493ea9a2d031b0a8db70bc62364b38a35208906"
+  },
+  "contract/case-platform-repo-guard.py": {
+   "bytes": 5174,
+   "sha256": "9a4cdfd85cf7483b10e8a13fa8e0340e9a60370cca18d1fd94d2ea4fed95ac7e"
+  },
+  "contract/case-project-lifecycle.py": {
+   "bytes": 9650,
+   "sha256": "ee32ad5576258bb1234bd8a38c06a53085fccdee845017228d8a88de2381efbf"
+  },
+  "contract/case-project-register.py": {
+   "bytes": 4927,
+   "sha256": "bae1e3dde106c534c84c570478e58de3be4fc967aa0538d8487f5dade615309c"
+  },
+  "contract/case-regression-remote.py": {
+   "bytes": 3438,
+   "sha256": "97cc8188d82e9a4aae3fe2244bdf19c620388fd979b57ec3065ec7a944d1c917"
+  },
+  "contract/case-regression-t0t16.py": {
+   "bytes": 5163,
+   "sha256": "6677dbed51e995a1e69f72d8bd04e8586be91716fef0237fb468d37b333ffc2a"
+  },
+  "contract/case-self-target-form.py": {
+   "bytes": 2856,
+   "sha256": "a8628077652322ef7842eac10cfa445ac3b68c7f94914fa4d688e716bd6e1ac9"
+  },
+  "contract/case-state-conflict.py": {
+   "bytes": 7379,
+   "sha256": "9e0e22fe0c6316985a01b4b97c78ce34603ea5954395950030ed4074f8bf1a33"
+  },
+  "contract/case-state-fetch.py": {
+   "bytes": 4343,
+   "sha256": "53c154c32768e2b7769c66b81a5bdc9da26500710140b2e4af651334abdc0842"
+  },
+  "contract/case-state-push.py": {
+   "bytes": 6770,
+   "sha256": "1130b1f6f20391a5b326c50558d33d5ee588d5bf31a44090ea45c11311c5ddc8"
+  },
+  "contract/case-unreachable-repo.py": {
+   "bytes": 4051,
+   "sha256": "665067b8b9fe5fa2d6bf5328dd40b772a29eee4193e637b6d87bb77b37258171"
+  },
+  "contract/case_t17_common.py": {
+   "bytes": 12730,
+   "sha256": "1d42e8538a9ce8680bab850a7553699a12b50c79654ba03f53d46889dc18258d"
+  },
+  "contract/contract.json": {
+   "bytes": 37115,
+   "sha256": "dafc75331532cab16f668245cb2083f6e47cb3712cbb8b4017acacea8d24d76e"
+  },
+  "contract/mapping.json": {
+   "bytes": 2362,
+   "sha256": "1467cc36ad15a0fe3f7d22897d3bc1a45bcf9699b24dcd9636895a75fb5dcd32"
+  },
+  "contract/task-draft.md": {
+   "bytes": 23565,
+   "sha256": "22d289d99fb1b80db398b0904d5e083a87416b570f3fa2a7d0bc0a540a8eb859"
+  }
+ },
+ "file_count": 29
+}
