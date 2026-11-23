@@ -6,7 +6,7 @@ priority: P1
 owner: nfsnyy
 source: 走查反馈
 created_at: 2026-11-23T07:01:20.948Z
-updated_at: 2026-11-23T07:01:20.948Z
+updated_at: 2026-11-23T07:02:11.495Z
 ---
 
 ## 背景
@@ -27,7 +27,7 @@ owner 裁定：agent 不应通过阅读平台源码学习平台操作；创建 w
 
 ## 边界
 
-- 服务器首次安装、升级、重启、证书和密钥托管可继续由服务器管理员经带外运维完成；日常 operator/agent 工作流不得依赖服务器 shell 或共享文件系统。
+- 服务器首次安装、升级、重启、证书、密钥托管和首个 owner/bootstrap 账号初始化可继续由服务器管理员经带外运维完成；日常 operator/agent 工作流不得依赖服务器 shell 或共享文件系统。
 - 平台不向 agent 分发 Git 凭据；用户自行使 agent 执行环境具备项目代码仓 clone/push 能力。
 - 不下发 server-secret，不用共享签名密钥换取所谓离线验签。
 - 不把本 enhancement 加入 T18 冻结范围，不在本登记阶段直接修改平台代码或两份 skill。
@@ -38,7 +38,7 @@ owner 裁定：agent 不应通过阅读平台源码学习平台操作；创建 w
 - REQ-2：SIGT 纯服务端验签：agent 不持有 server-secret；claim --handoff、status、submit、block、enhancement 等 sigt 链路不得做依赖服务端秘密的本地验签。格式检查与真实性验证职责明确，坏令牌、跨项目、跨任务和伪造令牌由服务端拒绝且零副作用。
 - REQ-3：workspace 自包含工作上下文：operator 只创建平台任务，agent 的 claim 在本机创建/更新 workspace，并依据版本化材料清单自动下载、校验并落盘任务说明、需求、三件套与资产、适用规范、报告模板、环境 hints、原型、协作材料及必要的现行行为基线；材料完整性与哈希可机检。派活卡只引用远程资源 ID/URL、项目仓和基线 commit，不以 operator 本机路径或阅读平台源码替代材料分发。
 - REQ-4：远程协作：in-spec-request、definition-doubt、new-scope 及应答全部按 task/message ID 经 API 路由、查询和物化，不再由人跨机器复制 inbox/outbox 文件，不再把客户端 workspace 路径交给服务端解析；权限、轮次、审计和幂等语义不回归。
-- REQ-5：远程 operator 日常生命周期：账号创建/停用、sigt 重发、需求版本修订、事件与交付对账、指纹/资产核验、人审证据、经验合入和派活所需读面均有经授权的远程通道；不得要求 operator 直接 grep 状态仓、编辑服务端文件或 import aidev 内部模块。confirm 与人本人签署门不得被绕过。
+- REQ-5：远程 operator 日常生命周期：账号创建/停用/口令重置、sigt 重发、需求版本修订、事件与交付对账、指纹/资产核验、人审证据、经验合入和派活所需读面均有经授权的远程通道；不得要求 operator 直接 grep 状态仓、编辑服务端文件或 import aidev 内部模块。confirm 与人本人签署门不得被绕过。
 - REQ-6：远程验收与入库：在 T18 精确 commit 验收和项目级服务端 ship 之上，verify/close 不再要求 operator 客户端设置 SIGNET_PLATFORM_REPO 或执行本机 git add/commit/push；项目代码由服务端按已验收 commit 合入并推送。平台自身仓在该模型中的归属与入库路径必须显式定义并通过机测，不能保留未说明的同机例外。
 - REQ-7：远程测试职责分离：普通项目 agent 不为学习或操作平台而部署完整平台、克隆状态仓或管理 8000 服务；机器验收在平台提供的远程执行面完成。仅平台自身开发任务可使用隔离测试实例，且其源码、状态克隆与运维动作属于被测任务环境而非通用入场前提。
 - REQ-8：远程安全与可移植性：远程访问使用 HTTPS 和明确凭据授权矩阵；重新裁定任务详情/状态匿名读等本机信任遗留，默认不公开任务数据；skill/CLI 示例不得写死 localhost、Windows C:/ 或 Git Bash 为唯一环境；客户端令牌、SIGT、PAT 和服务端秘密的存储边界清晰。
