@@ -1,0 +1,83 @@
+{
+  "card_id": "t18-multi-project-code-card",
+  "title": "T18 multi-project-support 验收卡：任务分支、精确 commit 验收与项目代码入库（REQ-5～REQ-8）",
+  "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=8124 段被测服务自引用，机器用例由服务端执行并取服务端进程环境，默认 8000 空闲；2) SIGNET_STATE_REPO=可弃置平台状态仓克隆（origin 挂 bare 汇仓），SIGNET_PLATFORM_REPO 仅定位平台被测代码，项目代码不得回退到它；3) 编排账号 t18-orch 由验收人事先建立、close 后 disable，各案使用临时 file:// 状态/代码远端与 agent worktree；4) allowed_env 含标准九项及 SIGNET 三件套、SIGNET_CODE_WORKTREE、PYTHONUTF8；5) 目标形态案起草红为实现目标，AC-08 的六个回归/结构案须现行即绿；全部 Python 资产 py_compile；6) 默认 60 秒单案上限不提高：v2 夹具以基线级持久缓存、读面缓存与内容按 task 隔离治理（task-draft §7 实测均时），全部案按 runner 语义在单一共享资产目录按契约顺序执行，零超时零 fixture 异常，无需逐案清场；7) 本任务 interface_class=true，verify 另跑既有 conformance；8) AC-09 是 REQ-8 人工门，必须由 owner 用真实新项目走查并以 manual-results 签署，起草人不得代为宣称通过。",
+  "criteria": [
+    {
+      "criterion_id": "AC-01",
+      "strength": "must",
+      "reqs": [
+        "REQ-5"
+      ],
+      "text": "agent 必须在自己执行环境的项目代码克隆中使用任务级独立 worktree 和恰为 task/<task_id> 的分支，推送后 submit 报告在既有五段之外新增 code={code_repo_id,branch,commit_hash}。code_repo_id 是任务所属 project_id，不是 URL 或另行注册的仓 id；非内置项目且 spec_pin 非空的实现任务缺 code 不得提交；spec_pin=null 的起草任务继续五段式。成功提交后 task.submitted 原样记录三字段、任务进入 Implemented，且 agent 主克隆不被切到任务分支。平台不得向 agent 分发 Git 凭据。"
+    },
+    {
+      "criterion_id": "AC-02",
+      "strength": "must",
+      "reqs": [
+        "REQ-5"
+      ],
+      "text": "submit 代码校验必须覆盖并钉名拒绝：缺 code/字段或 code 非对象 → 400 submit.code_required；跨项目、未知或 URL 形态 code_repo_id → 400 submit.code_repo_mismatch；非 40 位小写 hex → 400 submit.commit_invalid；非法 ref → 400 submit.branch_invalid；非本任务分支 → 400 submit.branch_task_mismatch；远端缺分支 → 400 submit.branch_not_found；对象缺失/非 commit → 400 submit.commit_not_found；commit 不是所报分支祖先 → 400 submit.commit_not_on_branch；fetch/认证失败 → 400 submit.code_fetch_failed。所有拒绝保持 In Progress 和租约、零 task.submitted、零主分支写。成功 pin 后任务分支继续前进不得改写源 commit。"
+    },
+    {
+      "criterion_id": "AC-03",
+      "strength": "must",
+      "reqs": [
+        "REQ-6"
+      ],
+      "text": "verify 必须使用项目服务端 code 凭据获取 submit 的精确 commit，在按 task_id 隔离、重新创建、HEAD 等于源 commit 且 status 干净的 detached worktree 中验收；机器验收、异源评审与人工走查均经 SIGNET_CODE_WORKTREE 使用同一源。该副本不得复用 agent 工作区、其他任务目录、共享服务端工作副本或 SIGNET_PLATFORM_REPO；submit/verify 后 agent 分支和文件继续前进不得改变验收对象。verify 同时记录 target_base 与 merge_commit，冲突不得留到 close 自动处理。"
+    },
+    {
+      "criterion_id": "AC-04",
+      "strength": "must",
+      "reqs": [
+        "REQ-6",
+        "REQ-7"
+      ],
+      "text": "verify 必须比对任务 frontmatter code_submission、最近 task.submitted.report.code 和实际 fetch/HEAD；任一源不一致 → 409 verify.source_commit_mismatch，已有 Verified 不被覆盖。verification.initial.code_verification 必须含 project_id/code_repo_id/branch/source_commit/target_base/merge_commit/worktree/clean=true。服务端 fetch/push 显式使用 T17 repo_kind=code 凭据，state/code 不混用；秘密不得进入 submit 响应、报告、事件、任务包或日志，项目代码模块不得调用 local_git_ship 或 git add -A。"
+    },
+    {
+      "criterion_id": "AC-05",
+      "strength": "must",
+      "reqs": [
+        "REQ-6",
+        "REQ-7"
+      ],
+      "text": "verify 在 target_base 上以 --no-ff 预合并 source_commit，任务分支与 main 冲突 → 409 verify.merge_conflict、保持 Implemented、零验收事件和零远端写。verify 后 close 前 main 前进 → 409 ship.reverification_required、保持 Verified、零推送和零 closed/shipped；只能由 operator 显式 verify --reverify 在新基点重跑全部机器、异源与人工确认，源 commit 不变并生成新 merge_commit。Verified 未携 reverify 不得静默重验，重验通过后才可 close。"
+    },
+    {
+      "criterion_id": "AC-06",
+      "strength": "must",
+      "reqs": [
+        "REQ-7"
+      ],
+      "text": "人确认项目 close --ship 后，服务端只能将 verify 对应的 merge_commit 以非强制单 ref push 合入项目 main；最终 merge_commit 必须同时以 target_base 和已验收 source_commit 为父。task.shipped 必须记录 project_id、code_repo_id、branch、source_commit、final_commit，并保留 commit_hash=final_commit；source_commit 必须与 verify 实际对象一致。不得用 git add -A 收集 agent 或平台工作副本，未跟踪杂项不得入库。非内置项目 POST /ship → 409 ship.use_close。"
+    },
+    {
+      "criterion_id": "AC-07",
+      "strength": "must",
+      "reqs": [
+        "REQ-7"
+      ],
+      "text": "项目 close --ship 必须可恢复且幂等：代码 push 失败 → 409 ship.push_failed，保持 Verified、main 不前进、零 closed/shipped；恢复后重试同一 merge_commit。若代码 push 已成功而账本 commit/push 失败，保持 Verified 和零账本半态，重试识别远端已有 final_commit，只补同一笔 Done/closed/shipped，不重新合并。成功后的重复 close --ship → 200 idempotent=true，不重复事件、不推进 main，且不得改 ship 另一 commit。"
+    },
+    {
+      "criterion_id": "AC-08",
+      "strength": "must-not",
+      "reqs": [
+        "REQ-5",
+        "REQ-6",
+        "REQ-7"
+      ],
+      "text": "不得回归 T17 与平台自身既有通路：内置项目五段报告、非内置项目未钉扎起草五段报告、local_git_ship add/commit/push 和 workspace_fingerprint 兼容；项目注册/详情/仓库不可改绑/服务端凭据只写、health 与任务匿名守卫保持；c1/c2/c3/c4/c6 门族与 norms 公开面保持。本任务 interfaces 必须完整声明 submission/verify/close/ship 四端点和 task.submitted/verification.initial/task.shipped 三事件，forms=[] 不新增页面；冻结资产零硬编码平台路径，allowed_env 含标准九项，task-draft.md 入 dependency_files，一案一行且资产 SHA-256 对账。"
+    },
+    {
+      "criterion_id": "AC-09",
+      "strength": "must",
+      "reqs": [
+        "REQ-8"
+      ],
+      "text": "【人工】owner 必须使用真实、新建、非平台自身项目完成端到端走查：创建项目与需求、起草、双签冻结、agent 独立 worktree/分支实现、push/submit、独立源 commit 机器验收与异源评审、人工确认、close 入库、任务包/规格资产/证据材料获取及 SHA-256 对账。全程不得误用 SIGNET_PLATFORM_REPO、平台自身仓、跨项目数据或凭据，不得由平台向 agent 分发 Git 凭据。owner 以 manual-review-ac09.md + manual-results.json 签署；临时仓机测不得替代本条。"
+    }
+  ]
+}
