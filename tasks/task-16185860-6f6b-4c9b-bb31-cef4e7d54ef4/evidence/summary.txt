@@ -1,0 +1,29 @@
+PASS rc=0 26s case-submit-report
+PASS rc=0 30s case-submit-shape-a
+PASS rc=0 28s case-submit-shape-b
+PASS rc=0 39s case-submit-shape-c
+PASS rc=0 60s case-submit-remote-objects
+PASS rc=0 36s case-submit-remote-pin
+FAIL rc=1 36s case-verify-worktree
+PASS rc=0 42s case-verify-pin-positive
+PASS rc=0 46s case-verify-pin-tamper
+FAIL rc=1 43s case-code-credentials
+FAIL rc=1 50s case-main-advanced-reject
+FAIL rc=1 97s case-main-advanced-reverify
+PASS rc=0 63s case-merge-conflict
+PASS rc=0 73s case-close-ship
+PASS rc=0 52s case-close-retry
+FAIL rc=1 24s case-close-recovery
+PASS rc=0 10s case-regression-builtin
+PASS rc=0 25s case-regression-t17
+PASS rc=0 29s case-regression-project-draft
+PASS rc=0 17s case-gates-regression
+PASS rc=0 14s case-gates-regression-b
+PASS rc=0 2s case-self-target-form
+PASS rc=0 1s case-contract-interfaces
+TOTAL pass=18 fail=5
+FAILED: case-verify-worktree
+FAILED: case-code-credentials
+FAILED: case-main-advanced-reject
+FAILED: case-main-advanced-reverify
+FAILED: case-close-recovery

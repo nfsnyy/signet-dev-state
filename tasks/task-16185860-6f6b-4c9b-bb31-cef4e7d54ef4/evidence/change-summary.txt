@@ -1,0 +1,18 @@
+warning: in the working copy of 'aidev/domain.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aidev/lifecycle.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aidev/service.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'signet_client.py', LF will be replaced by CRLF the next time Git touches it
+ aidev/domain.py    |  28 +++++++++++--
+ aidev/lifecycle.py | 119 +++++++++++++++++++++++++++++++++++++++++++++++++++--
+ aidev/service.py   |  11 +++++
+ aidev/web/app.py   |   6 ++-
+ signet_client.py   |  29 ++++++++++++-
+ 5 files changed, 182 insertions(+), 11 deletions(-)
+
+ M aidev/domain.py
+ M aidev/lifecycle.py
+ M aidev/service.py
+ M aidev/web/app.py
+ M signet_client.py
+?? aidev/codeflow.py
+?? workspaces/

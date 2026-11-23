@@ -1,0 +1,6 @@
+PASS rc=0 52s case-verify-worktree (fresh-baseline)
+PASS rc=0 56s case-code-credentials (fresh-baseline)
+PASS rc=0 56s case-main-advanced-reject (fresh-baseline)
+PASS rc=0 78s case-main-advanced-reverify (fresh-baseline)
+PASS rc=0 67s case-close-recovery (fresh-baseline)
+RERUN TOTAL pass=5 fail=0
