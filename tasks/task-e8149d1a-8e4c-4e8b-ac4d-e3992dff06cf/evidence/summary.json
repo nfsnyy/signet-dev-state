@@ -1,0 +1,24 @@
+{
+ "round": "candidate-v4-three-cases",
+ "gate_seconds": 60,
+ "generated_via": "fresh disposable env (env/state-clone origin sink, temp HOME t17-orch)",
+ "results": {
+  "case-git-credentials-a": {
+   "ok": true,
+   "seconds": 23.5,
+   "within_gate": true
+  },
+  "case-git-credentials-b": {
+   "ok": true,
+   "seconds": 37.8,
+   "within_gate": true
+  },
+  "case-git-credentials-c": {
+   "ok": true,
+   "seconds": 25.7,
+   "within_gate": true
+  }
+ },
+ "green": 3,
+ "within_gate": 3
+}
