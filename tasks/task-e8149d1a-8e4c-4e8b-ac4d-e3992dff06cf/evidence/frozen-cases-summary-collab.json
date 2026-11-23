@@ -1,0 +1,101 @@
+{
+ "case_id": {
+  "case-project-register": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-platform-repo-guard": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-project-lifecycle": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-builtin-project": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-isolation": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-state-fetch": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-state-push": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-state-conflict": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-cross-project-denial": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-cross-project-denial-b": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-credentials-issue": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-credentials-revoke": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-bootstrap": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-bootstrap-clean": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-unreachable-repo": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-regression-remote": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-gates-regression": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-gates-regression-b": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-self-target-form": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-regression-t0t16": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-pages-target": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-git-credentials": {
+   "ok": true,
+   "exit_code": 0
+  }
+ },
+ "round": "v3-collab-perf",
+ "generated_at": "2026-11-23T03:28:37.984813+00:00",
+ "contract_version": "3",
+ "service": "env/logs/service-collab.log（8124 无超时自有实例，全新可弃置环境）",
+ "dev_state_head_at_clone": "ba1c288eca66fbeb3c86a88309a423405041fe93 2026-11-23T10:49:32+08:00",
+ "case_git_credentials_seconds": 75.0,
+ "note": "case-git-credentials 本机 75s 仍超 60s 门（新鲜环境），拆分建议见 outbox/case-git-credentials-split-proposal.md",
+ "total": 22,
+ "green": 22
+}

@@ -1,0 +1,8 @@
+.................................C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000002250354C9D0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....
+----------------------------------------------------------------------
+Ran 70 tests in 1148.349s
+
+OK
