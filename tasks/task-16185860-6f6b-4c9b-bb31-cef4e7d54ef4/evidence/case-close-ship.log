@@ -1,0 +1,10 @@
+FAIL: verify 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}
+FAIL: 项目 close --ship 应由服务端完成 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}
+FAIL: 远端 main 必须等于验收时的 merge_commit | actual={'remote': '29b1ae92727f9a224e518674fe5b5ca63b1366ad', 'final': None}
+FAIL: 成功 close 后任务应 Done | actual='In Progress'
+FAIL: 成功入库应恰一个 task.shipped | actual=0
+FAIL: task.shipped.project_id 对账 | actual={}
+FAIL: task.shipped.code_repo_id 对账 | actual={}
+FAIL: task.shipped.source_commit 对账 | actual={}
+FAIL: task.shipped.branch 对账 | actual={}
+{"ok": false, "failures": ["verify 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}", "项目 close --ship 应由服务端完成 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}", "远端 main 必须等于验收时的 merge_commit | actual={'remote': '29b1ae92727f9a224e518674fe5b5ca63b1366ad', 'final': None}", "成功 close 后任务应 Done | actual='In Progress'", "成功入库应恰一个 task.shipped | actual=0", "task.shipped.project_id 对账 | actual={}", "task.shipped.code_repo_id 对账 | actual={}", "task.shipped.source_commit 对账 | actual={}", "task.shipped.branch 对账 | actual={}"], "case": "case-close-ship"}

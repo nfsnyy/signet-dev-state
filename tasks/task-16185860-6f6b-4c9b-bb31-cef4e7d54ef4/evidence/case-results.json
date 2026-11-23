@@ -1,0 +1,163 @@
+[
+  {
+    "case_id": "case-submit-report",
+    "exit_code": 1,
+    "seconds": 35.45,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-submit-shape-a",
+    "exit_code": 1,
+    "seconds": 29.53,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-submit-shape-b",
+    "exit_code": 1,
+    "seconds": 29.53,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-submit-shape-c",
+    "exit_code": 1,
+    "seconds": 37.69,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-submit-remote-objects",
+    "exit_code": 1,
+    "seconds": 30.92,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-submit-source-pin",
+    "exit_code": 1,
+    "seconds": 21.11,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-verify-worktree",
+    "exit_code": 1,
+    "seconds": 22.83,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-verify-pin-positive",
+    "exit_code": 1,
+    "seconds": 24.19,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-verify-pin-tamper",
+    "exit_code": 1,
+    "seconds": 23.61,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-code-credentials",
+    "exit_code": 1,
+    "seconds": 31.81,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-main-advanced-reject",
+    "exit_code": 1,
+    "seconds": 28.31,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-main-advanced-reverify",
+    "exit_code": 1,
+    "seconds": 42.09,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-merge-conflict",
+    "exit_code": 1,
+    "seconds": 31.02,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-close-ship",
+    "exit_code": 1,
+    "seconds": 25.77,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-close-retry",
+    "exit_code": 1,
+    "seconds": 27.81,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-close-recovery",
+    "exit_code": 1,
+    "seconds": 32.88,
+    "passed": false,
+    "timeout": false
+  },
+  {
+    "case_id": "case-regression-builtin",
+    "exit_code": 0,
+    "seconds": 12.28,
+    "passed": true,
+    "timeout": false
+  },
+  {
+    "case_id": "case-regression-t17",
+    "exit_code": 0,
+    "seconds": 21.88,
+    "passed": true,
+    "timeout": false
+  },
+  {
+    "case_id": "case-regression-project-draft",
+    "exit_code": 0,
+    "seconds": 31.94,
+    "passed": true,
+    "timeout": false
+  },
+  {
+    "case_id": "case-gates-regression",
+    "exit_code": 0,
+    "seconds": 16.92,
+    "passed": true,
+    "timeout": false
+  },
+  {
+    "case_id": "case-gates-regression-b",
+    "exit_code": 0,
+    "seconds": 13.56,
+    "passed": true,
+    "timeout": false
+  },
+  {
+    "case_id": "case-self-target-form",
+    "exit_code": 0,
+    "seconds": 0.91,
+    "passed": true,
+    "timeout": false
+  },
+  {
+    "case_id": "case-contract-interfaces",
+    "exit_code": 0,
+    "seconds": 0.53,
+    "passed": true,
+    "timeout": false
+  }
+]

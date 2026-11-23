@@ -1,0 +1,139 @@
+{
+  "ok": true,
+  "case_count": 23,
+  "regression_green": [
+    "case-regression-builtin",
+    "case-regression-t17",
+    "case-regression-project-draft",
+    "case-gates-regression",
+    "case-gates-regression-b",
+    "case-self-target-form",
+    "case-contract-interfaces"
+  ],
+  "target_red_count": 16,
+  "max_case_seconds": 42.09,
+  "timeouts": 0,
+  "unexpected_fixture_errors": 0,
+  "target_red_findings": {
+    "case-submit-report": [
+      "非内置项目 submit 应接受五段 + code 对象 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "成功 submit 应恰落一个 task.submitted | actual=0",
+      "成功 submit 后应 Implemented | actual='In Progress'"
+    ],
+    "case-submit-shape-a": [
+      "缺 code: 应 400 submit.code_required | actual={'status': 200, 'body': {'ok': True, 'result': {'task_id': 'task-t18fixture-i78tt7', 'state': 'Implemented', 'authoritative': True, 'commit': 'b3381f4c23941f0547876d73f3049be5f26b5e23'}}}",
+      "缺 code: 拒绝后任务不得前进 | actual='Implemented'",
+      "code 非对象: 应 400 submit.code_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_state', 'message': 'authoritative task is not In Progress', 'details': {}}}}",
+      "code 非对象: 拒绝后任务不得前进 | actual='Implemented'",
+      "缺 branch: 应 400 submit.code_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_state', 'message': 'authoritative task is not In Progress', 'details': {}}}}",
+      "缺 branch: 拒绝后任务不得前进 | actual='Implemented'",
+      "全部拒绝不得落 task.submitted"
+    ],
+    "case-submit-shape-b": [
+      "缺 commit_hash: 应 400 submit.code_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "缺 code_repo_id: 应 400 submit.code_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "URL 不得充当 id: 应 400 submit.code_repo_mismatch | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}"
+    ],
+    "case-submit-shape-c": [
+      "跨项目/未知 id: 应 400 submit.code_repo_mismatch | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "hash 非 40 位小写 hex: 应 400 submit.commit_invalid | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "branch 非任务分支: 应 400 submit.branch_task_mismatch | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "其他任务分支: 应 400 submit.branch_task_mismatch | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "非法 ref: 应 400 submit.branch_invalid | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}"
+    ],
+    "case-submit-remote-objects": [
+      "不存在 commit: 应 400 submit.commit_not_found | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "他仓 commit 不得伪造为本仓对象: 应 400 submit.commit_not_found | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "main 祖先但不属于任务分支: 应 400 submit.commit_not_on_branch | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "不存在的任务分支: 应 400 submit.branch_not_found | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}"
+    ],
+    "case-submit-source-pin": [
+      "正对照 submit 应成功 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "后续分支前进不得改写已提交源 commit | actual={'pinned': None, 'later': '1098890f3125e147113984b36833eb293e9fcaa2'}"
+    ],
+    "case-verify-worktree": [
+      "submit 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "verify 应验收 submit 源 commit 而非分支新 tip | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "验收源 commit 必须等于 submit commit | actual={}",
+      "验收记录必须绑定项目与唯一 code repo | actual={}",
+      "验收记录必须保留任务分支 | actual={}",
+      "verify 必须钉扎主分支基点与预合并 commit | actual={}",
+      "验收工作副本必须干净 | actual={}",
+      "验收副本必须独立存在且不复用 agent 工作区 | actual='C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Temp\\\\aidev-t18-verify-worktree-t_he8rz3\\\\missing-verification-worktree'"
+    ],
+    "case-verify-pin-positive": [
+      "submit 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "首次 verify 正对照 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "verify 事件必须钉扎实际源 commit | actual={}"
+    ],
+    "case-verify-pin-tamper": [
+      "submit 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}",
+      "首次 verify 正对照 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "verify 事件必须钉扎实际源 commit | actual={}",
+      "submit 必须把 code_submission 钉入任务元数据，不能仅依赖可改事件 | actual='---\\n{\\n  \"created_at\": \"2026-01-01T00:00:00.000Z\",\\n  \"lease\": {\\n    \"claimed_at\": \"2026-11-23T07:33:21.395Z\",\\n    \"claimed_by\": \"t18-orch\",\\n    \"expires_at\": \"2026-11-24T07:33:21.395Z\",\\n    \"proposal_id\": \"proposal-f68d8473-befe-42ac-aa32-0eda71914b46\"\\n  },\\n  \"owner\": \"t18-orch\",\\n  \"req_items\": [],\\n  \"requirement\": \"fixture\",\\n  \"spec_id\": \"spec-t18fixture-912ocf\",\\n  \"spec_pin\": {\\n    \"acceptance_card\": {\\n      \"sha256\": \"0ceae5f417ad3178e43b2ee629a034d3d0507d85b12f1ca27616d112be01ae69\",\\n      \"ve'"
+    ],
+    "case-code-credentials": [
+      "submit 不得回显服务端 code 凭据 | actual={'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}",
+      "应提供 aidev.codeflow 项目代码闭环模块 | actual=\"cannot import name 'codeflow' from 'aidev' (C:\\\\myFolder\\\\dsh\\\\ai-registry\\\\辅助开发平台\\\\iteration-1\\\\aidev\\\\__init__.py)\"",
+      "代码 fetch/push 必须显式使用项目 code 凭据"
+    ],
+    "case-main-advanced-reject": [
+      "首次 verify 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "主分支前进后 close: 应 409 ship.reverification_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}",
+      "需重验时任务保持 Verified，不得 Done | actual='In Progress'",
+      "Verified 未携 reverify 不得静默重验: 应 409 verify.invalid_state | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}"
+    ],
+    "case-main-advanced-reverify": [
+      "首次 verify 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "主分支前进后 close: 应 409 ship.reverification_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}",
+      "需重验时任务保持 Verified，不得 Done | actual='In Progress'",
+      "Verified 未携 reverify 不得静默重验: 应 409 verify.invalid_state | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "显式 reverify 应在新主分支基点重跑验收 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "reverify 必须保持源 commit 并更新 target_base | actual={}",
+      "重验后 close 应成功 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}",
+      "close 只能推送本次 reverify 的 merge_commit | actual={'remote': '01794acc6ad2901db38bf13c527c717caa623b52', 'expected': None}"
+    ],
+    "case-merge-conflict": [
+      "任务分支与主分支冲突: 应 409 verify.merge_conflict | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "冲突时不得进入 Verified | actual='In Progress'"
+    ],
+    "case-close-ship": [
+      "verify 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "项目 close --ship 应由服务端完成 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}",
+      "远端 main 必须等于验收时的 merge_commit | actual={'remote': '29b1ae92727f9a224e518674fe5b5ca63b1366ad', 'final': None}",
+      "成功 close 后任务应 Done | actual='In Progress'",
+      "成功入库应恰一个 task.shipped | actual=0",
+      "task.shipped.project_id 对账 | actual={}",
+      "task.shipped.code_repo_id 对账 | actual={}",
+      "task.shipped.source_commit 对账 | actual={}",
+      "task.shipped.branch 对账 | actual={}"
+    ],
+    "case-close-retry": [
+      "verify 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "代码远端不可写: 应 409 ship.push_failed | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}",
+      "代码 push 失败必须保持 Verified | actual='In Progress'",
+      "恢复后 close 重试应成功 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}",
+      "同任务重复 close --ship 应幂等返回 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}"
+    ],
+    "case-close-recovery": [
+      "verify 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}",
+      "账本失败不得留下 Done 半态 | actual='In Progress'",
+      "恢复账本后 close 必须幂等对账成功 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}",
+      "恢复后只补一笔 shipped | actual=0"
+    ]
+  },
+  "manual_not_executed": [
+    {
+      "criterion_id": "AC-09",
+      "req": "REQ-8",
+      "reason": "真实新项目端到端人工走查只能由 owner 在实现验收时执行，起草任务未宣称通过"
+    }
+  ],
+  "gates": {
+    "c1_c2_c3_c4_c6": "passed",
+    "freeze_dry_run": "passed; interface_class=true; task-draft merged",
+    "interfaces_current_conformance": "zero findings",
+    "py_compile": "passed",
+    "asset_sha256": "20 assets matched"
+  }
+}

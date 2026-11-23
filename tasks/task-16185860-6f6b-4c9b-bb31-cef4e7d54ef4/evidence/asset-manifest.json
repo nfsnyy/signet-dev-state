@@ -1,0 +1,35 @@
+{
+  "three_piece": {
+    "acceptance-card.json": "1811a191b1357459fcc83aeee6169e17c093cd9ab730967775d4f19735f6309f",
+    "contract.json": "a95625f7a5f77c2cecc254dbee5e47401956915d3ae62ebb61e38c246d6b3b0b",
+    "mapping.json": "6ae8e3236f97c0fcedf48ba8160bede881ad5771502bc6ebae540529fb07113c"
+  },
+  "assets": {
+    "task-draft.md": "b20bad74ec16bb95fd4f2cf9db28f3f0313b06226da3bb2baf96ced5c9a851b3",
+    "case-submit-report.py": "90c2ad869fc42082ae4d8b1e5e0f67aa3d5ec1f8855b643e44a8d2b3407a619a",
+    "case_t18_common.py": "e9a0c847a953aaab3e729ed68078efd619a9069a13dbea0d5c10b0ee4350fa77",
+    "case-submit-shape.py": "80754aabddb1c48a74c2df268e1be2c2ecfedc7f8ff228a454e01fd607b4b66f",
+    "case-submit-remote.py": "33045c7cec9a381be73e49a48fe22037109aa1a5ef23407f9acc838674d09319",
+    "case-verify-worktree.py": "d079db52423af7ebd596db4bdab5977f98a2c009d992c01637f85fa6119a9268",
+    "case-verify-pin.py": "b5250a0efbb41493de857fb460e7238550c5f54f6209857a60d388a6b8680844",
+    "case-code-credentials.py": "0c162fb9b15c9a9c718d89fe2f41b80d57d07a0bf5ac2d95f2fb0488668ef096",
+    "case-main-advanced.py": "cfa1e00ac2a28464048f2dad92fb0a9e6c3e9683897562df058b1d9f761b9357",
+    "case-merge-conflict.py": "2461b5abd86a8cfa79d80c8503427bdfc719e33841b89920ef7169e034288a06",
+    "case-close-ship.py": "d4f644e942fda92005b89dd4cdfb58cf24f748f47417464fe36c9465e71dccfe",
+    "case-close-retry.py": "eef0fcc3db546fddde097d4c39d946afd9d8594f968c8cbfbdb984ca24f77230",
+    "case-close-recovery.py": "38b471a4ed4176ec9746343d044d90f3ecc42865b95722c8b54c1471a7947059",
+    "case-regression-builtin.py": "93d02a4d30553f2fd7d5509daea28b07f879513cd31a3e0983d0cbd62ad1ffce",
+    "case-regression-t17.py": "2ba1ea30b491ab7236f2c96b9d08f4658f5e5d2c31fd8d2fe37db09bb9680310",
+    "case-regression-project-draft.py": "2f2c6108cbcf7fbc9535e97587098c8d19fc62343c6d02baffb8b81e7bf709bf",
+    "case-gates-regression.py": "c8434a0f8e952a23b04e1329533552b50d1e7e5e6fcb2d6198b81e47f0ae568c",
+    "case-gates-regression-b.py": "97e40e574553d1502a2dad0eb5d982e1d6d04d2ca2b2f45b770cece7db7223cd",
+    "case-self-target-form.py": "a8628077652322ef7842eac10cfa445ac3b68c7f94914fa4d688e716bd6e1ac9",
+    "case-contract-interfaces.py": "37110fa0c677656894a48b245541261ee5011c1bcd87ccdda7768fee5904db75"
+  },
+  "case_count": 23,
+  "environment": {
+    "SIGNET_BASE_URL": "http://127.0.0.1:8124",
+    "SIGNET_STATE_REPO": "disposable clone with bare origin",
+    "SIGNET_PLATFORM_REPO": "read-only platform worktree"
+  }
+}

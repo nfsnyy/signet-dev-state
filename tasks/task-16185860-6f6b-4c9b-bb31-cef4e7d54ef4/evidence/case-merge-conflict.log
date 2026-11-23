@@ -1,0 +1,3 @@
+FAIL: 任务分支与主分支冲突: 应 409 verify.merge_conflict | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}
+FAIL: 冲突时不得进入 Verified | actual='In Progress'
+{"ok": false, "failures": ["任务分支与主分支冲突: 应 409 verify.merge_conflict | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}", "冲突时不得进入 Verified | actual='In Progress'"], "case": "case-merge-conflict"}

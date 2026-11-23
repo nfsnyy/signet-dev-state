@@ -1,0 +1,5 @@
+FAIL: verify 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}
+FAIL: 账本失败不得留下 Done 半态 | actual='In Progress'
+FAIL: 恢复账本后 close 必须幂等对账成功 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}
+FAIL: 恢复后只补一笔 shipped | actual=0
+{"ok": false, "failures": ["verify 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}", "账本失败不得留下 Done 半态 | actual='In Progress'", "恢复账本后 close 必须幂等对账成功 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'close.invalid_state', 'message': 'task state cannot be closed', 'details': {'state': 'In Progress'}}}}", "恢复后只补一笔 shipped | actual=0"], "case": "case-close-recovery"}

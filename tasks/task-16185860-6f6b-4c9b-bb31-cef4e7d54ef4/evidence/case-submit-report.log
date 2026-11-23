@@ -1,0 +1,4 @@
+FAIL: 非内置项目 submit 应接受五段 + code 对象 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': "report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']", 'details': {}}}}
+FAIL: 成功 submit 应恰落一个 task.submitted | actual=0
+FAIL: 成功 submit 后应 Implemented | actual='In Progress'
+{"ok": false, "failures": ["非内置项目 submit 应接受五段 + code 对象 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}", "成功 submit 应恰落一个 task.submitted | actual=0", "成功 submit 后应 Implemented | actual='In Progress'"], "case": "case-submit-report"}

@@ -1,0 +1,9 @@
+FAIL: submit 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': "report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']", 'details': {}}}}
+FAIL: verify 应验收 submit 源 commit 而非分支新 tip | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}
+FAIL: 验收源 commit 必须等于 submit commit | actual={}
+FAIL: 验收记录必须绑定项目与唯一 code repo | actual={}
+FAIL: 验收记录必须保留任务分支 | actual={}
+FAIL: verify 必须钉扎主分支基点与预合并 commit | actual={}
+FAIL: 验收工作副本必须干净 | actual={}
+FAIL: 验收副本必须独立存在且不复用 agent 工作区 | actual='C:\\Users\\P1323729\\AppData\\Local\\Temp\\aidev-t18-verify-worktree-t_he8rz3\\missing-verification-worktree'
+{"ok": false, "failures": ["submit 前提 | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_report', 'message': \"report must contain exactly these sections: ['implemented', 'executed', 'not_executed', 'deviations', 'collaboration_requests']\", 'details': {}}}}", "verify 应验收 submit 源 commit 而非分支新 tip | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'verify.invalid_state', 'message': 'only an Implemented task can be verified', 'details': {'state': 'In Progress'}}}}", "验收源 commit 必须等于 submit commit | actual={}", "验收记录必须绑定项目与唯一 code repo | actual={}", "验收记录必须保留任务分支 | actual={}", "verify 必须钉扎主分支基点与预合并 commit | actual={}", "验收工作副本必须干净 | actual={}", "验收副本必须独立存在且不复用 agent 工作区 | actual='C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Temp\\\\aidev-t18-verify-worktree-t_he8rz3\\\\missing-verification-worktree'"], "case": "case-verify-worktree"}

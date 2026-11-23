@@ -1,0 +1,8 @@
+FAIL: 缺 code: 应 400 submit.code_required | actual={'status': 200, 'body': {'ok': True, 'result': {'task_id': 'task-t18fixture-i78tt7', 'state': 'Implemented', 'authoritative': True, 'commit': 'b3381f4c23941f0547876d73f3049be5f26b5e23'}}}
+FAIL: 缺 code: 拒绝后任务不得前进 | actual='Implemented'
+FAIL: code 非对象: 应 400 submit.code_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_state', 'message': 'authoritative task is not In Progress', 'details': {}}}}
+FAIL: code 非对象: 拒绝后任务不得前进 | actual='Implemented'
+FAIL: 缺 branch: 应 400 submit.code_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_state', 'message': 'authoritative task is not In Progress', 'details': {}}}}
+FAIL: 缺 branch: 拒绝后任务不得前进 | actual='Implemented'
+FAIL: 全部拒绝不得落 task.submitted
+{"ok": false, "failures": ["缺 code: 应 400 submit.code_required | actual={'status': 200, 'body': {'ok': True, 'result': {'task_id': 'task-t18fixture-i78tt7', 'state': 'Implemented', 'authoritative': True, 'commit': 'b3381f4c23941f0547876d73f3049be5f26b5e23'}}}", "缺 code: 拒绝后任务不得前进 | actual='Implemented'", "code 非对象: 应 400 submit.code_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_state', 'message': 'authoritative task is not In Progress', 'details': {}}}}", "code 非对象: 拒绝后任务不得前进 | actual='Implemented'", "缺 branch: 应 400 submit.code_required | actual={'status': 400, 'body': {'ok': False, 'error': {'code': 'submit.invalid_state', 'message': 'authoritative task is not In Progress', 'details': {}}}}", "缺 branch: 拒绝后任务不得前进 | actual='Implemented'", "全部拒绝不得落 task.submitted"], "case": "case-submit-shape-a", "probes": 3}
