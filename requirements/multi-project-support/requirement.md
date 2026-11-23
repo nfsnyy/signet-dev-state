@@ -1,11 +1,12 @@
 ---
 requirement_id: multi-project-support
 title: 多 project 支持与真实项目代码闭环
-status: confirmed
+status: draft
 priority: P1
 owner: nfsnyy
+source: 讨论沉淀
 created_at: 2026-11-17T03:10:51.000Z
-updated_at: 2026-11-18T04:49:13.262Z
+updated_at: 2026-11-23T06:20:45.194Z
 ---
 
 ## 背景
@@ -29,7 +30,9 @@ T16 后主线进入多 project 支持。目标是 owner 能创建一个真实软
 
 2026-11-17 owner 批准上述架构与拆分：采用任务分支 + 精确 commit 验收，不继续扩展共享工作副本与 `git add -A` 模式；两个任务完成后以真实新项目验证完整闭环。
 
-2026-11-18 凭据模型协同修订待确认：平台 API PAT 收窄、服务端/agent Git 凭据分离、仓库地址不可变、无成员角色系统（详见判据条目 REQ-1/REQ-3 与边界）。
+2026-11-18 凭据模型协同修订已由 owner 页面确认：平台 API PAT 收窄、服务端/agent Git 凭据分离、仓库地址不可变、无成员角色系统（详见判据条目 REQ-1/REQ-3 与边界）。
+
+2026-11-23 T18 启动前协同修订待确认：agent Git 凭据不由平台分发，用户自行使其 agent 执行环境具备代码仓 clone/push 能力；平台仅使用项目配置的服务端代码仓凭据完成 fetch、独立验收和最终主分支推送。
 
 ## 边界
 
@@ -44,7 +47,7 @@ T16 后主线进入多 project 支持。目标是 owner 能创建一个真实软
 
 - REQ-1：软件项目注册必须同时配置状态仓与代码仓，缺少代码仓时明确拒绝，禁止回退到 SIGNET_PLATFORM_REPO 或平台自身仓。远端仓由人事先创建；平台提供注册、列表、切换、配置与停用/启用，不做物理删除。首版一个 project 只绑定一个状态仓和一个代码仓；注册后 state_repo/code_repo 地址不可变（首版不支持改绑），configure 仅允许修改名称与凭据。
 - REQ-2：每个 project 在服务端有独立状态仓克隆，project_id 成为需求、任务、规格、事件与凭据的路由和隔离边界；状态仓日常 fetch/commit/push 由平台服务端执行（读前 fetch、写后 commit/push 与同步冲突处理），客户端不需要状态仓本地副本。
-- REQ-3：凭据模型三族分离：①平台 API PAT 仅携带 project_id + 现有操作 scope（requirement:create/update/submit 族），不携带任何 Git 权限，无 repo_kind 字段；鉴权先校验项目边界、再校验操作权限，同项目无操作权限仍按现有码拒绝。②服务端 Git 凭据为 state/code 两仓分别配置、独立生命周期，不复用平台 API PAT；首版支持 file:// 免密、HTTPS Git PAT、复用既有 SSH agent，不支持上传 SSH 私钥；私有状态仓首次克隆的凭据供给在注册流程内解决，不得先注册成功再因缺凭据失败；秘密只写不回显——任何响应、列表、事件、日志、任务包均不回显，存于服务端数据目录，不进 state 仓；拒绝把用户名/PAT 直接嵌入 repo URL；删除平台侧凭据记录不等于吊销 Git 托管平台 PAT（吊销需人在托管平台自行处理）。③agent Git 凭据本期不分发：code 仓凭据仅配置并供平台服务端使用；agent 仅使用代码仓任务分支凭据（分发链路属 REQ-5～REQ-7），不访问 state 仓、不写主分支。
+- REQ-3：凭据模型三族分离：①平台 API PAT 仅携带 project_id + 现有操作 scope（requirement:create/update/submit 族），不携带任何 Git 权限，无 repo_kind 字段；鉴权先校验项目边界、再校验操作权限，同项目无操作权限仍按现有码拒绝。②服务端 Git 凭据为 state/code 两仓分别配置、独立生命周期，不复用平台 API PAT；首版支持 file:// 免密、HTTPS Git PAT、复用既有 SSH agent，不支持上传 SSH 私钥；私有状态仓首次克隆的凭据供给在注册流程内解决，不得先注册成功再因缺凭据失败；秘密只写不回显——任何响应、列表、事件、日志、任务包均不回显，存于服务端数据目录，不进 state 仓；拒绝把用户名/PAT 直接嵌入 repo URL；删除平台侧凭据记录不等于吊销 Git 托管平台 PAT（吊销需人在托管平台自行处理）。③agent Git 凭据不由平台分发：用户自行使其 agent 执行环境具备代码仓 clone/push 能力；agent 不访问 state 仓、不写主分支。code 仓凭据仅配置并供平台服务端使用，平台不得向 agent 下发或传播该凭据。
 - REQ-4：新项目初始化目录结构、含反哺协议的初始 hints.md 和首个引导需求；平台级规范与黄金样例经 API 获取，不复制其它项目的债务历史。
 - REQ-5：agent 在自己执行环境的项目代码克隆中使用任务级独立 worktree/分支，不共享服务端工作副本；实现完成后推送任务分支，submit 携带 code_repo_id、branch 与 commit_hash。
 - REQ-6：平台按项目配置获取 submit 指定的精确 commit，并在独立干净工作副本中执行机器验收、异源评审和人工走查；验收对象不得再被后续工作区改动改变。
