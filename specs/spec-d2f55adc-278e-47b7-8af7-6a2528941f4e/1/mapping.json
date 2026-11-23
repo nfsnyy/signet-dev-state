@@ -1,0 +1,26 @@
+{
+  "mapping_id": "t18-multi-project-code-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "case_ids": ["case-submit-report"]},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-submit-shape-a", "case-submit-shape-b", "case-submit-shape-c", "case-submit-remote-objects", "case-submit-source-pin"]},
+    {"criterion_id": "AC-03", "manual": false, "case_ids": ["case-verify-worktree"]},
+    {"criterion_id": "AC-04", "manual": false, "case_ids": ["case-verify-pin-positive", "case-verify-pin-tamper", "case-code-credentials"]},
+    {"criterion_id": "AC-05", "manual": false, "case_ids": ["case-main-advanced-reject", "case-main-advanced-reverify", "case-merge-conflict"]},
+    {"criterion_id": "AC-06", "manual": false, "case_ids": ["case-close-ship"]},
+    {"criterion_id": "AC-07", "manual": false, "case_ids": ["case-close-retry", "case-close-recovery"]},
+    {
+      "criterion_id": "AC-08",
+      "manual": false,
+      "case_ids": [
+        "case-regression-builtin",
+        "case-regression-t17",
+        "case-regression-project-draft",
+        "case-gates-regression",
+        "case-gates-regression-b",
+        "case-self-target-form",
+        "case-contract-interfaces"
+      ]
+    },
+    {"criterion_id": "AC-09", "manual": true, "case_ids": []}
+  ]
+}
