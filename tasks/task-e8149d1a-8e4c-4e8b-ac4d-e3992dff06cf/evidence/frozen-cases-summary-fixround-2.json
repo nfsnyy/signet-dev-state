@@ -1,0 +1,99 @@
+{
+ "case_id": {
+  "case-project-register": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-platform-repo-guard": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-project-lifecycle": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-builtin-project": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-isolation": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-state-fetch": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-state-push": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-state-conflict": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-cross-project-denial": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-cross-project-denial-b": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-credentials-issue": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-credentials-revoke": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-bootstrap": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-bootstrap-clean": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-unreachable-repo": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-regression-remote": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-gates-regression": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-gates-regression-b": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-self-target-form": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-regression-t0t16": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-pages-target": {
+   "ok": true,
+   "exit_code": 0
+  },
+  "case-git-credentials": {
+   "ok": true,
+   "exit_code": 0
+  }
+ },
+ "round": "reject-f8484cf-fix",
+ "generated_at": "2026-11-18T13:50:50.096506+00:00",
+ "contract_version": "2",
+ "service": "env/logs/service-fixround2.log（8124 无超时实例；run 中段服务换任一次，8 案登录断连后分两轮单独重跑全转绿，日志为各案最终绿版）",
+ "dev_state_head_at_clone": "0b30161739aecc85108b6e77f6a6268b1827f791 2026-11-18T21:06:22+08:00",
+ "total": 22,
+ "green": 22
+}

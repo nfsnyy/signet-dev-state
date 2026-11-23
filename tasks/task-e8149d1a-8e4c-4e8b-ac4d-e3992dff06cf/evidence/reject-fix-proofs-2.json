@@ -1,0 +1,22 @@
+{
+ "round": "reject-f8484cf-fix-proofs",
+ "base_url": "http://127.0.0.1:8124",
+ "credential_url_proof_fixed": {
+  "secret_embedded_in_git_config": false,
+  "origin_contains_secret": false,
+  "origin_scheme": "file",
+  "origin_is_plain_repo_url": true,
+  "askpass_script_present": true
+ },
+ "disabled_global_locate_proof_fixed": {
+  "project_id": "project-e3b5ac53-8ccb-4462-8ba8-a57739bd2c9d",
+  "task_id": "task-89baa734-9d77-42cf-b84e-10784e247d19",
+  "disable_status": 200,
+  "read_without_repo_status": 409,
+  "read_without_repo_code": "project.disabled",
+  "claims_without_repo_status": 409,
+  "claims_without_repo_code": "project.disabled",
+  "anonymous_read_status": 409,
+  "anonymous_read_code": "project.disabled"
+ }
+}
