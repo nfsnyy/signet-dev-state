@@ -1,0 +1,166 @@
+{
+ "card_id": "t17-multi-project-card",
+ "title": "T17 multi-project-support 验收卡：项目注册、状态隔离、项目级凭据与引导骨架（REQ-1～REQ-4）",
+ "verify_notes": "验收字面环境：1) 被测服务在线（SIGNET_BASE_URL=8124 段自引用，机器用例由服务端执行、取服务端进程环境）；2) SIGNET_STATE_REPO=可弃置状态仓克隆（origin 挂 bare 汇仓；编排真实写入：注册项目/建任务/冻结/事件/凭据，验收后弃置），服务进程环境自带 SIGNET_PLATFORM_REPO（平台仓工作副本根，C:/ 形态，冻结用例经 allowed_env 注入定位被测代码，零硬编码）；3) 默认端口 8000 必须空闲；4) 编排账号 t17-orch（t17* 前缀，口令随用例夹具，验收人事先用 aidev-admin.py 建立、close 后 disable）；5) 环境前提：T16（api-remote-ready）已 ship 且其冻结用例全绿——本任务构建于 T16 目标形态之上；6) 本卡机测用例全部为目标形态（contract_type=target）：起草态红=规格目标，实现完成后 verify --execute 跑绿；case-regression-remote / case-gates-regression（拆 A/B 两案，探针全集保持）/ case-self-target-form / case-regression-t0t16 五案为现行即绿的回归护栏；7) AC-09 为 safety-veto 红线：机测跑 + 验证人按 mapping 所附复跑命令手工复跑留证；8) AC-16 为 mock 前置门：operator 必须在 freeze 前回填 mock task 实际 ID 与验收 commit（占位 MOCK_TASK_ID/MOCK_TASK_COMMIT），mock task 未关闭不得派活真实实现；9) AC-16/AC-18 为人工条款，验证人 --manual-results 落证据（manual-review-ac18.md + manual-results.json，含 sha256）；10) 实现须先全量读完冻结用例再动手（用例注释即精确规格）；11) 本任务为接口类任务（interface_class），其冻结 interfaces 段将在 verify 时经 conformance 阶段对活体面逐项校验——声明必须与实现后活体面完全一致；12) 用例自建 file:// bare 汇仓作项目远端仓（临时目录即弃），全程不碰开发主状态仓与平台仓代码。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": [
+    "REQ-1"
+   ],
+   "text": "注册强绑定双仓必填：POST /api/projects 必须同时携带 state_repo 与 code_repo（远端仓 URL 形态，^[a-z][a-z0-9+.-]*:// 或 scp-like git@host:path）；缺 code_repo → 400 project.code_repo_required；缺 state_repo → 400 project.state_repo_required；本地文件系统路径形态（盘符/POSIX 绝对/相对，T16 形态判定同构）→ 400 project.repo_path_forbidden；以上全部零副作用（无注册记录、无服务端克隆、远端零写、无事件）。成功路径：返回 project 恰含八键 {project_id(project- 前缀), name, state_repo, code_repo, status=active, owner=签发人, created_at, builtin=false}，且服务端立即建立该项目独立状态仓克隆。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must-not",
+   "reqs": [
+    "REQ-1"
+   ],
+   "text": "平台仓回退禁止（不得回归的缺省行为清零）：code_repo/state_repo 取值为 SIGNET_PLATFORM_REPO 环境值或其路径派生（大小写/斜杠规范化后相等）→ 400 project.platform_repo_forbidden；绑定目标为平台自身项目 project_id、绑定仓路径或其 URL → 同码；任何项目动词在缺省/省略时不得隐式回退平台自身仓作为代码仓兜底。全部零副作用。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": [
+    "REQ-1"
+   ],
+   "text": "项目生命周期面：GET /api/projects 返回全部注册项目（含 status/builtin，内置项目在内）；GET /api/projects/{project_id} 详情；POST /api/projects/{project_id}/configure 首版仅允许修改 name 与凭据配置（credentials upsert，秘密只写不回显，AC-19）——不支持 state_repo/code_repo 改绑：configure 携带 state_repo/code_repo 一律 400 project.repo_immutable 且零副作用（注册地址不变、账本与远端原地保留、远端 HEAD 不前进、不落事件）；POST /api/projects/{project_id}/disable 停用后该项目全部读写（含 POST /api/tasks 等写操作，不仅读操作）→ 409 project.disabled 且零副作用（远端 HEAD 不前进、不落事件），POST /api/projects/{project_id}/enable 恢复；无物理删除——不存在任何删除动词，DELETE /api/projects/{project_id} → 405 或 404 且零副作用；平台不代建远端仓——注册全流程对代码仓远端零写（注册前后代码仓远端 ref 集合与对象完全一致），远端仓由人事先创建。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": [
+    "REQ-1"
+   ],
+   "text": "内置项目：服务启动自检将绑定仓登记为内置项目（project_id 取绑定仓 project.json 的 project_id，status=active，builtin=true），注册表不可出现重复/缺失；内置项目列表/详情可读、可切换为活动项目；不可停用、不可改绑 → 409 project.builtin_protected；且不得作为其它项目 state_repo/code_repo 的绑定目标（并入 AC-02 同族拒绝码）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": [
+    "REQ-2"
+   ],
+   "text": "独立克隆与 project_id 隔离边界：每注册项目在服务端存储内拥有路径互异的状态仓克隆；project_id 成为需求/任务/规格/事件/凭据的路由边界——项目 A 创建的任务、需求、事件、凭据在项目 B 的读面不可见：B 上下文（repo=B 的 project_id 或会话活动项目=B）读 A 的任务详情 → 404 task.not_found；A 的需求不出现在 B 的需求列表；A 的凭据不出现在 B 的凭据列表；以上全部零副作用（不落事件、不改状态）。需求隔离以真实 API 创建为探针（非仅比对同名骨架文件）：经 POST /api/requirements 在项目 A 创建的独有需求必须列于 A 的需求列表且不得出现在 B 的需求列表。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": [
+    "REQ-2"
+   ],
+   "text": "读前 fetch：绕过平台直接向项目状态仓远端 push 一笔提交（改 tasks/ 内容）后，平台读面（GET /api/tasks 与任务详情，repo=该项目 project_id）立即反映新内容——证明每次读前 fetch 生效；第二次外部 push 同样立即可见（非一次性缓存）。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": [
+    "REQ-2"
+   ],
+   "text": "写后 commit/push：平台任一写动词（init-task / claims / submission 任选一）在项目上下文完成后，该项目状态仓远端 main 前进至服务端 HEAD（git ls-remote 断言一致），账本事件随之落远端；push 失败场景（项目远端不可写，远端目录被移走）：写动词整体失败（ok:false，非 2xx），服务端本地无半态提交、无半态事件——远端恢复后该项目任务列表与远端 events.jsonl 均无该次失败尝试的任何痕迹（无孤儿提交、无孤儿事件），且远端恢复后写动词立即恢复正常。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": [
+    "REQ-2"
+   ],
+   "text": "同步冲突处理：远端领先非分叉（behind）→ 服务端读前 fetch 自动整合（ff/rebase），其后的平台写动词成功且远端不丢外部提交；远端分叉（diverged，外部改写远端历史所致）→ 写动词拒绝 sync.diverged_remote（T16 钉名保持）；拒绝的零副作用以目标项目为证（不得以绑定仓事件计数为证）：拒绝前后该项目远端 HEAD 不变、远端 events.jsonl 字节不变、服务端读面任务列表不变（不覆盖远端、不落半态事件、注册表不受影响）；恢复远端后写动词恢复。"
+  },
+  {
+   "criterion_id": "AC-09",
+   "strength": "safety-veto",
+   "reqs": [
+    "REQ-3"
+   ],
+   "text": "跨项目能力令牌禁止（红线）：项目 A 签发的 PAT 对项目 B 任何可达读写端点一律 403 authz.project_denied 且零副作用（不读、不写、不落事件、响应体不含 B 的任何数据）——端点族必须逐一覆盖：任务（列表/详情/状态/事件/任务包/规格资产读面）、需求（列表/详情/创建/更新/提交）、凭据（项目凭据元数据列表/签发/吊销/凭据记录删除）、项目写面（配置/停用）、sync 提案写入；PAT 鉴权顺序钉名：先项目边界（跨项目 → 403 authz.project_denied），后操作权限（同项目无该操作权限 → 403 authz.pat_scope_denied；不得以「同项目 PAT 读任务一定 200」作正对照——正对照=同项目且已授权的需求端点 200）；A 任务签发的 sigt 用于 B 任务端点（status/submission/events/claims）→ 403（或 404 task.not_found）零副作用；持 A 项目 PAT 为 B 项目签发凭据 → 403；停用项目的凭据作用于该项目（读与写）→ 409 project.disabled。验证时另附人工复跑：验证人按 case-cross-project-denial 案头所附命令手工复跑并留证。"
+  },
+  {
+   "criterion_id": "AC-10",
+   "strength": "must",
+   "reqs": [
+    "REQ-3"
+   ],
+   "text": "平台 API PAT 项目级签发：POST /api/pats 必填 project_id，scope 为现有操作 scope 数组（requirement:create/update/submit 族），不携带任何 Git 权限、无 repo_kind 字段；鉴权顺序先项目边界后操作权限——持 A 的 PAT 打 B 任何端点 → 403 authz.project_denied（AC-09），同项目无该操作权限 → 403 authz.pat_scope_denied；缺 project_id → 400 project.required；未知/停用项目 → 404 project.not_found / 409 project.disabled；完整令牌仅当次响应回显（GET /api/pats 列表与项目 credentials 列表均不含 token 字段值）；响应恰七键 pat_id/label/obo/scope/project_id/expires_at/token；服务端存储只含散列与元数据——pats.json 记录含 token_sha256（=sha256(完整令牌)）与 project_id 元数据（无 repo_kind），完整令牌串不得出现于存储文件字节（以存储直读为证，不得以列表不回显代替存储检查）；pat.issued 事件（payload 恰六键 pat_id/label/obo/scope/expires_at/project_id）落**该凭据所属项目**的状态仓；GET /api/projects/{project_id}/credentials 列项目凭据元数据，响应不含任何令牌明文。"
+  },
+  {
+   "criterion_id": "AC-11",
+   "strength": "must",
+   "reqs": [
+    "REQ-3"
+   ],
+   "text": "可吊销可审计：POST /api/pats/{pat_id}/revoke 后该令牌对一切端点立即 401 auth.pat_revoked（过期语义 auth.pat_expired 保持）；pat.revoked 事件（payload 恰含 pat_id/project_id 两键）落对应项目状态仓；吊销记录仍列于该项目 credentials（status=revoked）供审计；人的身份可统一——同一登录用户可在多个项目分别持有凭据，本人 GET /api/pats 可见全部本人凭据。"
+  },
+  {
+   "criterion_id": "AC-12",
+   "strength": "must",
+   "reqs": [
+    "REQ-4"
+   ],
+   "text": "新项目引导骨架：注册成功即初始化项目状态仓——目录骨架 requirements/、events/、specs/、tasks/ 与 project.json（布局与 signet 状态仓同构）；初始 hints.md 必含「如何反哺」节（经验→工作区 hints-proposal.md、改进点→enhancement 动词，两锚点原文在场）；首个引导需求 requirements/getting-started.md（正文引导 owner 完成「确认需求→建首个任务」第一步）；骨架以单笔 commit 由服务端推送至项目远端后，该项目业务动词方可用。"
+  },
+  {
+   "criterion_id": "AC-13",
+   "strength": "must",
+   "reqs": [
+    "REQ-4"
+   ],
+   "text": "规范经 API、零债务复制：初始 hints.md 只以引用方式指向平台规范（/api/norms/* 路径在场，不内嵌平台 skill 或规范全文——无「三件套编写规范」全文锚点）；从空远端仓注册的项目，其远端内容在骨架 push 后恰好=骨架全集（无平台仓 tasks/ 或 specs/ 内容、无任何其它项目的历史文件、无 .git 以外外来文件）。"
+  },
+  {
+   "criterion_id": "AC-14",
+   "strength": "must",
+   "reqs": [
+    "REQ-1"
+   ],
+   "text": "不可达远端拒绝：state_repo 指向不存在/非 git/不可克隆的远端 → 400 project.state_repo_unreachable，零副作用（无注册记录残留、服务端存储无半成品克隆目录）；code_repo URL 形态非法（非 URL/非 scp-like）→ 400 project.code_repo_invalid；校验顺序钉名：形态 → 回退禁（AC-02）→ 凭据供给（非 file:// 仓未供给凭据 → 400 project.credential_required，先于可达性，AC-19）→ 可达性。"
+  },
+  {
+   "criterion_id": "AC-15",
+   "strength": "must-not",
+   "reqs": [
+    "REQ-1",
+    "REQ-2",
+    "REQ-3"
+   ],
+   "text": "T0–T16 当前有效行为不回归（环境前提：T16 已 ship（平台仓 0b84db74）且其冻结用例全绿）：repo 逻辑 id 解析逐项保持——省略→绑定存储（或会话活动项目）、路径形态→400 repo.invalid_identifier、未知逻辑 id→404 repo.not_found；冻结件完整性 c7.spec_tampered 双通道；冻结内容上传与摘要校验 c3.content_hash_mismatch/c3.invalid_fixture；投影客户端拉取；agent 远程链路（sigt 任务包/直回流 submit/资产下载/handoff 本地验签）；公开面与守卫（/api/health 匿名 200、/api/tasks 匿名 401、任务详情/状态匿名可读）；c1–c7 门族；平台自身项目全部既有动词。任一当前有效行为回归即红。回归执行安排：①机测锚五案——case-regression-remote、case-gates-regression（c1/c2+公开面）、case-gates-regression-b（c3/c4/c6）、case-self-target-form、case-regression-t0t16，随 verify --execute 执行；②结构探针仍遍历 T0–T16 全部冻结版本，证明档案可执行、无缺件，但档案全集不再等同当前逐案回归门；③验证人执行当前全量 python -m unittest discover -s tests（基线只增不减）及 T16 最新有效版本全部冻结用例，分别落 evidence/unittest-final.log 与 evidence/t16-latest/；④全历史各版本直调仅作诊断，保留 evidence/frozen-regression-t0t16.json，不要求被后续契约明确取代的旧断言或失效环境继续通过，不在本任务逐案修复；其适用性治理归 enhancement #52。本轮诊断共 341 案（172 过/169 失败），失败须抽样分类并披露，不得称为 169 个已证实实现回归。"
+  },
+  {
+   "criterion_id": "AC-16",
+   "strength": "must",
+   "reqs": [
+    "REQ-1"
+   ],
+   "text": "【人工】页面 mock 前置门（已满足）：本任务页面实现（/projects、/projects/{project_id}、顶栏项目切换器、/settings 项目维度）以独立 mock task 关闭为前置——mock task ID=task-a9bbcba7-eef1-42fe-bea1-f91694d0a5e9，验收通过 commit=3ab9928f2ad63ea56f0cc1476d4dbb95ab7b39df；mock 走查范围=task-draft.md §5 四页面（/projects、/projects/{project_id}、顶栏切换器、/settings 增量；含入口/信息架构/操作顺序/完成去向/空/失败/无权限态判据与 fixtures 假数据一致性），owner 签署为 mock 验收组成部分；mock 未关闭不得派活/claim 本任务真实实现。"
+  },
+  {
+   "criterion_id": "AC-17",
+   "strength": "must",
+   "reqs": [
+    "REQ-1"
+   ],
+   "text": "页面呈现目标形态：/projects 注册表单控件恰含 name/state_repo/code_repo（text 必选，与 FORM-01 声明逐字段一致）及 state_credential/code_credential（password 可选、只写不回显，页面字段映射 API credentials.state/code 秘密，映射语义与 FORM-01 一致）；/settings PAT 表单恰含四个命名字段——label（text 必选）、scope（checkbox 可选）、expires_in（select 可选）、project（select 必选，选项=注册表项目；页面表单字段 project 映射 API 字段 project_id，API 字段名不改）（与 FORM-02 声明逐字段一致）；顶栏全部页面落地项目切换器（当前项目标识+每项目切换按钮，button-only 表单零命名字段）；全局导航增「项目」入口且各页导航链接集合一致；CSS tokens 类名（.topbar/.card）落地；全站零 <script>（无 JS v1）。"
+  },
+  {
+   "criterion_id": "AC-18",
+   "strength": "must",
+   "reqs": [
+    "REQ-1",
+    "REQ-2",
+    "REQ-3",
+    "REQ-4"
+   ],
+   "text": "【人工】owner 页面旅程走查 + 全量回归：以真实被测服务走查注册→列表→切换→配置→停用→启用→凭据签发→吊销全旅程及空态/失败态/无权限态——无权限口径钉名：未登录 → 跳转登录页；PAT/SIGT → 项目边界与现有操作权限（403）；首版不引入项目只读用户、不做成员/角色系统（页面旅程=mock §5 判据在实现面上的对账）；验证人执行全量回归 python -m unittest discover -s tests（基线只增不减）并落执行记录。owner 走查签署，验证人 --manual-results 落证据（manual-review-ac18.md + manual-results.json，含 sha256）。"
+  },
+  {
+   "criterion_id": "AC-19",
+   "strength": "must",
+   "reqs": [
+    "REQ-1",
+    "REQ-2",
+    "REQ-3"
+   ],
+   "text": "服务端 Git 凭据（state/code 分离）：为 state 与 code 两仓分别配置独立的服务端 Git 凭据，不复用平台 API PAT（AC-10），不与 agent 凭据混用；首版凭据形态：file:// 免密、HTTPS Git PAT、复用既有 SSH agent，不支持上传 SSH 私钥；注册可携 credentials 供给凭据——注册校验序：形态 → 回退禁（AC-02）→ 凭据供给（非 file:// 仓未供给凭据 → 400 project.credential_required，先于可达性，不得先注册成功再克隆失败）→ 可达性（AC-14）；供给凭据的注册必须成功完成首次克隆（远端落引导骨架）；method 限定 file|https_pat|ssh_agent——上传 SSH 私钥（method=ssh_key 或私钥形态秘密）→ 400 project.credential_method_unsupported 且响应不回显私钥材料；秘密只写不回显——configure 携 credentials upsert、注册凭据与凭据记录删除的任何响应、项目凭据元数据列表（EP-07）、git_credential.configured/removed 事件、服务端日志与审计（service-audit.jsonl 等数据目录文件）、任务包（GET /api/tasks/{id}/package 字节）均不得回显秘密，秘密存服务端数据目录的凭据存储文件、不进 state 仓；拒绝把用户名/PAT 直接嵌入 repo URL（注册/配置携带 user:pass@ 形态 → 400 project.repo_url_with_credentials）；凭据记录可删除（POST /api/projects/{project_id}/credentials/remove，EP-13）——删除平台侧记录不等于吊销 Git 托管平台 PAT（托管平台吊销需人自行处理），删除后平台侧使用即失败（私有仓下一次服务端 fetch/push 因缺凭据失败，fail-closed；本地以 EP-07 供给为空锚定）且随后平台读写零新增凭据事件（零事件副作用）、生命周期可恢复（重配凭据 → 200）；code 仓凭据本期仅配置并供平台服务端使用，不做 agent 分发（agent 凭据分发属 REQ-5～REQ-7 后续任务）。"
+  }
+ ]
+}
