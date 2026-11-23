@@ -9,22 +9,22 @@
   "spec_pin": {
     "acceptance_card": {
       "sha256": "786604fc24fd7e8374068505cd5e32be42105bea2951aed9730ec3e3dd2855d4",
-      "version": "3"
+      "version": "4"
     },
     "contract": {
-      "sha256": "04c1eb18949522548e3c7230668d889f566a4de50de92203c00c96b5d109451f",
-      "version": "3"
+      "sha256": "9036d9b702ec1e998c2ba90b02b974da4f200849a4cafac69a6fe384bed1fecc",
+      "version": "4"
     },
     "mapping": {
-      "sha256": "1c8e8cb581c004e5e6afb0d28f5ee3e553395cf1677573c9d402f442a50945c3",
-      "version": "3"
+      "sha256": "1467cc36ad15a0fe3f7d22897d3bc1a45bcf9699b24dcd9636895a75fb5dcd32",
+      "version": "4"
     },
     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-e8149d1a-8e4c-4e8b-ac4d-e3992dff06cf",
   "title": "T17 multi-project-support：项目注册、状态隔离、项目级凭据与引导骨架",
-  "updated_at": "2026-11-23T04:22:20.530Z",
+  "updated_at": "2026-11-23T04:29:25.209Z",
   "void_reason": null
 }
 ---
@@ -95,7 +95,7 @@ repo 解析次序（泛化 T16 resolve_repo，向后兼容）：① 省略 → �
 | 页面 /settings | PAT 表单 {label, scope, expires_in} | 【MOD】增 project 必选 select（选项=注册表项目，页面字段 project 映射 API 字段 project_id）；PAT 表格增"项目"列；服务端 Git 凭据配置 v1 走 API（configure/凭据删除），不落页面表单 |
 | 页面概况/任务/需求 | 顶栏 4 入口 | 【MOD】导航增"项目"入口（各页集合一致）；顶栏显示当前项目名 |
 
-## 4. 机测用例规划（22 案，全部目标形态、起草红/实现绿；5 案为现行即绿回归护栏）
+## 4. 机测用例规划（24 案，全部目标形态、起草红/实现绿；5 案为现行即绿回归护栏）
 
 | case_id | 覆盖 AC | 探针要点 | 预估 |
 |---|---|---|---|
@@ -120,9 +120,13 @@ repo 解析次序（泛化 T16 resolve_repo，向后兼容）：① 省略 → �
 | case-gates-regression-b | AC-15 | B 案（现行即绿）：c3 族三码 + c4 + c6 in-proc 锚定（门族探针全集 A/B 保持，单案 <45s） | <30s |
 | case-self-target-form | AC-15 | 冻结 .py 资产零硬编码路径结构探针 + 净室 env 注入可运行（自指闭环，现行即绿） | <15s |
 | case-pages-target | AC-17 | /projects 与 /settings 表单字段=FORM-01/02 声明（settings 四字段 label/scope/expires_in/project）、导航增"项目"且各页一致、切换器顶栏落地、全站零 <script>、CSS tokens 类名 | <25s |
-| case-git-credentials | AC-19 | URL 嵌凭据拒（400 project.repo_url_with_credentials）/ssh 未供给凭据 400 project.credential_required（先于可达性）/configure 凭据 upsert 响应与列表与事件零秘密回显/秘密不进 state 仓、存服务端数据目录/凭据记录删除（EP-13）≠托管平台吊销、删除后零事件副作用可恢复/code 凭据仅服务端使用/携凭据注册首克隆骨架在场/ssh_agent 正向与私钥上传 400 拒/任务包与日志零秘密 | <35s |
+| case-git-credentials-a | AC-19 | A 案（供给/配置/ssh 形态面）：URL 嵌凭据拒（400 project.repo_url_with_credentials）/ssh 未供给凭据 400 project.credential_required（先于可达性）/configure 凭据 upsert 响应与列表零秘密回显/EP-07 元数据 repo/method/ssh_agent 正向与私钥上传 400 拒 | <30s |
+| case-git-credentials-b | AC-19 | B 案（更新/事件/扫描/删除面）：更新秘密双不回显/git_credential.configured 三键事件≥3 落项目仓/秘密不进 state 仓、存服务端数据目录（只写落证）/EP-13 凭据记录删除≠托管平台吊销、删除后零事件副作用 | <30s |
+| case-git-credentials-c | AC-19 | C 案（恢复/携凭据注册/任务包日志面）：configure method=file 免密 200/携凭据注册首克隆骨架在场（首克隆+骨架首笔 push 成功）/任务包与 pats.json、service-audit.jsonl、users.json 零秘密 | <30s |
 
 45s 纪律：全部单案预估 <35s（净室 SIGNET_CASE_TIMEOUT 缺省 60s 内），探针全集如上表不裁剪。
+
+时长说明（v4）：AC-19 原单案（13 探针）因合同强制的远端操作链（读前 fetch 整合/写后 push/事件 commit）在验收机实测 120s 未结算（正式 verify 默认 60s 单案门），故按 case-gates-regression 拆 A/B 先例拆为 A/B/C 三案——探针与断言全集保持、各自独立夹具可单案执行，三案在本机可弃置环境实测均 <30s 结算（逐案日志与时长随候选件附出）。
 
 ## 5. mock task 前置规格（operator 先建、走查关闭，再 freeze 本任务）
 
