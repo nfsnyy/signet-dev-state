@@ -1,0 +1,34 @@
+REFREEZE_OK: {"old_version": "1", "version": "2", "supersedes": "1", "state": "Ready", "commit": "2b1a726e3b422f0e97c618a602c28813f1617bbd"}
+PINNED_VERSION: 2
+FRESH_CLONE_OK: 2b1a726 Refreeze task-16185860-6f6b-4c9b-bb31-cef4e7d54ef4
+THREE_PIECE acceptance-card.json: OK
+THREE_PIECE contract.json: OK
+THREE_PIECE mapping.json: OK
+ASSET case-close-recovery.py: OK crlf=0
+ASSET case-close-retry.py: OK crlf=0
+ASSET case-close-ship.py: OK crlf=0
+ASSET case-code-credentials.py: OK crlf=0
+ASSET case-contract-interfaces.py: OK crlf=0
+ASSET case-gates-regression-b.py: OK crlf=0
+ASSET case-gates-regression.py: OK crlf=0
+ASSET case-main-advanced-reject.py: OK crlf=0
+ASSET case-main-advanced-reverify.py: OK crlf=0
+ASSET case-merge-conflict.py: OK crlf=0
+ASSET case-regression-builtin.py: OK crlf=0
+ASSET case-regression-project-draft.py: OK crlf=0
+ASSET case-regression-t17.py: OK crlf=0
+ASSET case-self-target-form.py: OK crlf=0
+ASSET case-submit-remote.py: OK crlf=0
+ASSET case-submit-report.py: OK crlf=0
+ASSET case-submit-shape.py: OK crlf=0
+ASSET case-verify-pin.py: OK crlf=0
+ASSET case-verify-worktree.py: OK crlf=0
+ASSET case_t18_common.py: OK crlf=0
+ASSET task-draft.md: OK crlf=0
+ASSET_RECONCILE: ZERO-DELTA
+VALIDATE_FROZEN_ASSETS: OK
+CASE_TIMEOUT_DEFAULT: 60
+CASE case-close-ship: passed=True exit_code=0 elapsed=22.1s
+CASE case-close-retry: passed=True exit_code=0 elapsed=13.0s
+CASE case-close-recovery: passed=True exit_code=0 elapsed=11.9s
+MICRO_VERIFY: ALL-GREEN
