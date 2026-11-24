@@ -2,10 +2,10 @@
 {
   "created_at": "2026-11-24T04:30:54.337Z",
   "lease": {
-    "claimed_at": "2026-11-24T04:31:10.298Z",
+    "claimed_at": "2026-11-24T04:33:39.811Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-25T04:31:10.298Z",
-    "proposal_id": "proposal-57d38653-9f81-4c7f-8a17-be089be8b90b"
+    "expires_at": "2026-11-25T04:33:39.811Z",
+    "proposal_id": null
   },
   "owner": "nfsnyy",
   "req_items": [],
@@ -15,7 +15,7 @@
   "state": "In Progress",
   "task_id": "task-d46c461a-effc-4f89-bc9b-6310fa349ebb",
   "title": "T20 core-modularization：Web 与领域服务模块化（零行为变化）",
-  "updated_at": "2026-11-24T04:31:10.298Z"
+  "updated_at": "2026-11-24T04:33:39.819Z"
 }
 ---
 # T20 core-modularization：Web 与领域服务模块化（零行为变化）
