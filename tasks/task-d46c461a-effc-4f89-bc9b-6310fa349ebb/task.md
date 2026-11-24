@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-e63f984a-da00-4751-8331-c288955c277e"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-d46c461a-effc-4f89-bc9b-6310fa349ebb",
   "title": "T20 core-modularization：Web 与领域服务模块化（零行为变化）",
-  "updated_at": "2026-11-24T07:49:26.102Z",
+  "updated_at": "2026-11-24T08:00:33.696Z",
   "void_reason": null
 }
 ---
