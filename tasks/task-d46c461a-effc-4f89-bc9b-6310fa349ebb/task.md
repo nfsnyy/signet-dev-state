@@ -7,10 +7,10 @@
   "requirement": "core-modularization",
   "spec_id": "spec-e63f984a-da00-4751-8331-c288955c277e",
   "spec_pin": null,
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-d46c461a-effc-4f89-bc9b-6310fa349ebb",
   "title": "T20 core-modularization：Web 与领域服务模块化（零行为变化）",
-  "updated_at": "2026-11-24T05:10:28.191Z",
+  "updated_at": "2026-11-24T05:12:21.948Z",
   "void_reason": null
 }
 ---
