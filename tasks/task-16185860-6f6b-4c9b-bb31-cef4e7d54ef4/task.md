@@ -1,7 +1,12 @@
 ---
 {
   "created_at": "2026-11-23T06:25:51.251Z",
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-11-24T02:51:57.956Z",
+    "claimed_by": "nfsnyy",
+    "expires_at": "2026-11-25T02:51:57.956Z",
+    "proposal_id": null
+  },
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "multi-project-support",
@@ -21,10 +26,10 @@
     },
     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e"
   },
-  "state": "Ready",
+  "state": "In Progress",
   "task_id": "task-16185860-6f6b-4c9b-bb31-cef4e7d54ef4",
   "title": "T18 multi-project-support：任务分支提交、精确 commit 验收与项目代码入库",
-  "updated_at": "2026-11-24T02:50:50.950Z",
+  "updated_at": "2026-11-24T02:51:58.007Z",
   "void_reason": null
 }
 ---
