@@ -90,6 +90,13 @@
 - **范围分类是人（走查人/需求 owner）的职责，agent 与 operator 只提供证据和分类建议**：验收只能以冻结三件套为判据；operator 自创的走查步骤、预装工具假设或理想用户旅程不得升格为额外 AC。走查发现不违反冻结 must 的新能力缺口，一律登记 enhancement/新需求且不挡 close；确需改变当前范围，必须由人明确决定后另走起草/refreeze。T15 实证：下载链接不触发下载违反 AC-03，属实现缺陷；CLI 客户端本体如何分发未被冻结卡要求，应登记 `cli-client-distribution`，不能据此扩大 T15 或拒验。
 - **skill 修订避开在飞任务指纹**：T15 交付面包含 `skills/aidev-agent/SKILL.md`，范围闸条款先落本文件与设计稿；T15 ship 后再对 operator/agent skill 做独立提交，避免混入任务交付与异源评审钉值。
 
+## 起草与验收经验（T20 模块化返场，2026-11-24）
+
+- **函数整段搬运后必须与基线逐函数对照完整函数体**：编译通过和现有测试全绿不代表返回值、尾部语句或隐性事件契约没有丢失。T20 丢失 `return marker` 导致 `specification.invalidated` payload 变为 null，75 项 unittest 与 31 案首轮均未覆盖，最终由人工 diff 走查抓出。
+- **服务层返回值若被调用方用于事件 payload 或落账内容，就是隐性契约**：拆分时逐调用点核对返回值的消费方式，不能只核函数名和签名。
+- **端点仓库解析助手不得按端点类别套模板**：`resolve_repo`、`operator_repo`、`task_repository` 必须逐端点与基线核对；`operator_repo` 额外结算过期 veto，误替换会引入新的状态/Git 副作用。
+- **证明某副作用消失必须带正控**：先 shim 记录调用，再直接触发一次证明 shim 有效；否则零计数可能只是探针没有接到目标路径。
+
 ## operator 冷启动教训（首个新 operator session 错误集，11-17 用户裁定）
 
 - **用户的话 ≠ 流程授权**：讨论只记录、方向认可只记倾向、"登记"只进 backlog、"立项"才建任务、"签"只冻摘要对象——词表在 operator skill §1.1，行动前对不上词表就问，别用"应该是这个意思"补齐。
