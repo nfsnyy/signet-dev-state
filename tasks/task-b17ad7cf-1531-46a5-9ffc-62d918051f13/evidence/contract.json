@@ -1,0 +1,234 @@
+{
+ "contract_id": "t22-remote-platform-bootstrap-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [],
+  "endpoints": {}
+ },
+ "interfaces": {
+  "version": 1,
+  "endpoints": [
+   {
+    "id": "EP-01",
+    "method": "GET",
+    "path": "/api/client/download",
+    "auth": {
+     "anonymous": [200],
+     "user_token": [200],
+     "sigt": [200],
+     "session_cookie": [200]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [],
+      "properties": {}
+     },
+     "rejection": {
+      "type": "object",
+      "required": ["ok", "error"],
+      "properties": {
+       "ok": {"const": false},
+       "error": {
+        "type": "object",
+        "required": ["code"],
+        "properties": {
+         "code": {"type": "string"}
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-02",
+    "method": "GET",
+    "path": "/api/client/version",
+    "auth": {
+     "anonymous": [200],
+     "user_token": [200],
+     "sigt": [200],
+     "session_cookie": [200]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": ["ok", "result"],
+      "properties": {
+       "ok": {"const": true},
+       "result": {
+        "type": "object",
+        "required": ["client_version", "api_version", "sha256", "size"],
+        "properties": {
+         "client_version": {"type": "string"},
+         "api_version": {"type": "integer"},
+         "sha256": {"type": "string"},
+         "size": {"type": "integer"}
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": ["ok", "error"],
+      "properties": {
+       "ok": {"const": false},
+       "error": {
+        "type": "object",
+        "required": ["code"],
+        "properties": {
+         "code": {"type": "string"}
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-03",
+    "method": "GET",
+    "path": "/api/tasks/{task_id}/package",
+    "auth": {
+     "anonymous": [401],
+     "user_token": [200],
+     "sigt": [200],
+     "session_cookie": [200]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": ["ok", "result"],
+      "properties": {
+       "ok": {"const": true},
+       "result": {
+        "type": "object",
+        "required": ["task_id", "materials", "requirement_body", "workspace_files"],
+        "properties": {
+         "task_id": {"type": "string"},
+         "materials": {"type": "array"},
+         "requirement_body": {},
+         "workspace_files": {"type": "object"}
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": ["ok", "error"],
+      "properties": {
+       "ok": {"const": false},
+       "error": {
+        "type": "object",
+        "required": ["code"],
+        "properties": {
+         "code": {"type": "string"}
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "forms": [],
+  "events": []
+ },
+ "assets": {
+  "case_t22_common.py": "09e292a1775678aacdee963716a8a93a83c7602f36baee5a3c60ebc087e6a0ab",
+  "case-client-download.py": "f9be1cc464521dc1c0e36b1a26b7cb5717bac17d1dc90e9c46285aa1988facec",
+  "case-client-behavior.py": "10cb9d6eee786d88467c8969161f0aa7fee3181b6d1889f8fdb13775bc3cdb42",
+  "case-skill-separate.py": "192a1a564d7ca73b118fd0750f197a5c65e6db7f6955d8fb492686166ea01080",
+  "case-no-secret-leak.py": "3e8b038af431f5f9d5cd6ccaa16d8bd558a6307806310e6e9a637e07bf416225",
+  "case-sigt-server.py": "987123fd3bae45cf9f0c8b6ac86b59dfdab4d98f628eef5736a8fde374aa6565",
+  "case-package-landing.py": "ff0365eb558bccafe461ddd955a01a820e8f0c4fd2a6ddfea9003ac79fb68c0a",
+  "case-materials-remote.py": "b02a09ed6304c2862066306f1440f9ef9bd797a88a09fc0ab32edcb86a37f904"
+ },
+ "cases": [
+  {
+   "case_id": "case-client-download-core",
+   "title": "REQ-1/AC-01：客户端下载端点匿名 200、zip 钉名内容与 manifest 哈希自洽（规格目标红：端点缺失 HTTP 401）",
+   "command": ["python", "case-client-download.py", "core"],
+   "fixtures": ["case-client-download.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-client-download-version",
+   "title": "REQ-1/AC-02：版本接口 result 恰四键且 sha256/size 与下载包字节一致、与包内 manifest 一致（规格目标红：端点缺失 HTTP 401）",
+   "command": ["python", "case-client-download.py", "version"],
+   "fixtures": ["case-client-download.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-client-bootstrap",
+   "title": "REQ-1/AC-03：zip 解压配置 SIGNET_BASE_URL 即用；钉名常量 API_VERSION 与服务器不符时 login 退出码 4 且提示「不兼容」「更新」（规格目标红）",
+   "command": ["python", "case-client-behavior.py", "bootstrap"],
+   "fixtures": ["case-client-behavior.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-skill-separate",
+   "title": "REQ-1/AC-04 must-not：/api/skill 匿名 200+标识锚定（现行绿）；客户端 zip 不含 skill（红：下载端点缺失）",
+   "command": ["python", "case-skill-separate.py"],
+   "fixtures": ["case-skill-separate.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-client-no-secret",
+   "title": "REQ-2/AC-05：干净 HOME（无 server-secret）handoff-inspect 标注未验签、claim 由服务端裁决（伪造报 auth.required 零副作用）（规格目标红：客户端 auth.secret_missing 先行退出）",
+   "command": ["python", "case-client-behavior.py", "no-secret"],
+   "fixtures": ["case-client-behavior.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-sigt-server",
+   "title": "REQ-2/AC-06：伪造 401/跨任务 403 task_mismatch/跨项目 403 project_denied 全部零副作用，正控 200（现行即绿回归）",
+   "command": ["python", "case-sigt-server.py"],
+   "fixtures": ["case-sigt-server.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-no-secret-leak",
+   "title": "REQ-2/AC-07 safety-veto：secret 字节不得出现于 skill/规范/任务包/页面/zip，候选路径不得可取（红：下载端点缺失；余绿）",
+   "command": ["python", "case-no-secret-leak.py"],
+   "fixtures": ["case-no-secret-leak.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-landing-materials",
+   "title": "REQ-3/AC-08：claim 自动落 requirement.md/materials/norms（逐字节 sha256 对清单，不符报 material.hash_mismatch 不留半成品）/inbox 消息（规格目标红）",
+   "command": ["python", "case-package-landing.py", "materials"],
+   "fixtures": ["case-package-landing.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-landing-reuse",
+   "title": "REQ-3/AC-09：同工作区重 claim 续期 exit 0、本地文件存活、requirement.md 字节不变（规格目标红：基线客户端 secret 依赖先行退出）",
+   "command": ["python", "case-package-landing.py", "reuse"],
+   "fixtures": ["case-package-landing.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-materials-remote",
+   "title": "REQ-3/AC-10 must-not：材料 via 仅 package 或 /api/ 绝对路径、workspace_files 安全相对名、需求正文随包（现行即绿回归）",
+   "command": ["python", "case-materials-remote.py"],
+   "fixtures": ["case-materials-remote.py", "case_t22_common.py"],
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  }
+ ]
+}
