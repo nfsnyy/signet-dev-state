@@ -1,0 +1,51 @@
+PINNED_VERSION: 2 STATE: In Progress
+CASE_TIMEOUT_DEFAULT: 60
+CASE case-submit-report: passed=True exit_code=0
+CASE case-submit-shape-a: passed=True exit_code=0
+CASE case-submit-shape-b: passed=True exit_code=0
+CASE case-submit-shape-c: passed=True exit_code=0
+CASE case-submit-remote-objects: passed=True exit_code=0
+CASE case-submit-source-pin: passed=True exit_code=0
+CASE case-verify-worktree: passed=True exit_code=0
+CASE case-verify-pin-positive: passed=True exit_code=0
+CASE case-verify-pin-tamper: passed=True exit_code=0
+CASE case-code-credentials: passed=True exit_code=0
+CASE case-main-advanced-reject: passed=True exit_code=0
+CASE case-main-advanced-reverify: passed=True exit_code=0
+CASE case-merge-conflict: passed=True exit_code=0
+CASE case-close-ship: passed=True exit_code=0
+CASE case-close-retry: passed=True exit_code=0
+CASE case-close-recovery: passed=True exit_code=0
+CASE case-regression-builtin: passed=True exit_code=0
+CASE case-regression-t17: passed=True exit_code=0
+CASE case-regression-project-draft: passed=True exit_code=0
+CASE case-gates-regression: passed=True exit_code=0
+CASE case-gates-regression-b: passed=True exit_code=0
+CASE case-self-target-form: passed=True exit_code=0
+CASE case-contract-interfaces: passed=True exit_code=0
+TIMINGS:
+    22.4s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-submit-report.py
+    13.5s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-submit-shape.py a
+    15.8s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-submit-shape.py b
+    15.2s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-submit-shape.py c
+    13.5s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-submit-remote.py objects
+    13.2s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-submit-remote.py pin
+    13.4s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-verify-worktree.py
+    16.2s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-verify-pin.py positive
+    13.6s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-verify-pin.py tamper
+    14.2s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-code-credentials.py
+    16.4s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-main-advanced-reject.py
+    13.1s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-main-advanced-reverify.py
+    12.9s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-merge-conflict.py
+    12.5s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-close-ship.py
+    13.3s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-close-retry.py
+    14.2s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-close-recovery.py
+     8.5s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-regression-builtin.py
+    14.8s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-regression-t17.py
+    28.1s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-regression-project-draft.py
+    15.2s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-gates-regression.py
+    16.3s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-gates-regression-b.py
+     1.2s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-self-target-form.py
+     1.4s  C:\Users\P1323729\AppData\Local\Microsoft\WindowsApps\python.EXE case-contract-interfaces.py
+TOTAL 324.3s
+ALL_PASS: true
