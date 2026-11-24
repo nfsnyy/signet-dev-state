@@ -8,23 +8,23 @@
   "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e",
   "spec_pin": {
     "acceptance_card": {
-      "sha256": "1811a191b1357459fcc83aeee6169e17c093cd9ab730967775d4f19735f6309f",
-      "version": "1"
+      "sha256": "fa523b738b099e7b44f72782eb9b2171ba03cd5ceeec5f6ae80d666876118bcb",
+      "version": "2"
     },
     "contract": {
-      "sha256": "a95625f7a5f77c2cecc254dbee5e47401956915d3ae62ebb61e38c246d6b3b0b",
-      "version": "1"
+      "sha256": "46b024feea4e6df6c395fbb45b7bdd28f6af7fffa6ff7118ddcca6b5df6ea3ec",
+      "version": "2"
     },
     "mapping": {
       "sha256": "6ae8e3236f97c0fcedf48ba8160bede881ad5771502bc6ebae540529fb07113c",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-16185860-6f6b-4c9b-bb31-cef4e7d54ef4",
   "title": "T18 multi-project-support：任务分支提交、精确 commit 验收与项目代码入库",
-  "updated_at": "2026-11-24T00:33:37.661Z",
+  "updated_at": "2026-11-24T00:51:29.303Z",
   "void_reason": null
 }
 ---
@@ -175,35 +175,50 @@ git -C ../<task_id> rev-parse HEAD
 
 `contract.json.interfaces` 完整声明以上四端点、三事件；`forms=[]`，不新增页面或表单。事件 schema 对新增字段保持旧事件可读，机测对非内置项目的新事件强制完整字段，避免历史内置事件导致 conformance 误红。
 
-## 7. 机测规划（23 案；默认 60 秒单案上限，均预估 ≤40 秒）
+## 7. 机测规划（23 案；默认 60 秒单案上限，v2 治理后 runner 实证全案 1.0~21.0s）
 
-| case_id | AC | 探针全集 | 预估 |
+| case_id | AC | 探针全集 | 实测（v2 共享基线顺序） |
 |---|---|---|---|
-| case-submit-report | AC-01 | 独立 clone/worktree、任务分支、六键报告、提交事件与状态 | 35s |
-| case-submit-shape-a | AC-02 | 缺 code、code 非对象、缺 branch，共 3 探针 + 零副作用（A/B/C 拆分保持 11 探针全集） | 30s |
-| case-submit-shape-b | AC-02 | 缺 commit_hash/code_repo_id、URL 形态 id，共 3 探针 + 零副作用 | 30s |
-| case-submit-shape-c | AC-02 | 未知/跨项目 id、非法 hash/ref、非本任务分支，共 5 探针 + 零副作用 | 35s |
-| case-submit-remote-objects | AC-02 | 不存在/他仓 commit、非分支祖先、缺分支（对象/源 pin 拆分） | 30s |
-| case-submit-source-pin | AC-02 | 后续 tip 前进不改源 pin | 30s |
-| case-verify-worktree | AC-03 | 精确 HEAD、干净 status、独立路径、后续 agent 改动隔离、target/merge pin | 35s |
-| case-verify-pin-positive | AC-04 | verify 事件钉扎实际源 commit 正对照（正/篡改拆分） | 30s |
-| case-verify-pin-tamper | AC-04 | 元数据与事件源对账、账本篡改 fail-closed、既有 Verified 不覆盖 | 35s |
-| case-code-credentials | AC-04 | code 凭据只写、报告/事件/任务包零秘密、显式 repo_kind=code、无 local ship | 30s |
-| case-main-advanced-reject | AC-05 | main 前进 409、保持 Verified、未携 reverify 拒绝（拒绝/重验拆分） | 35s |
-| case-main-advanced-reverify | AC-05 | 显式 reverify、新基点、同源重验后入库 | 40s |
-| case-merge-conflict | AC-05 | 文本冲突 verify 409、Implemented、零验收事件、零远端写 | 35s |
-| case-close-ship | AC-06 | 预合并 commit 双亲、远端 main、完整账本、未跟踪杂项不入库 | 35s |
-| case-close-retry | AC-07 | 代码 push 失败零半态、恢复重试、重复 close 幂等 | 40s |
-| case-close-recovery | AC-07 | 代码成功/账本失败后的同 final 对账、无 Done/shipped 半态、只补一笔 | 40s |
-| case-regression-builtin | AC-08 | 内置五段报告与 local_git_ship add/commit/push 兼容（现行即绿） | 20s |
-| case-regression-t17 | AC-08 | health、注册/详情、不可改绑、凭据只写、匿名任务守卫（现行即绿） | 30s |
-| case-regression-project-draft | AC-08 | 非内置项目 spec_pin=null 起草任务五段 submit 兼容（现行即绿） | 35s |
-| case-gates-regression | AC-08 | c1 三码 + c2 两码 + norms 公开面（现行即绿） | 30s |
-| case-gates-regression-b | AC-08 | c3 三码 + c4 + c6（现行即绿） | 30s |
-| case-self-target-form | AC-08 | 零硬编码平台路径与净室 import 自指（现行即绿） | 15s |
-| case-contract-interfaces | AC-08 | 四端点/三事件/零表单、标准九项、一案一行、资产 hash（现行即绿） | 10s |
+| case-submit-report | AC-01 | 独立 clone/worktree、任务分支、六键报告、提交事件与状态 | 18.9s（首案建基线） |
+| case-submit-shape-a | AC-02 | 缺 code、code 非对象、缺 branch，共 3 探针 + 零副作用（A/B/C 拆分保持 11 探针全集） | 11.5s |
+| case-submit-shape-b | AC-02 | 缺 commit_hash/code_repo_id、URL 形态 id，共 3 探针 + 零副作用 | 11.6s |
+| case-submit-shape-c | AC-02 | 未知/跨项目 id、非法 hash/ref、非本任务分支，共 5 探针 + 零副作用 | 12.2s |
+| case-submit-remote-objects | AC-02 | 不存在/他仓 commit、非分支祖先、缺分支（对象/源 pin 拆分） | 11.7s |
+| case-submit-remote-pin | AC-02 | 后续 tip 前进不改源 pin | 12.2s |
+| case-verify-worktree | AC-03 | 精确 HEAD、干净 status、独立路径、后续 agent 改动隔离、target/merge pin | 13.2s |
+| case-verify-pin-positive | AC-04 | verify 事件钉扎实际源 commit 正对照（正/篡改拆分） | 11.9s |
+| case-verify-pin-tamper | AC-04 | 元数据与事件源对账、账本篡改 fail-closed、既有 Verified 不覆盖 | 10.6s |
+| case-code-credentials | AC-04 | code 凭据只写、报告/事件/任务包零秘密、显式 repo_kind=code、无 local ship | 10.8s |
+| case-main-advanced-reject | AC-05 | main 前进 409、保持 Verified、未携 reverify 拒绝（独立成案） | 11.0s |
+| case-main-advanced-reverify | AC-05 | 显式 reverify、新基点、同源重验后入库（独立成案，探针全集保持） | 11.3s |
+| case-merge-conflict | AC-05 | 文本冲突 verify 409、Implemented、零验收事件、零远端写 | 10.6s |
+| case-close-ship | AC-06 | 预合并 commit 双亲、远端 main、完整账本、未跟踪杂项不入库 | 10.6s |
+| case-close-retry | AC-07 | 代码 push 失败零半态、恢复重试、重复 close 幂等 | 10.5s |
+| case-close-recovery | AC-07 | 代码成功/账本失败后的同 final 对账、无 Done/shipped 半态、只补一笔 | 10.9s |
+| case-regression-builtin | AC-08 | 内置五段报告与 local_git_ship add/commit/push 兼容（现行即绿） | 7.2s |
+| case-regression-t17 | AC-08 | health、注册/详情、不可改绑、凭据只写、匿名任务守卫（现行即绿） | 15.0s |
+| case-regression-project-draft | AC-08 | 非内置项目 spec_pin=null 起草任务五段 submit 兼容（现行即绿） | 21.0s |
+| case-gates-regression | AC-08 | c1 三码 + c2 两码 + norms 公开面（现行即绿） | 12.4s |
+| case-gates-regression-b | AC-08 | c3 三码 + c4 + c6（现行即绿） | 12.1s |
+| case-self-target-form | AC-08 | 零硬编码平台路径与净室 import 自指（现行即绿） | 1.0s |
+| case-contract-interfaces | AC-08 | 四端点/三事件/零表单、标准九项、一案一行、资产 hash（现行即绿） | 1.1s |
 
-所有目标形态案起草期红是规格目标；每个目标案先执行真实 fixture，记录具体红因，不用静态“未实现”跳过整套探针。所有 Python 资产必须 `py_compile` 通过。同一 contract runner 只共享 T17 注册基线与 bare 远端，每案仍独立创建任务、spec、agent clone/worktree 和验收副本；拆分只分摊探针，探针全集不得为压缩时长而删减。
+v2 治理（不改平台实现、不提高单案上限、探针全集保持）：
+
+- **默认 60s 可执行性**：瓶颈实测为夹具每案全量克隆与逐探针状态轮询（本机 git
+  单次 spawn 约 0.3~1s）。治理 = 基线级持久缓存（seed-ledger/agent-clone 随
+  baseline 生成创建、逐案 pull/reset 复用、新基线整目录失效）、Flow 读面缓存
+  （status/events 仅被 2xx 写动词失效，拒绝码探针零副作用断言语义不变）、
+  一次性克隆提交走 ephemeral `-c user.name/email`、claims 响应任务包直取
+  spec_pin 免状态轮询、main 前进/冲突推进复用持久 agent 克隆。重型案主体耗时
+  为平台服务端固定链路，夹具侧已压至约 8-10s。
+- **共享顺序隔离**：make_branch 默认内容内嵌 task_id，共享远端上按 contract
+  顺序连跑（含同案重放）任何任务提交都与 main 当前内容相异；`_t18-shared`
+  基线可跨案共享而无需逐案清场，任务/分支/克隆/验收副本仍逐案独立。
+- **AC-05A 拆案**：case-main-advanced-reject 与 case-main-advanced-reverify
+  独立成案（v1 共享脚本 argv 拆为独立资产），探针全集保持、一案一行不变。
+
+所有目标形态案起草期红是规格目标；每个目标案先执行真实 fixture，记录具体红因，不用静态“未实现”跳过整套探针。所有 Python 资产必须 `py_compile` 通过。同一 contract runner 只共享 T17 注册基线与 bare 远端，seed-ledger/agent-clone 按基线缓存复用；每案独立任务、spec、分支、agent worktree 和验收副本；拆分只分摊探针，探针全集不得为压缩时长而删减。
 
 ## 8. REQ-8 人工端到端走查（必须由 owner 执行）
 
@@ -230,6 +245,6 @@ git -C ../<task_id> rev-parse HEAD
 
 - `SIGNET_BASE_URL` 指向 8124 段被测服务自引用，机器用例由服务端执行并取服务端进程环境；默认 8000 必须空闲。
 - `SIGNET_STATE_REPO` 为可弃置平台状态仓克隆，origin 挂 bare 汇仓；`SIGNET_PLATFORM_REPO` 仅定位平台被测代码，绝不被项目代码闭环使用。
-- 编排账号 `t18-orch` 由验收人事先建立、close 后 disable；各案自建临时 file:// 状态/代码远端、agent clone 与 worktree，验收后删除。
+- 编排账号 `t18-orch` 由验收人事先建立、close 后 disable；各案自建临时 file:// 状态/代码远端，验收后删除；seed-ledger/agent-clone 按基线缓存复用，每案独立任务、spec、分支、agent worktree 和验收副本。
 - `allowed_env` 含标准九项及 SIGNET 三件套、`SIGNET_CODE_WORKTREE`、`PYTHONUTF8`；任何用例不得硬编码平台仓绝对路径。
 - AC-08 回归案应当场绿；目标案实现完成后 `verify --execute` 全绿，接口类任务另过既有 conformance。AC-09 未获 owner 人工证据不得 close。
