@@ -1,0 +1,11 @@
+== 微返场自检（2026-11-24 第 2 回合）==
+-- claim 状态门（拦截证据）
+{"ok": false, "error": {"code": "claim.not_ready", "details": {"state": "Implemented"}}}
+
+-- case-step-commits 复跑（探针未改，红理由一致）
+implementation_commits=0
+{"ok": false, "failures": ["基线之上实现提交数 0 < 4（小步交付底线，task-draft 钉名 8 步）"], "elapsed_seconds": 0.3}
+rc=1
+
+-- 三件套互洽与资产哈希
+consistency OK: 9 criteria / 31 cases / 9 rows / 30 asset hashes

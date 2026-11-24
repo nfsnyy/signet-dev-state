@@ -1,0 +1,22 @@
+== T20 起草自检汇总（起草会话实跑）==
+card criteria: 9, contract cases: 31, mapping rows: 9
+interfaces 显式 null: True
+operation_set null: True, setup_command null: True
+三件套互洽（一案一行、card==mapping、cases==mapping 并集）: OK
+资产 hash 复算: OK（30 件）
+与 T18 v2 冻结件逐字节一致资产: 19 件（含 case_t18_common.py；case-contract-interfaces 为 T20 自体版，已记录 deviation）
+
+== T20 原生案净室实测（仅声明 fixtures，cwd=临时目录）==
+case-structure-routes: rc=0 wall=1.4s runner_reported=0.9s failures=0 -> GREEN(现行即绿)
+case-structure-imports: rc=1 wall=1.5s runner_reported=1.0s failures=57 -> RED(目标形态案，红理由见 task-draft 附录)
+case-structure-createapp: rc=1 wall=1.4s runner_reported=0.9s failures=3 -> RED(目标形态案，红理由见 task-draft 附录)
+case-structure-boundary: rc=0 wall=0.5s runner_reported=0.1s failures=0 -> GREEN(现行即绿)
+case-diff-scope: rc=0 wall=1.2s runner_reported=0.7s failures=0 -> GREEN(现行即绿)
+case-step-commits: rc=1 wall=0.7s runner_reported=0.3s failures=1 -> RED(目标形态案，红理由见 task-draft 附录)
+case-baseline-count: rc=0 wall=1.5s runner_reported=1.0s failures=0 -> GREEN(现行即绿)
+case-behavior-smoke: rc=0 wall=11.1s runner_reported=10.6s failures=0 -> GREEN(现行即绿)
+
+== 结论 ==
+目标形态案 3 案红理由具体（55 函数兼容面自有实现+73 闭包处理器+0 实现提交），非静态 skip；
+现行即绿案 6 案全绿；T18 23 案中 22 案脚本字节复用（18 个案文件 + case_t18_common 夹具共 19 件逐字节一致），case-contract-interfaces 为保留探针全集的 T20 自体版（deviation 已声明）；
+基线快照 75 测试全绿（evidence/baseline-unittest.log）。
