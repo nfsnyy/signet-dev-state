@@ -1,0 +1,152 @@
+[
+ {
+  "file": "case_t18_common.py",
+  "sha256": "c1e03da335ecaed49f90d9306041a8d5ae0090a96316e32ee820bf9fbb4c8220",
+  "t20_manifest": "c1e03da335ecaed49f90d9306041a8d5ae0090a96316e32ee820bf9fbb4c8220",
+  "match": true
+ },
+ {
+  "file": "case_t20_common.py",
+  "sha256": "7f4270a72c181a5ed7fb5e7bdef911c80fe5e66a7a38fda63ae380b8d354f8fb",
+  "t20_manifest": "7f4270a72c181a5ed7fb5e7bdef911c80fe5e66a7a38fda63ae380b8d354f8fb",
+  "match": true
+ },
+ {
+  "file": "case-submit-report.py",
+  "sha256": "90c2ad869fc42082ae4d8b1e5e0f67aa3d5ec1f8855b643e44a8d2b3407a619a",
+  "t20_manifest": "90c2ad869fc42082ae4d8b1e5e0f67aa3d5ec1f8855b643e44a8d2b3407a619a",
+  "match": true
+ },
+ {
+  "file": "case-submit-shape.py",
+  "sha256": "80754aabddb1c48a74c2df268e1be2c2ecfedc7f8ff228a454e01fd607b4b66f",
+  "t20_manifest": "80754aabddb1c48a74c2df268e1be2c2ecfedc7f8ff228a454e01fd607b4b66f",
+  "match": true
+ },
+ {
+  "file": "case-submit-remote.py",
+  "sha256": "33045c7cec9a381be73e49a48fe22037109aa1a5ef23407f9acc838674d09319",
+  "t20_manifest": "33045c7cec9a381be73e49a48fe22037109aa1a5ef23407f9acc838674d09319",
+  "match": true
+ },
+ {
+  "file": "case-verify-worktree.py",
+  "sha256": "d079db52423af7ebd596db4bdab5977f98a2c009d992c01637f85fa6119a9268",
+  "t20_manifest": "d079db52423af7ebd596db4bdab5977f98a2c009d992c01637f85fa6119a9268",
+  "match": true
+ },
+ {
+  "file": "case-verify-pin.py",
+  "sha256": "72922870e0507cbb8b92bc22c29a63590ff62d6f79fecf08f51e99eea6015906",
+  "t20_manifest": "72922870e0507cbb8b92bc22c29a63590ff62d6f79fecf08f51e99eea6015906",
+  "match": true
+ },
+ {
+  "file": "case-code-credentials.py",
+  "sha256": "0c162fb9b15c9a9c718d89fe2f41b80d57d07a0bf5ac2d95f2fb0488668ef096",
+  "t20_manifest": "0c162fb9b15c9a9c718d89fe2f41b80d57d07a0bf5ac2d95f2fb0488668ef096",
+  "match": true
+ },
+ {
+  "file": "case-main-advanced-reject.py",
+  "sha256": "6bcff2344c753cf58c8fc7615271506b4484fd822921e6b6621005a1580dad53",
+  "t20_manifest": "6bcff2344c753cf58c8fc7615271506b4484fd822921e6b6621005a1580dad53",
+  "match": true
+ },
+ {
+  "file": "case-main-advanced-reverify.py",
+  "sha256": "5e0c1c92c0b8121971b36169001ca5a2bc7b06c6c8b3a27990465f8c1bdf5ea2",
+  "t20_manifest": "5e0c1c92c0b8121971b36169001ca5a2bc7b06c6c8b3a27990465f8c1bdf5ea2",
+  "match": true
+ },
+ {
+  "file": "case-merge-conflict.py",
+  "sha256": "cb6ddeb3a7e89194f5ee9dd78cc5752e6c5d98b0ae11b6616e0fdbcfdf6210c9",
+  "t20_manifest": "cb6ddeb3a7e89194f5ee9dd78cc5752e6c5d98b0ae11b6616e0fdbcfdf6210c9",
+  "match": true
+ },
+ {
+  "file": "case-close-ship.py",
+  "sha256": "d4f644e942fda92005b89dd4cdfb58cf24f748f47417464fe36c9465e71dccfe",
+  "t20_manifest": "d4f644e942fda92005b89dd4cdfb58cf24f748f47417464fe36c9465e71dccfe",
+  "match": true
+ },
+ {
+  "file": "case-close-retry.py",
+  "sha256": "eef0fcc3db546fddde097d4c39d946afd9d8594f968c8cbfbdb984ca24f77230",
+  "t20_manifest": "eef0fcc3db546fddde097d4c39d946afd9d8594f968c8cbfbdb984ca24f77230",
+  "match": true
+ },
+ {
+  "file": "case-close-recovery.py",
+  "sha256": "38b471a4ed4176ec9746343d044d90f3ecc42865b95722c8b54c1471a7947059",
+  "t20_manifest": "38b471a4ed4176ec9746343d044d90f3ecc42865b95722c8b54c1471a7947059",
+  "match": true
+ },
+ {
+  "file": "case-regression-builtin.py",
+  "sha256": "93d02a4d30553f2fd7d5509daea28b07f879513cd31a3e0983d0cbd62ad1ffce",
+  "t20_manifest": "93d02a4d30553f2fd7d5509daea28b07f879513cd31a3e0983d0cbd62ad1ffce",
+  "match": true
+ },
+ {
+  "file": "case-regression-t17.py",
+  "sha256": "2ba1ea30b491ab7236f2c96b9d08f4658f5e5d2c31fd8d2fe37db09bb9680310",
+  "t20_manifest": "2ba1ea30b491ab7236f2c96b9d08f4658f5e5d2c31fd8d2fe37db09bb9680310",
+  "match": true
+ },
+ {
+  "file": "case-regression-project-draft.py",
+  "sha256": "2f2c6108cbcf7fbc9535e97587098c8d19fc62343c6d02baffb8b81e7bf709bf",
+  "t20_manifest": "2f2c6108cbcf7fbc9535e97587098c8d19fc62343c6d02baffb8b81e7bf709bf",
+  "match": true
+ },
+ {
+  "file": "case-gates-regression.py",
+  "sha256": "c8434a0f8e952a23b04e1329533552b50d1e7e5e6fcb2d6198b81e47f0ae568c",
+  "t20_manifest": "c8434a0f8e952a23b04e1329533552b50d1e7e5e6fcb2d6198b81e47f0ae568c",
+  "match": true
+ },
+ {
+  "file": "case-gates-regression-b.py",
+  "sha256": "97e40e574553d1502a2dad0eb5d982e1d6d04d2ca2b2f45b770cece7db7223cd",
+  "t20_manifest": "97e40e574553d1502a2dad0eb5d982e1d6d04d2ca2b2f45b770cece7db7223cd",
+  "match": true
+ },
+ {
+  "file": "case-self-target-form.py",
+  "sha256": "a8628077652322ef7842eac10cfa445ac3b68c7f94914fa4d688e716bd6e1ac9",
+  "t20_manifest": "a8628077652322ef7842eac10cfa445ac3b68c7f94914fa4d688e716bd6e1ac9",
+  "match": true
+ },
+ {
+  "file": "case-structure-routes.py",
+  "sha256": "03c24f5c3f7b201bc8a8c743675091da38743e0e8a16cbbabd8bccfc7a2c420b",
+  "t20_manifest": "03c24f5c3f7b201bc8a8c743675091da38743e0e8a16cbbabd8bccfc7a2c420b",
+  "match": true
+ },
+ {
+  "file": "case-structure-imports.py",
+  "sha256": "ee32d9ee16d86908b2905ba523f690d6aeeabb093e77a7c0de62445e16178a9f",
+  "t20_manifest": "ee32d9ee16d86908b2905ba523f690d6aeeabb093e77a7c0de62445e16178a9f",
+  "match": true
+ },
+ {
+  "file": "case-structure-createapp.py",
+  "sha256": "d638b9f90e8dcfdf658da632c8ec1680212aa821454fa2c5ddbeb1c8fe49148a",
+  "t20_manifest": "d638b9f90e8dcfdf658da632c8ec1680212aa821454fa2c5ddbeb1c8fe49148a",
+  "match": true
+ },
+ {
+  "file": "case-baseline-count.py",
+  "sha256": "d7cc87a07014421a109f1d56eb1ecc3d9636b6eed91582a70f657b0f21bf5fc7",
+  "t20_manifest": "d7cc87a07014421a109f1d56eb1ecc3d9636b6eed91582a70f657b0f21bf5fc7",
+  "match": true
+ },
+ {
+  "file": "case-behavior-smoke.py",
+  "sha256": "07fb0a4a4c34e948f3d364b7c9f25d0587f27fa56749c2599b45e968bb6043d1",
+  "t20_manifest": "07fb0a4a4c34e948f3d364b7c9f25d0587f27fa56749c2599b45e968bb6043d1",
+  "match": true
+ }
+]
