@@ -1,0 +1,9 @@
+case-structure-routes            PASS         2s
+case-structure-imports           PASS         2s
+case-structure-createapp         PASS         2s
+case-structure-boundary          PASS         1s
+case-diff-scope                  PASS         2s
+case-step-commits                PASS         4s
+case-baseline-count              PASS         2s
+case-behavior-smoke              PASS         12s
+RESULT total=8 pass=8 fail=0

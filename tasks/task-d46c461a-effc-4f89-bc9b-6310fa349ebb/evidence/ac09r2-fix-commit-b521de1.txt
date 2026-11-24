@@ -1,0 +1,40 @@
+== git show b521de1 (AC-09 round-2 fix commit) ==
+b521de18a725e62a3a5e93c68de881ee08c0dd05
+agent-t20 <agent-t20@signet.local>
+fix(AC-09): POST /api/repositories 恢复基线 resolve_repo 解析——S7 误用 operator_repo 引入基线没有的 settle_expired_vetoes 副作用
+
+ aidev/web/routes_lifecycle.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit b521de18a725e62a3a5e93c68de881ee08c0dd05
+Author: agent-t20 <agent-t20@signet.local>
+Date:   Tue Nov 24 16:09:47 2026 +0800
+
+    fix(AC-09): POST /api/repositories 恢复基线 resolve_repo 解析——S7 误用 operator_repo 引入基线没有的 settle_expired_vetoes 副作用
+
+diff --git a/aidev/web/routes_lifecycle.py b/aidev/web/routes_lifecycle.py
+index 9fa1723..ab10a90 100644
+--- a/aidev/web/routes_lifecycle.py
++++ b/aidev/web/routes_lifecycle.py
+@@ -19,7 +19,7 @@ from ..service import init_repository, synchronize_uploaded
+ from ..specs import freeze_task, refreeze_task
+ from ..vetoes import decide_veto, list_vetoes, propose_veto
+ from .authnz import ok
+-from .context import operator_repo, request_actor
++from .context import operator_repo, request_actor, resolve_repo
+ from .models import (
+     AdjudicateBody,
+     CloseBody,
+@@ -49,7 +49,7 @@ def register(app):
+ 
+ def repositories_endpoint(request: Request, body: RepositoryBody):
+     app_ctx = request.app.state.app_ctx
+-    return ok(init_repository(operator_repo(app_ctx, body.repo), request_actor(request), body.name, body.owner))
++    return ok(init_repository(resolve_repo(app_ctx, body.repo), request_actor(request), body.name, body.owner))
+ 
+ 
+ def freeze_endpoint(
+== baseline cross-check (7360df1:aidev/web/app.py L1599-1601) ==
+    @app.post("/api/repositories")
+    def repositories_endpoint(request: Request, body: RepositoryBody):
+        return ok(init_repository(resolve_repo(body.repo), request_actor(request), body.name, body.owner))

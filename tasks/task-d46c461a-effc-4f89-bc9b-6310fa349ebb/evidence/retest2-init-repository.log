@@ -1,0 +1,12 @@
+test_init_on_pre_created_git_repository (tests.test_init_repository.InitRepositoryTests.test_init_on_pre_created_git_repository) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\websockets\legacy\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+  warnings.warn(  # deprecated in 14.0 - 2024-11-09
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\uvicorn\protocols\websockets\websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+  from websockets.server import WebSocketServerProtocol
+ok
+test_non_git_non_empty_directory_is_refused (tests.test_init_repository.InitRepositoryTests.test_non_git_non_empty_directory_is_refused) ... ok
+test_reinit_is_refused (tests.test_init_repository.InitRepositoryTests.test_reinit_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 16.744s
+
+OK

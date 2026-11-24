@@ -1,0 +1,7 @@
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t20-impl\evidence\probe-ac09r2-no-veto-settle.py:34: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient  # noqa: E402
+PROBE-B OK POST /api/repositories -> 200，新仓已初始化 project.json，返回体: {"ok":true,"result":{"repository":"C:\\Users\\P1323729\\AppData\\Local\\Temp\\t20-ac09r2-s8lvwsdn\\fresh-state","project":{"project_id":"project-3a11754f-51e7-4306-ba8b-ffec076ef9c1","name":"fresh-sta
+PROBE-C OK 端点处理期间 settle_expired_vetoes 调用计数 = 0（无 veto 结算/状态/Git 副作用）
+PROBE-D OK 正控成立：operator_repo(True) 触发结算 +1，shim 生效
+PROBE-E OK repositories_endpoint 源码仅经 resolve_repo 解析
+ALL-PROBES-PASS settle_calls_total=1（全部来自正控）

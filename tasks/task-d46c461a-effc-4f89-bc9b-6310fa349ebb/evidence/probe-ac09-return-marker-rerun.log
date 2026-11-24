@@ -1,0 +1,5 @@
+PROBE-A OK propagate_pin_invalidation returned full marker:
+{"invalidated_at": "2026-11-24T08:11:46.026Z", "invalidated_by": "owner", "reason": "probe-reason", "spec_id": "spec-ac09-probe", "supersedes": "2", "version": "1", "veto_id": "veto-1"}
+PROBE-B OK specification.invalidated payload:
+{"invalidated_at": "2026-11-24T08:11:47.954Z", "invalidated_by": "owner", "reason": "definition-defect", "spec_id": "spec-ac09-probe-b", "supersedes": null, "version": "1"}
+ALL-PROBES-PASS
