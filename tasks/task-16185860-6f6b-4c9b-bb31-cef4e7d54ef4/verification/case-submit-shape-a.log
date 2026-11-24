@@ -1,0 +1,11 @@
+case_id: case-submit-shape-a
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-submit-shape.py', 'a']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "fixture"}
+
+
+--- stderr ---
+

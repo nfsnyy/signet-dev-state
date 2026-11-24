@@ -1,0 +1,11 @@
+case_id: case-regression-project-draft
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-regression-project-draft.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "case": "case-regression-project-draft"}
+
+
+--- stderr ---
+
