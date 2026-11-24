@@ -1,0 +1,28 @@
+== git show f55161c (AC-09 fix commit) ==
+f55161ce53d1ba8bbb7a4ca8328fe6716ad3a376
+agent-t20 <agent-t20@signet.local>
+fix(AC-09): 恢复 propagate_pin_invalidation 的 return marker——S5 搬运时丢失，导致 specification.invalidated 事件 payload 由完整 marker 退化为 null
+
+ aidev/service/ledger.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit f55161ce53d1ba8bbb7a4ca8328fe6716ad3a376
+Author: agent-t20 <agent-t20@signet.local>
+Date:   Tue Nov 24 15:36:33 2026 +0800
+
+    fix(AC-09): 恢复 propagate_pin_invalidation 的 return marker——S5 搬运时丢失，导致 specification.invalidated 事件 payload 由完整 marker 退化为 null
+
+diff --git a/aidev/service/ledger.py b/aidev/service/ledger.py
+index 9d58e07..f37973a 100644
+--- a/aidev/service/ledger.py
++++ b/aidev/service/ledger.py
+@@ -90,6 +90,7 @@ def propagate_pin_invalidation(repository, pin, actor, reason, source_task_id, c
+                 metadata["updated_at"] = utc_now()
+                 changed_tasks[task_id] = (metadata, body)
+                 events.append(make_event("task.void", task_id, actor, actor, before, "Void", payload={"reason": "specification-invalidated", **context}))
++    return marker
+ 
+ 
+ def init_repository(repository, actor, name=None, owner=None):
+== function body vs baseline (7360df1:aidev/service.py L64-108) ==
+FUNCTION-BODY-IDENTIC (blank-line-insensitive diff, verified 2026-11-24)
