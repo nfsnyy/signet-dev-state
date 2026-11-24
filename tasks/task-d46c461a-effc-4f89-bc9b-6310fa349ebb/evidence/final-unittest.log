@@ -1,0 +1,25 @@
+test_body_not_empty (test_skill.SkillComplianceTests.test_body_not_empty) ... ok
+test_frontmatter_required_fields (test_skill.SkillComplianceTests.test_frontmatter_required_fields) ... ok
+test_frontmatter_type_and_when_to_use (test_skill.SkillComplianceTests.test_frontmatter_type_and_when_to_use) ... ok
+test_actor_alias_regex_matches_domain (test_skill.SkillDriftTests.test_actor_alias_regex_matches_domain) ... ok
+test_agent_verbs_match_cli (test_skill.SkillDriftTests.test_agent_verbs_match_cli) ... ok
+test_collab_actions_documented (test_skill.SkillDriftTests.test_collab_actions_documented) ... ok
+test_handoff_flow_documented (test_skill.SkillDriftTests.test_handoff_flow_documented) ... ok
+test_operator_verbs_flagged_as_not_agent_usable (test_skill.SkillDriftTests.test_operator_verbs_flagged_as_not_agent_usable) ... ok
+test_report_sections_documented (test_skill.SkillDriftTests.test_report_sections_documented) ... ok
+test_workspace_layout_documented (test_skill.SkillDriftTests.test_workspace_layout_documented) ... ok
+test_sync_rejects_when_local_repository_is_behind_remote (test_sync_conflicts.SyncConflictTests.test_sync_rejects_when_local_repository_is_behind_remote) ... ok
+test_sync_rejects_when_repository_history_diverged (test_sync_conflicts.SyncConflictTests.test_sync_rejects_when_repository_history_diverged) ... ok
+test_verify_execute_keeps_service_responsive (test_verify_async_wiring.VerifyAsyncWiringTests.test_verify_execute_keeps_service_responsive) ... C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x0000013019F1E080>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_refreeze_touching_safety_surface_requires_veto (test_veto.VetoTests.test_refreeze_touching_safety_surface_requires_veto) ... ok
+test_veto_approve_then_refreeze_applies_invalidation (test_veto.VetoTests.test_veto_approve_then_refreeze_applies_invalidation) ... ok
+test_veto_expired_effective_settles_on_next_operator_command (test_veto.VetoTests.test_veto_expired_effective_settles_on_next_operator_command) ... ok
+test_veto_withdraw_and_reject_rules (test_veto.VetoTests.test_veto_withdraw_and_reject_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 75 tests in 1221.630s
+
+OK
