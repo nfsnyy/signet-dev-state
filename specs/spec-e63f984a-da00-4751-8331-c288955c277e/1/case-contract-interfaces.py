@@ -1,0 +1,121 @@
+"""AC-06/AC-07：本契约结构自验——内部重构任务 interfaces 显式为空、环境白名单、
+一案一行与资产 hash 自洽（must，现行即绿；T18 case-contract-interfaces 的 T20 自体版）。
+
+与 T18 原案的关系：T18 v2 冻结案的同名脚本经 SIGNET_STATE_REPO 哈希定位冻结
+spec 目录；在 T20 账本中同名字节复用会命中 T18 v2 的 contract（路径排序在前），
+退化为对旧规格的重复自验（假验证）。故本案保留原探针全集并仅改动定向逻辑：
+在哈希匹配的候选中优先选择 contract_id == CONTRACT_ID 的当前 spec。
+"""
+import hashlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from case_t20_common import report  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+CONTRACT_ID = "t20-core-modularization-contract"
+MY_ASSETS = ("case-contract-interfaces.py", "case_t20_common.py")
+T18_CASE_IDS = {
+    "case-submit-report",
+    "case-submit-shape-a", "case-submit-shape-b", "case-submit-shape-c",
+    "case-submit-remote-objects", "case-submit-source-pin",
+    "case-verify-worktree",
+    "case-verify-pin-positive", "case-verify-pin-tamper",
+    "case-code-credentials",
+    "case-main-advanced-reject", "case-main-advanced-reverify",
+    "case-merge-conflict",
+    "case-close-ship", "case-close-retry", "case-close-recovery",
+    "case-regression-builtin", "case-regression-t17", "case-regression-project-draft",
+    "case-gates-regression", "case-gates-regression-b",
+    "case-self-target-form", "case-contract-interfaces",
+}
+
+
+def frozen_spec_dir():
+    """定位本案在验的冻结三件套所在 spec 目录（本任务自身）。"""
+    try:
+        digests = {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in MY_ASSETS}
+    except OSError:
+        return HERE
+    state_repo = os.environ.get("SIGNET_STATE_REPO")
+    candidates = []
+    if state_repo:
+        for contract_path in sorted(Path(state_repo).glob("specs/*/*/contract.json")):
+            try:
+                document = json.loads(contract_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            assets = document.get("assets") or {}
+            if all(assets.get(name) == digest for name, digest in digests.items()):
+                candidates.append((contract_path.parent, document))
+    if not candidates:
+        return HERE
+    for directory, document in candidates:
+        if document.get("contract_id") == CONTRACT_ID:
+            return directory
+    return candidates[0][0]
+
+
+def main():
+    started = time.monotonic()
+    failures = []
+    root = frozen_spec_dir()
+    contract = json.loads((root / "contract.json").read_text(encoding="utf-8"))
+    card = json.loads((root / "acceptance-card.json").read_text(encoding="utf-8"))
+    mapping = json.loads((root / "mapping.json").read_text(encoding="utf-8"))
+
+    # 内部重构任务：interface_class=false，interfaces 必须显式 null
+    if not bool("interfaces" in contract and contract.get("interfaces") is None):
+        failures.append("内部重构任务 interfaces 必须显式声明为 null")
+    standard = {"PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "USERPROFILE",
+                "HOMEDRIVE", "HOMEPATH", "TEMP", "TMP"}
+    allowed = set(contract["environment"].get("allowed_env") or [])
+    if not bool(standard <= allowed):
+        failures.append("allowed_env 缺标准九项")
+    if not bool({"SIGNET_BASE_URL", "SIGNET_STATE_REPO", "SIGNET_PLATFORM_REPO", "PYTHONUTF8"} <= allowed):
+        failures.append("allowed_env 缺 SIGNET 三件套或 PYTHONUTF8")
+    if not bool("task-draft.md" in contract["environment"].get("dependency_files")):
+        failures.append("task-draft.md 未纳入 dependency_files")
+    if not bool(contract.get("operation_set") is None):
+        failures.append("operation_set 必须为 null")
+    if not bool(contract["environment"].get("setup_command") is None):
+        failures.append("setup_command 必须为 null")
+
+    case_ids = [case.get("case_id") for case in contract.get("cases") or []]
+    mapped = [case_id for row in mapping.get("rows") or [] for case_id in row.get("case_ids") or []]
+    criteria = [criterion.get("criterion_id") for criterion in card.get("criteria") or []]
+    rows = mapping.get("rows") or []
+    if not bool(len(mapped) == len(set(mapped)) and set(mapped) == set(case_ids)):
+        failures.append("一案一行或 contract/mapping 用例集合不符")
+    if not bool(len(rows) == len(criteria) and {row.get("criterion_id") for row in rows} == set(criteria)):
+        failures.append("card/mapping criterion 覆盖不符")
+    for row in rows:
+        if not bool((row.get("manual") is True and row.get("case_ids") == []) or row.get("manual") is False):
+            failures.append(f"人工行格式错误: {row}")
+
+    pinned = contract.get("cases") or []
+    pinned_ids = {case.get("case_id") for case in pinned}
+    if not bool(len(pinned) == len(pinned_ids)):
+        failures.append("contract cases 存在重复 case_id")
+    missing_t18 = sorted(T18_CASE_IDS - pinned_ids)
+    if not bool(not missing_t18):
+        failures.append(f"T18 23 案未完整纳入: 缺 {missing_t18}")
+
+    for relative, expected_hash in (contract.get("assets") or {}).items():
+        path = root / relative
+        if not path.is_file():
+            failures.append(f"资产缺失: {relative}")
+            continue
+        actual_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+        if not bool(actual_hash == expected_hash):
+            failures.append(f"资产 hash 不符: {relative}")
+
+    return report(not failures, failures, started)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

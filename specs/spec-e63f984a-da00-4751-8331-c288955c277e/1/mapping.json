@@ -1,0 +1,42 @@
+{
+  "mapping_id": "t20-core-modularization-mapping",
+  "rows": [
+    {"criterion_id": "AC-01", "manual": false, "case_ids": ["case-structure-createapp"]},
+    {"criterion_id": "AC-02", "manual": false, "case_ids": ["case-structure-imports"]},
+    {
+      "criterion_id": "AC-03",
+      "manual": false,
+      "case_ids": [
+        "case-behavior-smoke",
+        "case-submit-report",
+        "case-submit-shape-a",
+        "case-submit-shape-b",
+        "case-submit-shape-c",
+        "case-submit-remote-objects",
+        "case-submit-source-pin",
+        "case-verify-worktree",
+        "case-verify-pin-positive",
+        "case-verify-pin-tamper",
+        "case-code-credentials",
+        "case-main-advanced-reject",
+        "case-main-advanced-reverify",
+        "case-merge-conflict",
+        "case-close-ship",
+        "case-close-retry",
+        "case-close-recovery",
+        "case-regression-builtin",
+        "case-regression-t17",
+        "case-regression-project-draft",
+        "case-gates-regression",
+        "case-gates-regression-b",
+        "case-self-target-form"
+      ]
+    },
+    {"criterion_id": "AC-04", "manual": false, "case_ids": ["case-structure-boundary"]},
+    {"criterion_id": "AC-05", "manual": false, "case_ids": ["case-structure-routes"]},
+    {"criterion_id": "AC-06", "manual": false, "case_ids": ["case-baseline-count", "case-contract-interfaces"]},
+    {"criterion_id": "AC-07", "manual": false, "case_ids": ["case-diff-scope"]},
+    {"criterion_id": "AC-08", "manual": false, "case_ids": ["case-step-commits"]},
+    {"criterion_id": "AC-09", "manual": true, "case_ids": []}
+  ]
+}
