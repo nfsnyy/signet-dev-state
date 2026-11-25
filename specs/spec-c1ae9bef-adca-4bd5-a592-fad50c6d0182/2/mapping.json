@@ -1,0 +1,71 @@
+{
+ "mapping_id": "t22-remote-platform-bootstrap-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-1"],
+   "case_ids": ["case-client-download-core"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-1"],
+   "case_ids": ["case-client-download-version"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-1"],
+   "case_ids": ["case-client-bootstrap"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-1"],
+   "case_ids": ["case-skill-separate"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-2"],
+   "case_ids": ["case-client-no-secret"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": ["REQ-2"],
+   "case_ids": ["case-sigt-server"]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": false,
+   "reqs": ["REQ-2"],
+   "case_ids": ["case-no-secret-leak"]
+  },
+  {
+   "criterion_id": "AC-08",
+   "manual": false,
+   "reqs": ["REQ-3"],
+   "case_ids": ["case-landing-materials"]
+  },
+  {
+   "criterion_id": "AC-09",
+   "manual": false,
+   "reqs": ["REQ-3"],
+   "case_ids": ["case-landing-reuse"]
+  },
+  {
+   "criterion_id": "AC-10",
+   "manual": false,
+   "reqs": ["REQ-3"],
+   "case_ids": ["case-materials-remote"]
+  },
+  {
+   "criterion_id": "AC-11",
+   "manual": true,
+   "reqs": ["REQ-1", "REQ-2", "REQ-3"],
+   "case_ids": []
+  }
+ ]
+}

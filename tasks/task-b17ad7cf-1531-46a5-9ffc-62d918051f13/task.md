@@ -9,22 +9,22 @@
   "spec_pin": {
     "acceptance_card": {
       "sha256": "806fde8cc487d8e4cc21e46a09d1d68752ef63c9551593472c2cb7e36f8bbbc3",
-      "version": "1"
+      "version": "2"
     },
     "contract": {
-      "sha256": "e7603646640edb8e9b3861c26824faeaa59333933551ea3798566adc54a60486",
-      "version": "1"
+      "sha256": "c388d153d9f237e724e80107f83b2731cbdfd41bbcf4ddd27c1275862030de22",
+      "version": "2"
     },
     "mapping": {
       "sha256": "0fefc0a63466cdcb4e6bf05cba5932c594a96bc4b5de0a0d5ed9580470fe6ba9",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-c1ae9bef-adca-4bd5-a592-fad50c6d0182"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-b17ad7cf-1531-46a5-9ffc-62d918051f13",
   "title": "remote-platform-bootstrap：客户端自举、SIGT 服务端验签与任务包落盘",
-  "updated_at": "2026-11-25T04:58:22.548Z",
+  "updated_at": "2026-11-25T05:51:45.686Z",
   "void_reason": null
 }
 ---

@@ -1,0 +1,73 @@
+{
+ "card_id": "t22-remote-platform-bootstrap-card",
+ "title": "T22 remote-platform-bootstrap：版本化 zip 客户端包、SIGT 纯服务端验签与任务包自动落盘（REQ-1/REQ-2/REQ-3）",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用——机测案自建 8124+ 随机端口真实实例（case-client-behavior/case-package-landing），in-proc 案（case-client-download/case-skill-separate/case-no-secret-leak/case-sigt-server/case-materials-remote）按净室惯例进程内 create_app 直调，二者皆不依赖外部预置服务；默认 8000 必须空闲。2) SIGNET_STATE_REPO=可弃置克隆（origin 挂 bare sink）：本案各用例自建临时绑定仓+私有临时 HOME，编排真实建号/建任务/写事件/签发 sigt，全部落在临时目录、用例结束随目录清理，不触碰开发主状态仓与真实 HOME；runner 进程级 SIGNET_STATE_REPO 语义不变。3) SIGNET_PLATFORM_REPO=平台仓工作副本（定位被测代码与服务端 doc/ 规范源；客户端 zip 由被测服务端点下发，不读本机路径）。4) allowed_env 白名单见 contract.environment；Windows Git Bash 下环境变量必须 C:/ 形态。5) 红态声明：REQ-1 下载/版本端点（AC-01/AC-02）、客户端 zip 内容（AC-04 探针 3）、AC-05 无 server-secret 客户端行为、AC-07 zip 探针、REQ-3 自动落盘（AC-08/AC-09）在基线 e87a4801 应红，失败理由即缺失能力本身（端点 401/客户端 auth.secret_missing 先行退出/材料未落盘）；AC-06 服务端裁决与 AC-10 材料远程性现行即绿，为不回归护栏。6) interface_class=true：contract.interfaces 非空（EP-01~EP-03），verify --execute conformance 对活面逐项 diff。7) 时长：单案净室预估 in-proc 案 <15s、真实服务案 15~30s（server 启动约 3~6s + 若干 CLI 子进程），均低于 45s 拆案线。8) AC-07 safety-veto：机测 + 验证人 manual_rerun 复跑（复跑命令见 mapping 注记）。9) 全量回归与端到端人工走查归 AC-11【人工】。10) 本案只覆盖 REQ-1~REQ-3；REQ-4~9、客户端自更新、远程 runner、信箱、CODE_REPO 实现不在范围。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "平台提供匿名可达的版本化 zip 薄客户端下载端点 GET /api/client/download（HTTP 200、合法 zip）。包内钉名内容：双角色入口 aidev-agent.py 与 aidev-operator.py、公共标准库客户端模块包 signet_client/（钉名成员恰好：signet_client/__init__.py、signet_client/http.py、signet_client/credentials.py、signet_client/projection.py、signet_client/legacy_ship.py、signet_client/requests.py、signet_client/cli.py）、包清单 manifest.json（携 client_version（字符串）、api_version（整数）、files[] 逐文件 sha256——只覆盖文件条目，目录条目（如 workspaces/）不必列入——且与包内字节一一对应）、空 workspaces/ 骨架（workspaces/ 下不得预置任何任务材料）。包内不得包含 skill 文件、服务端 aidev/ 包、server-secret 或任何需求/规范材料；解压后配置 SIGNET_BASE_URL 即可使用。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "平台提供匿名可达的版本接口 GET /api/client/version（HTTP 200），响应 result 恰含四键：client_version（非空字符串）、api_version（整数，首版为 1）、sha256（64 位小写 hex，等于下载包实际字节 SHA-256）、size（等于下载包字节数）；三个版本字段与包内 manifest.json 的对应字段一致。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "客户端包内全部 .py 文件中恰有一个钉名模块级常量 API_VERSION（整数）声明其支持的 API 协议版本；客户端发起登录前与服务器版本接口核对，服务器 api_version 与客户端 API_VERSION 不一致时明确拒绝继续：非零退出（退出码钉 4）且输出同时含「不兼容」与「更新」的提示。首版不做客户端自动更新——不得内置自更新/自下载替换逻辑（自更新属独立 enhancement）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must-not",
+   "reqs": ["REQ-1"],
+   "text": "不得回归 skill 单独下载的现行行为：GET /api/skill 匿名 200、响应首行标识锚定 <!-- signet-skill v{version}@{commit} -->；客户端 zip 不得携带 SKILL.md 或 skills/ 目录（skill 始终经 /api/skill 单独获取）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "客户端不得依赖 server-secret，在无 server-secret 的干净 HOME 下全部入口可用：handoff-inspect 只做格式检查与明确标注未验签的解析展示——合法 sigt 退出 0、result 给出 v/task/actor/repo、verified 恰为 false、note 含「未验签」，格式坏令牌非零退出并报 sigt.invalid；claim --handoff 不再做本地 HMAC 预检，合法 sigt 由服务端验签后正常接管落盘、伪造 sigt 由服务端拒绝（报 auth.required）。客户端包内全部 .py（含 signet_client/ 包各成员）源码不得出现 server-secret 引用。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "SIGT 的真实性、有效期、任务、项目与权限全部由服务端判定（现行行为钉住防回归）：伪造/损坏 sigt 打 claim 一律 401 auth.required；跨任务 sigt 打 claims/status/blocks/submission 一律 403 authz.task_mismatch；跨项目 sigt 打 claims 一律 403 authz.project_denied；本任务合法 sigt 正常 200。上述全部拒绝零副作用——拒绝后任务 task.md 字节与事件流水行数不变。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "safety-veto",
+   "reqs": ["REQ-2"],
+   "text": "server-secret 绝不下发到任何客户端可达面：skill、规范材料、任务包、客户端 zip 与页面响应中不得出现 secret 原始字节；任何端点（含候选猜测路径与资产穿越路径）不得可用于获取 secret；客户端 zip 内不得含 server-secret 文件。机测 + 验证人 manual_rerun 双轨，任一泄漏立即喊停。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "沿用现有任务包并补齐客户端自动落盘与必要校验（不新建角色/阶段材料体系）：claim/sync 投影落地后工作区根自动落 requirement.md（需求正文随包字节一致）；materials/norms/ 下自动落任务包材料清单中全部 /api/norms/ 规范（清单条目须携 sha256 字段，逐字节核验相等，不符即中止并报 material.hash_mismatch、不留半成品文件）；任务包协作消息逐条落 inbox/<message_id>.json。规范材料下载复用客户端统一请求出口 signet_client.perform。"
+  },
+  {
+   "criterion_id": "AC-09",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "workspace 跨 session 持久化、后续 claim/sync 增量复用：同一工作区持同一 sigt 重 claim（租约续期）退出 0，工作区内本地新增文件不被清除、已落盘的 requirement.md 字节不被改写；客户端 zip 仅含空 workspaces/ 骨架，任务材料一律由 claim/sync 经任务包下载，不得预置。"
+  },
+  {
+   "criterion_id": "AC-10",
+   "strength": "must-not",
+   "reqs": ["REQ-3"],
+   "text": "不得回归材料远程分发、不得引入本机路径依赖（现行行为钉住）：任务包 materials[] 每条 via 只能是 package 或 /api/ 开头的绝对 API 路径（无盘符、无反斜杠、无 .. 穿越）；workspace_files 键一律安全相对名；需求正文随包下发。派活材料不得引用本机教材或源码路径。"
+  },
+  {
+   "criterion_id": "AC-11",
+   "strength": "must",
+   "reqs": ["REQ-1", "REQ-2", "REQ-3"],
+   "text": "【人工】验收人端到端走查：在干净环境（无预置仓库、无 server-secret）解压客户端 zip、仅配置 SIGNET_BASE_URL 完成 登录→handoff-inspect→claim→status→submit 全链路；核对派活卡与接入指南文本不含本机教材/源码路径；全量回归（平台仓既有测试集）跑绿并留证据（manual-results 含 sha256）。"
+  }
+ ]
+}
