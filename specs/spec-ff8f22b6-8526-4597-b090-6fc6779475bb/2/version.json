@@ -1,0 +1,1 @@
+{"h1_actor":"nfsnyy","h2_actor":"nfsnyy","previous_contract_sha256":"ad143f58b0eecfdb46a05db60646281cdb3a7915a3a6b5c3e8f106f06ce499c3","reason":"v2 修正 AC-08 与 task-draft §5 的逐步全绿矛盾：区分当前应绿项逐步门禁、三个目标形态案阶段性规格红及转绿时点，保留最终 34 案全绿与全量 unittest 门禁；探针、案件集合与其它范围不变。","refrozen_at":"2026-11-25T00:50:49.677Z","spec_id":"spec-ff8f22b6-8526-4597-b090-6fc6779475bb","supersedes":"1","version":"2"}

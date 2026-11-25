@@ -1,0 +1,81 @@
+{
+ "card_id": "t21-core-modularization-card",
+ "title": "T21 core-modularization 验收卡：项目与客户端模块化（零行为变化）（REQ-3，承接 REQ-4/REQ-5/REQ-6）",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=8124 段被测服务自引用，机器用例由服务端执行并取服务端进程环境，默认 8000 必须空闲；2) SIGNET_STATE_REPO=可弃置平台状态仓克隆（origin 挂 bare 汇仓，编排会真实写入），SIGNET_PLATFORM_REPO=平台仓工作副本（含基线 commit b521de18a725e62a3a5e93c68de881ee08c0dd05 及其实现提交）；3) 编排账号 t18-orch 由验收人事先建立（T18 冻结案夹具钉名用户，close 后 disable）；4) allowed_env 含标准九项及 SIGNET 三件套、PYTHONUTF8；5) 本任务 interface_class=false，contract.interfaces 显式 null，verify 不跑 conformance；6) 默认 60 秒单案上限不提高：T21 原生案起草期实测 0.3~7.1s，T20 复用案 1.7~18.2s，T18 原案 v2 实测 1.0~21.0s，无需拆案；7) 目标形态案（case-structure-projects/case-structure-client/case-step-commits）起草红为实现目标，红理由已逐条记录于 task-draft.md §3.1，其余案现行即绿；8) 全量 unittest 基线执行（>10 分钟）超单案上限，归【人工】AC-09，机测以 case-baseline-count 钉住只增不减与套件可收集；9) AC-09 是人工门，必须由验收人直跑全量基线与 T18 23 案、T20/T21 原生案并走查 diff，以 manual-review-ac09.md + manual-results.json 签署，起草人不得代为宣称通过。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": [
+    "REQ-3"
+   ],
+   "text": "项目域必须按职责拆分：项目注册表与生命周期、Git 凭据与 askpass、服务端克隆 fetch 整合同步、项目引导骨架与初始化各归其模块（实现模块不少于 3 个）；aidev.projects 保留为唯一公开导入面且只含重导出——落盘文件不得定义任何顶层函数/类，46 个公开函数与 tests 钉名消费的 _credstate_path/_probe_clone 保持名称与签名（48 个钉名逐钉名于 case_t21_common.PROJECTS_PUBLIC_SIGNATURES），run_git 重导出、subprocess 模块属性（mock.patch 兼容面）与 GIT_IDENTITY 常量保持在位，每个钉名函数的实际实现模块不得是 aidev.projects 自身，不得借拆分重写业务规则。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": [
+    "REQ-3"
+   ],
+   "text": "客户端必须按职责拆分：HTTP 与配置、登录凭据与 SIGT、workspace 投影与任务材料、agent/operator 请求构造、CLI parser 与命令分发、内置项目旧 local ship 兼容面各归其模块（实现模块不少于 3 个）；signet_client 保留为唯一公开导入面且只含重导出——落盘文件不得定义任何顶层函数/类，34 个公开名（含 run、local_git_ship、ClientInputError、ServiceUnavailable）保持名称与签名（逐钉名于 case_t21_common.CLIENT_PUBLIC_SIGNATURES）；三个入口脚本保持薄壳零变更（aidev-agent.py/aidev-operator.py 仍以 from signet_client import run 取得入口）；客户端全部模块仅 import 标准库，不得 import 服务端 aidev 业务模块，不得引入任何第三方依赖。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": [
+    "REQ-4"
+   ],
+   "text": "零行为变化：重构前后 API 路由全集（钉名 73 对，含方法）与唯一注册、请求/响应负载、鉴权矩阵（匿名公开面/用户 Bearer/PAT 项目边界与 scope/sigT 任务绑定与会话 cookie）、错误码钉名（auth.required/auth.invalid_credentials/repo.invalid_identifier/repo.not_found/request.invalid/task.not_found/authz.pat_scope_denied/authz.operator_only/authz.task_mismatch/sigt.invalid 等）、事件负载、任务状态机、Git 副作用、存储布局、公开导入与 CLI 行为（动词面 agent 11/operator 16/admin 4、退出码 0/2/3/4、JSON 透传形态、local_git_ship 本机 add/commit/push 语义）保持完全一致；活面冒烟 16 探针与 CLI 冒烟 9 探针、T18 最终 23 个冻结案（字节级复用并逐件核对 SHA-256）全部保持绿。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must-not",
+   "reqs": [
+    "REQ-4",
+    "REQ-3"
+   ],
+   "text": "不得修改 T20 已交付模块：aidev/web/** 与 aidev/service* 不得出现在任何实现提交与总 diff 中；不得把 REQ-3 之外的模块整理（pages.py/specs.py/lifecycle.py 等）纳入本任务；不得顺手实现 remote-platform-usage 或其它 enhancement；不新增任何 API、页面或交互（路由全集钉名 73 对即红线）；不做无关格式化、大规模改名或依赖升级；不做任何功能变化或行为\"改进\"；不得以兼容适配层长期堆积重复实现（兼容面纯洁性由机测钉死）；不得一次性全仓重写。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": [
+    "REQ-5"
+   ],
+   "text": "结构护栏必须机测覆盖：①路由唯一注册且全集恰为钉名清单 73 对（T20 护栏保持，含 /static 挂载、HTTP 中间件与三个异常处理器在位）；②关键公开导入兼容——aidev.web.app.create_app、aidev.service 全部 55 个公开函数（T20 钉名保持）、aidev.projects 48 个钉名与 signet_client 34 个钉名可导入、签名一致；③模块边界——任何 aidev.service* 模块不得 import 任何 aidev.web 模块，任何 aidev.projects* 模块不得 import aidev.web.*/aidev.service.*，任何 signet_client 模块不得 import 任何 aidev.* 模块且任何 aidev.* 模块不得 import signet_client，aidev.web/aidev.service/aidev.projects/signet_client 各自子模块导入图无环，领域函数不得由 Web 层模块实现。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": [
+    "REQ-5"
+   ],
+   "text": "机测范围三集合钉名：①全量 unittest 基线只增不减——基线快照 17 文件 75 个测试方法（test_clone_maintenance 4、test_collaboration 4、test_core_workflow 2、test_evidence_project_routing 5、test_execution 3、test_freeze_submit_gates 3、test_git_credential_hygiene 7、test_global_task_location_boundary 6、test_init_repository 3、test_lifecycle 2、test_operator_skill 13、test_project 2、test_refreeze 4、test_skill 10、test_sync_conflicts 2、test_verify_async_wiring 1、test_veto 4），case-baseline-count 钉住 >=75 且套件可收集；②T20 最新有效回归集——T18 最终 23 个冻结案（case-submit-report、case-submit-shape-a/b/c、case-submit-remote-objects、case-submit-source-pin、case-verify-worktree、case-verify-pin-positive/tamper、case-code-credentials、case-main-advanced-reject/reverify、case-merge-conflict、case-close-ship/retry/recovery、case-regression-builtin/t17/project-draft、case-gates-regression、case-gates-regression-b、case-self-target-form、case-contract-interfaces 的 T21 定向版）与 T20 原生 5 案（case-structure-routes/imports/createapp、case-baseline-count、case-behavior-smoke）字节级复用并核对哈希后全绿；③projects/client 触及领域历史回归即 test_clone_maintenance、test_git_credential_hygiene、test_evidence_project_routing、test_project、test_global_task_location_boundary、test_core_workflow、test_skill、test_operator_skill 八套的执行级全绿（人工直跑留证），不得以\"相关回归\"字样替代枚举，不得扩大为全部历史规格重播。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": [
+    "REQ-5"
+   ],
+   "text": "重构 diff 范围护栏：相对基线 commit b521de18a725e62a3a5e93c68de881ee08c0dd05 的全部变更（含未跟踪文件）必须落在 aidev/projects.py、aidev/projects/**、signet_client.py、signet_client/** 之内，仅含目标领域文件移动与必要引用调整；aidev/projects.py 与 signet_client.py 兼容面落点不得被删除（已建立同名包目录的包化迁移形态除外，公开导入面由结构案钉住）；三个入口脚本、aidev/web/**、aidev/service*、tests/、skills/、设计稿与三件套资产一律零变更。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": [
+    "REQ-6"
+   ],
+   "text": "小步交付：实现必须按 task-draft.md 钉名的 7 步顺序推进（projects 注册表域→凭据/askpass 域→克隆/同步域→骨架/注册域→client HTTP/凭据域→投影/ship 域→请求构造与 parser/分发收口），每一步只搬一个内聚领域、单独提交、可独立回退（任一提交回退后其余提交仍落在目标领域内）；基线之上实现提交数机测底线 >=4（仅下限、无数量上限），全部为实现方在平台仓工作副本上的本地提交、实现回合不 push，最终由 operator close --ship 把整条提交链推入远端（本卡不假设单个 ship commit）；每步完成后必须运行该步触及领域的针对性回归（task-draft §5.1 钉名清单）并全绿，且必须运行当前应绿的非目标形态结构护栏案（case-structure-routes/imports/createapp/boundary/diff-scope/baseline-count/behavior-smoke/cli-smoke/contract-interfaces）直跑并全绿；三个目标形态案在对应目标尚未完成时允许保留规格红、不算该步失败——case-structure-projects 至 S4 完成时必须转绿，case-structure-client 至 S7 完成时必须转绿，case-step-commits 在基线之上实现提交数达到 4 笔后必须转绿；逐步证据写入 submit 报告 executed 段；每步红线为不得改动任何被搬函数的函数体（只允许整函数移动 + import 调整）；全部拆分完成后 34 个冻结案必须最终全绿，且全量 unittest 基线至少完整执行一次并绿（最终全量直跑另由 AC-09 人工门保留）；任何一步不得夹带行为变更。"
+  },
+  {
+   "criterion_id": "AC-09",
+   "strength": "must",
+   "reqs": [
+    "REQ-4",
+    "REQ-5"
+   ],
+   "text": "【人工】验收人必须完成三项人工核查并签署：①直跑 python -m unittest discover -s tests 全量基线并留存日志（须全绿且数量不少于 75）；②在验收环境直跑 T18 23 案与 T20/T21 原生案并留存逐案日志；③走查 git diff b521de1..HEAD 逐提交确认仅含文件移动与必要引用调整、无业务规则重写、无借拆分之实的语义变更、无 T20 已交付模块与入口脚本触碰。以 manual-review-ac09.md + manual-results.json（含 sha256）落证；机测资产与 submit 报告证据不得替代本条。"
+  }
+ ]
+}

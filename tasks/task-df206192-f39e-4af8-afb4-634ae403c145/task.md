@@ -8,23 +8,23 @@
   "spec_id": "spec-ff8f22b6-8526-4597-b090-6fc6779475bb",
   "spec_pin": {
     "acceptance_card": {
-      "sha256": "7fcfd996044bbee1783df4f175569beba8edee94049c45f9a879580cd10f0c50",
-      "version": "1"
+      "sha256": "40266261118d814a5c78d232bdf8024f21b95dfaec38a27fdf0e65df9dd80a9b",
+      "version": "2"
     },
     "contract": {
-      "sha256": "ad143f58b0eecfdb46a05db60646281cdb3a7915a3a6b5c3e8f106f06ce499c3",
-      "version": "1"
+      "sha256": "4ce363080059a21f9d333387c3c889bf7e05eddc9a2a981eafd88d978cfba4fa",
+      "version": "2"
     },
     "mapping": {
       "sha256": "ad086eb108a139fce2f74124bc276ddcde66215967c2ba94e2ac9442775b25ac",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-ff8f22b6-8526-4597-b090-6fc6779475bb"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-df206192-f39e-4af8-afb4-634ae403c145",
   "title": "T21 core-modularization：项目与客户端模块化（零行为变化）",
-  "updated_at": "2026-11-25T00:43:46.506Z",
+  "updated_at": "2026-11-25T00:50:49.677Z",
   "void_reason": null
 }
 ---
@@ -108,12 +108,12 @@
 | CLI 行为 | case-cli-smoke（动词面/退出码/JSON 形态 9 探针）+ tests test_skill/test_operator_skill（动词-文档一致性，含于全量基线） |
 | 全量回归 | case-baseline-count（只增不减机测红线）+ AC-09 人工直跑 |
 
-## 5. 小步拆分顺序（REQ-6，每步：搬一个内聚领域 → 针对性回归 + 结构护栏绿 → 单独提交 → 可独立回退）
+## 5. 小步拆分顺序（REQ-6，每步：搬一个内聚领域 → 针对性回归 + 当前应绿护栏绿 → 单独提交 → 可独立回退）
 
-逐步回归口径（与 AC-08 一致）：REQ-5/REQ-6 要求任务最终独立全量验收与每步小步可回退，逐步全量会重复消耗约 7×18 分钟，属过度验收。因此：
+逐步回归口径（与 AC-08 一致）：REQ-5/REQ-6 要求任务最终独立全量验收与每步小步可回退，逐步全量会重复消耗约 7×18 分钟，属过度验收。因此区分**逐步门禁**与**最终全绿门禁**：
 
-- **每步完成后**：运行该步触及领域的针对性回归（§5.1 钉名清单，须全绿）+ 全部结构护栏案直跑（case-structure-projects/client/boundary/routes/imports/createapp/diff-scope/step-commits/baseline-count/behavior-smoke/cli-smoke，秒级）+ `py_compile`；任一项红即回退该步提交排查，不得带红进下一步。
-- **全部拆分完成后**：`python -m unittest discover -s tests` 全量基线至少完整执行一次并绿（后台起跑给足超时），证据入 submit 报告；operator 的最终全量直跑继续由 AC-09 人工门保留。
+- **逐步门禁（每步完成后）**：运行该步触及领域的针对性回归（§5.1 钉名清单，须全绿）+ 当前应绿的非目标形态结构护栏案直跑（case-structure-routes/imports/createapp/boundary/diff-scope/baseline-count/behavior-smoke/cli-smoke/contract-interfaces，秒级）+ `py_compile`；三个目标形态案在对应目标尚未完成时允许保留规格红、不算该步失败——case-structure-projects 至 S4 完成时必须转绿，case-structure-client 至 S7 完成时必须转绿，case-step-commits 在基线之上实现提交数达到 4 笔后必须转绿；任一当前应绿项失败即回退该步提交排查，不得带红进下一步。
+- **最终全绿门禁（全部拆分完成后）**：34 个冻结案必须最终全绿（含三个目标形态案全部转绿），且 `python -m unittest discover -s tests` 全量基线至少完整执行一次并绿（后台起跑给足超时），证据入 submit 报告；operator 的最终全量直跑继续由 AC-09 人工门保留。
 - **提交与推送**：实现回合建议按平台仓工作副本上 4～7 个小步本地 commit 组织（对应下方 7 步，允许合并相邻小步）——**此为组织建议而非额外硬上限**，机测门只钉下限；全部本地 commit 在实现回合**不 push**；最终由 operator `close --ship` 把整条提交链推入远端——验收不得假设只有单个 ship commit。机测底线（基线之上提交数 >=4、逐提交范围护栏）由 case-step-commits 钉住。
 
 7 步顺序（钉名不变）：
@@ -138,7 +138,7 @@
 | S6 投影/ship 域 | case-regression-builtin 直跑、case-cli-smoke | local_git_ship 兼容面、任务包落地 |
 | S7 请求/分发域 | test_skill、test_operator_skill + case-cli-smoke、case-submit-shape-a 直跑 | parser/分发/退出码、请求构造形态 |
 
-每步红线：不得改动任何被搬函数的函数体（只允许整函数移动 + import 调整）；任一步红即回退该步提交排查。S1~S4 与 S5~S7 两大段之间允许独立回退（projects 拆完 client 未动时平台仍完整可用，反之亦然）。
+每步红线：不得改动任何被搬函数的函数体（只允许整函数移动 + import 调整）；任一步当前应绿项红即回退该步提交排查（目标形态案仅允许 §5 逐步门禁钉名的阶段性规格红）。S1~S4 与 S5~S7 两大段之间允许独立回退（projects 拆完 client 未动时平台仍完整可用，反之亦然）。
 
 ## 6. 验收字面环境
 
