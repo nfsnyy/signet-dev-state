@@ -116,3 +116,9 @@
 - **发返场指令前必须过状态机前置检查**：任务当前状态 → 返场动作需要的状态 → 状态门由谁触发。任务在 Implemented 时 agent 无法 claim，需重 claim 的返场必须 operator 先 reject 回 Ready，且要在指令里写明"若状态卡住等 operator reject"或直接先驳回再发指令。T17、T20、T22 同一坑踩三次，根因是前两次补完 reject 没有把检查固化进协议。
 - **返场指令的四要素缺一不可**：修正内容、执行步骤、身份要求（login 谁 / --on-behalf-of 谁 / 私有 HOME 防 client.json 串身份）、状态前置（含预期卡住时的处置）。漏任一要素必返工一轮。
 - **对账发现身份归因错误时，连同"重操作的状态门"一起设计处置**，不要只设计修正动作本身。
+
+## operator 流程教训（T24 sigt 转写截断，2026-11-25）
+
+- **派活卡中的 sigt 必须 cat 文件全文原样复制，禁止从验证输出的截断打印手抄**：验证命令常用 [:16] 打印签名段，手抄即得半枚令牌，agent 端报 auth.required 且难定位。出卡前核对签名段长度=32。
+- **共享 HOME client.json 串身份的又一实害**：operator 发卡后另一 session 登录即覆盖身份，签出 actor 错误的 sigt（本次 agent-t23 串号）。每次签发/账本动作前重新 login 不是仪式，是止血。
+- **sigt 重铸口径已随 api-remote-ready 漂移**：skill §5 模板仍传状态仓路径，现服务端签发口径为逻辑 project_id；mint_sigt 第三参直接传 project_id。skill 模板与 agent skill §1.2 本地预检表述同属已登记的文档漂移（proposal-ce8592ca 应扩面覆盖）。
