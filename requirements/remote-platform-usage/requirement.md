@@ -6,7 +6,7 @@ priority: P1
 owner: nfsnyy
 source: 讨论沉淀
 created_at: 2026-11-23T07:01:20.948Z
-updated_at: 2026-11-25T08:55:09.889Z
+updated_at: 2026-11-25T08:55:17.767Z
 ---
 
 ## 背景
@@ -16,6 +16,8 @@ updated_at: 2026-11-25T08:55:09.889Z
 2026-11-24 owner 逐项讨论确定：远程化不等于把测试执行搬到服务端。普通项目与平台自身开发统一使用目标项目代码仓抽象；agent 和 operator 的本地 clone 与平台服务端 clone 是同一远程代码仓的不同 clone，代码交接只认远程仓中的精确 commit。
 
 server-secret 是 HMAC 对称签名密钥，绝不下发到 workspace 或客户端。平台源码只在开发或验收平台自身时作为被测对象，不是学习平台操作或获得输入材料的前置条件。
+
+2026-11-25 修正案：11-25 发生编排账号经共享 HOME 串身份完成权威 claim 的实害事件（task-1dd8437e 租约被 agent-t23 抢占后作废），暴露两点缺口：claim_authoritative 对claim 主体零鉴权（任何登录账号可 claim 任意 Draft/Ready 任务）；sigt 可无租约重 claim/Draft 抢占。owner 裁定安全模型：claim 是人的动作，只用人的授权（owner/operator 交互会话或其 PAT，编排账号一律 403）；sigt 是 claim 的产物，只做 claim 之后的操作（续租、submit/resubmit、sync、证据等），无租约任务出示 sigt 报错；签发 sigt 时回显 actor/task 供核对。据此追加 REQ-10，凭据语义遵循 operator-session-credentials 权限矩阵，不重复建设。
 
 ## 排期与任务拆分
 
@@ -66,3 +68,4 @@ server-secret 是 HMAC 对称签名密钥，绝不下发到 workspace 或客户�
 - REQ-7：服务端 close/ship：agent 先推送实现 commit，verify 绑定该远程精确 commit；close 由服务端 clone fetch、合入目标分支并推送，合入或推送失败不得进入 Done。operator 客户端不执行本机 git ship，平台自身与普通项目走同一机制，服务重启仍属带外运维。
 - REQ-8：最小安全与可移植性：生产部署由反向代理提供 HTTPS；skill/CLI/接入指南可匿名下载，需求、任务、事件、任务包和项目数据默认鉴权；PAT/SIGT/会话令牌不得进入日志或证据。示例不写死 localhost、Windows 路径或 Git Bash，不引入新的复杂安全体系。
 - REQ-9：operator 组织的端到端净室验收：在本地或自选测试环境准备一个服务端和两个无共享文件系统、无预置仓库及 server-secret 的干净客户端，可使用容器或虚拟机而非物理机；从下载 skill/CLI 开始，用普通新项目完成注册、需求、起草、签署冻结、实现推送、本地独立验收、人审、服务端 close 入库及材料获取，并覆盖账号维护、SIGT 损坏重发、匿名/越权拒绝和断线续作；不以信箱或平台远程 runner 为前置。
+- REQ-10：claim/sigt 安全模型修正：权威 claim 仅接受人本人授权主体（owner/operator 交互会话或其 PAT；agent-*/spec-* 等编排账号 403）；sigt 只承载 claim 之后的操作权限（同 actor 续租、submit/resubmit、sync、证据上传等），删除无租约重 claim 与 Draft 抢占路径，无租约任务出示 sigt 报 claim.not_claimed 类错误且零副作用；服务端铸 sigt （claims 端点与 sigt-reissue）前回显 actor/task 供操作者核对。机测覆盖编排账号 claim 403、sigt 无租约拒收、越权零副作用与既有 handoff 派活流不回归。
