@@ -1,0 +1,663 @@
+{
+ "contract_id": "t23-remote-operator-lifecycle-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {}
+ },
+ "interfaces": {
+  "version": 1,
+  "endpoints": [
+   {
+    "id": "EP-01",
+    "method": "GET",
+    "path": "/api/users",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "users"
+        ],
+        "properties": {
+         "users": {
+          "type": "array"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-02",
+    "method": "POST",
+    "path": "/api/users",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "user",
+         "created_at"
+        ],
+        "properties": {
+         "user": {
+          "type": "string"
+         },
+         "created_at": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-03",
+    "method": "POST",
+    "path": "/api/users/{user}/disable",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "user"
+        ],
+        "properties": {
+         "user": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-04",
+    "method": "POST",
+    "path": "/api/users/{user}/password",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "user"
+        ],
+        "properties": {
+         "user": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-05",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/sigt",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "task_id",
+         "actor",
+         "repo",
+         "sigt"
+        ],
+        "properties": {
+         "task_id": {
+          "type": "string"
+         },
+         "actor": {
+          "type": "string"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "sigt": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-06",
+    "method": "GET",
+    "path": "/api/docs/{name}",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "name",
+         "sha256",
+         "content"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "sha256": {
+          "type": "string"
+         },
+         "content": {
+          "type": "string"
+         },
+         "commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-07",
+    "method": "POST",
+    "path": "/api/docs/{name}",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "name",
+         "sha256",
+         "commit"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "sha256": {
+          "type": "string"
+         },
+         "commit": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "forms": [],
+  "events": []
+ },
+ "assets": {
+  "case_t23_common.py": "c401c8bdf55f9a98d5e892f5619c599b64f4d9d1808a9161fadb1afa4da8d098",
+  "case-code-repo.py": "ef3386acbc19e749e4304bff9f36a02b5da737365be0f8e5603eaf4e74263190",
+  "case-client-no-state-repo.py": "1fe38d7bb9ea18e911edb94ffefcedd5ae1c3820bc0d0810b9009d7284092db4",
+  "case-repo-param.py": "bff77bbeb0cd6194d69a6c5b6c2b66bd5af86024d6f462cd26b1bf0dba709939",
+  "case-admin-users.py": "1329b2be9b2f2f6db3257828e923e568b80418213276a799a866344d2d62b132",
+  "case-sigt-reissue.py": "f918c0e8b7ac8d4b9866f70e3306739c6e41652d85adf009753956838a0a7165",
+  "case-docs-whitelist.py": "7803484d78a954bf2f537bf449730533b40e3a2c1dc77da766dcc94688ce4202",
+  "case-cli-remote-admin.py": "6fed20cdaa5b72faf7359a81272ab6943baaee5a998da6cdc07b6042b1086962",
+  "task-draft.md": "5bb36dcbad9cf0825910956f0a96b10afdba420c013ae3a059ce276ed8bb613a"
+ },
+ "cases": [
+  {
+   "case_id": "case-code-repo",
+   "title": "REQ-4/AC-01：SIGNET_CODE_REPO 主用/旧名兼容/新名优先/皆缺 ship.code_repo_required 点名新名/结果键兼容（规格目标红：新名未识别、错误码仍旧名）",
+   "command": [
+    "python",
+    "case-code-repo.py"
+   ],
+   "fixtures": [
+    "case-code-repo.py",
+    "case_t23_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-client-no-state-repo",
+   "title": "REQ-4/AC-02 must-not：客户端 zip 与平台源面全部 .py 无 SIGNET_STATE_REPO 引用、zip 无预置配置（现行即绿护栏）",
+   "command": [
+    "python",
+    "case-client-no-state-repo.py"
+   ],
+   "fixtures": [
+    "case-client-no-state-repo.py",
+    "case_t23_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-repo-param",
+   "title": "REQ-4/AC-03 must-not：repo 路径形态 400 repo.invalid_identifier/未知 id 404 repo.not_found/命中与省略 200/CLI --repo 原样透传不捏造（现行即绿护栏）",
+   "command": [
+    "python",
+    "case-repo-param.py"
+   ],
+   "fixtures": [
+    "case-repo-param.py",
+    "case_t23_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-admin-users",
+   "title": "REQ-5/AC-04：账号建/停/重置/列表远程端点仅本人登录、建号即可登录、停用 401、重置解停、错误面钉名、sigt/PAT 403、审计 api/local 双轨（规格目标红：端点缺失 404）",
+   "command": [
+    "python",
+    "case-admin-users.py"
+   ],
+   "fixtures": [
+    "case-admin-users.py",
+    "case_t23_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-sigt-reissue",
+   "title": "REQ-5/AC-05：POST /api/tasks/{id}/sigt 确定性重铸四键恰集、零账本副作用、重发可用、匿名 401/sigt 403/未知任务 404/别名 400、审计 reissue-sigt（规格目标红：端点缺失 404）",
+   "command": [
+    "python",
+    "case-sigt-reissue.py"
+   ],
+   "fixtures": [
+    "case-sigt-reissue.py",
+    "case_t23_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-docs-whitelist",
+   "title": "REQ-5/AC-06：GET/POST /api/docs/{name} 白名单（hints.md+design/单段.md）带版本更新、stale 409 零副作用、base 缺省仅创建、穿越 400/非白名单 404、审计恰 2 条（规格目标红：端点缺失 404）",
+   "command": [
+    "python",
+    "case-docs-whitelist.py"
+   ],
+   "fixtures": [
+    "case-docs-whitelist.py",
+    "case_t23_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-cli-remote-admin",
+   "title": "REQ-5/AC-07：客户端 zip 解压后七动词（user-create/user-list/user-disable/user-reset-password/sigt-reissue/doc-get/doc-put）远程通道 happy path + stale base 退出 3（规格目标红：动词不存在退出 2）",
+   "command": [
+    "python",
+    "case-cli-remote-admin.py"
+   ],
+   "fixtures": [
+    "case-cli-remote-admin.py",
+    "case_t23_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}

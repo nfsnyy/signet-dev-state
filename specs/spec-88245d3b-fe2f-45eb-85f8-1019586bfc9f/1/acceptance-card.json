@@ -1,0 +1,55 @@
+{
+ "card_id": "t23-remote-operator-lifecycle-card",
+ "title": "T23 remote-operator-lifecycle：CODE_REPO/STATE_REPO 统一抽象与远程 operator 日常生命周期（REQ-4/REQ-5）",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用——机测案 case-cli-remote-admin 自建 8124+ 随机端口真实实例；其余各案 in-proc（TestClient/create_app 或直调 signet_client/aidev 模块）按净室惯例进程内执行，二者皆不依赖外部预置服务；默认 8000 必须空闲。2) SIGNET_STATE_REPO=可弃置克隆（origin 挂 bare sink）：各用例自建临时绑定仓+私有临时 HOME（USERPROFILE/HOME 指临时目录），编排真实建号/建任务/写事件/签发 sigt/写 users.json 与 service-audit.jsonl，全部落临时目录、用例结束随目录清理，不触碰开发主状态仓与真实 HOME；runner 进程级 SIGNET_STATE_REPO 语义不变。3) SIGNET_PLATFORM_REPO=平台仓工作副本（定位被测代码与客户端 zip 构建源；用例禁止硬编码绝对路径）。4) allowed_env 白名单见 contract.environment；Windows Git Bash 下环境变量必须 C:/ 形态。5) 红态声明：AC-01（SIGNET_CODE_REPO 解析/优先级/缺省错误码）、AC-04（账号远程端点）、AC-05（SIGT 重发端点）、AC-06（白名单文档端点）、AC-07（CLI 七动词）在基线应红，失败理由即缺失能力本身（端点 404/动词 argparse invalid choice/新环境变量未识别）；AC-02（客户端无 STATE_REPO 依赖）、AC-03（repo 参数语义）现行即绿，为不回归护栏。6) interface_class=true：contract.interfaces 非空（EP-01~EP-07），verify --execute conformance 对活面逐项 diff。7) 时长：单案净室实测（起草机基线轮）case-client-no-state-repo 1s、case-repo-param 16s、case-code-repo 26s、case-admin-users 34s、case-sigt-reissue 10s、case-docs-whitelist 12s、case-cli-remote-admin 17s，均低于 45s 拆案线；最重的 case-admin-users 含 4 次 PBKDF2 登录与 2 次本地 admin 子进程，净室更慢时仍有余量。8) 全量回归与端到端人工走查归 AC-08【人工】。9) 本案只覆盖 REQ-4/REQ-5：REQ-6~9（本地独立机器验收、服务端 close/ship、最小安全与可移植性、端到端净室）、客户端自更新、远程 runner、信箱不在范围；服务端 close/ship 统一（内置项目彻底无特殊流程）属 REQ-7；首个 owner 初始化仍属带外运维——本案只钉『无远程 bootstrap』（匿名一律 401），不实现远程初始化通道。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-4"],
+   "text": "客户端代码仓定位统一为 CODE_REPO 抽象：signet_client 本机 ship 路径（local_git_ship，T18 冻结钉名函数）解析代码仓工作副本时优先读 SIGNET_CODE_REPO；仅设 SIGNET_PLATFORM_REPO（迁移期旧名兼容）时同等生效；两者同设时 SIGNET_CODE_REPO 优先（旧名仓不得被触碰）；两者皆缺时非零退出，错误码 ship.code_repo_required 且消息点名 SIGNET_CODE_REPO。SIGNET_CODE_REPO 对任意项目的本地 clone 同语义（不假设平台仓、无内置项目专属分支）：指向非平台仓的任意 git 工作副本时 add/commit/push 行为与指向平台仓一致；ship 结果既有键（committed/pushed/noop/commit_hash/platform_repo）保持不回归（T18 钉名不动）。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must-not",
+   "reqs": ["REQ-4"],
+   "text": "agent/operator 客户端不得依赖 STATE_REPO：客户端 zip 内全部 .py 成员（双角色入口 + signet_client/ 七件）源码不得出现 SIGNET_STATE_REPO 引用，zip 内不得预置任何状态仓配置文件；平台仓源面（aidev-agent.py/aidev-operator.py/signet_client/*.py）同样不得出现该引用（zip 与源同源双轨）。STATE_REPO 为服务端配置，远程客户端不需要它。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must-not",
+   "reqs": ["REQ-4"],
+   "text": "repo 参数语义不回归（统一为逻辑 project_id + 远程 commit 对账）：服务端 repo 参数仅接受逻辑 project_id 或省略——文件系统路径形态（盘符/UNC/相对/父引用）一律 400 repo.invalid_identifier、未知逻辑 id 404 repo.not_found、命中 project_id 或省略 200；上述拒绝零副作用（事件流水行数不变）。CLI --repo 原样透传逻辑 id（不改写、不拼本机路径），省略时不捏造 repo 字段；显式非内置 repo 的 close --ship 走服务端远程通道、推送已验收精确 commit 的本机零 git 副作用语义（T18）不在本案改变。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-5"],
+   "text": "账号日常生命周期授权远程通道：GET /api/users（列表）、POST /api/users（建号，体 {user,password}）、POST /api/users/{user}/disable（停用）、POST /api/users/{user}/password（重置口令，体 {password}）四端点仅本人登录（用户令牌/会话 cookie）可用。建号后新账号即可登录（服务实时读账号表）；停用后登录 401；重置口令后新口令可登录且重置解除停用（镜像 aidev-admin 语义）。错误面：重复建号 400 admin.user_exists、未知账号 400 admin.user_missing、空口令 400 admin.password_required。匿名一律 401（首个 owner 初始化仍属带外运维，平台无远程 bootstrap 通道）；sigt/PAT 一律 403。每个远程管理动作落 service-audit.jsonl（action=create-user/disable-user/reset-password，actor=操作 operator 本人，source=\"api\"）；本地 aidev-admin 动词面不回归（create-user/disable-user/reset-password/list-users 可用，审计 actor=local-admin、source=\"aidev-admin\"）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-5"],
+   "text": "SIGT 重发授权远程通道：POST /api/tasks/{task_id}/sigt（体 {actor}）仅本人登录可用，响应 result 恰含 task_id/actor/repo/sigt 四键——sigt 为确定性重铸（与同 task/actor/repo 的 claim 签发令牌逐字一致），repo 字段=任务所属项目 project_id；同参数重发幂等。任务不存在 404 task.not_found；actor 别名非法 400 actor.invalid_alias。重发零账本副作用（事件流水行数与状态仓 HEAD 均不变）；重发令牌可直接经服务端验签使用（持该 sigt 读任务状态 200）。匿名 401、sigt 403；动作落 service-audit.jsonl（action=\"reissue-sigt\"，actor=操作 operator，source=\"api\"）。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-5"],
+   "text": "hints/设计稿白名单文档带版本更新：GET /api/docs/{name} 返回 result 含 name/sha256/content（与状态仓现行字节一致，可附 commit）；POST /api/docs/{name}（体 {base_sha256,content}）仅当 base_sha256 等于现行字节 sha256 时落盘——LF 写入 + 状态仓 commit 留痕 + 响应 {name,sha256,commit} 与新字节一致；不匹配 409 doc.version_conflict 且零副作用（盘字节与 HEAD 均不变，防并发覆盖）；base_sha256 缺省（null）仅当文件不存在时创建，已存在同样 409。白名单恰为 hints.md 与 design/<单段名>.md：绝对路径/.. 穿越/空名 400 doc.invalid_name，形态合法但不在白名单 404 doc.not_found——不开放任意状态仓写。匿名 401、sigt 403；成功落盘落 service-audit.jsonl（action=\"update-doc\"，actor=操作 operator，source=\"api\"），被拒动作零审计。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": ["REQ-5"],
+   "text": "operator CLI 远程动词面：aidev-operator.py 新增七动词——user-create --user --password、user-disable --user、user-reset-password --user --password、user-list、sigt-reissue --task-id --actor [--repo]、doc-get --name、doc-put --name --file [--base-sha256]——全部经授权远程通道完成对应动作（退出 0 且输出 ok:true）；doc-put 的 base 冲突以非零退出呈现（409→退出码 3）。客户端 zip 同步携带新动词面（动词从 EP-01 下载包的解压目录直接可用）。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": ["REQ-4", "REQ-5"],
+   "text": "【人工】验收人端到端走查：以远程 operator 视角仅凭薄客户端（zip 解压 + SIGNET_BASE_URL）完成 建号→SIGT 重发→hints.md 带版本更新（含一次故意 stale base 被拒 409）全链路并留证据；核对 operator 手册/接入指南与新通道描述一致（不一致处登记 enhancement，不当场改文档）；全量回归（平台仓既有测试集 + T18/T22 冻结案）跑绿并留证据（manual-results 含 sha256）。"
+  }
+ ]
+}

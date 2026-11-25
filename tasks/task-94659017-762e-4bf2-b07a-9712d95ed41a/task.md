@@ -6,11 +6,25 @@
   "req_items": [],
   "requirement": "remote-platform-usage",
   "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f",
-  "spec_pin": null,
-  "state": "Implemented",
+  "spec_pin": {
+    "acceptance_card": {
+      "sha256": "94cb43b369bf23fd7177250b2f60b05e695b2b91591f6b9f8a14dc62dec2c615",
+      "version": "1"
+    },
+    "contract": {
+      "sha256": "1cc3c7b3ab04f2c84ac1528756c0dc2ef93f48a39404db35624186e47401ada5",
+      "version": "1"
+    },
+    "mapping": {
+      "sha256": "001bc9014783180ebce4742d2986663bbca9ac347af155d7674c7b9a32e027fe",
+      "version": "1"
+    },
+    "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f"
+  },
+  "state": "Ready",
   "task_id": "task-94659017-762e-4bf2-b07a-9712d95ed41a",
   "title": "remote-operator-lifecycle：CODE_REPO/STATE_REPO 统一抽象与远程 operator 日常生命周期（REQ-4/REQ-5）",
-  "updated_at": "2026-11-25T07:17:44.489Z"
+  "updated_at": "2026-11-25T07:23:06.940Z"
 }
 ---
 # T23 remote-operator-lifecycle：CODE_REPO/STATE_REPO 统一抽象与远程 operator 日常生命周期（任务草稿）

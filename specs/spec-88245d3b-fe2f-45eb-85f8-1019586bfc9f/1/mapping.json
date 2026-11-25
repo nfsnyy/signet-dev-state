@@ -1,0 +1,53 @@
+{
+ "mapping_id": "t23-remote-operator-lifecycle-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-4"],
+   "case_ids": ["case-code-repo"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-4"],
+   "case_ids": ["case-client-no-state-repo"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-4"],
+   "case_ids": ["case-repo-param"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-5"],
+   "case_ids": ["case-admin-users"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-5"],
+   "case_ids": ["case-sigt-reissue"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": ["REQ-5"],
+   "case_ids": ["case-docs-whitelist"]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": false,
+   "reqs": ["REQ-5"],
+   "case_ids": ["case-cli-remote-admin"]
+  },
+  {
+   "criterion_id": "AC-08",
+   "manual": true,
+   "reqs": ["REQ-4", "REQ-5"],
+   "case_ids": []
+  }
+ ]
+}
