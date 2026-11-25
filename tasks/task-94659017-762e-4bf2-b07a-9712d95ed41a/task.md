@@ -1,7 +1,12 @@
 ---
 {
   "created_at": "2026-11-25T06:54:51.723Z",
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-11-25T07:23:39.028Z",
+    "claimed_by": "nfsnyy",
+    "expires_at": "2026-11-26T07:23:39.028Z",
+    "proposal_id": "proposal-88a2f5e9-eabc-44e3-8f3b-e341e30ff8c9"
+  },
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "remote-platform-usage",
@@ -21,10 +26,10 @@
     },
     "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f"
   },
-  "state": "Ready",
+  "state": "In Progress",
   "task_id": "task-94659017-762e-4bf2-b07a-9712d95ed41a",
   "title": "remote-operator-lifecycle：CODE_REPO/STATE_REPO 统一抽象与远程 operator 日常生命周期（REQ-4/REQ-5）",
-  "updated_at": "2026-11-25T07:23:06.940Z"
+  "updated_at": "2026-11-25T07:23:39.028Z"
 }
 ---
 # T23 remote-operator-lifecycle：CODE_REPO/STATE_REPO 统一抽象与远程 operator 日常生命周期（任务草稿）
