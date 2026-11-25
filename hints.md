@@ -128,3 +128,5 @@
 - **Draft（未冻结）任务在现行状态机下无任何作废路径**：`void --reason cancel` 仅限 Ready/In Progress/Implemented（CANCELABLE_STATES）；`void --reason definition-defect` 走 spec 失效传播，要求已钉 spec_pin，Draft 无钉直接被 `void.spec_not_pinned` 拒；`reject --category input` 同样排除 Draft。operator 误建/重复 init-task 产生的草稿任务只能留在看板。实害：task-9d641492（重复 init 产物，正主 task-43e887e7，2026-11-25）。待补动词或放开 Draft+cancel。
 - **init-task 执行前/后必须查任务列表确认幂等现状**：重建类操作（void 后重立）尤其要先列出现存任务再决定是否需要新建，避免重试/双发产生不可清理的重复 Draft。
 - **init-task 缺同需求存活任务提示（建议项，非阻塞）**：同一 requirement 下秒级双发两个 Draft 平台零告警，全靠 operator 自查。建议在 init-task 时返回/展示同 requirement 未终态任务列表作提示（不硬阻塞，同需求多任务有合法场景，如 T15 主任务+返场临时任务）。
+- **补 Draft 作废动词时需一并定义语义：void（留痕作废）/ archive（看板移出、账本保留）/ delete（物理移除）三选一**，并处理事件投影不变量（events.jsonl 事件 ↔ tasks/ 投影的对应关系）。2026-11-25 手工删除 task-9d641492 是缺动词下的绕行，已造成"事件在、投影无"的缺口实例，补动词时应能修复这类存量。
+- **看板/任务列表缺同需求聚合视图**：同名任务平铺展示，operator 重建、返场临时任务等场景易产生多个同 requirement 任务，靠人眼比对发现重复（本次即用户从页面看出）。建议列表按 requirement 分组或至少高亮同名共存。
