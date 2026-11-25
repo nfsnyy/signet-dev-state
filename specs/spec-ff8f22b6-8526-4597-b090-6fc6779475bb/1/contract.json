@@ -1,0 +1,621 @@
+{
+ "contract_id": "t21-core-modularization-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL 指向被测服务自引用，机器用例由服务端执行并取服务端进程环境",
+   "state_repo": "SIGNET_STATE_REPO 指向可弃置平台状态仓克隆（origin 挂 bare 汇仓）；编排会真实写入",
+   "platform_repo": "SIGNET_PLATFORM_REPO 指向平台仓工作副本（含基线 commit b521de18a725e62a3a5e93c68de881ee08c0dd05 及其实现提交），仅定位被测代码",
+   "orchestration": "编排账号 t18-orch 由验收人事先建立（T18 冻结案夹具钉名）、close 后 disable；T18 原案自建临时 file:// 远端与任务 worktree"
+  },
+  "setup_command": null
+ },
+ "interfaces": null,
+ "assets": {
+  "case-baseline-count.py": "d7cc87a07014421a109f1d56eb1ecc3d9636b6eed91582a70f657b0f21bf5fc7",
+  "case-behavior-smoke.py": "07fb0a4a4c34e948f3d364b7c9f25d0587f27fa56749c2599b45e968bb6043d1",
+  "case-cli-smoke.py": "3fe46264c36cc562e24276c84eb78b4f5a2ed797b27204752b11e4e62dcabde1",
+  "case-close-recovery.py": "38b471a4ed4176ec9746343d044d90f3ecc42865b95722c8b54c1471a7947059",
+  "case-close-retry.py": "eef0fcc3db546fddde097d4c39d946afd9d8594f968c8cbfbdb984ca24f77230",
+  "case-close-ship.py": "d4f644e942fda92005b89dd4cdfb58cf24f748f47417464fe36c9465e71dccfe",
+  "case-code-credentials.py": "0c162fb9b15c9a9c718d89fe2f41b80d57d07a0bf5ac2d95f2fb0488668ef096",
+  "case-contract-interfaces.py": "909e7046349dd5f59f3e07c64f5e25f3124c1ebd4d5ee3fe8b97eb1ae3fb5921",
+  "case-diff-scope.py": "b4e768596c3d251f81e6db479dbf6047ab008d1a6291620b83be13eac5b57e9f",
+  "case-gates-regression-b.py": "97e40e574553d1502a2dad0eb5d982e1d6d04d2ca2b2f45b770cece7db7223cd",
+  "case-gates-regression.py": "c8434a0f8e952a23b04e1329533552b50d1e7e5e6fcb2d6198b81e47f0ae568c",
+  "case-main-advanced-reject.py": "6bcff2344c753cf58c8fc7615271506b4484fd822921e6b6621005a1580dad53",
+  "case-main-advanced-reverify.py": "5e0c1c92c0b8121971b36169001ca5a2bc7b06c6c8b3a27990465f8c1bdf5ea2",
+  "case-merge-conflict.py": "cb6ddeb3a7e89194f5ee9dd78cc5752e6c5d98b0ae11b6616e0fdbcfdf6210c9",
+  "case-regression-builtin.py": "93d02a4d30553f2fd7d5509daea28b07f879513cd31a3e0983d0cbd62ad1ffce",
+  "case-regression-project-draft.py": "2f2c6108cbcf7fbc9535e97587098c8d19fc62343c6d02baffb8b81e7bf709bf",
+  "case-regression-t17.py": "2ba1ea30b491ab7236f2c96b9d08f4658f5e5d2c31fd8d2fe37db09bb9680310",
+  "case-self-target-form.py": "a8628077652322ef7842eac10cfa445ac3b68c7f94914fa4d688e716bd6e1ac9",
+  "case-step-commits.py": "e1f31d93ab5f82309fe801134eba17d210df576eef7df809f3676a4eb4e8ffac",
+  "case-structure-boundary.py": "d2ee61528f79fc72d02dac9d25ef737b7fc9bdfb3fa66a3f5f523d06d187f3e7",
+  "case-structure-client.py": "a2d28e5f79b4e8a210fe5cd6284078b5b0c32732aa1220b77dc8c1b671702f4e",
+  "case-structure-createapp.py": "d638b9f90e8dcfdf658da632c8ec1680212aa821454fa2c5ddbeb1c8fe49148a",
+  "case-structure-imports.py": "ee32d9ee16d86908b2905ba523f690d6aeeabb093e77a7c0de62445e16178a9f",
+  "case-structure-projects.py": "ce20ff0dbcf059d96d435d42b556adf4e34896badb9971ff91099e72123ac22e",
+  "case-structure-routes.py": "03c24f5c3f7b201bc8a8c743675091da38743e0e8a16cbbabd8bccfc7a2c420b",
+  "case-submit-remote.py": "33045c7cec9a381be73e49a48fe22037109aa1a5ef23407f9acc838674d09319",
+  "case-submit-report.py": "90c2ad869fc42082ae4d8b1e5e0f67aa3d5ec1f8855b643e44a8d2b3407a619a",
+  "case-submit-shape.py": "80754aabddb1c48a74c2df268e1be2c2ecfedc7f8ff228a454e01fd607b4b66f",
+  "case-verify-pin.py": "72922870e0507cbb8b92bc22c29a63590ff62d6f79fecf08f51e99eea6015906",
+  "case-verify-worktree.py": "d079db52423af7ebd596db4bdab5977f98a2c009d992c01637f85fa6119a9268",
+  "case_t18_common.py": "c1e03da335ecaed49f90d9306041a8d5ae0090a96316e32ee820bf9fbb4c8220",
+  "case_t20_common.py": "7f4270a72c181a5ed7fb5e7bdef911c80fe5e66a7a38fda63ae380b8d354f8fb",
+  "case_t21_common.py": "1d839eca1e242d479334c3f9579d4d0164c7a7c9ab5659c890f289496f968f99",
+  "task-draft.md": "8a62f02622e836bce63c963373b8f5bd9e822014e7f3cfc9219dd2dd07defb59"
+ },
+ "cases": [
+  {
+   "case_id": "case-structure-projects",
+   "title": "AC-01/05 项目域公开导入兼容：48 钉名签名、兼容面纯洁、实现模块数（目标形态案）",
+   "command": [
+    "python",
+    "case-structure-projects.py"
+   ],
+   "fixtures": [
+    "case-structure-projects.py",
+    "case_t21_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-structure-client",
+   "title": "AC-02/05 客户端公开导入兼容：34 钉名签名、兼容面纯洁、薄壳标准库约束（目标形态案）",
+   "command": [
+    "python",
+    "case-structure-client.py"
+   ],
+   "fixtures": [
+    "case-structure-client.py",
+    "case_t21_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-cli-smoke",
+   "title": "AC-03 CLI 行为冒烟：动词面/退出码/JSON 形态 9 探针（现行即绿）",
+   "command": [
+    "python",
+    "case-cli-smoke.py"
+   ],
+   "fixtures": [
+    "case-cli-smoke.py",
+    "case_t21_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-structure-boundary",
+   "title": "AC-04/05 模块边界：T20 探针保持 + projects/client 边界禁令（must-not 护栏，现行即绿）",
+   "command": [
+    "python",
+    "case-structure-boundary.py"
+   ],
+   "fixtures": [
+    "case-structure-boundary.py",
+    "case_t21_common.py",
+    "case_t20_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-diff-scope",
+   "title": "AC-07 diff 范围护栏：变更仅落 projects/client 目标领域、入口脚本零触碰（现行即绿）",
+   "command": [
+    "python",
+    "case-diff-scope.py"
+   ],
+   "fixtures": [
+    "case-diff-scope.py",
+    "case_t21_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-step-commits",
+   "title": "AC-08 小步交付：多提交且逐步落在目标领域（目标形态案）",
+   "command": [
+    "python",
+    "case-step-commits.py"
+   ],
+   "fixtures": [
+    "case-step-commits.py",
+    "case_t21_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-contract-interfaces",
+   "title": "AC-06/07 契约结构自验：interfaces null、环境白名单、一案一行、T18/T20/T21 案集核对与资产 hash（现行即绿；T20 自体版的 T21 定向版）",
+   "command": [
+    "python",
+    "case-contract-interfaces.py"
+   ],
+   "fixtures": [
+    "case-contract-interfaces.py",
+    "case_t21_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-structure-routes",
+   "title": "T20 回归：AC-03/05 路由唯一注册与全集钉名（73 对，现行即绿）",
+   "command": [
+    "python",
+    "case-structure-routes.py"
+   ],
+   "fixtures": [
+    "case-structure-routes.py",
+    "case_t20_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-structure-imports",
+   "title": "T20 回归：AC-02/05 service 公开导入兼容 55 函数签名钉名（现行即绿）",
+   "command": [
+    "python",
+    "case-structure-imports.py"
+   ],
+   "fixtures": [
+    "case-structure-imports.py",
+    "case_t20_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-structure-createapp",
+   "title": "T20 回归：AC-01 create_app 只承担组合/中间件/注册（现行即绿）",
+   "command": [
+    "python",
+    "case-structure-createapp.py"
+   ],
+   "fixtures": [
+    "case-structure-createapp.py",
+    "case_t20_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-baseline-count",
+   "title": "AC-06 基线只增不减：套件可收集且 >=75（现行即绿）",
+   "command": [
+    "python",
+    "case-baseline-count.py"
+   ],
+   "fixtures": [
+    "case-baseline-count.py",
+    "case_t20_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-behavior-smoke",
+   "title": "AC-03 活面冒烟：公开面/鉴权矩阵/错误码 16 探针（现行即绿）",
+   "command": [
+    "python",
+    "case-behavior-smoke.py"
+   ],
+   "fixtures": [
+    "case-behavior-smoke.py",
+    "case_t20_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-submit-report",
+   "title": "T18 原案：AC-01 独立 worktree/任务分支与五段 + code 提交报告",
+   "command": [
+    "python",
+    "case-submit-report.py"
+   ],
+   "fixtures": [
+    "case-submit-report.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-submit-shape-a",
+   "title": "T18 原案：AC-02A1 缺 code、code 非对象、缺 branch 拒绝",
+   "command": [
+    "python",
+    "case-submit-shape.py",
+    "a"
+   ],
+   "fixtures": [
+    "case-submit-shape.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-submit-shape-b",
+   "title": "T18 原案：AC-02A2 缺 commit_hash/code_repo_id 与 URL id 拒绝",
+   "command": [
+    "python",
+    "case-submit-shape.py",
+    "b"
+   ],
+   "fixtures": [
+    "case-submit-shape.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-submit-shape-c",
+   "title": "T18 原案：AC-02A3 未知 id、非法 hash/ref 与任务分支绑定拒绝",
+   "command": [
+    "python",
+    "case-submit-shape.py",
+    "c"
+   ],
+   "fixtures": [
+    "case-submit-shape.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-submit-remote-objects",
+   "title": "T18 原案：AC-02B1 远端对象/跨仓 hash/分支祖先拒绝",
+   "command": [
+    "python",
+    "case-submit-remote.py",
+    "objects"
+   ],
+   "fixtures": [
+    "case-submit-remote.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-submit-source-pin",
+   "title": "T18 原案：AC-02B2 submit 后分支前进不改源 pin",
+   "command": [
+    "python",
+    "case-submit-remote.py",
+    "pin"
+   ],
+   "fixtures": [
+    "case-submit-remote.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-verify-worktree",
+   "title": "T18 原案：AC-03 精确源 commit 的独立干净验收 worktree",
+   "command": [
+    "python",
+    "case-verify-worktree.py"
+   ],
+   "fixtures": [
+    "case-verify-worktree.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-verify-pin-positive",
+   "title": "T18 原案：AC-04A1 verify 钉扎实际源 commit 正对照",
+   "command": [
+    "python",
+    "case-verify-pin.py",
+    "positive"
+   ],
+   "fixtures": [
+    "case-verify-pin.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-verify-pin-tamper",
+   "title": "T18 原案：AC-04A2 元数据源 pin 篡改 fail-closed",
+   "command": [
+    "python",
+    "case-verify-pin.py",
+    "tamper"
+   ],
+   "fixtures": [
+    "case-verify-pin.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-code-credentials",
+   "title": "T18 原案：AC-04B 项目服务端 code 凭据使用与秘密零分发",
+   "command": [
+    "python",
+    "case-code-credentials.py"
+   ],
+   "fixtures": [
+    "case-code-credentials.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-main-advanced-reject",
+   "title": "T18 原案：AC-05A1 main 前进 close 拒绝且必须显式 reverify",
+   "command": [
+    "python",
+    "case-main-advanced-reject.py"
+   ],
+   "fixtures": [
+    "case-main-advanced-reject.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-main-advanced-reverify",
+   "title": "T18 原案：AC-05A2 新基点重验保持同源后入库",
+   "command": [
+    "python",
+    "case-main-advanced-reverify.py"
+   ],
+   "fixtures": [
+    "case-main-advanced-reverify.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-merge-conflict",
+   "title": "T18 原案：AC-05B 任务分支与 main 冲突在 verify 拒绝",
+   "command": [
+    "python",
+    "case-merge-conflict.py"
+   ],
+   "fixtures": [
+    "case-merge-conflict.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-close-ship",
+   "title": "T18 原案：AC-06 close 推送已验收预合并 commit 并完整落账",
+   "command": [
+    "python",
+    "case-close-ship.py"
+   ],
+   "fixtures": [
+    "case-close-ship.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-close-retry",
+   "title": "T18 原案：AC-07A 代码 push 失败恢复与重复 close 幂等",
+   "command": [
+    "python",
+    "case-close-retry.py"
+   ],
+   "fixtures": [
+    "case-close-retry.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-close-recovery",
+   "title": "T18 原案：AC-07B 代码成功账本失败的同 final_commit 恢复对账",
+   "command": [
+    "python",
+    "case-close-recovery.py"
+   ],
+   "fixtures": [
+    "case-close-recovery.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-regression-builtin",
+   "title": "T18 原案：AC-08 内置五段报告与 local_git_ship 兼容回归（现行即绿）",
+   "command": [
+    "python",
+    "case-regression-builtin.py"
+   ],
+   "fixtures": [
+    "case-regression-builtin.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-regression-t17",
+   "title": "T18 原案：AC-08 T17 项目/凭据与公开守卫回归（现行即绿）",
+   "command": [
+    "python",
+    "case-regression-t17.py"
+   ],
+   "fixtures": [
+    "case-regression-t17.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-regression-project-draft",
+   "title": "T18 原案：AC-08 非内置项目未钉扎起草五段 submit 兼容（现行即绿）",
+   "command": [
+    "python",
+    "case-regression-project-draft.py"
+   ],
+   "fixtures": [
+    "case-regression-project-draft.py",
+    "case_t18_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-gates-regression",
+   "title": "T18 原案：AC-08 c1/c2 与 norms 回归 A 案（现行即绿）",
+   "command": [
+    "python",
+    "case-gates-regression.py"
+   ],
+   "fixtures": [
+    "case-gates-regression.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-gates-regression-b",
+   "title": "T18 原案：AC-08 c3/c4/c6 回归 B 案（现行即绿）",
+   "command": [
+    "python",
+    "case-gates-regression-b.py"
+   ],
+   "fixtures": [
+    "case-gates-regression-b.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-self-target-form",
+   "title": "T18 原案：AC-08 零硬编码与净室 import 自指（现行即绿）",
+   "command": [
+    "python",
+    "case-self-target-form.py"
+   ],
+   "fixtures": [
+    "case-self-target-form.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}
