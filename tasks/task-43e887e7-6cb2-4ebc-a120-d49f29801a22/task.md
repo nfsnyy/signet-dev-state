@@ -7,10 +7,11 @@
   "requirement": "remote-platform-usage",
   "spec_id": "spec-9b276a23-1160-4af6-90a3-16c7eec7aa41",
   "spec_pin": null,
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-43e887e7-6cb2-4ebc-a120-d49f29801a22",
   "title": "remote-verify-and-ship：本地独立机器验收与服务端 close/ship（REQ-6/REQ-7）",
-  "updated_at": "2026-11-25T09:47:01.760Z"
+  "updated_at": "2026-11-25T10:35:33.721Z",
+  "void_reason": null
 }
 ---
 # remote-verify-and-ship：本地独立机器验收与服务端 close/ship（REQ-6/REQ-7）
