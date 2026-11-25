@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-c1ae9bef-adca-4bd5-a592-fad50c6d0182"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-b17ad7cf-1531-46a5-9ffc-62d918051f13",
   "title": "remote-platform-bootstrap：客户端自举、SIGT 服务端验签与任务包落盘",
-  "updated_at": "2026-11-25T06:22:37.997Z",
+  "updated_at": "2026-11-25T06:36:34.324Z",
   "void_reason": null
 }
 ---
