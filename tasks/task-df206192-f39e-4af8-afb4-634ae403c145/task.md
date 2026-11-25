@@ -9,22 +9,22 @@
   "spec_pin": {
     "acceptance_card": {
       "sha256": "40266261118d814a5c78d232bdf8024f21b95dfaec38a27fdf0e65df9dd80a9b",
-      "version": "3"
+      "version": "4"
     },
     "contract": {
-      "sha256": "991da9717178cbee4c4813bf2221e399da2114f5125c388859f5ad74a0297576",
-      "version": "3"
+      "sha256": "a84d8f16719d889fe90f6e07dde0171298691e3672b9f26e711b684bf7794c07",
+      "version": "4"
     },
     "mapping": {
       "sha256": "ad086eb108a139fce2f74124bc276ddcde66215967c2ba94e2ac9442775b25ac",
-      "version": "3"
+      "version": "4"
     },
     "spec_id": "spec-ff8f22b6-8526-4597-b090-6fc6779475bb"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-df206192-f39e-4af8-afb4-634ae403c145",
   "title": "T21 core-modularization：项目与客户端模块化（零行为变化）",
-  "updated_at": "2026-11-25T02:06:33.665Z",
+  "updated_at": "2026-11-25T02:34:19.673Z",
   "void_reason": null
 }
 ---
