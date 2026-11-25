@@ -1,0 +1,53 @@
+{
+ "baseline_commit": "e87a4801c4b05e46285735d6202101e01e254d19",
+ "files": {
+  "acceptance-card.json": {
+   "sha256": "806fde8cc487d8e4cc21e46a09d1d68752ef63c9551593472c2cb7e36f8bbbc3",
+   "size": 8331
+  },
+  "contract.json": {
+   "sha256": "e7603646640edb8e9b3861c26824faeaa59333933551ea3798566adc54a60486",
+   "size": 9347
+  },
+  "mapping.json": {
+   "sha256": "0fefc0a63466cdcb4e6bf05cba5932c594a96bc4b5de0a0d5ed9580470fe6ba9",
+   "size": 1387
+  },
+  "task-draft.md": {
+   "sha256": "b82130812b04e9c4be5d774c17576535eb3a07359b1527944c77061a42babb85",
+   "size": 4431
+  },
+  "case_t22_common.py": {
+   "sha256": "09e292a1775678aacdee963716a8a93a83c7602f36baee5a3c60ebc087e6a0ab",
+   "size": 8073
+  },
+  "case-client-download.py": {
+   "sha256": "b4d3a5f86317e06b368e6e6818d5003237cd2e70966a576ce59226a25bcbc5d9",
+   "size": 9817
+  },
+  "case-client-behavior.py": {
+   "sha256": "13741348cbbea96e270c153962864b0d8d9296a92eaac62502b45333b816c21a",
+   "size": 11847
+  },
+  "case-skill-separate.py": {
+   "sha256": "192a1a564d7ca73b118fd0750f197a5c65e6db7f6955d8fb492686166ea01080",
+   "size": 2599
+  },
+  "case-no-secret-leak.py": {
+   "sha256": "0384530aeace415e7bec41206a3b526e610d1c4b4b0930851343702439f1770d",
+   "size": 5263
+  },
+  "case-sigt-server.py": {
+   "sha256": "987123fd3bae45cf9f0c8b6ac86b59dfdab4d98f628eef5736a8fde374aa6565",
+   "size": 6595
+  },
+  "case-package-landing.py": {
+   "sha256": "5c57c3373c110d5828bdaebd3eb4f397341ca515a6c3b68b3c3c6d7b2e986e58",
+   "size": 12454
+  },
+  "case-materials-remote.py": {
+   "sha256": "b02a09ed6304c2862066306f1440f9ef9bd797a88a09fc0ab32edcb86a37f904",
+   "size": 3412
+  }
+ }
+}

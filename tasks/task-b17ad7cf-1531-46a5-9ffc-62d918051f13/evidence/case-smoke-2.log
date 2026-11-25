@@ -1,0 +1,52 @@
+T22 起草自验日志（基线 e87a4801c4b05e46285735d6202101e01e254d19）
+runner: 3.11.9 @ 2026-11-25T11:28:39
+
+===== case-client-download-core（预期基线形态: red）exit=1 elapsed=4.1s
+command: python case-client-download.py core
+settlement: {"ok": false, "failures": ["GET /api/client/download 匿名应 200，实际 HTTP 401（端点缺失或未公开）"], "elapsed_seconds": 3.6}
+stderr(tail): C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t22-spec\draft\case-client-download.py:55: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+
+===== case-client-download-version（预期基线形态: red）exit=1 elapsed=4.2s
+command: python case-client-download.py version
+settlement: {"ok": false, "failures": ["GET /api/client/version 匿名应 200，实际 HTTP 401（端点缺失或未公开）"], "elapsed_seconds": 3.7}
+stderr(tail): C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t22-spec\draft\case-client-download.py:130: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+
+===== case-client-bootstrap（预期基线形态: red）exit=1 elapsed=9.5s
+command: python case-client-behavior.py bootstrap
+settlement: {"ok": false, "failures": ["bootstrap：GET /api/client/download 应 200，实际 HTTP 401（端点缺失或未公开）"], "elapsed_seconds": 9.1}
+
+===== case-client-no-secret（预期基线形态: red）exit=1 elapsed=8.7s
+command: python case-client-behavior.py no-secret
+settlement: {"ok": false, "failures": ["no-secret：GET /api/client/download 应 200，实际 HTTP 401（端点缺失或未公开）"], "elapsed_seconds": 8.3}
+
+===== case-skill-separate（预期基线形态: mixed）exit=1 elapsed=4.9s
+command: python case-skill-separate.py
+settlement: {"ok": false, "failures": ["GET /api/client/download 匿名应 200，实际 HTTP 401（端点缺失或未公开）"], "elapsed_seconds": 4.4}
+stderr(tail): C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t22-spec\draft\case-skill-separate.py:39: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+
+===== case-no-secret-leak（预期基线形态: mixed）exit=1 elapsed=6.9s
+command: python case-no-secret-leak.py
+settlement: {"ok": false, "failures": ["GET /api/client/download 匿名应 200，实际 HTTP 401（端点缺失或未公开）"], "elapsed_seconds": 6.4}
+stderr(tail): C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t22-spec\draft\case-no-secret-leak.py:51: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+
+===== case-sigt-server（预期基线形态: green）exit=0 elapsed=12.3s
+command: python case-sigt-server.py
+settlement: {"ok": true, "failures": [], "elapsed_seconds": 11.8}
+stderr(tail): C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t22-spec\draft\case-sigt-server.py:44: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+
+===== case-landing-materials（预期基线形态: red）exit=1 elapsed=13.4s
+command: python case-package-landing.py materials
+settlement: {"ok": false, "failures": ["materials：GET /api/client/download 应 200，实际 HTTP 401（端点缺失或未公开）"], "elapsed_seconds": 12.9}
+
+===== case-landing-reuse（预期基线形态: red）exit=1 elapsed=11.6s
+command: python case-package-landing.py reuse
+settlement: {"ok": false, "failures": ["reuse：GET /api/client/download 应 200，实际 HTTP 401（端点缺失或未公开）"], "elapsed_seconds": 11.1}
+
+===== case-materials-remote（预期基线形态: green）exit=0 elapsed=9.4s
+command: python case-materials-remote.py
+settlement: {"ok": true, "failures": [], "elapsed_seconds": 8.7}
