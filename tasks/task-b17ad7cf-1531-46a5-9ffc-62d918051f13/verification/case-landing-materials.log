@@ -1,0 +1,11 @@
+case_id: case-landing-materials
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-package-landing.py', 'materials']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 31.1}
+
+
+--- stderr ---
+

@@ -1,0 +1,13 @@
+case_id: case-sigt-server
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-sigt-server.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 21.7}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\aidev-verify-ya3k8e_z\case-sigt-server.py:44: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+

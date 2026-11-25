@@ -1,0 +1,13 @@
+case_id: case-skill-separate
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-skill-separate.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 4.5}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\aidev-verify-ya3k8e_z\case-skill-separate.py:39: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+
