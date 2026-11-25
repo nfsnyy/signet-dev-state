@@ -1,0 +1,1 @@
+{"h1_actor":"nfsnyy","h2_actor":"nfsnyy","previous_contract_sha256":"4ce363080059a21f9d333387c3c889bf7e05eddc9a2a981eafd88d978cfba4fa","reason":"v3 仅将 task-draft.md 规范化为 LF 并按 LF 字节重钉资产哈希，消除新鲜克隆净室的必然 hash mismatch；正文语义、34案、探针、mapping、其它资产与实现代码不变。","refrozen_at":"2026-11-25T02:03:53.724Z","spec_id":"spec-ff8f22b6-8526-4597-b090-6fc6779475bb","supersedes":"2","version":"3"}
