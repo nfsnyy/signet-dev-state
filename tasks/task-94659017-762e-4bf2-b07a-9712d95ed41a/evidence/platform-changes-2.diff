@@ -1,0 +1,768 @@
+diff --git a/aidev/authn.py b/aidev/authn.py
+index 125531d..b5f97be 100644
+--- a/aidev/authn.py
++++ b/aidev/authn.py
+@@ -109,7 +109,7 @@ def password_digest(password, salt):
+     return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt), PBKDF2_ITERATIONS).hex()
+ 
+ 
+-def create_user(alias, password):
++def create_user(alias, password, audit_actor="local-admin", audit_source="aidev-admin"):
+     ensure_data_dir()
+     validate_actor_alias(alias)
+     if not password or not password.strip():
+@@ -125,11 +125,11 @@ def create_user(alias, password):
+         "disabled": False,
+     }
+     save_users(users)
+-    append_audit("create-user", alias)
++    append_audit("create-user", alias, actor=audit_actor, source=audit_source)
+     return {"user": alias, "created_at": users[alias]["created_at"]}
+ 
+ 
+-def set_user_password(alias, password):
++def set_user_password(alias, password, audit_actor="local-admin", audit_source="aidev-admin"):
+     ensure_data_dir()
+     if not password or not password.strip():
+         raise PlatformError("admin.password_required", "password must be a non-empty string")
+@@ -141,18 +141,18 @@ def set_user_password(alias, password):
+     users[alias]["password_hash"] = password_digest(password, salt)
+     users[alias]["disabled"] = False
+     save_users(users)
+-    append_audit("reset-password", alias)
++    append_audit("reset-password", alias, actor=audit_actor, source=audit_source)
+     return {"user": alias}
+ 
+ 
+-def disable_user(alias):
++def disable_user(alias, audit_actor="local-admin", audit_source="aidev-admin"):
+     ensure_data_dir()
+     users = load_users()
+     if alias not in users:
+         raise PlatformError("admin.user_missing", f"user does not exist: {alias}")
+     users[alias]["disabled"] = True
+     save_users(users)
+-    append_audit("disable-user", alias)
++    append_audit("disable-user", alias, actor=audit_actor, source=audit_source)
+     return {"user": alias}
+ 
+ 
+@@ -172,13 +172,18 @@ def authenticate(alias, password):
+     return hmac.compare_digest(password_digest(password, salt), expected)
+ 
+ 
+-def append_audit(action, alias):
++def append_audit(action, alias, actor="local-admin", source="aidev-admin"):
++    """管理动作审计（追加写 service-audit.jsonl）。
++
++    T23/REQ-5：远程通道动作 actor=操作 operator 本人、source="api"；本地
++    aidev-admin 动词面保持缺省 actor=local-admin、source="aidev-admin" 不回归。
++    """
+     entry = {
+         "timestamp": utc_now(),
+         "action": action,
+         "user": alias,
+-        "actor": "local-admin",
+-        "source": "aidev-admin",
++        "actor": actor,
++        "source": source,
+     }
+     append_jsonl(audit_path(), [entry])
+     return entry
+diff --git a/aidev/conformance.py b/aidev/conformance.py
+index 81377c9..cde6c8d 100644
+--- a/aidev/conformance.py
++++ b/aidev/conformance.py
+@@ -25,12 +25,25 @@
+ 
+ 探测凭据由 verify 环境在进程内经 ``configure_probes`` 注入；未注入时各凭据族
+ 按上述请求形状发占位值（对账面按请求形态分流时仍可四族全覆盖）。
++
++T23/REQ-5 写端点探测方法学（偿还设计稿债务 #38① 的本任务批次）：
++
++- 路径模板除 ``{task_id}`` 外增补 ``{user}``（探测账号）与 ``{name}``（探测
++  文档 hints.md）替换；
++- POST 端点按钉名路径合成最小合法请求体（账号建/停/重置、SIGT 重发、文档
++  幂等回写），四凭据族共用同形请求——匿名/sigt 在授权层被拒（401/403），
++  user_token/session_cookie 走通正向 2xx；
++- 副作用纪律：探测账号（conf-probe-* 随机别名）在 check_contract 收尾从
++  users.json 移除（事后清理）；SIGT 重发与文档幂等回写（base 匹配 + 内容
++  逐字节不变 → 服务端零写盘/零 commit/零审计）本身零账本副作用。
+ """
+ 
+ import asyncio
+ import base64
++import hashlib
+ import json
+ import re
++import secrets
+ import urllib.error
+ import urllib.request
+ from pathlib import Path
+@@ -46,6 +59,14 @@ CODE_AUTH_MISMATCH = "c8.conformance_auth_mismatch"
+ 
+ _PROBE = {"user_token": None, "sigt": None, "session_cookie": None, "task_id": None}
+ 
++# T23 写端点探测状态：本次 check_contract 创建的探测账号（收尾统一清理）与
++# {user} 模板替换账号（直建编排账号，与 EP-02 探测副作用解耦——匿名/sigt 族
++# 探测在授权层被拒，并不真正建号）。
++_PROBE_STATE = {"accounts": [], "user": None}
++
++PROBE_DOC_NAME = "hints.md"
++PROBE_SIGT_ACTOR = "conformance-probe"
++
+ 
+ def configure_probes(user_token=None, sigt=None, session_cookie=None, task_id=None):
+     """注入探测凭据（verify 环境进程内合成；全部置 None 复位）。
+@@ -66,8 +87,11 @@ def check_contract(interfaces, surface, repository=None):
+         return []
+     task_id = _probe_task_id()
+     findings = []
+-    for endpoint in interfaces.get("endpoints") or []:
+-        findings.extend(_check_endpoint(endpoint, surface, task_id))
++    try:
++        for endpoint in interfaces.get("endpoints") or []:
++            findings.extend(_check_endpoint(endpoint, surface, task_id, repository=repository))
++    finally:
++        _teardown_probe_accounts()
+     for form in interfaces.get("forms") or []:
+         findings.extend(_check_form(form, surface))
+     if repository is not None:
+@@ -79,11 +103,15 @@ def check_contract(interfaces, surface, repository=None):
+ # 探测传输：in-proc ASGI 直调或 base URL
+ # ---------------------------------------------------------------------------
+ 
+-async def _asgi_request(app, method, path, headers):
++async def _asgi_request(app, method, path, headers, body=b""):
+     captured = {"status": None, "headers": {}, "body": b""}
++    sent = {"done": False}
+ 
+     async def receive():
+-        return {"type": "http.request", "body": b"", "more_body": False}
++        if sent["done"]:
++            return {"type": "http.request", "body": b"", "more_body": False}
++        sent["done"] = True
++        return {"type": "http.request", "body": body, "more_body": False}
+ 
+     async def send(message):
+         if message["type"] == "http.response.start":
+@@ -113,16 +141,16 @@ async def _asgi_request(app, method, path, headers):
+     return captured["status"], captured["headers"], captured["body"]
+ 
+ 
+-def _request(surface, method, path, headers):
++def _request(surface, method, path, headers, body=None):
+     if isinstance(surface, str):
+         url = surface.rstrip("/") + path
+-        request = urllib.request.Request(url, method=method, headers=headers)
++        request = urllib.request.Request(url, method=method, headers=headers, data=body)
+         try:
+             with urllib.request.urlopen(request, timeout=30) as response:
+                 return response.status, dict(response.headers), response.read()
+         except urllib.error.HTTPError as error:
+             return error.code, dict(error.headers), error.read()
+-    return asyncio.run(_asgi_request(surface, method, path, headers))
++    return asyncio.run(_asgi_request(surface, method, path, headers, body=body or b""))
+ 
+ 
+ def _family_headers(family):
+@@ -163,6 +191,86 @@ def _probe_task_id():
+     return task if isinstance(task, str) else ""
+ 
+ 
++# ---------------------------------------------------------------------------
++# T23 写端点探测：请求体合成、探测账号生命周期与事后清理
++# ---------------------------------------------------------------------------
++
++def _probe_account():
++    """{user} 模板探测账号：直建编排账号（债务 #38①「编排账号 + 事后清理」），
++    不依赖 EP-02 探测副作用（其匿名/sigt 族探测并不真正建号）；直写存储不经
++    管理动词，审计零噪音。"""
++    if _PROBE_STATE["user"]:
++        return _PROBE_STATE["user"]
++    from . import authn
++    from .jsonio import utc_now
++    alias = f"conf-probe-{secrets.token_hex(4)}"
++    users = authn.load_users()
++    salt = secrets.token_hex(16)
++    users[alias] = {
++        "salt": salt,
++        "password_hash": authn.password_digest(secrets.token_hex(8), salt),
++        "created_at": utc_now(),
++        "disabled": False,
++    }
++    authn.save_users(users)
++    _PROBE_STATE["accounts"].append(alias)
++    _PROBE_STATE["user"] = alias
++    return alias
++
++
++def _probe_doc_body(repository):
++    """EP-07 正向探测体：现行字节原样回写——base 匹配 + 内容逐字节不变时服务端
++    幂等零副作用（零写盘/零 commit/零审计），探测不污染权威账本。"""
++    if not repository:
++        return None
++    target = Path(repository) / PROBE_DOC_NAME
++    try:
++        raw = target.read_bytes()
++    except OSError:
++        return None
++    return {"base_sha256": hashlib.sha256(raw).hexdigest(), "content": raw.decode("utf-8")}
++
++
++def _probe_body(method, path_template, repository):
++    """按钉名路径合成写端点最小合法探测体（四凭据族共用同形请求；无声明体的
++    端点返回 None，保持 T12 读端点探测形态零变更）。"""
++    if method != "POST":
++        return None
++    if path_template == "/api/users":
++        alias = f"conf-probe-{secrets.token_hex(4)}"
++        _PROBE_STATE["accounts"].append(alias)
++        return {"user": alias, "password": secrets.token_hex(8)}
++    if path_template == "/api/users/{user}/password":
++        return {"password": secrets.token_hex(8)}
++    if path_template == "/api/tasks/{task_id}/sigt":
++        return {"actor": PROBE_SIGT_ACTOR}
++    if path_template == "/api/docs/{name}":
++        return _probe_doc_body(repository)
++    return None
++
++
++def _teardown_probe_accounts():
++    """探测账号事后清理（债务 #38① 纪律）：从 users.json 移除本次探测创建的
++    全部账号；best-effort，清理失败不影响对账结论。"""
++    aliases = _PROBE_STATE["accounts"]
++    _PROBE_STATE["accounts"] = []
++    _PROBE_STATE["user"] = None
++    if not aliases:
++        return
++    try:
++        from . import authn
++        users = authn.load_users()
++        changed = False
++        for alias in aliases:
++            if alias in users:
++                users.pop(alias)
++                changed = True
++        if changed:
++            authn.save_users(users)
++    except Exception:
++        pass
++
++
+ # ---------------------------------------------------------------------------
+ # JSON schema 子集 diff（端点响应体与事件 payload 共用）
+ # ---------------------------------------------------------------------------
+@@ -254,10 +362,15 @@ def _json_document(body):
+ # 端点：auth 矩阵探测 + 响应体 diff
+ # ---------------------------------------------------------------------------
+ 
+-def _check_endpoint(endpoint, surface, task_id):
++def _check_endpoint(endpoint, surface, task_id, repository=None):
+     findings = []
+     method = endpoint.get("method") or "GET"
+-    path = (endpoint.get("path") or "").replace("{task_id}", task_id or "")
++    path_template = endpoint.get("path") or ""
++    path = path_template.replace("{task_id}", task_id or "")
++    if "{user}" in path:
++        path = path.replace("{user}", _probe_account())
++    if "{name}" in path:
++        path = path.replace("{name}", PROBE_DOC_NAME)
+     declaration_id = endpoint.get("id")
+     auth = endpoint.get("auth") or {}
+     responses = endpoint.get("responses") or {}
+@@ -266,7 +379,13 @@ def _check_endpoint(endpoint, surface, task_id):
+             continue
+         declared = auth[family]
+         declared_list = declared if isinstance(declared, list) else [declared]
+-        status, _headers, body = _request(surface, method, path, _family_headers(family))
++        headers = _family_headers(family)
++        body_fields = _probe_body(method, path_template, repository)
++        request_body = None
++        if body_fields is not None:
++            request_body = json.dumps(body_fields, ensure_ascii=False).encode("utf-8")
++            headers = {**headers, "Content-Type": "application/json"}
++        status, _headers, body = _request(surface, method, path, headers, body=request_body)
+         actual = status if status is not None else 0
+         actual_allow = 200 <= actual <= 299
+         if actual not in declared_list:
+diff --git a/aidev/gitrepo.py b/aidev/gitrepo.py
+index 144c0d2..4045e7a 100644
+--- a/aidev/gitrepo.py
++++ b/aidev/gitrepo.py
+@@ -115,8 +115,14 @@ def commit_paths(repository, paths, message, push=False):
+     paths = sorted({Path(path).as_posix() for path in paths})
+     auto_push = (Path(repository) / PROJECT_MARKER).is_file()
+     lock_path = git_commit_lock(repository)
++
++    def list_paths(arguments):
++        # T23：非 ASCII 路径（如 design/中文名.md）在 git 默认 core.quotepath=true
++        # 下以八进制转义加引号输出，与传入 paths 比对必误判越集；列路径命令统一关闭。
++        return run_git(repository, ["-c", "core.quotepath=false", *arguments])
++
+     try:
+-        staged = run_git(repository, ["diff", "--cached", "--name-only"]).stdout
++        staged = list_paths(["diff", "--cached", "--name-only"]).stdout
+         if staged.strip():
+             raise OperationalError(
+                 "git.staged_changes_present",
+@@ -126,7 +132,7 @@ def commit_paths(repository, paths, message, push=False):
+         pre_head_result = run_git(repository, ["rev-parse", "HEAD"], check=False)
+         pre_head = pre_head_result.stdout.strip() if pre_head_result.returncode == 0 else None
+         run_git(repository, ["add", "--", *paths])
+-        changed = run_git(repository, ["diff", "--cached", "--name-only", "--", *paths]).stdout.splitlines()
++        changed = list_paths(["diff", "--cached", "--name-only", "--", *paths]).stdout.splitlines()
+         if not changed:
+             if push or auto_push:
+                 _push_origin_main(repository, paths, pre_head)
+@@ -134,7 +140,7 @@ def commit_paths(repository, paths, message, push=False):
+         if any(path not in paths for path in changed):
+             raise OperationalError("git.invalid_commit_scope", "refusing to commit files outside the allowed set")
+         run_git(repository, ["commit", "--only", "-m", message, "--", *paths])
+-        committed = run_git(repository, ["show", "--pretty=", "--name-only", "HEAD"]).stdout.splitlines()
++        committed = list_paths(["show", "--pretty=", "--name-only", "HEAD"]).stdout.splitlines()
+         if any(path not in paths for path in committed if path.strip()):
+             raise OperationalError("git.invalid_commit_scope", "commit contains files outside the allowed set")
+         if push or auto_push:
+diff --git a/aidev/web/authnz.py b/aidev/web/authnz.py
+index a128628..265791c 100644
+--- a/aidev/web/authnz.py
++++ b/aidev/web/authnz.py
+@@ -2,7 +2,7 @@ import html
+ 
+ from .. import authn
+ from ..domain import task_path
+-from ..errors import PlatformError
++from ..errors import AuthorizationError, PlatformError
+ from ..taskfile import read_task
+ 
+ PUBLIC_PATHS = ("/api/health", "/api/login", "/api/skill", "/api/norms", "/guide",
+@@ -177,6 +177,19 @@ def credentials(request):
+     return request.state.auth
+ 
+ 
++def require_user_context(request):
++    """T23/REQ-5：远程管理端点（账号生命周期/SIGT 重发/白名单文档）仅本人登录
++    （用户令牌或会话 cookie）可用；sigt/PAT 一律 403，匿名由中间件 401 拦截
++    （首个 owner 初始化仍属带外运维，平台无远程 bootstrap 通道）。"""
++    context = credentials(request)
++    if context["kind"] != "user":
++        raise AuthorizationError(
++            "authz.operator_only",
++            "remote admin endpoints require an interactive user login (user token or session cookie)",
++        )
++    return context
++
++
+ def load_authoritative_task(repository, task_id):
+     path = task_path(repository, task_id)
+     if not path.is_file():
+diff --git a/aidev/web/models.py b/aidev/web/models.py
+index 28530cb..6a2f3f7 100644
+--- a/aidev/web/models.py
++++ b/aidev/web/models.py
+@@ -58,6 +58,33 @@ class LoginBody(BaseModel):
+     password: str
+ 
+ 
++class UserCreateBody(BaseModel):
++    """T23/REQ-5（EP-02）：远程建号请求体。"""
++
++    user: str
++    password: str
++
++
++class UserPasswordBody(BaseModel):
++    """T23/REQ-5（EP-04）：远程重置口令请求体。"""
++
++    password: str
++
++
++class SigtReissueBody(BaseModel):
++    """T23/REQ-5（EP-05）：SIGT 重发请求体（repo 省略落任务所属项目）。"""
++
++    actor: str
++    repo: str | None = None
++
++
++class DocPutBody(BaseModel):
++    """T23/REQ-5（EP-07）：白名单文档带版本更新请求体（base_sha256 缺省=仅创建）。"""
++
++    base_sha256: str | None = None
++    content: str
++
++
+ class EnhancementBody(ActorValidatingModel):
+     workspace: str
+     actor: str | None = None
+diff --git a/aidev/web/routes_core.py b/aidev/web/routes_core.py
+index 563335e..b719e23 100644
+--- a/aidev/web/routes_core.py
++++ b/aidev/web/routes_core.py
+@@ -6,9 +6,17 @@ from fastapi.openapi.docs import (
+ )
+ from fastapi.responses import HTMLResponse, JSONResponse, Response
+ 
++import hashlib
++import re
++from pathlib import Path
++
+ from .. import authn, distribution
+-from .authnz import ok, perform_login
+-from .models import LoginBody
++from ..errors import NotFoundError, PlatformError
++from ..gitrepo import commit_paths, run_git
++from ..jsonio import atomic_write_bytes
++from .authnz import ok, perform_login, require_user_context
++from .context import resolve_repo
++from .models import DocPutBody, LoginBody, UserCreateBody, UserPasswordBody
+ 
+ # FastAPI 默认文档路由的钉名路径（基线行为等价重实现为模块级处理器，
+ # 消除 FastAPI.setup 闭包形态；路径/响应与默认实现逐字一致）。
+@@ -25,6 +33,12 @@ def register(app):
+     app.get("/api/client/download")(client_download_endpoint)
+     app.get("/api/client/version")(client_version_endpoint)
+     app.post("/api/login")(api_login)
++    app.get("/api/users")(users_list_endpoint)
++    app.post("/api/users")(users_create_endpoint)
++    app.post("/api/users/{user}/disable")(users_disable_endpoint)
++    app.post("/api/users/{user}/password")(users_password_endpoint)
++    app.get("/api/docs/{name:path}")(doc_get_endpoint)
++    app.post("/api/docs/{name:path}")(doc_put_endpoint)
+     app.get(OPENAPI_URL, include_in_schema=False)(openapi_json_endpoint)
+     app.get(DOCS_URL, include_in_schema=False)(swagger_docs_endpoint)
+     app.get(DOCS_OAUTH2_REDIRECT_URL, include_in_schema=False)(swagger_oauth2_redirect_endpoint)
+@@ -89,6 +103,121 @@ def api_login(response: Response, body: LoginBody):
+     return ok({"token": token, "user": body.user})
+ 
+ 
++# ---------------------------------------------------------------------------
++# T23/REQ-5：账号日常生命周期远程通道（EP-01~EP-04）——仅本人登录；语义镜像
++# aidev-admin（建号实时生效、停用即不可登录、重置口令解除停用），错误面沿用
++# authn 现行钉名码；动作落 service-audit.jsonl（actor=操作 operator，source="api"）。
++# ---------------------------------------------------------------------------
++
++
++def users_list_endpoint(request: Request):
++    require_user_context(request)
++    return ok(authn.list_users())
++
++
++def users_create_endpoint(request: Request, body: UserCreateBody):
++    context = require_user_context(request)
++    return ok(authn.create_user(body.user, body.password, audit_actor=context["actor"], audit_source="api"))
++
++
++def users_disable_endpoint(request: Request, user: str):
++    context = require_user_context(request)
++    return ok(authn.disable_user(user, audit_actor=context["actor"], audit_source="api"))
++
++
++def users_password_endpoint(request: Request, user: str, body: UserPasswordBody):
++    context = require_user_context(request)
++    return ok(authn.set_user_password(user, body.password, audit_actor=context["actor"], audit_source="api"))
++
++
++# ---------------------------------------------------------------------------
++# T23/REQ-5：hints/设计稿白名单文档带版本更新（EP-06/EP-07）——仅本人登录；
++# 白名单恰为 hints.md 与 design/<单段名>.md，不开放任意状态仓写；乐观并发
++# （base_sha256 匹配才落盘），LF 写入 + 状态仓 commit 留痕，不新增账本事件类型。
++# ---------------------------------------------------------------------------
++
++_DOC_ABSOLUTE_NAME = re.compile(r"^([A-Za-z]:)?[/\\]")
++
++
++def _validate_doc_name(name):
++    """白名单裁决：空名/绝对路径/父引用穿越 → 400 doc.invalid_name；形态合法但
++    不在白名单（hints.md 与 design/<单段名>.md）→ 404 doc.not_found。"""
++    label = str(name or "")
++    if not label.strip():
++        raise PlatformError("doc.invalid_name", "doc 名不得为空", details={"name": name})
++    if _DOC_ABSOLUTE_NAME.match(label) or any(part == ".." for part in re.split(r"[/\\]", label)):
++        raise PlatformError(
++            "doc.invalid_name",
++            "doc 名不得为绝对路径或含父引用穿越",
++            details={"name": name},
++        )
++    if label == "hints.md":
++        return label
++    if label.startswith("design/"):
++        rest = label[len("design/"):]
++        if rest and "/" not in rest and "\\" not in rest and rest.endswith(".md"):
++            return label
++    raise NotFoundError("doc.not_found", f"doc 不在白名单（hints.md 与 design/<单段名>.md）: {label}")
++
++
++def _state_repo_head(repository):
++    head = run_git(repository, ["rev-parse", "HEAD"], check=False)
++    value = (head.stdout or "").strip()
++    return value if head.returncode == 0 and value else None
++
++
++def doc_get_endpoint(request: Request, name: str):
++    context = require_user_context(request)
++    label = _validate_doc_name(name)
++    repository = Path(resolve_repo(request.app.state.app_ctx, None, session=context))
++    target = repository / label
++    if not target.is_file():
++        raise NotFoundError("doc.not_found", f"doc 不存在: {label}")
++    raw = target.read_bytes()
++    result = {
++        "name": label,
++        "sha256": hashlib.sha256(raw).hexdigest(),
++        "content": raw.decode("utf-8"),
++    }
++    head = _state_repo_head(repository)
++    if head:
++        result["commit"] = head
++    return ok(result)
++
++
++def doc_put_endpoint(request: Request, name: str, body: DocPutBody):
++    context = require_user_context(request)
++    label = _validate_doc_name(name)
++    repository = resolve_repo(request.app.state.app_ctx, None, for_write=True, session=context)
++    target = Path(repository) / label
++    current = target.read_bytes() if target.is_file() else None
++    if body.base_sha256 is None:
++        if current is not None:
++            raise PlatformError(
++                "doc.version_conflict",
++                "doc 已存在：base_sha256 缺省（null）仅允许创建新文档",
++                exit_code=3,
++                details={"name": label},
++            )
++    elif current is None or hashlib.sha256(current).hexdigest() != body.base_sha256:
++        raise PlatformError(
++            "doc.version_conflict",
++            "base_sha256 与现行字节 sha256 不符（并发覆盖防护，零副作用）",
++            exit_code=3,
++            details={"name": label},
++        )
++    new_bytes = body.content.encode("utf-8")
++    if current == new_bytes:
++        # 幂等回写：字节不变即零副作用（无写盘/无 commit/无审计），commit 取现行 HEAD。
++        return ok({"name": label, "sha256": hashlib.sha256(new_bytes).hexdigest(),
++                   "commit": _state_repo_head(Path(repository))})
++    target.parent.mkdir(parents=True, exist_ok=True)
++    atomic_write_bytes(target, new_bytes)
++    commit = commit_paths(repository, [target.relative_to(Path(repository))], f"Update doc {label}")
++    authn.append_audit("update-doc", label, actor=context["actor"], source="api")
++    return ok({"name": label, "sha256": hashlib.sha256(new_bytes).hexdigest(), "commit": commit})
++
++
+ async def openapi_json_endpoint(request: Request) -> JSONResponse:
+     root_path = request.scope.get("root_path", "").rstrip("/")
+     schema = request.app.openapi()
+diff --git a/aidev/web/routes_tasks.py b/aidev/web/routes_tasks.py
+index 6c4df09..f4e34c3 100644
+--- a/aidev/web/routes_tasks.py
++++ b/aidev/web/routes_tasks.py
+@@ -4,9 +4,9 @@ from pathlib import Path
+ from fastapi import File, Form, Header, Query, Request, UploadFile
+ from fastapi.responses import Response
+ 
+-from .. import readmodel
++from .. import authn, readmodel
+ from ..collaboration import collab_answer, collab_send
+-from ..domain import task_path
++from ..domain import task_path, validate_actor_alias
+ from ..errors import AuthorizationError, NotFoundError, PlatformError
+ from ..service import (
+     block,
+@@ -20,6 +20,7 @@ from ..service import (
+     init_task,
+     resolve_spec_asset,
+     resolve_task_evidence,
++    sigt_repo_field,
+     status,
+     submit,
+     submit_authoritative,
+@@ -28,7 +29,7 @@ from ..service import (
+ )
+ from ..taskfile import read_task
+ from ..vetoes import settle_expired_vetoes
+-from .authnz import credentials, load_authoritative_task, ok
++from .authnz import credentials, load_authoritative_task, ok, require_user_context
+ from .context import (
+     _sigt_task_guard,
+     _verify_sigt_project,
+@@ -46,6 +47,7 @@ from .models import (
+     CollabSendBody,
+     EnhancementBody,
+     InitTaskBody,
++    SigtReissueBody,
+     check_actor_aliases,
+ )
+ from .uploads import save_upload
+@@ -58,6 +60,7 @@ def register(app):
+     app.get("/api/tasks/{task_id}/package")(task_package_endpoint)
+     app.get("/api/tasks/{task_id}/events")(events_endpoint)
+     app.post("/api/tasks/{task_id}/claims")(claims_endpoint)
++    app.post("/api/tasks/{task_id}/sigt")(task_sigt_reissue_endpoint)
+     app.get("/api/tasks/{task_id}/assets/{name:path}")(task_asset_endpoint)
+     app.get("/api/tasks/{task_id}/evidence/{name:path}")(task_evidence_endpoint)
+     app.post("/api/tasks/{task_id}/submission")(submission_endpoint)
+@@ -138,6 +141,21 @@ def claims_endpoint(request: Request, task_id: str, body: ClaimBody | None = Non
+     return ok(claim_authoritative(repository, task_id, request_actor(request)))
+ 
+ 
++def task_sigt_reissue_endpoint(request: Request, task_id: str, body: SigtReissueBody):
++    # T23/REQ-5（EP-05）：SIGT 重发授权远程通道——仅本人登录（sigt/PAT 403、匿名 401）。
++    # 按 (task_id, actor, 项目 project_id) 确定性重铸（mint_sigt 与 claim 签发同源，
++    # 同参数重发逐字一致）；零账本副作用（不落事件、不动 HEAD）；动作落
++    # service-audit.jsonl（action=reissue-sigt，actor=操作 operator，source="api"）。
++    app_ctx = request.app.state.app_ctx
++    context = require_user_context(request)
++    validate_actor_alias(body.actor)
++    repository = task_repository(app_ctx, request, task_id, body.repo)
++    repo_field = sigt_repo_field(repository)
++    token = authn.mint_sigt(task_id, body.actor, repo_field)
++    authn.append_audit("reissue-sigt", body.actor, actor=context["actor"], source="api")
++    return ok({"task_id": task_id, "actor": body.actor, "repo": repo_field, "sigt": token})
++
++
+ def task_asset_endpoint(request: Request, task_id: str, name: str, repo: str | None = None):
+     # api-remote-ready：repo 查询参数可选（AC-01/02 同口径），CLI 投影落地
+     # 携带 --repo 时透传；省略落服务端绑定存储/活动项目。
+diff --git a/signet_client/cli.py b/signet_client/cli.py
+index 69647a6..a6d48b0 100644
+--- a/signet_client/cli.py
++++ b/signet_client/cli.py
+@@ -143,6 +143,27 @@ def parser_for(role):
+         inbox = subparsers.add_parser("inbox")
+         inbox.add_argument("--repo")
+         inbox.add_argument("--task-id")
++        # T23/REQ-5（AC-07）：远程 operator 日常生命周期动词面——全部经授权远程
++        # 通道（仅本人登录可用），随客户端 zip 同步携带。
++        user_create = subparsers.add_parser("user-create")
++        user_create.add_argument("--user", required=True)
++        user_create.add_argument("--password", required=True)
++        user_disable = subparsers.add_parser("user-disable")
++        user_disable.add_argument("--user", required=True)
++        user_reset = subparsers.add_parser("user-reset-password")
++        user_reset.add_argument("--user", required=True)
++        user_reset.add_argument("--password", required=True)
++        subparsers.add_parser("user-list")
++        sigt_reissue = subparsers.add_parser("sigt-reissue")
++        sigt_reissue.add_argument("--task-id", required=True)
++        sigt_reissue.add_argument("--actor", required=True)
++        sigt_reissue.add_argument("--repo")
++        doc_get = subparsers.add_parser("doc-get")
++        doc_get.add_argument("--name", required=True)
++        doc_put = subparsers.add_parser("doc-put")
++        doc_put.add_argument("--name", required=True)
++        doc_put.add_argument("--file", required=True)
++        doc_put.add_argument("--base-sha256")
+     else:
+         agent_login = subparsers.add_parser("login")
+         agent_login.add_argument("--user", required=True)
+diff --git a/signet_client/legacy_ship.py b/signet_client/legacy_ship.py
+index 008f95c..fc763b1 100644
+--- a/signet_client/legacy_ship.py
++++ b/signet_client/legacy_ship.py
+@@ -23,20 +23,25 @@ def _git_local(repository, arguments, timeout=60):
+     )
+ 
+ def local_git_ship(task_id):
+-    """ship 的 CLI 本机副作用（AC-05）：平台仓由 SIGNET_PLATFORM_REPO 定位——
++    """ship 的 CLI 本机副作用（AC-05）：代码仓工作副本由 SIGNET_CODE_REPO 定位——
++    T23/REQ-4 CODE_REPO 抽象：对任意项目的本地 clone 同语义，无内置项目专属分支；
++    迁移期旧名 SIGNET_PLATFORM_REPO 兼容（仅设旧名同等生效，两者同设新名优先，
++    旧名仓不被触碰），两者皆缺报 ship.code_repo_required 并点名新名。
+     工作副本有未提交改动时 add/commit/push（提交信息含 task_id），干净时幂等 noop。
+     纯本机 git 操作，不经服务端；task.shipped 事件由 API ship / close --ship 落账。
+     """
+-    root = os.environ.get("SIGNET_PLATFORM_REPO") or ""
++    root = os.environ.get("SIGNET_CODE_REPO") or ""
++    if not root.strip():
++        root = os.environ.get("SIGNET_PLATFORM_REPO") or ""
+     if not root.strip():
+         raise ClientInputError(
+-            "ship.platform_repo_required",
+-            "ship 需要环境变量 SIGNET_PLATFORM_REPO 定位平台仓工作副本",
++            "ship.code_repo_required",
++            "ship 需要环境变量 SIGNET_CODE_REPO 定位代码仓工作副本（迁移期旧名 SIGNET_PLATFORM_REPO 兼容）",
+         )
+     root = Path(root)
+     probe = _git_local(root, ["rev-parse", "--is-inside-work-tree"])
+     if probe.returncode != 0 or probe.stdout.strip() != "true":
+-        raise ClientInputError("ship.not_a_worktree", f"SIGNET_PLATFORM_REPO 不是 git 工作副本: {root}")
++        raise ClientInputError("ship.not_a_worktree", f"SIGNET_CODE_REPO 不是 git 工作副本: {root}")
+     committed = False
+     status = _git_local(root, ["status", "--porcelain"])
+     if status.returncode != 0:
+diff --git a/signet_client/requests.py b/signet_client/requests.py
+index 9567145..8943296 100644
+--- a/signet_client/requests.py
++++ b/signet_client/requests.py
+@@ -222,4 +222,27 @@ def build_request(role, arguments, sigt_payload=None):
+     if command == "inbox":
+         query = urllib.parse.urlencode(present({"repo": arguments.repo, "task_id": arguments.task_id}))
+         return "GET", f"/api/inbox?{query}", None, None
++    # T23/REQ-5（AC-07）：远程 operator 日常生命周期动词——授权远程通道
++    # （EP-01~EP-07，仅本人登录）；doc-put 的 base 冲突（409）映射退出码 3。
++    if command == "user-create":
++        return "POST", "/api/users", {"user": arguments.user, "password": arguments.password}, None
++    if command == "user-disable":
++        return "POST", f"/api/users/{urllib.parse.quote(arguments.user, safe='')}/disable", None, None
++    if command == "user-reset-password":
++        return "POST", f"/api/users/{urllib.parse.quote(arguments.user, safe='')}/password", {"password": arguments.password}, None
++    if command == "user-list":
++        return "GET", "/api/users", None, None
++    if command == "sigt-reissue":
++        fields = present({"actor": arguments.actor, "repo": getattr(arguments, "repo", None)})
++        return "POST", f"/api/tasks/{arguments.task_id}/sigt", fields, None
++    if command == "doc-get":
++        return "GET", f"/api/docs/{urllib.parse.quote(arguments.name, safe='/')}", None, None
++    if command == "doc-put":
++        _name, raw = read_upload(arguments.file, "doc.file_missing")
++        try:
++            content = raw.decode("utf-8")
++        except UnicodeDecodeError:
++            raise ClientInputError("doc.file_invalid", f"doc-put 文件必须是 UTF-8 文本: {arguments.file}")
++        fields = {"base_sha256": getattr(arguments, "base_sha256", None), "content": content}
++        return "POST", f"/api/docs/{urllib.parse.quote(arguments.name, safe='/')}", fields, None
+     raise ClientInputError("operation.unsupported", f"unsupported command: {command}")
+diff --git a/skills/aidev-agent/SKILL.md b/skills/aidev-agent/SKILL.md
+index f025e3d..223ecd0 100644
+--- a/skills/aidev-agent/SKILL.md
++++ b/skills/aidev-agent/SKILL.md
+@@ -42,7 +42,7 @@ whenToUse: 当任务位于 aidev 工作区（目录里含 task.md、AGENTS.md、
+ | `handoff-inspect` | 纯本地解析并验签 handoff 能力令牌（sigt），输出 v/task/actor/repo 与 valid，不联网 | `<令牌>`（位置参数） | 读本机 `~/.signet/server-secret` |
+ | `health` | 检查平台服务连通性（只读探针） | 无 | 无 |
+ 
+-operator 面动词（`init-repository/init-task/freeze/refreeze/sync/verify/reject/close/ship/void/adjudicate/veto/inbox/login`）**不是你用的**，不要尝试调用。
++operator 面动词（`init-repository/init-task/freeze/refreeze/sync/verify/reject/close/ship/void/adjudicate/veto/inbox/login/user-create/user-disable/user-reset-password/user-list/sigt-reissue/doc-get/doc-put`）**不是你用的**，不要尝试调用。
+ 
+ ## 1.1 登录与凭据（T2 起）
+ 
+diff --git a/skills/aidev-operator/SKILL.md b/skills/aidev-operator/SKILL.md
+index caf8a48..6d8a317 100644
+--- a/skills/aidev-operator/SKILL.md
++++ b/skills/aidev-operator/SKILL.md
+@@ -72,6 +72,13 @@ whenToUse: 当用户要求我接管/执行 operator 职责（建任务、出派
+ | `adjudicate` | 裁决 Blocked 任务（唯一出口：Blocked → Ready） | `--task-id`、`--category`、`--reason` |
+ | `veto` | 安全否决（spec 安全闸门） | 见 `--help` |
+ | `inbox` | 协作信箱查看 | 见 `--help` |
++| `user-create` | 远程建号（EP-02，仅本人登录；建号即生效） | `--user`、`--password` |
++| `user-disable` | 远程停用账号（停用即不可登录） | `--user` |
++| `user-reset-password` | 远程重置口令（重置即解除停用） | `--user`、`--password` |
++| `user-list` | 远程账号列表 | 无 |
++| `sigt-reissue` | SIGT 重发（确定性重铸，零账本副作用） | `--task-id`、`--actor`（`--repo` 可省略） |
++| `doc-get` | 白名单文档读取（hints.md / design/<单段名>.md） | `--name` |
++| `doc-put` | 白名单文档带版本更新（base 冲突 409 → 退出码 3） | `--name`、`--file`（`--base-sha256` 缺省仅创建） |
+ | `health` | 服务探针 | 无 |
+ | `log` | 事件回放 | 见 `--help` |
+ 
+diff --git a/skills/aidev-operator/references/troubleshooting.md b/skills/aidev-operator/references/troubleshooting.md
+index fd668f7..dfae94f 100644
+--- a/skills/aidev-operator/references/troubleshooting.md
++++ b/skills/aidev-operator/references/troubleshooting.md
+@@ -16,5 +16,5 @@
+ | `client.api_incompatible` / `client.version_probe_failed` | 新 CLI 连旧服务端（版本协商拒绝）——重启服务加载新代码，或确认两端版本匹配 |
+ | 共享 HOME client.json 被覆盖 | 每次 CLI 前重新 login（本机多 session 并行固有坑）；Windows 下私有 HOME 要覆盖 USERPROFILE（Path.home() 不读 HOME） |
+ | sigt 验签失败（agent 报来） | 基本是复制折行——重铸重发（见 command-templates.md「sigt 重铸」），内容不变 |
+-| `ship.platform_repo_required` | 未 export SIGNET_PLATFORM_REPO |
++| `ship.code_repo_required` | 未 export SIGNET_CODE_REPO（迁移期旧名 SIGNET_PLATFORM_REPO 兼容） |
+ | 8000 端口杀不掉（Git Bash `kill` 报 No such process 但端口仍占用） | Windows 原生进程用 `taskkill //PID <pid> //F`（Git Bash 里 kill 对非 MSYS 进程无效） |

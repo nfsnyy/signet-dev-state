@@ -1,0 +1,7 @@
+# 基线（HEAD 9d8e2e0, T22 ship）skill 漂移测试既有红证据
+# 命令: python -m unittest tests.test_skill tests.test_operator_skill
+FAIL: test_collab_actions_documented (tests.test_skill.SkillDriftTests.test_collab_actions_documented)
+FAIL: test_card_template_sections_documented (tests.test_operator_skill.OperatorSkillDriftTests.test_card_template_sections_documented)
+FAIL: test_sigt_machinery_documented (tests.test_operator_skill.OperatorSkillDriftTests.test_sigt_machinery_documented)
+Ran 23 tests in 4.451s
+FAILED (failures=3)
