@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-ff8f22b6-8526-4597-b090-6fc6779475bb"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-df206192-f39e-4af8-afb4-634ae403c145",
   "title": "T21 core-modularization：项目与客户端模块化（零行为变化）",
-  "updated_at": "2026-11-25T01:50:56.109Z",
+  "updated_at": "2026-11-25T01:55:14.956Z",
   "void_reason": null
 }
 ---
