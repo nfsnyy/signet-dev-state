@@ -1,0 +1,6 @@
+baseline_names=79 moved_byte_identical=79 extra_in_pkg=[]
+verify_move OK: 全部顶层定义逐字节一致（仅白名单 import 调整），兼容面零自有实现
+baseline_names=46 moved_byte_identical=46 extra_in_pkg=[]
+verify_move OK: 全部顶层定义逐字节一致（仅白名单 import 调整），兼容面零自有实现
+check_imports OK: 全部函数级全局引用可解析
+py_compile OK (both packages)
