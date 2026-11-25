@@ -1,0 +1,14 @@
+{
+ "acceptance-card.json": "94cb43b369bf23fd7177250b2f60b05e695b2b91591f6b9f8a14dc62dec2c615",
+ "case-admin-users.py": "1329b2be9b2f2f6db3257828e923e568b80418213276a799a866344d2d62b132",
+ "case-cli-remote-admin.py": "6fed20cdaa5b72faf7359a81272ab6943baaee5a998da6cdc07b6042b1086962",
+ "case-client-no-state-repo.py": "1fe38d7bb9ea18e911edb94ffefcedd5ae1c3820bc0d0810b9009d7284092db4",
+ "case-code-repo.py": "ef3386acbc19e749e4304bff9f36a02b5da737365be0f8e5603eaf4e74263190",
+ "case-docs-whitelist.py": "7803484d78a954bf2f537bf449730533b40e3a2c1dc77da766dcc94688ce4202",
+ "case-repo-param.py": "bff77bbeb0cd6194d69a6c5b6c2b66bd5af86024d6f462cd26b1bf0dba709939",
+ "case-sigt-reissue.py": "f918c0e8b7ac8d4b9866f70e3306739c6e41652d85adf009753956838a0a7165",
+ "case_t23_common.py": "c401c8bdf55f9a98d5e892f5619c599b64f4d9d1808a9161fadb1afa4da8d098",
+ "contract.json": "1cc3c7b3ab04f2c84ac1528756c0dc2ef93f48a39404db35624186e47401ada5",
+ "mapping.json": "001bc9014783180ebce4742d2986663bbca9ac347af155d7674c7b9a32e027fe",
+ "task-draft.md": "5bb36dcbad9cf0825910956f0a96b10afdba420c013ae3a059ce276ed8bb613a"
+}
