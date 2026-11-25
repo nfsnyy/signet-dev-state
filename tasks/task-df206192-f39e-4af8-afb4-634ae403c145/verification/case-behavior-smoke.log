@@ -1,0 +1,13 @@
+case_id: case-behavior-smoke
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-behavior-smoke.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 12.3}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\aidev-verify-gm6sm6aj\case-behavior-smoke.py:51: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+

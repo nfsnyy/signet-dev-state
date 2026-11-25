@@ -1,0 +1,11 @@
+case_id: case-structure-imports
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-structure-imports.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 1.1}
+
+
+--- stderr ---
+
