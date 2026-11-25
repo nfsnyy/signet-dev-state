@@ -1,0 +1,65 @@
+=== case-verify-upload-guardrail ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-verify-upload-guardrail.py:58: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": true, "failures": [], "elapsed_seconds": 30.1}
+exit=0
+=== case-verify-execute-retired ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-verify-execute-retired.py:45: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["multipart execute=true 应 400 verify.execute_retired，实际 HTTP 200 code=None：{'ok': True, 'result': {'commit': '05b6cda115098e952b0a085c4735cec000325f6d', 'pushed': False}}", "multipart execute=true 非零副作用（state=Verified，事件 7→10）", "JSON execute=true 应 400 verify.execute_retired，实际 HTTP 200 code=None：{'ok': True, 'result': {'commit': 'a9295c59df73c3f4a79f94ad1b2a806b26ae5dff', 'pushed': False}}", "JSON execute=true 非零副作用（state=Verified）"], "elapsed_seconds": 28.3}
+exit=1
+=== case-verify-evidence-upload ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-verify-evidence-upload.py:48: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["证据哈希不符 应 400 verify.evidence_hash_mismatch，实际 HTTP 200 code=None：{'ok': True, 'result': {'commit': '9b56507c75a14bbc8f38352ee77a3dfcdfc68882', 'pushed': False}}", "证据哈希不符 非零副作用（state=Verified）", "证据引用未上传 应 400 verify.evidence_missing，实际 HTTP 200 code=None：{'ok': True, 'result': {'commit': '208cf9de8d9961c6f4df9e161313773a88eef05e', 'pushed': False}}", "证据引用未上传 非零副作用（state=Verified）", "服务端未落 tasks/<id>/verification/case-fixture.log 或字节 sha256 不符——证据字节上传通道缺失", "落账证据项应为 path+sha256 形态（无 content 键），实际 [{'filename': 'case-fixture.log', 'sha256': '46538d89c46824cd95010360c9b62d93bc1041058715488f8825f9f6a187b974'}]"], "elapsed_seconds": 28.2}
+exit=1
+=== case-verify-code-attestation ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-verify-code-attestation.py:45: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["缺 code 段应 400 verify.code_attestation_required，实际 HTTP 200 code=None：{'ok': True, 'result': {'commit': '843261c89ca8d372252d9b124c820c4c697f1281', 'pushed': False}}", "缺 code 段拒绝非零副作用（state=Verified）"], "elapsed_seconds": 92.4}
+exit=1
+=== case-verify-code-mismatch ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-verify-code-mismatch.py:43: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["attest 不符应 409 verify.source_commit_mismatch，实际 HTTP 200 code=None：{'ok': True, 'result': {'commit': 'cd50154bbe7958984d6ed3a5c12639955a4b4876', 'pushed': False}}", "attest 不符拒绝非零副作用（state=Verified，验收事件 2 条）"], "elapsed_seconds": 80.1}
+exit=1
+=== case-verify-attestation-ok ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-verify-attestation-ok.py:41: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": true, "failures": [], "elapsed_seconds": 76.6}
+exit=0
+=== case-builtin-code-submit ===
+{"ok": false, "failures": ["内置项目 code_repo 应取 project.json 字段 file:///C:/Users/P1323729/AppData/Local/Temp/t24-bcsubmit-cmecs02_/code-remote.git，实际 C:/myFolder/dsh/ai-registry/辅助开发平台/iteration-1——服务端 ship 无远程推送目标", "code_repo_id 不符应 submit.code_repo_mismatch，实际 accepted=False code=submit.invalid_report——内置任务 code 段未入 T18 校验族", "branch 非本任务分支应 submit.branch_task_mismatch，实际 accepted=False code=submit.invalid_report", "合法 code 应接受，实际拒 code=submit.invalid_report——内置任务 submit 携 code 被拒", "code_submission 钉扎缺失或不符：None"], "elapsed_seconds": 47.1}
+exit=1
+=== case-builtin-code-required ===
+{"ok": false, "failures": ["缺 code 段应 submit.code_required，实际 accepted=True code=None"], "elapsed_seconds": 25.9}
+exit=1
+=== case-builtin-server-ship ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-builtin-server-ship.py:56: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["verification.initial 应携 code_verification（source_commit=ecac524a19ee054510a45e56a6c18258a7a46639），实际 None——内置任务 verify 未对账", "携 ship_commit 应 400 close.ship_input_forbidden，实际 HTTP 200 code=None", "task.shipped payload 应恰七键且 via=server-push，实际 {'commit_hash': None, 'via': 'close --ship', 'workspace_fingerprint': '250c2980f589209f351e7de201b8e5cf80b1f3c532f7a1af8ba9c0e68623fd79'}", "服务端应推送 merge_commit 到 code 远端 main（base=b27ec735，实际 main=b27ec735，payload.commit_hash=None）——服务端 ship 通道缺失", "重复 close --ship 应幂等 200 且零新增事件，实际 HTTP 400 result={}"], "elapsed_seconds": 71.2}
+exit=1
+=== case-ship-failure-no-done ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-ship-failure-no-done.py:46: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["main 前进后 close --ship 应 409 ship.reverification_required，实际 HTTP 200 code=None：{'ok': True, 'result': {'commit': '7c81f73bb5308bde558f81b096369a18d69ec6c1', 'pushed': False, 'shipped': True}}", "main 前进拒绝后应保持 Verified 且零 closed/shipped，实际 state=Done closed=1 shipped=1", "远端不可达 close --ship 应 409 ship.push_failed，实际 HTTP 200 code=None：{'ok': True, 'result': {'commit': '4e481e9117c05e3b6b6fb205e8bbb677ba63ebbd', 'pushed': False, 'shipped': True}}", "push 失败应保持 Verified 且零 closed/shipped，实际 state=Done closed=1 shipped=1", "重试落账后远端 main 应等于 server-push 的 payload.commit_hash，实际 main=4010e68b payload={'commit_hash': None, 'via': 'close --ship', 'workspace_fingerprint': '250c2980f589209f351e7de201b8e5cf80b1f3c532f7a1af8ba9c0e68623fd79'}"], "elapsed_seconds": 80.0}
+exit=1
+=== case-ship-credential ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-ship-credential.py:50: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["内置项目 credentials configure 应 200，实际 HTTP 409 code=project.builtin_protected——内置服务端 ship 无凭据供给通道", "凭据视图应含 code 条目（method=https_pat、无秘密回显），实际 []", "git_auth_env(builtin, code) 应注入含秘密的 GIT_ASKPASS 脚本，实际 None", "金丝雀秘密未落 git-credentials.json（许可存储一）", "远端不可达 close --ship 应 409 ship.push_failed（fail-closed），实际 HTTP 200 code=None"], "elapsed_seconds": 69.3}
+exit=1
+=== case-ship-use-close ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-ship-use-close.py:38: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["内置任务 POST /ship 应 409 ship.use_close，实际 HTTP 200 code=None：{'ok': True, 'result': {'commit': '530022dc24edccbcc6eaa1659ce43ad0e7f5f35d', 'pushed': False, 'shipped': True, 'commit_hash': 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'}}", "POST /ship 拒绝非零副作用（事件/HEAD 变化）"], "elapsed_seconds": 61.3}
+exit=1
+=== case-client-ship-retired ===
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t24-spec\draft\case-client-ship-retired.py:43: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["CLI ship 应退役（非零退出且零本机副作用），实际退出 0、HEAD 52c86612→cba6699b、脏面 被提交——本机 ship 通道仍在服役：d\": true, \"noop\": false, \"platform_repo\": \"C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Temp\\\\t24-retirecli-yvqnlj_6\\\\cli-worktree\", \"pushed\": true, \"task_id\": \"task-716b7792-e8e1-4d42-8355-4d00277b3836\"}}\r\n\n", "close --ship 本机零副作用：HEAD 52c86612→cba6699b、脏面 被提交推送", "服务端 ship：远端 main 应前进到 server-push 的 payload.commit_hash，实际 main=cba6699b（base=52c86612）payload={'commit_hash': 'cba6699b8441e99a3eaf43d38e1cda7fc7e8e4fb', 'via': 'close --ship', 'workspace_fingerprint': '250c2980f589209f351e7de201b8e5cf80b1f3c532f7a1af8ba9c0e68623fd79'}", "客户端 zip 不应含 legacy_ship.py（实际成员含=True）——本机 ship 模块未退役"], "elapsed_seconds": 73.7}
+exit=1
+=== case-local-verify-execution ===
+{"ok": false, "failures": ["用例在服务端净室被执行（local-exec-marker.txt 落服务端验收 worktree）——REQ-6 要求执行位置在 operator 本机", "落账 results 应携与 code_submission 一致的 code 段 {'code_repo_id': 'project-t24-fixture', 'branch': 'task/task-fc3ef681-2282-4b1f-a93d-6dc20c57b756', 'commit_hash': 'd0ca496e5045f70786a2a8ea31e81a9148e8e02b'}，实际 None——上传文档未绑定被测远程精确 commit"], "elapsed_seconds": 98.3}
+exit=1
+SMOKE_DONE

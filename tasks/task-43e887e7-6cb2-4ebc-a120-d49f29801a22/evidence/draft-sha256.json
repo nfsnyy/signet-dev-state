@@ -1,0 +1,21 @@
+{
+ "draft/acceptance-card.json": "828d27719b836fbe536347104fa45e8d7f95870af423a3e285c9fae878d5b3ac",
+ "draft/case-builtin-code-required.py": "c53f926702d51be10f96c3b192a679640d5ce42afaa0a1e0894296ca55621c7f",
+ "draft/case-builtin-code-submit.py": "6288e352d162b3c1c3f27b78ad1702fe9acd928141820422289155834abb9bc0",
+ "draft/case-builtin-server-ship.py": "52714314e630f77d466fb78c3e08826f74382e54940e04cb70587a0ae0a8a462",
+ "draft/case-client-ship-retired.py": "fb7f5c82ee622eed622fee258c56033edde25c686fe282d8777d1861173aa614",
+ "draft/case-local-verify-execution.py": "261624db056657498510e913680d3dbc4c7cd57ee3e117eb156d0dc9cacd1c36",
+ "draft/case-ship-credential.py": "a27caf234129113dc0ae38e0241699174a8d1239c2018c180cb17f3c72cdcd54",
+ "draft/case-ship-failure-no-done.py": "b1af13348209eda7e62cc5a70060b3d2fddcf3c666082cc235dad385281607de",
+ "draft/case-ship-use-close.py": "32dde0255627392e4e1cbf43ebb3b429f38e99bd82c9c36fc141f50f8ae74d40",
+ "draft/case-verify-attestation-ok.py": "9971b32e4152df8bbb253b0d8584879159ba59265ea37aaae6c65449a005d1b2",
+ "draft/case-verify-code-attestation.py": "820fbe3a662ebe3ca9a7bc11b110b2b62521332cc460683f23fe830d0b3ca695",
+ "draft/case-verify-code-mismatch.py": "433d6da6706d4de5efa9c2c37fbe4d57d7b7f9702478a89f0070425f89eef128",
+ "draft/case-verify-evidence-upload.py": "328fca80ab10bcb4206aa9b2599cb86e8bc5b87eb251f7ffc14c18fdb4510a55",
+ "draft/case-verify-execute-retired.py": "b38fd43685892d1686ee67f61836e028bcccfc2d37dc560fc5472dd08ab00399",
+ "draft/case-verify-upload-guardrail.py": "d65e5377ae4e6a827f1dc00c1e639cf7e2d407ba8961fe5778099fa7164ba1dd",
+ "draft/case_t24_common.py": "f887e0d242aa2c406745a42b917c7cfedee6058ecd5d73d5d994ad48b45a6c51",
+ "draft/contract.json": "6d2db7c8d7de946bc87948c6c956fb14cc9c2b9059147736d5038b6a063f78dc",
+ "draft/mapping.json": "7e7a05b76802e607a0163a14a3038ff161b36a32cc760797ec01261fc90d817b",
+ "draft/task-draft.md": "a801fc8ee0d7868fe523612bd5a3f5298fe5b07a92c2d4cefd3c8f393e3f7658"
+}
