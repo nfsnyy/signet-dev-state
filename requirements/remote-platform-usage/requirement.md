@@ -1,12 +1,12 @@
 ---
 requirement_id: remote-platform-usage
 title: 纯远程平台使用：双角色自举、自包含任务包与远程生命周期
-status: draft
+status: submitted
 priority: P1
 owner: nfsnyy
 source: 讨论沉淀
 created_at: 2026-11-23T07:01:20.948Z
-updated_at: 2026-11-25T09:42:34.656Z
+updated_at: 2026-11-25T09:42:38.718Z
 ---
 
 ## 背景
