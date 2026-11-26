@@ -163,3 +163,9 @@
 - **平台仓有两个 workspaces 根**：外层 `辅助开发平台/workspaces/`（现行任务工作区）与 `iteration-1/workspaces/`（T18~T23 历史工作区）——找历史冻结案草稿去后者。
 - **CLI 本机执行器（local_verify）的净室 env 从 CLI 进程环境按 allowed_env 取值**：operator 验收平台任务时 SIGNET_PLATFORM_REPO/STATE_REPO/BASE_URL 三件套必须在 CLI 进程环境里；缺 SIGNET_PLATFORM_REPO 时 interfaces 非空的 conformance 阶段 fail-closed。
 - **历史案复跑环境两类需求勿混（operator 补）**：T24 系自包含案要求 8000 空闲（自建实例）；T18 系编排案要求 SIGNET_BASE_URL 在线服务 + 可弃置状态仓（裸跑=connection refused 环境假红，非案红）。
+
+## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
+
+- **sigt 委托流 agent 腿必须先 login 执行者账号再 claim --handoff**：obo 归因记录的是 CLI 本人登录身份，不登录则回落 sigt actor（nfsnyy）——后果链：lease.renewed 而非 task.claimed（obo=执行者）→ latest_claim_implementer 解析为编排人 → verify.self_review 自审闸拦截（夹具 v1 因此 void 重建）。返场四要素「login 谁」不是形式，是归因链的源头。
+- **走查夹具设计两闸必过**：verify.self_review（implementer≠verifier/confirmed_by）与 verify.invalid_roles（verifier≠confirmed_by）——夹具身份规划先过这两闸再冻结。
+- **裸仓 HEAD 未指 main 的连锁坑**：git init --bare 默认 HEAD=master，clone 拿不到检出、任务分支易成无父根提交（服务端合并炸 unrelated histories）——bare 建好即 symbolic-ref HEAD refs/heads/main。
