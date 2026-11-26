@@ -130,3 +130,9 @@
 - **init-task 缺同需求存活任务提示（建议项，非阻塞）**：同一 requirement 下秒级双发两个 Draft 平台零告警，全靠 operator 自查。建议在 init-task 时返回/展示同 requirement 未终态任务列表作提示（不硬阻塞，同需求多任务有合法场景，如 T15 主任务+返场临时任务）。
 - **补 Draft 作废动词时需一并定义语义：void（留痕作废）/ archive（看板移出、账本保留）/ delete（物理移除）三选一**，并处理事件投影不变量（events.jsonl 事件 ↔ tasks/ 投影的对应关系）。2026-11-25 手工删除 task-9d641492 是缺动词下的绕行，已造成"事件在、投影无"的缺口实例，补动词时应能修复这类存量。
 - **看板/任务列表缺同需求聚合视图**：同名任务平铺展示，operator 重建、返场临时任务等场景易产生多个同 requirement 任务，靠人眼比对发现重复（本次即用户从页面看出）。建议列表按 requirement 分组或至少高亮同名共存。
+
+## 平台债务观察（T18 v2 冻结案假绿与回归方法学，2026-11-26）
+
+- **T18 v2 冻结案 12/19 自 v2 返场起空跑假绿**：v2 案在 create_task 从 claims 响应取任务包 spec_pin，但平台 claim 端点账号路径（claim_authoritative）响应从未携带 package——12 案 fixture 静默跳过并以 {"ok": true, "stage": "fixture"} 收场（fixture-bail 报 ok:true 是假绿温床），T18 验收"22/22 全绿"含这批假绿。owner 2026-11-25 裁方向（a）：平台给 claim 账号路径响应补任务包（顺 REQ-3 自包含包方向），新任务"claim 响应补任务包 + 12 案复活重跑"排 T24 后、T25 前；T18 关闭证据的效力评估以复活重跑结果为准。
+- **起草规范增补（债务落点）**：机测案不得把 fixture 失败呈现为 ok:true——终态 verdict 必须区分 stage（fixture  bail 应 ok:false 或显式 skipped 标记），冻结前自验须检查"全绿"清单中无 stage=fixture 型 verdict。
+- **回归 runner 方法学**：历史冻结案（T18/T22 系）依赖每案新鲜 USERPROFILE 的可弃置环境（编排账号预置、薄客户端案每分部独立存储）；裸 for 循环直跑会产生 401/429/重复建号等环境性假红或假绿。operator 复跑历史冻结案必须自建 runner：每案隔离 USERPROFILE + 按需预置编排账号 + 逐案解析 verdict（拒绝 stage=fixture 型假绿入账）。
