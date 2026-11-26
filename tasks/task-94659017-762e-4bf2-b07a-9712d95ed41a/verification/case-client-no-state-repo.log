@@ -1,0 +1,11 @@
+case_id: case-client-no-state-repo
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-client-no-state-repo.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 0.2}
+
+
+--- stderr ---
+

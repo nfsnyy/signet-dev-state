@@ -1,0 +1,13 @@
+case_id: case-repo-param
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-repo-param.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 18.9}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\aidev-verify-jlg3xoob\case-repo-param.py:41: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+

@@ -1,0 +1,11 @@
+case_id: case-cli-remote-admin
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-cli-remote-admin.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 23.4}
+
+
+--- stderr ---
+
