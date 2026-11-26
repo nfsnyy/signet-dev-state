@@ -1,0 +1,5 @@
+{"ok": true, "failures": [], "elapsed_seconds": 94.3}
+
+--- stderr ---
+C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t24-impl\contract\case-verify-code-attestation.py:45: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient

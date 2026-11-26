@@ -1,0 +1,41 @@
+ M aidev/codeflow.py
+ M aidev/distribution.py
+ M aidev/lifecycle.py
+ M aidev/projects/registry.py
+ M aidev/web/context.py
+ M aidev/web/routes_lifecycle.py
+ M aidev/web/routes_projects.py
+ M signet_client/__init__.py
+ M signet_client/cli.py
+ M signet_client/requests.py
+ M skills/aidev-operator/SKILL.md
+ M tests/test_execution.py
+ M tests/test_verify_async_wiring.py
+?? signet_client/local_verify.py
+===
+warning: in the working copy of 'aidev/codeflow.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aidev/distribution.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aidev/lifecycle.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aidev/projects/registry.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aidev/web/context.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aidev/web/routes_lifecycle.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aidev/web/routes_projects.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'signet_client/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'signet_client/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'signet_client/requests.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'skills/aidev-operator/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_verify_async_wiring.py', LF will be replaced by CRLF the next time Git touches it
+ aidev/codeflow.py                 | 104 ++++++++++++++--
+ aidev/distribution.py             |   4 +-
+ aidev/lifecycle.py                | 251 ++++++++++++++++----------------------
+ aidev/projects/registry.py        |  11 +-
+ aidev/web/context.py              |  20 ++-
+ aidev/web/routes_lifecycle.py     |  14 ++-
+ aidev/web/routes_projects.py      |  32 +++--
+ signet_client/__init__.py         |   3 +
+ signet_client/cli.py              |  51 ++------
+ signet_client/requests.py         |   8 +-
+ skills/aidev-operator/SKILL.md    |  11 +-
+ tests/test_execution.py           |  11 +-
+ tests/test_verify_async_wiring.py |  20 +--
+ 13 files changed, 302 insertions(+), 238 deletions(-)
