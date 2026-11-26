@@ -1,0 +1,11 @@
+case_id: case-builtin-code-submit
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-builtin-code-submit.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 30.4}
+
+
+--- stderr ---
+

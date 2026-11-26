@@ -1,0 +1,13 @@
+case_id: case-ship-failure-no-done
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-ship-failure-no-done.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 73.4}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\signet-local-verify-kxxs78zg\case-ship-failure-no-done.py:46: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+

@@ -1,0 +1,13 @@
+case_id: case-client-ship-retired
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-client-ship-retired.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 70.2}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\signet-local-verify-kxxs78zg\case-client-ship-retired.py:43: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+

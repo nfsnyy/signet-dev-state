@@ -1,0 +1,11 @@
+case_id: case-local-verify-execution
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-local-verify-execution.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "elapsed_seconds": 100.2}
+
+
+--- stderr ---
+
