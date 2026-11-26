@@ -1,0 +1,55 @@
+{
+  "ok": false,
+  "passed": 4,
+  "total": 5,
+  "cases": [
+    {
+      "label": "T22 case-client-bootstrap",
+      "script": "C:\\myFolder\\dsh\\ai-registry\\辅助开发平台\\iteration-1\\workspaces\\t22-impl\\contract\\case-client-download.py",
+      "ok": false,
+      "exit_code": 1,
+      "elapsed_seconds": 16.3,
+      "failures": [
+        "zip 缺 signet_client/ 钉名成员: signet_client/legacy_ship.py",
+        "signet_client/ 包出现非钉名文件成员: ['signet_client/local_verify.py']"
+      ],
+      "log": "evidence/historical/T22-case-client-bootstrap.log"
+    },
+    {
+      "label": "T22 case-client-no-secret",
+      "script": "C:\\myFolder\\dsh\\ai-registry\\辅助开发平台\\iteration-1\\workspaces\\t22-impl\\contract\\case-no-secret-leak.py",
+      "ok": true,
+      "exit_code": 0,
+      "elapsed_seconds": 11.7,
+      "failures": [],
+      "log": "evidence/historical/T22-case-client-no-secret.log"
+    },
+    {
+      "label": "T22 case-landing-materials",
+      "script": "C:\\myFolder\\dsh\\ai-registry\\辅助开发平台\\iteration-1\\workspaces\\t22-impl\\contract\\case-materials-remote.py",
+      "ok": true,
+      "exit_code": 0,
+      "elapsed_seconds": 36.8,
+      "failures": [],
+      "log": "evidence/historical/T22-case-landing-materials.log"
+    },
+    {
+      "label": "T22 case-landing-reuse",
+      "script": "C:\\myFolder\\dsh\\ai-registry\\辅助开发平台\\iteration-1\\workspaces\\t22-impl\\contract\\case-package-landing.py",
+      "ok": true,
+      "exit_code": 0,
+      "elapsed_seconds": 126.6,
+      "failures": [],
+      "log": "evidence/historical/T22-case-landing-reuse.log"
+    },
+    {
+      "label": "T23 case-cli-remote-admin",
+      "script": "C:\\myFolder\\dsh\\ai-registry\\辅助开发平台\\iteration-1\\workspaces\\t23-impl\\contract\\case-cli-remote-admin.py",
+      "ok": true,
+      "exit_code": 0,
+      "elapsed_seconds": 41.7,
+      "failures": [],
+      "log": "evidence/historical/T23-case-cli-remote-admin.log"
+    }
+  ]
+}

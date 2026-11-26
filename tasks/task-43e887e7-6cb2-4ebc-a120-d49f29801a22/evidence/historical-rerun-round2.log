@@ -1,0 +1,7 @@
+[RED ] T22 case-client-bootstrap exit=1 case=16.3s failures=["zip 缺 signet_client/ 钉名成员: signet_client/legacy_ship.py", "signet_client/ 包出现非钉名文件成员: ['signet_client/local_verify.py']"]
+[PASS] T22 case-client-no-secret exit=0 case=11.7s
+[PASS] T22 case-landing-materials exit=0 case=36.8s
+[PASS] T22 case-landing-reuse exit=0 case=126.6s
+[PASS] T23 case-cli-remote-admin exit=0 case=41.7s
+{"ok": false, "passed": 4, "total": 5}
+exit=0

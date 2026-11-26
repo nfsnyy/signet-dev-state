@@ -1,0 +1,16 @@
+workdir=C:\Users\P1323729\AppData\Local\Temp\t24-zipfix-83yc3eq4
+zip sha256=de619f23ac64c4fb8754752efcfca4a879276241c7871734d943c49050773751 size=29197 client_version=0.2.0 api_version=1
+members=["aidev-agent.py", "aidev-operator.py", "manifest.json", "signet_client/", "signet_client/__init__.py", "signet_client/cli.py", "signet_client/credentials.py", "signet_client/http.py", "signet_client/local_verify.py", "signet_client/projection.py", "signet_client/requests.py", "workspaces/"]
+[PASS] zip 文件条目与钉名面一致（七件成员，无 legacy_ship.py） :: actual=['aidev-agent.py', 'aidev-operator.py', 'manifest.json', 'signet_client/__init__.py', 'signet_client/cli.py', 'signet_client/credentials.py', 'signet_client/http.py', 'signet_client/local_verify.py', 'signet_client/projection.py', 'signet_client/requests.py']
+[PASS] zip 不含 legacy_ship.py
+C:\Users\P1323729\AppData\Local\Temp\t24-zipfix-83yc3eq4\extract\signet_client\__init__.py
+import-ok
+[PASS] 解压态 import signet_client 成功
+[PASS] 导入解析自解压目录（非仓内）
+[PASS] 解压态访问 local_git_ship 按 ImportError 失败（预期行为） :: ImportError: cannot import name 'local_git_ship' from 'signet_client' (C:\Users\P1323729\AppData\Local\Temp\t24-zipfix-83yc3eq4\extract\signet_client\__init__.py)
+[PASS] 解压态 aidev-agent.py --help 可用
+health stdout={"ok": true, "result": {"status": "ok"}}
+[PASS] 解压态 health 一探绿
+reexport-ok signet_client.legacy_ship signet_client.legacy_ship
+[PASS] 仓内 from signet_client import local_git_ship 保持
+failures=0

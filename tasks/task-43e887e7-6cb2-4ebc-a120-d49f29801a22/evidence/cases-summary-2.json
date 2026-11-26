@@ -1,0 +1,161 @@
+{
+  "total": 14,
+  "passed": 14,
+  "all_green": true,
+  "results": [
+    {
+      "case_id": "case-local-verify-execution",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 124.5,
+      "runner_elapsed_seconds": 125.2,
+      "log": "evidence/cases/case-local-verify-execution.log"
+    },
+    {
+      "case_id": "case-verify-execute-retired",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 20.8,
+      "runner_elapsed_seconds": 21.8,
+      "log": "evidence/cases/case-verify-execute-retired.log"
+    },
+    {
+      "case_id": "case-verify-evidence-upload",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 21.3,
+      "runner_elapsed_seconds": 22.6,
+      "log": "evidence/cases/case-verify-evidence-upload.log"
+    },
+    {
+      "case_id": "case-verify-code-attestation",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 74.8,
+      "runner_elapsed_seconds": 75.3,
+      "log": "evidence/cases/case-verify-code-attestation.log"
+    },
+    {
+      "case_id": "case-verify-code-mismatch",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 61.8,
+      "runner_elapsed_seconds": 62.4,
+      "log": "evidence/cases/case-verify-code-mismatch.log"
+    },
+    {
+      "case_id": "case-verify-attestation-ok",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 69.8,
+      "runner_elapsed_seconds": 70.4,
+      "log": "evidence/cases/case-verify-attestation-ok.log"
+    },
+    {
+      "case_id": "case-builtin-code-submit",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 18.1,
+      "runner_elapsed_seconds": 18.6,
+      "log": "evidence/cases/case-builtin-code-submit.log"
+    },
+    {
+      "case_id": "case-builtin-code-required",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 18.1,
+      "runner_elapsed_seconds": 18.6,
+      "log": "evidence/cases/case-builtin-code-required.log"
+    },
+    {
+      "case_id": "case-builtin-server-ship",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 58.6,
+      "runner_elapsed_seconds": 59.2,
+      "log": "evidence/cases/case-builtin-server-ship.log"
+    },
+    {
+      "case_id": "case-ship-failure-no-done",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 66.9,
+      "runner_elapsed_seconds": 67.5,
+      "log": "evidence/cases/case-ship-failure-no-done.log"
+    },
+    {
+      "case_id": "case-ship-credential",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 61.0,
+      "runner_elapsed_seconds": 61.7,
+      "log": "evidence/cases/case-ship-credential.log"
+    },
+    {
+      "case_id": "case-client-ship-retired",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 35.7,
+      "runner_elapsed_seconds": 36.2,
+      "log": "evidence/cases/case-client-ship-retired.log"
+    },
+    {
+      "case_id": "case-ship-use-close",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 54.2,
+      "runner_elapsed_seconds": 54.7,
+      "log": "evidence/cases/case-ship-use-close.log"
+    },
+    {
+      "case_id": "case-verify-upload-guardrail",
+      "ok": true,
+      "exit_code": 0,
+      "verdict_ok": true,
+      "stage": null,
+      "failures": [],
+      "case_elapsed_seconds": 13.2,
+      "runner_elapsed_seconds": 13.6,
+      "log": "evidence/cases/case-verify-upload-guardrail.log"
+    }
+  ]
+}

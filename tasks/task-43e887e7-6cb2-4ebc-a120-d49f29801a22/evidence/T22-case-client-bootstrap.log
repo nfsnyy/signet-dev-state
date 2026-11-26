@@ -1,0 +1,5 @@
+{"ok": false, "failures": ["zip 缺 signet_client/ 钉名成员: signet_client/legacy_ship.py", "signet_client/ 包出现非钉名文件成员: ['signet_client/local_verify.py']"], "elapsed_seconds": 15.7}
+
+--- stderr ---
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t22-impl\contract\case-client-download.py:55: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
