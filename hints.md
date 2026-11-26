@@ -140,4 +140,4 @@
 ## operator 观察（2026-11-26，T23 关闭后补登）
 
 - **平台账号库无 GC，探针账号持续累积**：本机 users.json 已积 324 个账号（历史各任务验收探针/编排账号），多批"待验收后批量 disable"从未执行。影响：账号列表噪音、攻击面放大、验收建号撞名风险。建议登记 enhancement：探针账号生命周期管理（建号带 task 标签、任务 close 时批量 disable、账号列表默认过滤已停用）。队列位置建议：backlog 池低优先级，随 REQ-10 任务（编排账号退出 agent 面）一并评估——若单轨落地，agent 面账号大半自然消亡。
-- **remote-platform-usage 链当前队列（owner 已认可 T26 候选位置，REQ-10 任务排期待 owner 确认）**：T24 实现（在飞）→ T26 候选"claim 响应补任务包 + T18 12 案复活重跑"（#53，T24 后立项）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。
+- **remote-platform-usage 链当前队列（2026-11-26 owner 立项 #54 提到 T26 位；REQ-10 任务排期待 owner 确认）**：T24 实现（在飞）→ T26 测试分层与卡面回归口径（#54①②，需求 test-layering 已建并 submit，待 owner 页面逐条 confirm 后 init-task；实施约束=T24 ship 后才动 tests/）→ T27 候选"claim 响应补任务包 + T18 12 案复活重跑"（#53，原 T26 候选顺延）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。
