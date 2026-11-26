@@ -2,7 +2,12 @@
 {
   "code_class": true,
   "created_at": "2026-11-26T02:23:21.655Z",
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-11-26T10:13:50.898Z",
+    "claimed_by": "nfsnyy",
+    "expires_at": "2026-11-27T10:13:50.898Z",
+    "proposal_id": "proposal-3ad44fef-50ee-410e-9a85-8206b558ac61"
+  },
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "test-layering",
@@ -22,10 +27,10 @@
     },
     "spec_id": "spec-0c240888-94ae-4e0c-b345-641796d3473f"
   },
-  "state": "Ready",
+  "state": "In Progress",
   "task_id": "task-780b3a14-c52b-4fbc-a71b-b314c15afd66",
   "title": "T26 测试分层与卡面回归口径：unittest 快速/集成层分离 + 三件套编写规范分层措辞（#54①②）",
-  "updated_at": "2026-11-26T03:22:26.417Z"
+  "updated_at": "2026-11-26T10:13:50.898Z"
 }
 ---
 # T26 测试分层与卡面回归口径：unittest 快速/集成层分离 + 三件套编写规范分层措辞（任务草稿）
