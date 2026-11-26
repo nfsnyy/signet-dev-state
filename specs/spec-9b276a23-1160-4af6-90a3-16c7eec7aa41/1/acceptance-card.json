@@ -1,0 +1,73 @@
+{
+ "card_id": "t24-remote-verify-and-ship-card",
+ "title": "T24 remote-verify-and-ship：本地独立机器验收与服务端 close/ship（REQ-6/REQ-7）",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用——机测案 case-local-verify-execution 与 case-client-ship-retired 自建 8124+ 随机端口真实实例；其余八案 in-proc（TestClient/create_app 或直调 aidev 模块）按净室惯例进程内执行，二者皆不依赖外部预置服务；默认 8000 必须空闲。2) SIGNET_STATE_REPO=可弃置克隆（origin 挂 bare sink）：各用例自建临时绑定仓+私有临时 HOME（USERPROFILE/HOME 指临时目录），编排真实建号/建任务/冻结/claim/submit/verify/close/写事件/写 users.json 与注册表，全部落临时目录、用例结束随目录清理，不触碰开发主状态仓与真实 HOME；项目代码远端为临时 bare 仓（file:// URL），agent 推送=夹具向 task/<task_id> 分支推 commit。3) SIGNET_PLATFORM_REPO=平台仓工作副本（定位被测代码与客户端 zip 构建源；用例禁止硬编码绝对路径）。4) allowed_env 白名单见 contract.environment；Windows Git Bash 下环境变量必须 C:/ 形态。5) 红态声明（基线=平台仓 HEAD 9d8e2e0 + T23 在飞未提交改动，改动面为 T23 REQ-4/5 端点与 CLI 动词，与本案 verify/close/ship 语义面正交）：AC-10 为不回归护栏现行即绿；AC-01~AC-09 在基线应红，失败理由即缺失能力本身——AC-01 CLI --execute 仅透传 execute=true（用例在服务端净室执行、落账 results 无 code 段）；AC-02 execute 退役码不存在（服务端真执行并 200）；AC-03 证据字节上传通道不存在（端点忽略 evidence 字段、零落盘零核验）；AC-04 attest 段不参与对账（缺段/错段均 200）；AC-05 内置严格五段（携 code 即 submit.invalid_report）且内置 code_repo 仍取 SIGNET_PLATFORM_REPO 本机路径；AC-06 内置无 code_context（零 code_verification）、close --ship 走旧本机路径（远端不动、payload 旧形貌、重复 close 409、ship_commit 被接受）；AC-07 旧路径无对账（main 前进/远端不可达均 200 落 Done）；AC-08 内置 configure 409 project.builtin_protected（无凭据供给通道、无 askpass 脚本）；AC-09 CLI ship 动词服役（提交推送脏副本）、zip 含 legacy_ship.py、内置 POST /ship 200。6) interface_class=true：contract.interfaces 非空（EP-01~EP-03）；verify/close/ship 为写端点，conformance 探测不合成有效体（_probe_body 返回 None），user_token/session_cookie 档声明 400=request.invalid（授权可达但缺字段），授权语义由 anonymous 401/sigt 403 位表达；events 声明为空——task.shipped 新形貌由 AC-06 机测案钉（conformance 对仓内全部历史事件逐项校验，旧形貌事件会误伤新声明）。7) 时长：本机 git spawn 延迟受 Defender 扫描漂移（同一案两轮实测可差 2~3 倍），以干净轮实测为准——轻案（in-proc 无代码闭环）case-verify-upload-guardrail 16s、case-verify-execute-retired 20s、case-verify-evidence-upload 19s、case-builtin-code-submit 17s、case-builtin-code-required 33s、case-ship-credential 24s、case-ship-use-close 39s，均低于 45s 拆案线；代码任务案（verify 必经 build_code_verification/submit 校验的 git 远端操作，单案 55~80 子进程调用）按 T18 同粒度拆案后干净轮实测仍 39~98s（case-verify-code-attestation 92s、case-verify-code-mismatch 80s、case-verify-attestation-ok 77s、case-builtin-server-ship 57s、case-ship-failure-no-done 71s、case-ship-credential 69s、case-ship-use-close 61s、case-client-ship-retired 74s、case-local-verify-execution 98s、case-builtin-code-submit 47s——终跑高负载轮全表见 evidence/case-smoke.log）；凡任一轮实测超 45s 的 10 案已逐案声明 cases[].timeout_seconds=120 保运行期不撞缺省 60s 上限，拆案纪律对账与超线处置列入 submit 报告裁决项。8) 全量回归（平台仓既有测试集 + T18/T22/T23 冻结案）与端到端人工走查归 AC-11【人工】；T18 冻结案 case-regression-builtin 钉 local_git_ship 本机语义，随本案退役不再复跑（其任务已 Done，平台仓 tests/ 钉名测试随实现同步退役）。9) 本案只覆盖 REQ-6/REQ-7：REQ-8（最小安全与可移植性）、REQ-9（端到端净室）、客户端自更新、远程 runner、信箱不在范围；conformance 阶段随执行迁至本机的实现细节（本地执行器对被测 worktree 起实例跑探测）属实现任务设计自由度，本案只钉「服务端零执行、结果上传」契约面。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-6"],
+   "text": "operator 本机执行验收全链路：CLI verify --execute 语义迁移为本机执行——从平台取冻结用例（任务包 contract 资产按 spec_pin 逐件 sha256 核验）、从项目远程仓 fetch code_submission 钉扎的精确 commit 建本机 detached 验收 worktree（HEAD==被测 commit、status 干净）、按冻结契约 environment.allowed_env 白名单净室逐案执行（SIGNET_CODE_WORKTREE 经白名单注入指向被测 worktree）、装配 results 文档（verifier/spec_pin/results + code attest 段）连同证据字节经 multipart 上传 POST /api/tasks/{task_id}/verify；服务端校验落账 Implemented→Verified。平台不提供远程 runner；普通项目验收不获取平台源码；CLI 不依赖预置 SIGNET_PLATFORM_REPO 定位被测对象（被测代码来自项目远程仓精确 commit）。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-6"],
+   "text": "服务端 verify --execute 净室退役：POST /api/tasks/{task_id}/verify 携 execute=true（JSON 与 multipart 两形态）→ 400 verify.execute_retired，零副作用（状态保持 Implemented、事件流水与 HEAD 不变）；服务端任何模式不再执行契约用例；verify 全路径不依赖预置 SIGNET_PLATFORM_REPO（服务端进程无该变量时上传式 verify 照常 200）。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-6"],
+   "text": "verify 结果上传的证据字节通道：results 模式 multipart 接受 evidence 文件（按 filename 与 results 引用匹配）——全部引用证据须随件上传且 sha256 逐件核验，服务端落 tasks/<id>/verification/ 并入账（证据项 path+sha256 形态、无 content 键）；引用未上传 → 400 verify.evidence_missing；哈希不符 → 400 verify.evidence_hash_mismatch；拒绝零副作用（状态/事件/HEAD 不变）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-6", "REQ-7"],
+   "text": "verify 绑定被测远程精确 commit：代码任务（code_class=true）results 文档须携 code 段（恰三键 code_repo_id/branch/commit_hash）声明本机实测 commit——缺失 → 400 verify.code_attestation_required；与 code_submission 钉扎不符 → 409 verify.source_commit_mismatch（保持 Implemented、零验收事件）；一致 → 服务端对账远程分支（fetch+祖先关系）并预合并落 code_verification（T18 语义不动）。非代码任务 results 携 code 段 → 400 verify.code_attestation_unexpected（fail-closed 防误钉）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-7"],
+   "text": "内置项目代码任务 submit 携 code：task.md frontmatter 新增 code_class 标记（init-task 可标注，缺省 false；迁移期非内置项目已钉扎任务缺席视同 true，内置缺席视同 false——在飞任务行为不变）；code_class=true 任务（含内置项目）submit 报告第六段 code 必填：缺失 → 400 submit.code_required；形状/项目绑定/分支/commit/携带关系校验复用 T18 钉名码族（submit.code_repo_mismatch/commit_invalid/branch_invalid/branch_task_mismatch/branch_not_found/code_fetch_failed/commit_not_found/commit_not_on_branch）；通过钉入 code_submission。code_class=false 任务维持严格五段（携 code → submit.invalid_report 不回归）。内置项目记录 code_repo 取状态仓 project.json 的 code_repo 字段（URL 形态远端，服务端 ship 推送目标），SIGNET_PLATFORM_REPO 本机路径不再充当推送目标。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-7"],
+   "text": "服务端 close/ship 统一（内置同机制）：代码任务 close --ship 由服务端推送已验收 merge_commit 到项目 code 远端 main——复核 Verified+源 pin+验收 merge_commit → fetch 对账 → 非强制单 ref push → 同一状态仓提交落 Done/task.closed/task.shipped（payload 恰七键 project_id/code_repo_id/branch/source_commit/final_commit/commit_hash/via 且 via=\"server-push\"）；重复 close 幂等（200 idempotent=true、零新增事件）；close 携 ship_commit/ship_fingerprint 全项目 → 400 close.ship_input_forbidden；operator 客户端零本机 git 副作用。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": ["REQ-7"],
+   "text": "合入/推送失败不得进入 Done：main 在 verify 后前进 → 409 ship.reverification_required；远端不可达/认证失败/push 被拒 → 409 ship.push_failed；两者均保持 Verified、零 task.closed/task.shipped、账本零半态；恢复后重试同一 close 幂等补账落 Done（远端已等于 merge_commit 时只补账本），task.closed/task.shipped 恰各一条。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": ["REQ-7"],
+   "text": "服务端 ship 凭据选用：推送用项目 code 凭据（git-credentials.json repo_kind=\"code\"，GIT_ASKPASS 衍生脚本 + credential.helper 清空 + GIT_TERMINAL_PROMPT=0）；凭据缺失/失效 → fail-closed 409 ship.push_failed（不回落 operator 本机凭据、不匿名推送）；内置项目 code 凭据经 configure 端点 credentials-only 放行（name/state_repo/code_repo 改绑与停用仍 409 project.builtin_protected）；秘密不进 URL/.git/config/进程参数/日志/事件/响应（金丝雀秘密只落 git-credentials.json 与 askpass 脚本两个许可存储）。"
+  },
+  {
+   "criterion_id": "AC-09",
+   "strength": "must-not",
+   "reqs": ["REQ-7"],
+   "text": "operator 客户端本机 ship 退役：CLI ship 动词移除（argparse 不识 → 非零退出）；close --ship 全项目零本机 git 副作用（SIGNET_CODE_REPO 脏工作副本原样、无 commit/push）；客户端 zip 不再含 legacy_ship.py；POST /api/tasks/{id}/ship 对全部项目（含内置）409 ship.use_close（无项目仓的遗留编排路径不在本条范围）。"
+  },
+  {
+   "criterion_id": "AC-10",
+   "strength": "must-not",
+   "reqs": ["REQ-6"],
+   "text": "上传式 verify 既有校验护栏不回归：results verifier 身份不符 verify.actor_mismatch、覆盖不全 verify.incomplete_results、safety-veto 缺人工复跑 verify.safety_rerun_required、verifier==confirmed_by verify.invalid_roles、实现者自验 verify.self_review、非 Implemented verify.invalid_state、spec_pin 不符 verify.spec_pin_mismatch 逐项照旧；results 模式服务端零用例执行（冻结用例携「执行即写标记」探针全程缺席）。"
+  },
+  {
+   "criterion_id": "AC-11",
+   "strength": "must",
+   "reqs": ["REQ-6", "REQ-7"],
+   "text": "【人工】验收人端到端走查：以远程 operator 视角完成 agent 推送实现 commit → 本机执行验收上传 → 服务端 close 入库全链路并留证据（含一次 push 失败不进 Done 的故障注入）；核对 operator 手册/接入指南与新语义一致（不一致处登记 enhancement，不当场改文档）；全量回归（平台仓既有测试集 + T18/T22/T23 冻结案，T18 case-regression-builtin 按 verify_notes 第 8 条退役）跑绿并留证据（manual-results 含 sha256）。"
+  }
+ ]
+}

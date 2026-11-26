@@ -1,0 +1,119 @@
+{
+ "mapping_id": "t24-remote-verify-and-ship-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": [
+    "REQ-6"
+   ],
+   "case_ids": [
+    "case-local-verify-execution"
+   ]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": [
+    "REQ-6"
+   ],
+   "case_ids": [
+    "case-verify-execute-retired"
+   ]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": [
+    "REQ-6"
+   ],
+   "case_ids": [
+    "case-verify-evidence-upload"
+   ]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": [
+    "REQ-6",
+    "REQ-7"
+   ],
+   "case_ids": [
+    "case-verify-code-attestation",
+    "case-verify-code-mismatch",
+    "case-verify-attestation-ok"
+   ]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": [
+    "REQ-7"
+   ],
+   "case_ids": [
+    "case-builtin-code-submit",
+    "case-builtin-code-required"
+   ]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": [
+    "REQ-7"
+   ],
+   "case_ids": [
+    "case-builtin-server-ship"
+   ]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": false,
+   "reqs": [
+    "REQ-7"
+   ],
+   "case_ids": [
+    "case-ship-failure-no-done"
+   ]
+  },
+  {
+   "criterion_id": "AC-08",
+   "manual": false,
+   "reqs": [
+    "REQ-7"
+   ],
+   "case_ids": [
+    "case-ship-credential"
+   ]
+  },
+  {
+   "criterion_id": "AC-09",
+   "manual": false,
+   "reqs": [
+    "REQ-7"
+   ],
+   "case_ids": [
+    "case-client-ship-retired",
+    "case-ship-use-close"
+   ]
+  },
+  {
+   "criterion_id": "AC-10",
+   "manual": false,
+   "reqs": [
+    "REQ-6"
+   ],
+   "case_ids": [
+    "case-verify-upload-guardrail"
+   ]
+  },
+  {
+   "criterion_id": "AC-11",
+   "manual": true,
+   "reqs": [
+    "REQ-6",
+    "REQ-7"
+   ],
+   "case_ids": []
+  }
+ ]
+}

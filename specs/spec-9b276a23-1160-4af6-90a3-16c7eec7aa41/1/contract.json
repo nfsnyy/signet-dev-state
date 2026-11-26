@@ -1,0 +1,517 @@
+{
+ "contract_id": "t24-remote-verify-and-ship-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {}
+ },
+ "interfaces": {
+  "version": 1,
+  "endpoints": [
+   {
+    "id": "EP-01",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/verify",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "commit",
+         "pushed"
+        ],
+        "properties": {
+         "commit": {
+          "type": "string"
+         },
+         "pushed": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-02",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/close",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "commit",
+         "pushed"
+        ],
+        "properties": {
+         "commit": {
+          "type": "string"
+         },
+         "pushed": {
+          "type": "boolean"
+         },
+         "shipped": {
+          "type": "boolean"
+         },
+         "idempotent": {
+          "type": "boolean"
+         },
+         "commit_hash": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-03",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/ship",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "commit",
+         "pushed",
+         "shipped"
+        ],
+        "properties": {
+         "commit": {
+          "type": "string"
+         },
+         "pushed": {
+          "type": "boolean"
+         },
+         "shipped": {
+          "type": "boolean"
+         },
+         "commit_hash": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "forms": [],
+  "events": []
+ },
+ "assets": {
+  "case_t24_common.py": "f887e0d242aa2c406745a42b917c7cfedee6058ecd5d73d5d994ad48b45a6c51",
+  "case-local-verify-execution.py": "261624db056657498510e913680d3dbc4c7cd57ee3e117eb156d0dc9cacd1c36",
+  "case-verify-execute-retired.py": "b38fd43685892d1686ee67f61836e028bcccfc2d37dc560fc5472dd08ab00399",
+  "case-verify-evidence-upload.py": "328fca80ab10bcb4206aa9b2599cb86e8bc5b87eb251f7ffc14c18fdb4510a55",
+  "case-verify-code-attestation.py": "820fbe3a662ebe3ca9a7bc11b110b2b62521332cc460683f23fe830d0b3ca695",
+  "case-builtin-code-submit.py": "6288e352d162b3c1c3f27b78ad1702fe9acd928141820422289155834abb9bc0",
+  "case-builtin-code-required.py": "c53f926702d51be10f96c3b192a679640d5ce42afaa0a1e0894296ca55621c7f",
+  "case-builtin-server-ship.py": "52714314e630f77d466fb78c3e08826f74382e54940e04cb70587a0ae0a8a462",
+  "case-ship-failure-no-done.py": "b1af13348209eda7e62cc5a70060b3d2fddcf3c666082cc235dad385281607de",
+  "case-ship-credential.py": "a27caf234129113dc0ae38e0241699174a8d1239c2018c180cb17f3c72cdcd54",
+  "case-client-ship-retired.py": "fb7f5c82ee622eed622fee258c56033edde25c686fe282d8777d1861173aa614",
+  "case-ship-use-close.py": "32dde0255627392e4e1cbf43ebb3b429f38e99bd82c9c36fc141f50f8ae74d40",
+  "case-verify-upload-guardrail.py": "d65e5377ae4e6a827f1dc00c1e639cf7e2d407ba8961fe5778099fa7164ba1dd",
+  "task-draft.md": "a801fc8ee0d7868fe523612bd5a3f5298fe5b07a92c2d4cefd3c8f393e3f7658",
+  "case-verify-attestation-ok.py": "9971b32e4152df8bbb253b0d8584879159ba59265ea37aaae6c65449a005d1b2",
+  "case-verify-code-mismatch.py": "433d6da6706d4de5efa9c2c37fbe4d57d7b7f9702478a89f0070425f89eef128"
+ },
+ "cases": [
+  {
+   "case_id": "case-local-verify-execution",
+   "title": "REQ-6/AC-01：CLI verify --execute 本机执行冻结用例（服务端 worktree 零执行痕迹）+ 上传 results 携 code attest + 不依赖预置 PLATFORM_REPO（规格目标红：服务端净室执行、落账无 code 段）",
+   "command": [
+    "python",
+    "case-local-verify-execution.py"
+   ],
+   "fixtures": [
+    "case-local-verify-execution.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-verify-execute-retired",
+   "title": "REQ-6/AC-02：服务端 execute=true（multipart/JSON）退役 400 verify.execute_retired 零副作用 + 无 PLATFORM env 上传式 verify 护栏（规格目标红：服务端真执行并 200）",
+   "command": [
+    "python",
+    "case-verify-execute-retired.py"
+   ],
+   "fixtures": [
+    "case-verify-execute-retired.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-verify-evidence-upload",
+   "title": "REQ-6/AC-03：证据字节随件上传落 tasks/<id>/verification/ + 哈希不符 400 verify.evidence_hash_mismatch + 引用未上传 400 verify.evidence_missing（规格目标红：端点忽略 evidence 字段）",
+   "command": [
+    "python",
+    "case-verify-evidence-upload.py"
+   ],
+   "fixtures": [
+    "case-verify-evidence-upload.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-verify-code-attestation",
+   "title": "REQ-6/REQ-7/AC-04：代码任务 results 缺 code attest 段 400 verify.code_attestation_required 保持 Implemented（规格目标红：无 code 段亦 200；mismatch/ok 拆至 case-verify-code-mismatch/case-verify-attestation-ok）",
+   "command": [
+    "python",
+    "case-verify-code-attestation.py"
+   ],
+   "fixtures": [
+    "case-verify-code-attestation.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-verify-code-mismatch",
+   "title": "REQ-6/REQ-7/AC-04：attest commit 与钉扎不符 409 verify.source_commit_mismatch 保持 Implemented 零验收事件（规格目标红：attest 不参与对账；自 case-verify-code-attestation 拆出，T18 同粒度）",
+   "command": [
+    "python",
+    "case-verify-code-mismatch.py"
+   ],
+   "fixtures": [
+    "case-verify-code-mismatch.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-verify-attestation-ok",
+   "title": "REQ-6/REQ-7/AC-04 护栏：attest 一致 200 落 code_verification（source_commit/merge_commit/target_base，T18 语义不动）（现行即绿；自 case-verify-code-attestation 拆出，单案时长纪律）",
+   "command": [
+    "python",
+    "case-verify-attestation-ok.py"
+   ],
+   "fixtures": [
+    "case-verify-attestation-ok.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-builtin-code-submit",
+   "title": "REQ-7/AC-05：内置 code_class 任务 submit 携 code（T18 钉名码族 + 钉 code_submission）、缺 code 400 submit.code_required、内置 code_repo 取 project.json URL、非代码任务严格五段护栏（规格目标红：内置严格五段 + env 路径）",
+   "command": [
+    "python",
+    "case-builtin-code-submit.py"
+   ],
+   "fixtures": [
+    "case-builtin-code-submit.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-builtin-code-required",
+   "title": "REQ-7/AC-05：code_class=true 缺 code 段 400 submit.code_required、code_class=false 携 code 严格五段护栏（规格目标红：五段报告被接受）",
+   "command": [
+    "python",
+    "case-builtin-code-required.py"
+   ],
+   "fixtures": [
+    "case-builtin-code-required.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-builtin-server-ship",
+   "title": "REQ-7/AC-06：内置任务 verify 落 code_verification + close --ship 服务端推送 merge_commit（payload 恰七键 via=server-push）+ 幂等重 close + ship_commit 输入 400 close.ship_input_forbidden（规格目标红：旧本机路径）",
+   "command": [
+    "python",
+    "case-builtin-server-ship.py"
+   ],
+   "fixtures": [
+    "case-builtin-server-ship.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-ship-failure-no-done",
+   "title": "REQ-7/AC-07：main 前进 409 ship.reverification_required、远端不可达 409 ship.push_failed、保持 Verified 零 closed/shipped、恢复重试幂等落 Done（规格目标红：旧路径无对账均 200）",
+   "command": [
+    "python",
+    "case-ship-failure-no-done.py"
+   ],
+   "fixtures": [
+    "case-ship-failure-no-done.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-ship-credential",
+   "title": "REQ-7/AC-08：内置 credentials-only configure 放行（name 改绑仍 409 护栏）+ code 凭据 askpass 选用 + 金丝雀秘密卫生 + 远端不可达 fail-closed 409 ship.push_failed（规格目标红：builtin_protected 无供给通道）",
+   "command": [
+    "python",
+    "case-ship-credential.py"
+   ],
+   "fixtures": [
+    "case-ship-credential.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-client-ship-retired",
+   "title": "REQ-7/AC-09 must-not：CLI ship 动词退役零本机副作用、close --ship 服务端推送（脏副本原样）、zip 不含 legacy_ship.py（规格目标红：本机 ship 服役中）",
+   "command": [
+    "python",
+    "case-client-ship-retired.py"
+   ],
+   "fixtures": [
+    "case-client-ship-retired.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-ship-use-close",
+   "title": "REQ-7/AC-09 must-not：内置项目任务 POST /ship 409 ship.use_close 零副作用（规格目标红：内置指纹比对旧路径 200 落账）",
+   "command": [
+    "python",
+    "case-ship-use-close.py"
+   ],
+   "fixtures": [
+    "case-ship-use-close.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 120
+  },
+  {
+   "case_id": "case-verify-upload-guardrail",
+   "title": "REQ-6/AC-10 must-not：上传式 verify 既有校验逐项照旧（actor_mismatch/incomplete/safety_rerun/roles/self_review/invalid_state/spec_pin）+ 服务端零用例执行（现行即绿护栏）",
+   "command": [
+    "python",
+    "case-verify-upload-guardrail.py"
+   ],
+   "fixtures": [
+    "case-verify-upload-guardrail.py",
+    "case_t24_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}
