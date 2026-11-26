@@ -153,3 +153,13 @@
 ## 平台操作要点（code_class 旗标落盘，2026-11-26 T26 首次）
 
 - **T24 机制 ship 前 code_class 无正式写入通道**：任务 frontmatter 缺省无该字段（缺省 false）；签署摘要裁定 code_class=true 的任务，freeze 后由 operator 簿记直改 frontmatter 补旗标 + 披露 commit（范式 a2e8de4，注明裁决来源）。T24 ship 后改用其正式通道。code_class=true 任务 verify results 必携 code attest 段（T24 AC-04），实现派活卡须写明。
+
+## 实现与回归经验（T24 实现期，agent-t24 提案 + operator 评审合入，2026-11-26）
+
+- **codeflow 镜像 fetch 系 refspec 必须带 `+`**（fetch_branch/fetch_main/close_push_state）：镜像语义=跟随远端；AC-07「恢复后重试」会 force 回卷远端 main，非 + refspec 被 non-fast-forward 误拒 ship.push_failed（case-ship-failure-no-done 探针 3 抓出）。
+- **基线回归起跑后再动 aidev/ 既有文件 = 基线污染**（T12 教训复犯）：边改边跑导致基线作废，只信改后全量；要么等基线跑完再动手，要么一开始就别跑。
+- **历史冻结案钉名面随新任务退役是常态**：评估「保留 vs 删除」时先 grep 后续任务冻结案的函数级 import（legacy_ship.py 因 T23 case-code-repo 函数级消费而保留仓内、仅出 zip）。
+- **zip 成员出包必须同查包内 import 一致性（T24 返场根因，operator 补）**：成员移出 zip 时，__init__/cli 等包内模块对它的 import 必须同步处置（容忍缺席或保留入包）——T24 移 legacy_ship 出包但 __init__.py:54 仍无条件 import，真 zip 解压即崩，T22 bootstrap 案兜住。出包类改动自验必做「真 zip 构建→解压→import→health」一探。
+- **平台仓有两个 workspaces 根**：外层 `辅助开发平台/workspaces/`（现行任务工作区）与 `iteration-1/workspaces/`（T18~T23 历史工作区）——找历史冻结案草稿去后者。
+- **CLI 本机执行器（local_verify）的净室 env 从 CLI 进程环境按 allowed_env 取值**：operator 验收平台任务时 SIGNET_PLATFORM_REPO/STATE_REPO/BASE_URL 三件套必须在 CLI 进程环境里；缺 SIGNET_PLATFORM_REPO 时 interfaces 非空的 conformance 阶段 fail-closed。
+- **历史案复跑环境两类需求勿混（operator 补）**：T24 系自包含案要求 8000 空闲（自建实例）；T18 系编排案要求 SIGNET_BASE_URL 在线服务 + 可弃置状态仓（裸跑=connection refused 环境假红，非案红）。
