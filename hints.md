@@ -140,7 +140,7 @@
 ## operator 观察（2026-11-26，T23 关闭后补登）
 
 - **平台账号库无 GC，探针账号持续累积**：本机 users.json 已积 324 个账号（历史各任务验收探针/编排账号），多批"待验收后批量 disable"从未执行。影响：账号列表噪音、攻击面放大、验收建号撞名风险。建议登记 enhancement：探针账号生命周期管理（建号带 task 标签、任务 close 时批量 disable、账号列表默认过滤已停用）。队列位置建议：backlog 池低优先级，随 REQ-10 任务（编排账号退出 agent 面）一并评估——若单轨落地，agent 面账号大半自然消亡。
-- **remote-platform-usage 链当前队列（2026-11-26 owner 立项 #54 提到 T26 位；REQ-10 任务排期待 owner 确认）**：T24 实现（在飞）→ T26 测试分层与卡面回归口径（#54①②，需求 test-layering 已 confirmed；task-780b3a14 已 init=Draft，起草 sigt 已签发、派活卡已出，等起草会话认领；实施约束=T24 ship 后才动 tests/）→ T27 候选"claim 响应补任务包 + T18 12 案复活重跑"（#53，原 T26 候选顺延）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。
+- **remote-platform-usage 链当前队列（2026-11-26 owner 立项 #54 提到 T26 位；REQ-10 任务排期待 owner 确认）**：T24 已 Done（11-26，带外落地平台仓 beb3367 已推 origin，shipped 事件 commit_hash=null 为 builtin 迁移边已登记）→ T26 测试分层与卡面回归口径（#54①②，spec-0c240888 v1 冻结 Ready，**等 owner 一句"派活"发车**；派活卡附带 3 项 enhancement 登记：operator手册 3 处旧语义、T24 案网 zip 可导入探针、builtin shipped commit_hash 通道）→ T27 候选"claim 响应补任务包 + T18 12 案复活重跑"（#53，原 T26 候选顺延）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。
 
 ## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
 
