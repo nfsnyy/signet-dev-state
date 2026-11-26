@@ -149,3 +149,7 @@
 - **起草期基线实测要快准狠**：只跑未来快速层的 4 个文件（102s）即拿到分钟级证据与既有基线红，不必等 50 分钟全量。
 - **净室冒烟驱动显式删 SIGNET_STATE_REPO/SIGNET_BASE_URL**：证明新用例零服务依赖；#53 纪律程序化——逐案解析末行 verdict，ok:true 且 stage=fixture 即判假绿。
 - **整层执行类用例的拆案口径**：整层执行=单探针不可按案拆（拆案纪律保护探针全集不变），按 T24 先例声明 cases[].timeout_seconds 并写进 verify_notes 对账条款；45s 拆案线对其余可拆案继续有效。
+
+## 平台操作要点（code_class 旗标落盘，2026-11-26 T26 首次）
+
+- **T24 机制 ship 前 code_class 无正式写入通道**：任务 frontmatter 缺省无该字段（缺省 false）；签署摘要裁定 code_class=true 的任务，freeze 后由 operator 簿记直改 frontmatter 补旗标 + 披露 commit（范式 a2e8de4，注明裁决来源）。T24 ship 后改用其正式通道。code_class=true 任务 verify results 必携 code attest 段（T24 AC-04），实现派活卡须写明。
