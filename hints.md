@@ -133,6 +133,6 @@
 
 ## 平台债务观察（T18 v2 冻结案假绿与回归方法学，2026-11-26）
 
-- **T18 v2 冻结案 12/19 自 v2 返场起空跑假绿**：v2 案在 create_task 从 claims 响应取任务包 spec_pin，但平台 claim 端点账号路径（claim_authoritative）响应从未携带 package——12 案 fixture 静默跳过并以 {"ok": true, "stage": "fixture"} 收场（fixture-bail 报 ok:true 是假绿温床），T18 验收"22/22 全绿"含这批假绿。owner 2026-11-25 裁方向（a）：平台给 claim 账号路径响应补任务包（顺 REQ-3 自包含包方向），新任务"claim 响应补任务包 + 12 案复活重跑"排 T24 后、T25 前；T18 关闭证据的效力评估以复活重跑结果为准。
+- **{"ok": true, "stage": "fixture"} 是假绿形态，逐案解析 verdict 时必须先剔除**：fixture-bail 型输出意味着该案什么都没测就收场（T18 v2 的 12/19 案因此空跑到 T23 验收才被发现）。债务本体已归位设计稿 §15 #53（含 owner 裁定的偿还方向与排期）；此处只记识别方法——看到 stage 标记的终态 verdict 一律回溯 fixture 前置是否真建立。
 - **起草规范增补（债务落点）**：机测案不得把 fixture 失败呈现为 ok:true——终态 verdict 必须区分 stage（fixture  bail 应 ok:false 或显式 skipped 标记），冻结前自验须检查"全绿"清单中无 stage=fixture 型 verdict。
 - **回归 runner 方法学**：历史冻结案（T18/T22 系）依赖每案新鲜 USERPROFILE 的可弃置环境（编排账号预置、薄客户端案每分部独立存储）；裸 for 循环直跑会产生 401/429/重复建号等环境性假红或假绿。operator 复跑历史冻结案必须自建 runner：每案隔离 USERPROFILE + 按需预置编排账号 + 逐案解析 verdict（拒绝 stage=fixture 型假绿入账）。
