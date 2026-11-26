@@ -123,6 +123,11 @@
 - **共享 HOME client.json 串身份的又一实害**：operator 发卡后另一 session 登录即覆盖身份，签出 actor 错误的 sigt（本次 agent-t23 串号）。每次签发/账本动作前重新 login 不是仪式，是止血。
 - **sigt 重铸口径已随 api-remote-ready 漂移**：skill §5 模板仍传状态仓路径，现服务端签发口径为逻辑 project_id；mint_sigt 第三参直接传 project_id。skill 模板与 agent skill §1.2 本地预检表述同属已登记的文档漂移（proposal-ce8592ca 应扩面覆盖）。
 
+## operator 流程教训（T26 sigt 聊天转录再犯，2026-11-26）
+
+- **sigt 聊天粘贴传输第三次出事（T9 全段垃圾、T24 截断、T26 单字符 R→J 致 actor→acror + HMAC 失效），根因是 skill 派活卡模板自身写着"sigt 代码块"（references/dispatch-card.md 入场段），与 T9 hints「严禁经聊天粘贴传输」正面冲突**——照模板出卡即犯规。禁令升级：**派活卡只写 sigt 文件路径（workspaces/<任务>/.sigt-<执行者>.txt），卡面禁止出现令牌本体**；operator 落盘 sigt 必须二进制写、无尾换行（文本模式 \r\n 会被 $(cat) 带入令牌），并以 `handoff-inspect "$(cat <文件>)"` 端到端实测后再发卡。模板修订已挂账 T26 收官 enhancement（与 proposal-ce8592ca 文档漂移同批）。
+- **agent 端只读探针可定界转录损坏**：handoff-inspect 显示 actor=null + 负载解码键名畸形 + 服务端签发代码写死四键，三条互证即可判定损坏在传输段而非签发侧，无需重签，改文件接力即可（本次实证）。
+
 ## 平台债务观察（Draft 任务无作废通道，2026-11-25）
 
 - **Draft（未冻结）任务在现行状态机下无任何作废路径**：`void --reason cancel` 仅限 Ready/In Progress/Implemented（CANCELABLE_STATES）；`void --reason definition-defect` 走 spec 失效传播，要求已钉 spec_pin，Draft 无钉直接被 `void.spec_not_pinned` 拒；`reject --category input` 同样排除 Draft。operator 误建/重复 init-task 产生的草稿任务只能留在看板。实害：task-9d641492（重复 init 产物，正主 task-43e887e7，2026-11-25）。待补动词或放开 Draft+cancel。
