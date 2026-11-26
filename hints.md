@@ -141,3 +141,11 @@
 
 - **平台账号库无 GC，探针账号持续累积**：本机 users.json 已积 324 个账号（历史各任务验收探针/编排账号），多批"待验收后批量 disable"从未执行。影响：账号列表噪音、攻击面放大、验收建号撞名风险。建议登记 enhancement：探针账号生命周期管理（建号带 task 标签、任务 close 时批量 disable、账号列表默认过滤已停用）。队列位置建议：backlog 池低优先级，随 REQ-10 任务（编排账号退出 agent 面）一并评估——若单轨落地，agent 面账号大半自然消亡。
 - **remote-platform-usage 链当前队列（2026-11-26 owner 立项 #54 提到 T26 位；REQ-10 任务排期待 owner 确认）**：T24 实现（在飞）→ T26 测试分层与卡面回归口径（#54①②，需求 test-layering 已 confirmed；task-780b3a14 已 init=Draft，起草 sigt 已签发、派活卡已出，等起草会话认领；实施约束=T24 ship 后才动 tests/）→ T27 候选"claim 响应补任务包 + T18 12 案复活重跑"（#53，原 T26 候选顺延）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。
+
+## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
+
+- **起草分层/归类类任务先数清用例再动笔**：文件数≠用例数——grep `def test_` 逐文件计数求和，并以 `python -m unittest <模块>` 实跑 Ran 计数为最终口径（本案 17 文件 75 案，手工初数两处都错）。
+- **动 tests/ 布局前先 grep 冻结件钉名路径**：在 signet-dev-state/specs 里 grep `tests/test_\w+\.py` 核历史卡面钉名（本案 spec-0a2a49a9/spec-cf06bbd5/spec-e63f984a 三处钉名模块路径），有钉则选打标弃分目录。
+- **起草期基线实测要快准狠**：只跑未来快速层的 4 个文件（102s）即拿到分钟级证据与既有基线红，不必等 50 分钟全量。
+- **净室冒烟驱动显式删 SIGNET_STATE_REPO/SIGNET_BASE_URL**：证明新用例零服务依赖；#53 纪律程序化——逐案解析末行 verdict，ok:true 且 stage=fixture 即判假绿。
+- **整层执行类用例的拆案口径**：整层执行=单探针不可按案拆（拆案纪律保护探针全集不变），按 T24 先例声明 cases[].timeout_seconds 并写进 verify_notes 对账条款；45s 拆案线对其余可拆案继续有效。
