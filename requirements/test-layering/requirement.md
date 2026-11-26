@@ -1,12 +1,12 @@
 ---
 requirement_id: test-layering
 title: 测试分层与卡面回归口径：unittest 快速/集成层分离 + 三件套编写规范分层措辞
-status: draft
+status: submitted
 priority: P1
 owner: nfsnyy
 source: 讨论沉淀
 created_at: 2026-11-26T02:18:06.163Z
-updated_at: 2026-11-26T02:18:06.163Z
+updated_at: 2026-11-26T02:18:08.818Z
 ---
 
 ## 背景
