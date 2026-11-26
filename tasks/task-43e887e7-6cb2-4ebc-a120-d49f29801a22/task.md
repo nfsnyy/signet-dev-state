@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-9b276a23-1160-4af6-90a3-16c7eec7aa41"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-43e887e7-6cb2-4ebc-a120-d49f29801a22",
   "title": "remote-verify-and-ship：本地独立机器验收与服务端 close/ship（REQ-6/REQ-7）",
-  "updated_at": "2026-11-26T04:21:50.869Z",
+  "updated_at": "2026-11-26T05:29:39.665Z",
   "void_reason": null
 }
 ---
