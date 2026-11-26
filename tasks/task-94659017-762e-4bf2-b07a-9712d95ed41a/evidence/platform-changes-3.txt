@@ -1,0 +1,32 @@
+ M aidev/authn.py
+ M aidev/conformance.py
+ M aidev/gitrepo.py
+ M aidev/web/authnz.py
+ M aidev/web/models.py
+ M aidev/web/routes_core.py
+ M aidev/web/routes_tasks.py
+ M signet_client/cli.py
+ M signet_client/legacy_ship.py
+ M signet_client/requests.py
+ M skills/aidev-agent/SKILL.md
+ M skills/aidev-operator/SKILL.md
+ M skills/aidev-operator/references/troubleshooting.md
+ M tests/test_operator_skill.py
+ M tests/test_skill.py
+---
+ aidev/authn.py                                     |  23 ++--
+ aidev/conformance.py                               | 139 +++++++++++++++++++--
+ aidev/gitrepo.py                                   |  12 +-
+ aidev/web/authnz.py                                |  15 ++-
+ aidev/web/models.py                                |  27 ++++
+ aidev/web/routes_core.py                           | 133 +++++++++++++++++++-
+ aidev/web/routes_tasks.py                          |  24 +++-
+ signet_client/cli.py                               |  21 ++++
+ signet_client/legacy_ship.py                       |  15 ++-
+ signet_client/requests.py                          |  23 ++++
+ skills/aidev-agent/SKILL.md                        |   2 +-
+ skills/aidev-operator/SKILL.md                     |   7 ++
+ .../aidev-operator/references/troubleshooting.md   |   2 +-
+ tests/test_operator_skill.py                       |  10 +-
+ tests/test_skill.py                                |   8 +-
+ 15 files changed, 423 insertions(+), 38 deletions(-)
