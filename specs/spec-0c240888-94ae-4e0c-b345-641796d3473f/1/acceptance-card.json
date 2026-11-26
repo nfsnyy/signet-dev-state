@@ -1,0 +1,43 @@
+{
+ "card_id": "t26-test-layering-card",
+ "title": "T26 测试分层与卡面回归口径：unittest 快速/集成层分离 + 三件套编写规范分层措辞（REQ-1/REQ-2）",
+ "verify_notes": "验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（机测案经其定位被测代码；禁止硬编码绝对路径）。本案六案全部无服务端编排——不起被测服务、不写状态仓、不建账号、不碰端口（8000 空闲条款因零服务依赖不适用，仅声明）；探针=静态 walks + 净室子进程跑 tests 分层入口（cwd=平台仓，env 仅 allowed_env 白名单+PYTHONUTF8）。2) 基线=平台仓 HEAD 6dd507f + T24 在飞未提交改动（tests/test_execution.py、tests/test_verify_async_wiring.py，改动面与本案正交）；实现时序前置=T24 ship 后入场（task-draft.md 已写明；入场时 T24 未 ship 则停止等 operator）。3) 红态声明：AC-01/AC-02/AC-04/AC-05 目标红——基线缺 layer 属性、tests/run.py 入口与编写规范/skill 措辞锚，红理由=缺失能力本身（逐案红理由见 submit 报告 executed 段）；既有基线红 1 例 test_operator_verbs_match_cli（operator skill §2 动词表仍含 ship、CLI argparse 已无 ship——T24 动词退役面漂移，归属实现轮入场核对，列裁决项不属本案修复范围，但挡快速层全绿 AC）。4) 快速层基线实测：4 文件 34 案 102s（clone_maintenance 28s / git_credential_hygiene 64s / operator_skill 5s 含上述 1 红 / skill 5s），分钟级口径 ≤5 分钟有充分余量。5) 终态 verdict 必须区分 stage（#53 假绿教训）：fixture 前置失败（环境变量缺失、子进程超时、意外异常）一律 ok:false+stage=fixture；能力缺失/不符 stage=assert；ok:true 只允许 stage=assert 全过；冻结/验收对账须先剔除 stage=fixture 型。6) 时长纪律：case-quick-layer-green 为整层执行单探针（拆案只分摊探针、不得裁剪探针全集——整层无法按案拆），按 T24 先例声明 cases[].timeout_seconds=300（基线实测 102s，目标全绿轮预估 ≤150s，预算 5 分钟）；其余四案净室预估 ≤30s，均低于 45s 拆案线。7) interfaces 显式 null（非接口类任务）；合同 cases 六案覆盖 AC-01~AC-05（一案一行），AC-06【人工】。8) 边界：不动 verify runner 语义与 cases 判定口径（#41）；不吞并 #52 全量范围；operator §7.10 基线+delta 纪律不重复建设；历史已冻结卡面不回溯改写，措辞规范只约束新起草；本案只覆盖 REQ-1/REQ-2。9) code_class：任务实体 frontmatter 缺省 false，本案实现面=平台仓 tests/doc/skills 改动，freeze 前由 operator 裁定 code_class 标注（列裁决项）。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "75 案分层归类落地（打标机制）：tests/ 下 17 个 test_*.py 的每个具体 TestCase 类显式携带 layer 类属性（\"quick\"/\"integration\"，helpers.WorkflowTestCase 不设缺省、新增类漏标即红），归类与钉扎清单逐文件一致——快速层 4 文件 34 案（test_clone_maintenance 4、test_git_credential_hygiene 7、test_operator_skill 13、test_skill 10），集成层 13 文件 41 案（test_collaboration 4、test_core_workflow 2、test_evidence_project_routing 5、test_execution 3、test_freeze_submit_gates 3、test_global_task_location_boundary 6、test_init_repository 3、test_lifecycle 2、test_project 2、test_refreeze 4、test_sync_conflicts 2、test_verify_async_wiring 1、test_veto 4），合计 75；归类口径成文——集成层=直接或间接起被测平台服务（helpers.start_service 起的 uvicorn 实例、TestClient(create_app(...)) 应用实例）或经 CLI 子进程以 SIGNET_BASE_URL 打服务，快速层=不触被测服务；选择打标而非分目录的理由成文（冻结件钉名模块路径 tests.test_operator_skill/tests.test_skill/tests.test_freeze_submit_gates 等不动、T24 在飞改动零撞车、逐案再归类成本低）。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "按层运行入口服役且快速层分钟级全绿：新增 tests/run.py 提供 python -m tests.run {quick|integration|all} [--collect-only]，末行 JSON 结算含 ok/layer/count 三键；quick 执行整层 34 案全绿（unittest 结算 OK）且墙钟 ≤5 分钟（验收机）；integration 与 all 的 --collect-only 收集数钉扎 41/75；all 收集与既有 discover 收集等价（见 AC-03）。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must-not",
+   "reqs": ["REQ-1"],
+   "text": "既有全量运行方式不回归：python -m unittest discover -s tests 收集结果保持 75 案语义不变且与 run all 收集一致（本案零文件迁移——冻结件钉名的模块导入路径 tests.test_operator_skill、tests.test_skill、tests.test_freeze_submit_gates 原样可解析）；tests/run.py 非 test*.py 命名，不进入 discover 收集面；快速层执行零被测服务依赖。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "三件套编写规范增补分层口径条款（doc/三件套编写规范.md）：机测案与验收卡禁止\"全量回归\"无差别措辞，必须写明分层口径——默认=快速层全绿 + 集成层影响面关联子集；全量集成层仅在定时/发布/重大核心变更时跑；含\"既有测试集跑绿\"字样的卡面条款一律按上述口径落地；与 operator skill §7.10 基线+delta 适用条件衔接（钉锚：无差别 / 快速层全绿 + 集成层影响面关联子集 / 定时/发布/重大核心变更 / 既有测试集跑绿 四锚齐现）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "双 skill 同步落地：skills/aidev-operator/SKILL.md §7.10 末句前向引用（\"随 #54 立项后修订三件套编写规范\"）改写为落定口径——共享锚\"快速层全绿 + 集成层影响面关联子集\"与\"定时/发布/重大核心变更\"出现、前向引用句消失；skills/aidev-agent/SKILL.md 自验/收尾面新增分层口径条款——共享锚两枚 + \"除非卡面另有钉名\"纪律锚（除非卡面另有钉名，自验与收尾不得自行扩为全量回归）；防漂移用例同步新增为落地组成（非可选）：tests/test_operator_skill.py 与 tests/test_skill.py 各新增分层措辞用例（锚 layering_wording），归快速层。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-1", "REQ-2"],
+   "text": "【人工】验收人人工走查：① 抽核 75 案归类与 #54 债务口径一致（重点：曾争议案的归属裁定留痕）；② 按 operator skill §7.10 基线+delta 四条件裁定本轮验收是否需要既有全量实跑（默认口径=快速层全绿+集成层影响面关联子集；全量集成层仅定时/发布/重大核心变更），需要则实跑并留证、不需要则裁定理由写入 manual-results；③ 核对 REQ-2 落定措辞与 #54 偿还方向①②一致。manual-results 落证据（含 sha256）。"
+  }
+ ]
+}
