@@ -1,0 +1,117 @@
+{
+ "expected": "all_red_target_cases",
+ "all_cases_red_stage_assert": true,
+ "fake_green_fixture_bail": [],
+ "missing_verdict": [],
+ "py_compile_ok": true,
+ "cases": [
+  {
+   "case": "case-layer-classification.py",
+   "rc": 1,
+   "wall_seconds": 4.0,
+   "verdict_ok": false,
+   "verdict_stage": "assert",
+   "failures": [
+    "test_clone_maintenance.py:CloneMaintenanceTests: 缺显式 layer 类属性（quick/integration）",
+    "test_collaboration.py:CollaborationTests: 缺显式 layer 类属性（quick/integration）",
+    "test_core_workflow.py:CoreWorkflowTests: 缺显式 layer 类属性（quick/integration）",
+    "test_evidence_project_routing.py:EvidenceProjectRoutingTests: 缺显式 layer 类属性（quick/integration）",
+    "test_execution.py:ExecutionAndBaselineTests: 缺显式 layer 类属性（quick/integration）",
+    "test_freeze_submit_gates.py:FreezeSubmitGateTests: 缺显式 layer 类属性（quick/integration）",
+    "test_git_credential_hygiene.py:GitCredentialHygieneTests: 缺显式 layer 类属性（quick/integration）",
+    "test_global_task_location_boundary.py:GlobalTaskLocationBoundaryTests: 缺显式 layer 类属性（quick/integration）",
+    "test_init_repository.py:InitRepositoryTests: 缺显式 layer 类属性（quick/integration）",
+    "test_lifecycle.py:LifecycleTests: 缺显式 layer 类属性（quick/integration）",
+    "test_operator_skill.py:OperatorSkillComplianceTests: 缺显式 layer 类属性（quick/integration）",
+    "test_operator_skill.py:OperatorSkillDriftTests: 缺显式 layer 类属性（quick/integration）",
+    "test_project.py:ProjectTests: 缺显式 layer 类属性（quick/integration）",
+    "test_refreeze.py:RefreezeTests: 缺显式 layer 类属性（quick/integration）",
+    "test_skill.py:SkillComplianceTests: 缺显式 layer 类属性（quick/integration）",
+    "test_skill.py:SkillDriftTests: 缺显式 layer 类属性（quick/integration）",
+    "test_sync_conflicts.py:SyncConflictTests: 缺显式 layer 类属性（quick/integration）",
+    "test_verify_async_wiring.py:VerifyAsyncWiringTests: 缺显式 layer 类属性（quick/integration）",
+    "test_veto.py:VetoTests: 缺显式 layer 类属性（quick/integration）",
+    "快速层用例数 0 != 钉扎 34",
+    "集成层用例数 0 != 钉扎 41",
+    "分层合计 0 != 既有全量 75"
+   ],
+   "fake_green_fixture_bail": false,
+   "log": "smoke-case-layer-classification.log"
+  },
+  {
+   "case": "case-layer-entrypoints.py",
+   "rc": 1,
+   "wall_seconds": 3.4,
+   "verdict_ok": false,
+   "verdict_stage": "assert",
+   "failures": [
+    "入口 collect-only 未结算 ok:true: layer=quick rc=1 tail='C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\python.exe: No module named tests.run'",
+    "入口 collect-only 未结算 ok:true: layer=integration rc=1 tail='C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\python.exe: No module named tests.run'",
+    "入口 collect-only 未结算 ok:true: layer=all rc=1 tail='C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\python.exe: No module named tests.run'"
+   ],
+   "fake_green_fixture_bail": false,
+   "log": "smoke-case-layer-entrypoints.log"
+  },
+  {
+   "case": "case-full-run-unchanged.py",
+   "rc": 1,
+   "wall_seconds": 4.5,
+   "verdict_ok": false,
+   "verdict_stage": "assert",
+   "failures": [
+    "run all collect-only 未结算 ok:true rc=1 tail='C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\python.exe: No module named tests.run'"
+   ],
+   "fake_green_fixture_bail": false,
+   "log": "smoke-case-full-run-unchanged.log"
+  },
+  {
+   "case": "case-quick-layer-green.py",
+   "rc": 1,
+   "wall_seconds": 1.8,
+   "verdict_ok": false,
+   "verdict_stage": "assert",
+   "failures": [
+    "快速层入口非零退出 rc=1 tail='C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\python.exe: No module named tests.run'",
+    "入口末行 JSON 未结算 ok:true: None",
+    "unittest 结算未出现 OK（快速层非全绿）",
+    "未解析到 unittest Ran 计数行"
+   ],
+   "fake_green_fixture_bail": false,
+   "log": "smoke-case-quick-layer-green.log"
+  },
+  {
+   "case": "case-layer-wording-norms.py",
+   "rc": 1,
+   "wall_seconds": 0.9,
+   "verdict_ok": false,
+   "verdict_stage": "assert",
+   "failures": [
+    "规范缺分层口径锚: 无差别",
+    "规范缺分层口径锚: 快速层全绿 + 集成层影响面关联子集",
+    "规范缺分层口径锚: 定时/发布/重大核心变更",
+    "规范缺分层口径锚: 既有测试集跑绿"
+   ],
+   "fake_green_fixture_bail": false,
+   "log": "smoke-case-layer-wording-norms.log"
+  },
+  {
+   "case": "case-layer-wording-skills.py",
+   "rc": 1,
+   "wall_seconds": 0.9,
+   "verdict_ok": false,
+   "verdict_stage": "assert",
+   "failures": [
+    "operator_skill 缺分层口径锚: 快速层全绿 + 集成层影响面关联子集",
+    "agent_skill 缺分层口径锚: 快速层全绿 + 集成层影响面关联子集",
+    "agent_skill 缺分层口径锚: 定时/发布/重大核心变更",
+    "agent_skill 缺自验纪律锚: 除非卡面另有钉名",
+    "operator_skill 仍含已落定前向引用句: 随 #54 立项后修订三件套编写规范",
+    "operator_drift_test 缺防漂移用例锚: layering_wording",
+    "agent_drift_test 缺防漂移用例锚: layering_wording"
+   ],
+   "fake_green_fixture_bail": false,
+   "log": "smoke-case-layer-wording-skills.log"
+  }
+ ],
+ "ok": true
+}

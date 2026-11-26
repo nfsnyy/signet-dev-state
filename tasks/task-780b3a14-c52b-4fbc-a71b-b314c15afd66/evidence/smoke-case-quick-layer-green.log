@@ -1,0 +1,2 @@
+{"ok": false, "stage": "assert", "failures": ["快速层入口非零退出 rc=1 tail='C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\python.exe: No module named tests.run'", "入口末行 JSON 未结算 ok:true: None", "unittest 结算未出现 OK（快速层非全绿）", "未解析到 unittest Ran 计数行"], "elapsed_seconds": 0.9, "wall_seconds": 0.9, "budget_seconds": 300}
+

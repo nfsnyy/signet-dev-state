@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_operator_verbs_match_cli (tests.test_operator_skill.OperatorSkillDriftTests.test_operator_verbs_match_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_operator_skill.py", line 72, in test_operator_verbs_match_cli
+    self.assertEqual(implemented, documented, "skill verb table must match the CLI operator verbs exactly")
+AssertionError: Items in the second set but not the first:
+'ship' : skill verb table must match the CLI operator verbs exactly
+
+----------------------------------------------------------------------
+Ran 1 test in 0.927s
+
+FAILED (failures=1)

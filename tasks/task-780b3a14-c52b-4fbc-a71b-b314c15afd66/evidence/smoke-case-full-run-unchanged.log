@@ -1,0 +1,4 @@
+{"ok": false, "stage": "assert", "failures": ["run all collect-only 未结算 ok:true rc=1 tail='C:\\\\Users\\\\P1323729\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\\\python.exe: No module named tests.run'"], "elapsed_seconds": 3.3, "discover_count": 75, "run_all_count": null}
+
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_evidence_project_routing.py:23: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
