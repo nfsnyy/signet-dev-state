@@ -136,3 +136,8 @@
 - **{"ok": true, "stage": "fixture"} 是假绿形态，逐案解析 verdict 时必须先剔除**：fixture-bail 型输出意味着该案什么都没测就收场（T18 v2 的 12/19 案因此空跑到 T23 验收才被发现）。债务本体已归位设计稿 §15 #53（含 owner 裁定的偿还方向与排期）；此处只记识别方法——看到 stage 标记的终态 verdict 一律回溯 fixture 前置是否真建立。
 - **起草规范增补（债务落点）**：机测案不得把 fixture 失败呈现为 ok:true——终态 verdict 必须区分 stage（fixture  bail 应 ok:false 或显式 skipped 标记），冻结前自验须检查"全绿"清单中无 stage=fixture 型 verdict。
 - **回归 runner 方法学**：历史冻结案（T18/T22 系）依赖每案新鲜 USERPROFILE 的可弃置环境（编排账号预置、薄客户端案每分部独立存储）；裸 for 循环直跑会产生 401/429/重复建号等环境性假红或假绿。operator 复跑历史冻结案必须自建 runner：每案隔离 USERPROFILE + 按需预置编排账号 + 逐案解析 verdict（拒绝 stage=fixture 型假绿入账）。
+
+## operator 观察（2026-11-26，T23 关闭后补登）
+
+- **平台账号库无 GC，探针账号持续累积**：本机 users.json 已积 324 个账号（历史各任务验收探针/编排账号），多批"待验收后批量 disable"从未执行。影响：账号列表噪音、攻击面放大、验收建号撞名风险。建议登记 enhancement：探针账号生命周期管理（建号带 task 标签、任务 close 时批量 disable、账号列表默认过滤已停用）。队列位置建议：backlog 池低优先级，随 REQ-10 任务（编排账号退出 agent 面）一并评估——若单轨落地，agent 面账号大半自然消亡。
+- **remote-platform-usage 链当前队列（owner 已认可 T26 候选位置，REQ-10 任务排期待 owner 确认）**：T24 实现（在飞）→ T26 候选"claim 响应补任务包 + T18 12 案复活重跑"（#53，T24 后立项）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。
