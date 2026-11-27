@@ -1,0 +1,4 @@
+{"case": "case-submit-report", "rc": 0, "status": "assert_pass"}
+{"case": "case-submit-shape-a", "rc": 0, "status": "assert_pass"}
+{"case": "case-submit-shape-b", "rc": 0, "status": "assert_pass"}
+{"ok": true, "failures": [], "stage": "assert", "part": "submit", "revived_cases": ["case-submit-report", "case-submit-shape-a", "case-submit-shape-b"], "elapsed_seconds": 115.9}

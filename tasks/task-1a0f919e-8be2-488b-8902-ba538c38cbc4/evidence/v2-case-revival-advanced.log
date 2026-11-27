@@ -1,0 +1,4 @@
+{"case": "case-code-credentials", "rc": 0, "status": "assert_pass"}
+{"case": "case-main-advanced-reject", "rc": 0, "status": "assert_pass"}
+{"case": "case-main-advanced-reverify", "rc": 0, "status": "assert_pass"}
+{"ok": true, "failures": [], "stage": "assert", "part": "advanced", "revived_cases": ["case-code-credentials", "case-main-advanced-reject", "case-main-advanced-reverify"], "elapsed_seconds": 213.2}
