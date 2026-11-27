@@ -174,7 +174,7 @@
 - **enhancement 提案必须在任务 In Progress 窗口内 sync**：T26 的 3 项提案在 v1 实现窗口形成（outbox），撞上 block→refreeze（租约释放）→submit，sync 时全被 enhancement.invalid_state 拒收（落账 6be4105）——提案 base 钉旧租约+旧 pin，submit 后任务非 In Progress 即腐烂。正解：agent 登记后 operator 当场 sync，或将 sync 列为 submit 前收尾前置；内容抢救=operator 侧转登（本批 4 项见末条）。
 - **T24 attest 门与五段门对 builtin code_class=true 互相矛盾（平台缺陷，设计稿 #55）**：submit 门（AC-05）builtin 禁携 code 段且不留 code_submission 钉扎；verify 门（AC-04，codeflow.explicit_code_class 不看 builtin）显式 code_class=true 必携 code 段并对账钉扎——builtin code_class=true 任务逻辑上永不可验收（T26 实证：6 机测案全绿仅卡此门；T24 自身未命中因验收时 8000 跑旧码、门未生效）。**过渡期纪律（修门落地前）：builtin 任务 freeze 裁定 code_class 一律 false**（与 task_code_class 内置缺省口径一致），T26 已按此翻转（c6fb09c，用户裁定 A 方案）。
 - **单线程 HTTPServer 替身桩负载抖动（设计稿 #56）**：test_git_credential_hygiene 的 git ls-remote 30s 超时在 T26 验收日 3/5 失败率（agent v2 首跑、operator verify 首轮、单案复跑各中一次），绿轮 96-98s 正常。快速层成为验收门后此类抖动直接挡闸，修桩（ThreadingHTTPServer/连接管理）随 #53 族测试基建排期。
-- **转登 enhancement 4 项**（T26 outbox 被拒提案内容 + sigt 事故发现，提案全文在 iteration-1/workspaces/t26-impl/outbox/）：①doc/operator手册.md ship 旧语义残留（全文 5 行号：:12/:41 现行语义可留，:19/:76/:78 需按 T24 后语义改写）；②T24 案网 case-client-ship-retired 补 zip 可导入探针（构建→解压→import→health，T24 返场根因用例化）；③builtin shipped 事件 commit_hash=null 通道（显式 via=out-of-band 或新增字段，使对账可机器区分推送入库/带外落地）；④signet_client/projection.py:253 对畸形 sigt 负载抛原始 KeyError 未归一 sigt.invalid JSON 错误（CLI 健壮性，T26 sigt 转录事故中 agent 实证）。
+- **改进点与经验分通道（#13 裁定再实证，owner 纠正）**：T26 收官 4 项改进点（手册旧语义/zip 探针/commit_hash 通道/projection 健壮性）初误登本文件，已按分通道迁移设计稿 §15 #58（enhancement 池）——hints 只留经验（教下次怎么不上当），backlog 一律进 §15 池。
 
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
