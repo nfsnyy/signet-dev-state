@@ -2,10 +2,10 @@
 {
   "created_at": "2026-11-27T01:57:05.407Z",
   "lease": {
-    "claimed_at": "2026-11-27T01:57:38.676Z",
+    "claimed_at": "2026-11-27T03:14:37.052Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-28T01:57:38.676Z",
-    "proposal_id": "proposal-9fef4565-d54e-4727-ad6f-9a95b0b2930c"
+    "expires_at": "2026-11-28T03:14:37.052Z",
+    "proposal_id": null
   },
   "owner": "nfsnyy",
   "req_items": [],
@@ -15,7 +15,7 @@
   "state": "In Progress",
   "task_id": "task-1a0f919e-8be2-488b-8902-ba538c38cbc4",
   "title": "T27 claim 响应补任务包与 attest 门 builtin 豁免（#53+#55）+ T18 逃逸案复活重跑",
-  "updated_at": "2026-11-27T01:57:38.676Z"
+  "updated_at": "2026-11-27T03:14:37.122Z"
 }
 ---
 # T27 claim 响应补任务包与 attest 门 builtin 豁免（#53+#55）+ T18 逃逸案复活重跑
