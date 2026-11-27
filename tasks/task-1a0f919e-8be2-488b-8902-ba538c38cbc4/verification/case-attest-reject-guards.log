@@ -1,0 +1,11 @@
+case_id: case-attest-reject-guards
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-attest-reject-guards.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "case": "case-attest-reject-guards", "elapsed_seconds": 55.2}
+
+
+--- stderr ---
+

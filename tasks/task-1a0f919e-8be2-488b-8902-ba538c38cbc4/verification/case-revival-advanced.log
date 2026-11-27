@@ -1,0 +1,14 @@
+case_id: case-revival-advanced
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-revival-advanced.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"case": "case-code-credentials", "rc": 0, "status": "assert_pass"}
+{"case": "case-main-advanced-reject", "rc": 0, "status": "assert_pass"}
+{"case": "case-main-advanced-reverify", "rc": 0, "status": "assert_pass"}
+{"ok": true, "failures": [], "stage": "assert", "part": "advanced", "revived_cases": ["case-code-credentials", "case-main-advanced-reject", "case-main-advanced-reverify"], "elapsed_seconds": 276.4}
+
+
+--- stderr ---
+

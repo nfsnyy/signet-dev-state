@@ -1,0 +1,14 @@
+case_id: case-revival-submit-remote
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-revival-submit-remote.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"case": "case-submit-shape-c", "rc": 0, "status": "assert_pass"}
+{"case": "case-submit-remote-objects", "rc": 0, "status": "assert_pass"}
+{"case": "case-submit-source-pin", "rc": 0, "status": "assert_pass"}
+{"ok": true, "failures": [], "stage": "assert", "part": "submit-remote", "revived_cases": ["case-submit-shape-c", "case-submit-remote-objects", "case-submit-source-pin"], "elapsed_seconds": 149.3}
+
+
+--- stderr ---
+

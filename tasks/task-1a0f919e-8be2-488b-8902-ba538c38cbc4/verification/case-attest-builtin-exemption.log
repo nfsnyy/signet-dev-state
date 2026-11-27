@@ -1,0 +1,11 @@
+case_id: case-attest-builtin-exemption
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-attest-builtin-exemption.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "case": "case-attest-builtin-exemption", "elapsed_seconds": 21.5}
+
+
+--- stderr ---
+
