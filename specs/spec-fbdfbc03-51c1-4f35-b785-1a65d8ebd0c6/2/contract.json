@@ -1,0 +1,209 @@
+{
+  "contract_id": "t27-claims-package-attest-builtin-contract",
+  "contract_type": "target",
+  "operation_set": null,
+  "interfaces": null,
+  "environment": {
+    "runner": "python",
+    "allowed_env": [
+      "SIGNET_BASE_URL",
+      "SIGNET_STATE_REPO",
+      "SIGNET_PLATFORM_REPO",
+      "PATH",
+      "SYSTEMROOT",
+      "SYSTEMDRIVE",
+      "WINDIR",
+      "USERPROFILE",
+      "HOMEDRIVE",
+      "HOMEPATH",
+      "TEMP",
+      "TMP",
+      "PYTHONUTF8"
+    ],
+    "dependency_files": [
+      "task-draft.md"
+    ],
+    "endpoints": {
+      "service": "SIGNET_BASE_URL 指向被测服务自引用；复活五案经其打活体服务（编排账号 t18-orch 由验收人事先建立）",
+      "state_repo": "SIGNET_STATE_REPO 指向可弃置状态仓克隆；复活 runner 自其 specs/spec-d2f55adc-278e-47b7-8af7-6a2528941f4e/2/ 原样读取 T18 v2 冻结夹具",
+      "platform_repo": "SIGNET_PLATFORM_REPO 只定位平台被测代码（in-proc 夹具 sys.path 与复活 runner 引用），禁止硬编码绝对路径"
+    },
+    "setup_command": null
+  },
+  "assets": {
+    "task-draft.md": "d69cebc2ad190ddfe375d0c3918930b2d10e26acdb609c1487fceaf3f4fc8c06",
+    "case_t27_common.py": "5374fb31cb93c5fb880bf8b8ed5c5a7465bc98ae86272412e406e69657e53016",
+    "case-claims-package.py": "2ef2b0577c6f82e7cdf57feaccd759660505608b05b0a55de10068e22ead9338",
+    "case-attest-builtin-exemption.py": "eed0567df08009789f6f69fa95529e6e9a7129964a1e2aa75df2517e335dcb23",
+    "case-attest-reject-guards.py": "b7823baaf5111ee79ca8a43ecdc7f9cc12446c90ef7f1f7b033d6644398b1474",
+    "case-claims-auth-unchanged.py": "215a4b5b04765942f3b3c702e1296ac59e38232b4d72057690c46c154d21548e",
+    "case-fixture-verdict-norms.py": "b35c5a4021d43a27475c6804b7d4b99ed5f40050985c94591d965721c8bff3ec",
+    "case-revival-submit.py": "643f5630cd67bcfe2552484268f9ad133a19c022a3ebd669cd26b38712b3e35d",
+    "case-revival-submit-remote.py": "ec5296a5eb10ac250c632390f7af2b45a6bfc171a940be1a22f9797966e11115",
+    "case-revival-verify.py": "4bf8d7887da31603ba10a490893c3e6d79c0466b4bf67c0b08a6cbf3759c370c",
+    "case-revival-advanced.py": "d23ff1e126f93144c32db4d61475cc502ef65cb9e93e8772ffc40d550c3fc0a2",
+    "case-revival-close.py": "e325a4a325db5412ba69c517c4f31de474f4eca0d50f596b0f8ab5e324bf0aa9"
+  },
+  "cases": [
+    {
+      "case_id": "case-claims-package",
+      "title": "REQ-3/AC-01：claim 账号路径响应补任务包——恰七键含 package、spec_pin 对账、与 sigt 路径同源（剔除 lease 全等）、Draft 带包不报错（规格目标红：基线恰六键缺 package；起草轮冒烟 23.8s）",
+      "command": [
+        "python",
+        "case-claims-package.py"
+      ],
+      "fixtures": [
+        "case-claims-package.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-attest-builtin-exemption",
+      "title": "REQ-6/AC-02：attest 门 required 与 code_task_context 对齐——builtin 无 code_repo 豁免：submit 五段受理 + verify 无 attest 全链路 Verified（规格目标红：基线 verify.code_attestation_required，#55 矛盾本体；起草轮冒烟 7.9s）",
+      "command": [
+        "python",
+        "case-attest-builtin-exemption.py"
+      ],
+      "fixtures": [
+        "case-attest-builtin-exemption.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-attest-reject-guards",
+      "title": "REQ-6/AC-02 拒否守护：builtin 携 code → code_attestation_unexpected（目标形态；基线 source_commit_mismatch 属目标红）+ 闭环无 attest 仍必索（不回退，基线即绿）+ code_task_context 对齐见证（起草轮冒烟 13.9s）",
+      "command": [
+        "python",
+        "case-attest-reject-guards.py"
+      ],
+      "fixtures": [
+        "case-attest-reject-guards.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-revival-submit",
+      "title": "REQ-6/REQ-7/AC-03 复活 A 部：T18 v2 冻结 case-submit-report + case-submit-shape-a/b 原样重跑，逐案 verdict 解析零 stage=fixture 假绿（规格目标红：基线 claims 无 package 致 fixture bail；净室预估 42.0s≤45s）",
+      "command": [
+        "python",
+        "case-revival-submit.py"
+      ],
+      "fixtures": [
+        "case-revival-submit.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-revival-submit-remote",
+      "title": "REQ-6/REQ-7/AC-03 复活 B 部：case-submit-shape-c + case-submit-remote-objects/source-pin（规格目标红同 A 部；净室预估 36.1s）",
+      "command": [
+        "python",
+        "case-revival-submit-remote.py"
+      ],
+      "fixtures": [
+        "case-revival-submit-remote.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-revival-verify",
+      "title": "REQ-6/REQ-7/AC-03 复活 C 部：case-verify-worktree + case-verify-pin-positive/tamper（规格目标红同 A 部；净室预估 35.7s）",
+      "command": [
+        "python",
+        "case-revival-verify.py"
+      ],
+      "fixtures": [
+        "case-revival-verify.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-revival-advanced",
+      "title": "REQ-6/REQ-7/AC-03 复活 D 部：case-code-credentials + case-main-advanced-reject/reverify（规格目标红同 A 部；净室预估 33.1s）",
+      "command": [
+        "python",
+        "case-revival-advanced.py"
+      ],
+      "fixtures": [
+        "case-revival-advanced.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-revival-close",
+      "title": "REQ-6/REQ-7/AC-03 复活 E 部：case-merge-conflict + case-close-ship/retry/recovery（规格目标红同 A 部；净室预估 42.6s；末部，跑完全部五部后验收人停用 t18-orch）",
+      "command": [
+        "python",
+        "case-revival-close.py"
+      ],
+      "fixtures": [
+        "case-revival-close.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-fixture-verdict-norms",
+      "title": "REQ-6/AC-04：三件套编写规范新增 §2.4 fixture 与终态 verdict 纪律三锚齐（fixture 失败不得 ok:true / 终态 verdict 区分 stage / 冻结前排查 stage=fixture；规格目标红：基线 §2.4 不存在；起草轮冒烟四锚全缺）",
+      "command": [
+        "python",
+        "case-fixture-verdict-norms.py"
+      ],
+      "fixtures": [
+        "case-fixture-verdict-norms.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    },
+    {
+      "case_id": "case-claims-auth-unchanged",
+      "title": "REQ-10/AC-05 must-not 守护：claim 安全模型不变——匿名 401、编排账号 claim Ready/Draft 受理且六键语义类型不变、错项目 sigt 403 authz.project_denied（现行即绿；起草轮冒烟基线绿 25.0s）",
+      "command": [
+        "python",
+        "case-claims-auth-unchanged.py"
+      ],
+      "fixtures": [
+        "case-claims-auth-unchanged.py",
+        "case_t27_common.py"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "\"ok\": true"
+      }
+    }
+  ]
+}

@@ -1,12 +1,7 @@
 ---
 {
   "created_at": "2026-11-27T01:57:05.407Z",
-  "lease": {
-    "claimed_at": "2026-11-27T05:54:46.206Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-28T05:54:46.206Z",
-    "proposal_id": null
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "remote-platform-usage",
@@ -14,22 +9,23 @@
   "spec_pin": {
     "acceptance_card": {
       "sha256": "10a8cf978896247bcba5fd5c2c3ff6dc7494888bb453754f767941ee6f4181dc",
-      "version": "1"
+      "version": "2"
     },
     "contract": {
-      "sha256": "2c942abede9de653245f23dd33586aabbbb91fc0fb8f4e7d724d3e23b4b9912c",
-      "version": "1"
+      "sha256": "5d3e8b36f5aa0c71bef20dcb00e98c42802d838e2c17e9991d36f2434af6d1aa",
+      "version": "2"
     },
     "mapping": {
       "sha256": "f60fde195d8015804a49fe0e6255a4439b8e4611b779f447f7dc3f1ac7955bf6",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-fbdfbc03-51c1-4f35-b785-1a65d8ebd0c6"
   },
-  "state": "In Progress",
+  "state": "Ready",
   "task_id": "task-1a0f919e-8be2-488b-8902-ba538c38cbc4",
   "title": "T27 claim 响应补任务包与 attest 门 builtin 豁免（#53+#55）+ T18 逃逸案复活重跑",
-  "updated_at": "2026-11-27T05:54:46.228Z"
+  "updated_at": "2026-11-27T06:59:11.496Z",
+  "void_reason": null
 }
 ---
 # T27 claim 响应补任务包与 attest 门 builtin 豁免（#53+#55）+ T18 逃逸案复活重跑（任务草稿）

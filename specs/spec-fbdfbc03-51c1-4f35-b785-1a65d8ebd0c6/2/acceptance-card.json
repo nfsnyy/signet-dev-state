@@ -1,0 +1,43 @@
+{
+ "card_id": "t27-claims-package-attest-builtin-card",
+ "title": "T27 claim 响应补任务包与 attest 门 builtin 豁免（#53+#55）+ T18 逃逸案复活重跑（REQ-3/REQ-6/REQ-7）",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（复活五案经其打活体服务，由服务端执行取服务端进程环境；**被测服务须以 SIGNET_STATE_REPO 绑定启动**——T18 夹具项目流前置，repo=pid 经服务端项目克隆解析+读前 fetch 整合；起草轮 e2e 冒烟实证），默认 8000 须空闲（本案不占用）。in-proc 五案经 TestClient 起应用实例或直调服务层、私有 HOME 落账号表，与被测服务进程隔离。2) SIGNET_STATE_REPO=可弃置状态仓克隆——复活 runner 自其 specs/spec-d2f55adc-278e-47b7-8af7-6a2528941f4e/2/ 原样读取 T18 v2 冻结夹具（字节不改、不复制改编、不重冻）；编排真实写服务侧项目注册表与各案自建 file:// 远端。3) SIGNET_PLATFORM_REPO 只定位被测代码（in-proc 夹具 sys.path 与 aidev-admin 子进程），禁硬编码绝对路径。4) allowed_env=标准九项 + SIGNET 三件套 + PYTHONUTF8；全部 Python 资产 py_compile。5) 编排副作用：编排账号 t18-orch 由验收人事先建立（与 T18 验收同口径，验收后 disable），复活 runner 只做登录探针、未预置即 stage=fixture 收场；复活案经 /api/projects 注册 t18-* 项目（服务侧数据目录）。6) 红态声明：AC-01/AC-02（豁免段）/AC-03/AC-04 目标红=缺失能力本身（逐案红理由与起草轮冒烟实测见 task-draft.md §4 表）；AC-02 拒否守护探针 B 基线呈 source_commit_mismatch（拒否家族，随修复细化，同属目标红）、探针 C 与 AC-05 现行即绿。起草轮 e2e 冒烟（绑定服务+预置 t18-orch）：复活 A 部三案呈历史假绿形态 {\"ok\": true, \"stage\": \"fixture\"}（rc=0，约 11s/案），runner 判 fake_green、终态 ok:false+stage=fixture——#53 假绿形态与 §2.4 剔除纪律实测命中。7) 终态 verdict 纪律（本案 §2.4 锚）：机测案终态 ok:true 必带 stage=assert（或纯断言无 stage 归一 assert）；fixture 前置失败一律 ok:false+stage=fixture；验收对账先剔除 stage=fixture 型假绿。8) 分层归类（T26 口径）：本案十案全部集成层；平台既有快速层 34 案零改动面；回归口径=快速层全绿 + 集成层影响面关联子集（实现轮按 delta 对账钉名，禁\"全量回归\"无差别措辞，规范 §2.3）。9) 复活五案拆部时长按 T18 v2 实测分摊 42.0/36.1/35.7/33.1/42.6s，均低于 §2.2 的 45s 拆案线，不声明自定义 timeout（默认 60s 有余量）。10) 基线 HEAD=0bf62df（T26 已落地）；本案 code_class=false（实现面=aidev/ 服务代码，builtin，过渡纪律 freeze 裁定 false，task-draft §7-8）；不 freeze、不宣布完成。11) 裁决项（等 operator）：T26 计数钉演化处置（本案默认不新增 platform unittest；若实现轮必须新增 → 按 #52 口径 T26 计数钉案不进本案回归面、标记演化，或其他处置报 operator 裁定；新增类必须显式 layer 类属性）；T18 关闭证据效力复核结论登记 AC-06 manual-results。12) interfaces 显式 null（沿 T22 裁决 claims POST 不入 interfaces 声明）。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "claim 账号路径响应补任务包：POST /api/tasks/{task_id}/claims 凭用户凭据（非 sigt）的成功响应在既有六键（task_id/state/lease/handoff_token/authoritative/commit）之上恰增 package 一键（恰七键、六键语义与类型不变）；package 与 sigt 接管响应（claim_with_sigt）任务包同源同构（同一 build_task_package），含 metadata.spec_pin（与任务账本钉扎一致）、assets、materials、workspace_files 全量字段；Draft 任务编排领取（spec_pin=null）响应同样带包且不报错；sigt 接管路径响应不回退（仍含 package 且与账号路径全等）。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-6"],
+   "text": "attest 门 required 判定与 code_task_context 闭环判定对齐（builtin 无 code_repo 豁免）：内置项目无 code_repo 的任务即使 frontmatter 显式 code_class=true，submit 严格五段受理（不回退）、verify results 无 code 段全链路可验收直至 Verified（现状必红 verify.code_attestation_required，本案修复）；闭环任务（code_task_context 非空）显式 code_class=true 必携恰三键 code 段并对账钉扎的要求不回退（无 attest 仍 400 verify.code_attestation_required）；非闭环任务 results 携 code 段仍 400 verify.code_attestation_unexpected。对齐后 AC-04/AC-05 自洽：能携 code 的（闭环）必携、不能携的（builtin 非闭环）禁携。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-6", "REQ-7"],
+   "text": "T18 v2 逃逸集静态 16 案复活重跑全绿：case-submit-report、case-submit-shape-a/b/c、case-submit-remote-objects、case-submit-source-pin、case-verify-worktree、case-verify-pin-positive/tamper、case-code-credentials、case-main-advanced-reject/reverify、case-merge-conflict、case-close-ship/retry/recovery 在 claims 响应补包后逐一复活——每案终态 verdict ok:true 且 stage=assert（ok:true 无 stage 标记归一 assert），零 stage=fixture 型假绿入账；重跑方法学：T18 v2 冻结夹具原样取自状态仓 specs/spec-d2f55adc-278e-47b7-8af7-6a2528941f4e/2/（字节不改），五部共享 runner 单一资产目录复用 _t18-shared 基线（按契约顺序执行），每案隔离 USERPROFILE，编排账号 t18-orch 由 runner 预置（create-user、已存在则 reset-password 归一），逐案解析末行 verdict（ok:true 带 stage 标记一律假绿剔除、runner 不得呈 ok:true），16 案恰集核对，末部 best-effort 停用 t18-orch；五部拆案（submit 3 案 / submit-remote 3 案 / verify 3 案 / advanced 3 案 / close 4 案）按 T18 v2 实测时长均 ≤45s。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-6"],
+   "text": "三件套编写规范增补 fixture 与终态 verdict 纪律（doc/三件套编写规范.md 新 §2.4，§2.3 分层口径之外独立成条）：①机测案 fixture 失败（环境缺失、服务不可达、依赖建立失败、超时、意外异常）不得呈现 ok:true，一律 ok:false（可带 stage:\"fixture\" 或显式 skipped 语义标记）；②终态 verdict 必须区分 stage——验收对账解析末行 JSON 时 ok:true 只允许 stage=assert（或纯断言无 stage 形态），带 stage 标记的终态输出一律按假绿剔除、不得计入通过清单；③freeze/refreeze 前自验须逐案排查\"全绿\"清单无 stage=fixture 型 verdict（与 #12g 最小冒烟同责）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must-not",
+   "reqs": ["REQ-10"],
+   "text": "claim 响应补包不得附带任何 claim 安全模型变化（REQ-10 为独立任务，本案不碰）：匿名 POST claims 仍 401；编排账号凭据 claim Ready/Draft 任务仍受理（现行语义，REQ-10 落地前不变）；sigt repo 绑定校验不变（错项目 sigt 接管仍 403 authz.project_denied）；响应六键语义与类型不变。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-6", "REQ-7"],
+   "text": "【人工】T18 关闭证据效力复核：验收人逐案核对复活重跑全量日志（16/16 案 stage=assert、无假绿剔除记录），据此裁定 T18 关闭证据效力（维持/补强/削弱并逐条说明）写入 manual-results（带 sha256）；同步登记裁决项处置结论——本案默认不新增 platform unittest（回归全部由冻结机测案承载，T26 计数钉 34/41/75 不受影响）；若实现轮认定必须新增 unittest 方法，按 #52 口径标记演化（T26 计数钉案不进本案回归面）并留痕。manual-results 落证据（含 sha256）。"
+  }
+ ]
+}
