@@ -1,0 +1,47 @@
+{
+ "mapping_id": "t27-claims-package-attest-builtin-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-3"],
+   "case_ids": ["case-claims-package"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-6"],
+   "case_ids": ["case-attest-builtin-exemption", "case-attest-reject-guards"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-6", "REQ-7"],
+   "case_ids": [
+    "case-revival-submit",
+    "case-revival-submit-remote",
+    "case-revival-verify",
+    "case-revival-advanced",
+    "case-revival-close"
+   ]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-6"],
+   "case_ids": ["case-fixture-verdict-norms"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-claims-auth-unchanged"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": true,
+   "reqs": ["REQ-6", "REQ-7"],
+   "case_ids": []
+  }
+ ]
+}
