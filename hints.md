@@ -181,6 +181,11 @@
 - **外层案超时默认 60s 会杀复活部级案**：local_verify 外层 per-case 超时取 CLI 进程 SIGNET_CASE_TIMEOUT（默认 60）——verify 复活五部（单部 110-320s）必须显式 `SIGNET_CASE_TIMEOUT=900`；该变量不在 allowed_env，内层 runner 仍走冻结默认（v2=180），两层互不干扰。
 - **语义变更类派活卡必附「失效面盘点」（T28 组卡漏项，owner 一问引出）**："范围=需求已确认条目"的线性映射会漏掉需求的二阶失效面——新语义落地后哪些**现存文本**变成假话（双 skill、规范、模板、hints、本卡自身流程）。T28 实证：REQ-10 正文只写服务端语义，组卡照文本映射，漏列"双 skill 建号纪律修订"（模板 dispatch-card.md 本身就是被改对象，套用即复制旧框架——与 :173 登记路由三连败同机理：现存制品拉力 > 抽象规则）。**硬闸（自此执行）**：凡安全模型/协议语义/流程变更类任务，派活卡"范围+纪律"节必须含失效面盘点条目——枚举将被新语义证伪的现存文本清单（skill/规范/hints/模板），列入三件套合同面与验收锚；拿不准是否语义变更类，按「存疑→owner」报裁。
 
+## 派活铸票教训（T28 入场 block，2026-11-27）
+
+- **派活 sigt 的 actor 一律=签发 operator（nfsnyy），执行者走 `--on-behalf-of`**：sigt-reissue `--actor` 填执行者账号（spec-tN/agent-tN）是错的——sigt actor ≠ 租约持有人时 claim_with_sigt 撞 claim.lease_active（claims.py:170），委托转交路径（takeover，:172）根本不触发。正确形态：actor=签发人（问责锁定，AC-16）、obo=执行者（归因），claim 事件呈 `actor=nfsnyy obo=<执行者>`。REQ-10 落地后 sigt 身份派生自 claim 记录，此类错票问题自然消亡。
+- **入场 block 是健康信号**：spec-t28 拒越权接管他人租约、拒无租约开工、列三选一处置项等 operator——硬性入场顺序被正确执行，block 通道按设计工作。
+
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
 - **sigt 委托流 agent 腿必须先 login 执行者账号再 claim --handoff**：obo 归因记录的是 CLI 本人登录身份，不登录则回落 sigt actor（nfsnyy）——后果链：lease.renewed 而非 task.claimed（obo=执行者）→ latest_claim_implementer 解析为编排人 → verify.self_review 自审闸拦截（夹具 v1 因此 void 重建）。返场四要素「login 谁」不是形式，是归因链的源头。
