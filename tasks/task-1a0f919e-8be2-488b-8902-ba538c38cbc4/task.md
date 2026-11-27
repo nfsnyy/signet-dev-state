@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-fbdfbc03-51c1-4f35-b785-1a65d8ebd0c6"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-1a0f919e-8be2-488b-8902-ba538c38cbc4",
   "title": "T27 claim 响应补任务包与 attest 门 builtin 豁免（#53+#55）+ T18 逃逸案复活重跑",
-  "updated_at": "2026-11-27T09:37:07.099Z",
+  "updated_at": "2026-11-27T09:43:19.952Z",
   "void_reason": null
 }
 ---
