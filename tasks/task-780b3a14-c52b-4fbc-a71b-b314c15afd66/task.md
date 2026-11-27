@@ -1,6 +1,6 @@
 ---
 {
-  "code_class": true,
+  "code_class": false,
   "created_at": "2026-11-26T02:23:21.655Z",
   "lease": null,
   "owner": "nfsnyy",
