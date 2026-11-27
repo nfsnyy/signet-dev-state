@@ -50,7 +50,7 @@
 - **机测用例「红态交付」会掩盖代码路径**：冻结用例 case-settings-pat.py 第 204 行对 3 元组按 2 值解包的缺陷，因 else 分支不可达而未暴露。起草三件套后应做一次「直调冒烟」让每条断言路径至少被执行一次（哪怕以红预期）——与 #12g「refreeze 前 fixture 冒烟」同族。
 - **给 freeze 加全局限门前，先 grep 既有测试的 fixture 走向**：本平台基线测试的任务 requirement 全是自由文本（"test"/"y"），硬门禁会全灭。T9 解法=门禁挂交互会话面（cookie），operator CLI（Bearer）保留自由引用。
 - **需求 requirement.md 重写时务先剥旧「判据条目」节再随参数重建**：否则提交/确认会把条目节重复追加，confirm 全量比对直接 entries_mismatch。
-- **平台仓全量回归很慢**（PBKDF2 登录 + 子进程 CLI，>10 分钟）：收尾前尽早后台起跑并给足超时（SIGNET_REQUEST_TIMEOUT），别放交付前才跑。
+- **full 层回归（>10 分钟）仅 verify/总验按需触发**：尽早后台起跑并给足超时（SIGNET_REQUEST_TIMEOUT≥600），别放交付前才跑；agent 自验不跑全量（quick 层+卡面机测案，口径见规范 §2.3）。（2026-11-27 改写：T26 分层后语境收窄，原"交付前全量"前提已退役。）
 - **驳回弹回微修复的标准回合**：reject --category implementation（Implemented→Ready）→ 重 login 校正身份 → claim（核事件 actor/obo）→ resubmit；代码零变更也能干净重交（T9 归因修正回合实证）。
 - **常驻 8000 服务实例的代码版本会漂移**：平台仓工作副本在任务执行期间持续被改，常驻实例不重载——执行 session 的写动词经 HTTP 命中的是旧码（T11 首交证据未入库事故：实例为 15:14 启动的 pre-T11 旧码，submit 走了无入库的旧路径）。operator 处置验收前：① 确认被测/常驻实例启动时间晚于本轮首个代码改动；② 探针翻转实证（T11 用例：匿名打证据端点，旧码 401 / 新码 404）；③ 根治候选=api  verb-ready 的服务编排纪律（单实例守护+版本自省端点，入设计稿 #25④）。
 
@@ -140,7 +140,7 @@
 
 ## 队列（remote-platform-usage 链）
 
-- **remote-platform-usage 链当前队列（2026-11-27 T26 关闭后更新；REQ-10 任务排期与 attest 修门排期待 owner 确认）**：T24 已 Done（11-26，平台仓 beb3367）→ T26 已 Done（11-27，测试分层 #54①② 落地平台仓 0bf62df——待 origin 恢复补推；过程产物：refreeze v2 修冻结案缺陷、attest 门 builtin 矛盾实证为 #55、替身桩抖动登记 #56、4 项 enhancement 转登）→ T27 候选"claim 响应补任务包 + T18 16 案复活重跑"（#53，待 owner 立项）→ attest 修门任务（#55，builtin code_class 解锁前置，建议 T27 前或随同）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。（探针账号无 GC 改进点已迁 §15 #61。）
+- **remote-platform-usage 链当前队列（2026-11-27 T27 关闭后更新；REQ-10 任务排期待 owner 确认）**：T24 已 Done（11-26，beb3367）→ T26 已 Done（11-27，测试分层，0bf62df）→ T27 已 Done（11-27，#53 claim 补包+#55 attest 修门+T18 16 案复活，平台仓 5f6202a；过程产物：refreeze v2 修两冻结案、§15 #62/#63 新登记）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed，排期待确认；起草须把 tester 权限语义列裁决项）→ T25（REQ-9 端到端净室总验，Draft 待排，用户有意扩充混沌/故障注入场景，收链尾）。hints-review 修正案（REQ-6 退役流）回 draft 待 owner 页面重 confirm；hints-review 实现任务 P2。
 
 ## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
 
@@ -152,7 +152,7 @@
 
 ## 平台操作要点（code_class 旗标落盘，2026-11-26 T26 首次）
 
-- **T24 机制 ship 前 code_class 无正式写入通道**：任务 frontmatter 缺省无该字段（缺省 false）；签署摘要裁定 code_class=true 的任务，freeze 后由 operator 簿记直改 frontmatter 补旗标 + 披露 commit（范式 a2e8de4，注明裁决来源）。T24 ship 后改用其正式通道。code_class=true 任务 verify results 必携 code attest 段（T24 AC-04），实现派活卡须写明。**（2026-11-27 修正）**：attest 必携仅适用非内置闭环任务——builtin code_class=true 会撞上 attest 门与五段门矛盾（设计稿 #55），修门落地前 builtin 一律裁定 false。
+- **T24 机制 ship 前 code_class 无正式写入通道**：任务 frontmatter 缺省无该字段（缺省 false）；签署摘要裁定 code_class=true 的任务，freeze 后由 operator 簿记直改 frontmatter 补旗标 + 披露 commit（范式 a2e8de4，注明裁决来源）。T24 ship 后改用其正式通道。code_class=true 任务 verify results 必携 code attest 段（T24 AC-04），实现派活卡须写明。**（2026-11-27 T27 起）**：attest required ≡ 显式 code_class=true ∧ 闭环（code_task_context 非空）——builtin 无 code_repo 任务豁免 attest（#55 修复已 ship 5f6202a），但携 code 段仍 verify.code_attestation_unexpected。
 
 ## 实现与回归经验（T24 实现期，agent-t24 提案 + operator 评审合入，2026-11-26）
 
@@ -167,12 +167,18 @@
 ## operator 流程教训与收官登记（T26 测试分层关闭，2026-11-27）
 
 - **enhancement 提案必须在任务 In Progress 窗口内 sync**：T26 的 3 项提案在 v1 实现窗口形成（outbox），撞上 block→refreeze（租约释放）→submit，sync 时全被 enhancement.invalid_state 拒收（落账 6be4105）——提案 base 钉旧租约+旧 pin，submit 后任务非 In Progress 即腐烂。正解：agent 登记后 operator 当场 sync，或将 sync 列为 submit 前收尾前置；内容抢救=operator 侧转登（本批 4 项见末条）。
-- **T24 attest 门与五段门对 builtin code_class=true 互相矛盾（平台缺陷，设计稿 #55）**：submit 门（AC-05）builtin 禁携 code 段且不留 code_submission 钉扎；verify 门（AC-04，codeflow.explicit_code_class 不看 builtin）显式 code_class=true 必携 code 段并对账钉扎——builtin code_class=true 任务逻辑上永不可验收（T26 实证：6 机测案全绿仅卡此门；T24 自身未命中因验收时 8000 跑旧码、门未生效）。**过渡期纪律（修门落地前）：builtin 任务 freeze 裁定 code_class 一律 false**（与 task_code_class 内置缺省口径一致），T26 已按此翻转（c6fb09c，用户裁定 A 方案）。
+- **T24 attest 门与五段门对 builtin code_class=true 互相矛盾（平台缺陷，设计稿 #55）**：submit 门（AC-05）builtin 禁携 code 段且不留 code_submission 钉扎；verify 门（AC-04，codeflow.explicit_code_class 不看 builtin）显式 code_class=true 必携 code 段并对账钉扎——builtin code_class=true 任务逻辑上永不可验收（T26 实证：6 机测案全绿仅卡此门；T24 自身未命中因验收时 8000 跑旧码、门未生效）。**（2026-11-27）#55 已由 T27 修复并 ship（5f6202a，required 与 code_task_context 对齐），过渡纪律"builtin 一律 false"同期退役。**
 - **单线程 HTTPServer 替身桩负载抖动（设计稿 #56）**：test_git_credential_hygiene 的 git ls-remote 30s 超时在 T26 验收日 3/5 失败率（agent v2 首跑、operator verify 首轮、单案复跑各中一次），绿轮 96-98s 正常。快速层成为验收门后此类抖动直接挡闸，修桩（ThreadingHTTPServer/连接管理）随 #53 族测试基建排期。
 - **改进点与经验分通道（#13 裁定再实证，owner 纠正）**：T26 收官 4 项改进点（手册旧语义/zip 探针/commit_hash 通道/projection 健壮性）初误登本文件，已按分通道迁移设计稿 §15 #58（enhancement 池）——hints 只留经验（教下次怎么不上当），backlog 一律进 §15 池。
 - **登记路由三次失效的机理与硬闸（T23 原始、T24 close 146c240 复发未发现、T26 close 再复发，owner 三问引出）**：§1.3 路由表一直在 skill 里且每 session 加载，仍三连犯——①收官"批次"框架把 N 条分类决策压成一次落账；②近期错误先例（146c240）的拉力大于 prose 规则；③"转登保全"框架下条目自带的 enhancement 标签被当内容描述而非路由指令；④drift 护栏只查 skill 文本管不到登记行为。**硬闸（自此执行）**：凡收官/登记批次，close 摘要必须附**逐项路由表**（条目→性质[经验/债务/改进点/判据]→去向），owner 审摘要时一眼可查；摘要无路由表即视为未完成的登记。模板固化已登记 §15 #59。
 - **存疑即问人（owner 建议入闸，2026-11-27）**：分类拿不准的条目**不得自行落笔**——按 §1.3"先问要不要还"仍不清的，连同分类建议报 owner 裁定（与 #47 范围分类由人裁定同原则）；路由表允许第四值「存疑→owner」。宁可多问一次，不可猜着入库。
-- **hints 退役仪式（2026-11-27 owner 修正案过渡期，hints-review REQ-6 页面化前）**：hints 不再是只增不销——operator 在 close 摘要附**退役候选**（理由四分类：已晋升 skill/规范、对应债务已偿还、一次性事件已蒸馏他处、误判噪音），owner 对话确认后移除；git 历史即审计，移除不丢账。首批候选触发点：:142 规范条（T27 ship 后）、builtin code_class 过渡纪律（#55 修门后）、dispatch-card 模板修复后的 sigt 传输条目。
+- **hints 退役仪式（2026-11-27 owner 修正案过渡期，hints-review REQ-6 页面化前）**：hints 不再是只增不销——operator 在 close 摘要附**退役候选**（理由四分类：已晋升 skill/规范、对应债务已偿还、一次性事件已蒸馏他处、误判噪音），owner 对话确认后移除；git 历史即审计，移除不丢账。首批候选触发点：:142 规范条（T27 ship 后）、builtin code_class 过渡纪律（#55 修门后）、dispatch-card 模板修复后的 sigt 传输条目。**（2026-11-27 执行记录）**：前两项已经 owner 确认移除/改写（队列行刷新、:53 改写、:155/:170 过渡纪律退役）；余 sigt 传输条目待 dispatch-card 模板修复。
+
+## operator 流程教训（T27 关闭，2026-11-27）
+
+- **8000 重启必须显式绑仓**：`python -m aidev.web.server --port 8000 --repo <状态仓>`（或 SIGNET_STATE_REPO）——漏绑时 health/login 正常（账号在 HOME 不在仓），但 verify 等 repo 依赖动词在 ensure_repository 炸 NotADirectoryError（T27 verify 首传实证）。重启后探针除 health 外须加一个 repo 依赖动词（如 log）。
+- **verify --execute 与活体服务案的 SIGNET_BASE_URL 冲突（§15 #63 修复前绕行）**：CLI API 基地址与案件被测服务共用同一变量——results 模式手工通道：官方 `execute_cases_locally` 驱动跑案（进程内携 SIGNET_BASE_URL=被测实例）→ `assemble_results_document` 装配 → CLI `verify --results --evidence ...`（不携 SIGNET_BASE_URL，走 client.json 8000）。驱动范式存 `iteration-1/workspaces/t27-verify/run_cases.py`。
+- **外层案超时默认 60s 会杀复活部级案**：local_verify 外层 per-case 超时取 CLI 进程 SIGNET_CASE_TIMEOUT（默认 60）——verify 复活五部（单部 110-320s）必须显式 `SIGNET_CASE_TIMEOUT=900`；该变量不在 allowed_env，内层 runner 仍走冻结默认（v2=180），两层互不干扰。
 
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
