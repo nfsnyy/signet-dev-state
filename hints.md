@@ -175,6 +175,7 @@
 - **T24 attest 门与五段门对 builtin code_class=true 互相矛盾（平台缺陷，设计稿 #55）**：submit 门（AC-05）builtin 禁携 code 段且不留 code_submission 钉扎；verify 门（AC-04，codeflow.explicit_code_class 不看 builtin）显式 code_class=true 必携 code 段并对账钉扎——builtin code_class=true 任务逻辑上永不可验收（T26 实证：6 机测案全绿仅卡此门；T24 自身未命中因验收时 8000 跑旧码、门未生效）。**过渡期纪律（修门落地前）：builtin 任务 freeze 裁定 code_class 一律 false**（与 task_code_class 内置缺省口径一致），T26 已按此翻转（c6fb09c，用户裁定 A 方案）。
 - **单线程 HTTPServer 替身桩负载抖动（设计稿 #56）**：test_git_credential_hygiene 的 git ls-remote 30s 超时在 T26 验收日 3/5 失败率（agent v2 首跑、operator verify 首轮、单案复跑各中一次），绿轮 96-98s 正常。快速层成为验收门后此类抖动直接挡闸，修桩（ThreadingHTTPServer/连接管理）随 #53 族测试基建排期。
 - **改进点与经验分通道（#13 裁定再实证，owner 纠正）**：T26 收官 4 项改进点（手册旧语义/zip 探针/commit_hash 通道/projection 健壮性）初误登本文件，已按分通道迁移设计稿 §15 #58（enhancement 池）——hints 只留经验（教下次怎么不上当），backlog 一律进 §15 池。
+- **登记路由三次失效的机理与硬闸（T23 原始、T24 close 146c240 复发未发现、T26 close 再复发，owner 三问引出）**：§1.3 路由表一直在 skill 里且每 session 加载，仍三连犯——①收官"批次"框架把 N 条分类决策压成一次落账；②近期错误先例（146c240）的拉力大于 prose 规则；③"转登保全"框架下条目自带的 enhancement 标签被当内容描述而非路由指令；④drift 护栏只查 skill 文本管不到登记行为。**硬闸（自此执行）**：凡收官/登记批次，close 摘要必须附**逐项路由表**（条目→性质[经验/债务/改进点/判据]→去向），owner 审摘要时一眼可查；摘要无路由表即视为未完成的登记。模板固化已登记 §15 #59。
 
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
