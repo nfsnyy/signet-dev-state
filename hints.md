@@ -179,6 +179,7 @@
 - **8000 重启必须显式绑仓**：`python -m aidev.web.server --port 8000 --repo <状态仓>`（或 SIGNET_STATE_REPO）——漏绑时 health/login 正常（账号在 HOME 不在仓），但 verify 等 repo 依赖动词在 ensure_repository 炸 NotADirectoryError（T27 verify 首传实证）。重启后探针除 health 外须加一个 repo 依赖动词（如 log）。
 - **verify --execute 与活体服务案的 SIGNET_BASE_URL 冲突（§15 #63 修复前绕行）**：CLI API 基地址与案件被测服务共用同一变量——results 模式手工通道：官方 `execute_cases_locally` 驱动跑案（进程内携 SIGNET_BASE_URL=被测实例）→ `assemble_results_document` 装配 → CLI `verify --results --evidence ...`（不携 SIGNET_BASE_URL，走 client.json 8000）。驱动范式存 `iteration-1/workspaces/t27-verify/run_cases.py`。
 - **外层案超时默认 60s 会杀复活部级案**：local_verify 外层 per-case 超时取 CLI 进程 SIGNET_CASE_TIMEOUT（默认 60）——verify 复活五部（单部 110-320s）必须显式 `SIGNET_CASE_TIMEOUT=900`；该变量不在 allowed_env，内层 runner 仍走冻结默认（v2=180），两层互不干扰。
+- **语义变更类派活卡必附「失效面盘点」（T28 组卡漏项，owner 一问引出）**："范围=需求已确认条目"的线性映射会漏掉需求的二阶失效面——新语义落地后哪些**现存文本**变成假话（双 skill、规范、模板、hints、本卡自身流程）。T28 实证：REQ-10 正文只写服务端语义，组卡照文本映射，漏列"双 skill 建号纪律修订"（模板 dispatch-card.md 本身就是被改对象，套用即复制旧框架——与 :173 登记路由三连败同机理：现存制品拉力 > 抽象规则）。**硬闸（自此执行）**：凡安全模型/协议语义/流程变更类任务，派活卡"范围+纪律"节必须含失效面盘点条目——枚举将被新语义证伪的现存文本清单（skill/规范/hints/模板），列入三件套合同面与验收锚；拿不准是否语义变更类，按「存疑→owner」报裁。
 
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
