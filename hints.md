@@ -128,24 +128,19 @@
 - **sigt 聊天粘贴传输第三次出事（T9 全段垃圾、T24 截断、T26 单字符 R→J 致 actor→acror + HMAC 失效），根因是 skill 派活卡模板自身写着"sigt 代码块"（references/dispatch-card.md 入场段），与 T9 hints「严禁经聊天粘贴传输」正面冲突**——照模板出卡即犯规。禁令升级：**派活卡只写 sigt 文件路径（workspaces/<任务>/.sigt-<执行者>.txt），卡面禁止出现令牌本体**；operator 落盘 sigt 必须二进制写、无尾换行（文本模式 \r\n 会被 $(cat) 带入令牌），并以 `handoff-inspect "$(cat <文件>)"` 端到端实测后再发卡。模板修订已挂账 T26 收官 enhancement（与 proposal-ce8592ca 文档漂移同批）。
 - **agent 端只读探针可定界转录损坏**：handoff-inspect 显示 actor=null + 负载解码键名畸形 + 服务端签发代码写死四键，三条互证即可判定损坏在传输段而非签发侧，无需重签，改文件接力即可（本次实证）。
 
-## 平台债务观察（Draft 任务无作废通道，2026-11-25）
+## operator 流程教训（init-task 幂等自查，2026-11-25）
 
-- **Draft（未冻结）任务在现行状态机下无任何作废路径**：`void --reason cancel` 仅限 Ready/In Progress/Implemented（CANCELABLE_STATES）；`void --reason definition-defect` 走 spec 失效传播，要求已钉 spec_pin，Draft 无钉直接被 `void.spec_not_pinned` 拒；`reject --category input` 同样排除 Draft。operator 误建/重复 init-task 产生的草稿任务只能留在看板。实害：task-9d641492（重复 init 产物，正主 task-43e887e7，2026-11-25）。待补动词或放开 Draft+cancel。
-- **init-task 执行前/后必须查任务列表确认幂等现状**：重建类操作（void 后重立）尤其要先列出现存任务再决定是否需要新建，避免重试/双发产生不可清理的重复 Draft。
-- **init-task 缺同需求存活任务提示（建议项，非阻塞）**：同一 requirement 下秒级双发两个 Draft 平台零告警，全靠 operator 自查。建议在 init-task 时返回/展示同 requirement 未终态任务列表作提示（不硬阻塞，同需求多任务有合法场景，如 T15 主任务+返场临时任务）。
-- **补 Draft 作废动词时需一并定义语义：void（留痕作废）/ archive（看板移出、账本保留）/ delete（物理移除）三选一**，并处理事件投影不变量（events.jsonl 事件 ↔ tasks/ 投影的对应关系）。2026-11-25 手工删除 task-9d641492 是缺动词下的绕行，已造成"事件在、投影无"的缺口实例，补动词时应能修复这类存量。
-- **看板/任务列表缺同需求聚合视图**：同名任务平铺展示，operator 重建、返场临时任务等场景易产生多个同 requirement 任务，靠人眼比对发现重复（本次即用户从页面看出）。建议列表按 requirement 分组或至少高亮同名共存。
+- **init-task 执行前/后必须查任务列表确认幂等现状**：重建类操作（void 后重立）尤其要先列出现存任务再决定是否需要新建，避免重试/双发产生不可清理的重复 Draft（task-9d641492 教训；Draft 无作废通道的债务本体与同需求提示/聚合视图建议已迁设计稿 §15 #60）。
 
 ## 平台债务观察（T18 v2 冻结案假绿与回归方法学，2026-11-26）
 
 - **{"ok": true, "stage": "fixture"} 是假绿形态，逐案解析 verdict 时必须先剔除**：fixture-bail 型输出意味着该案什么都没测就收场（T18 v2 的 12/19 案因此空跑到 T23 验收才被发现）。债务本体已归位设计稿 §15 #53（含 owner 裁定的偿还方向与排期）；此处只记识别方法——看到 stage 标记的终态 verdict 一律回溯 fixture 前置是否真建立。
-- **起草规范增补（债务落点）**：机测案不得把 fixture 失败呈现为 ok:true——终态 verdict 必须区分 stage（fixture  bail 应 ok:false 或显式 skipped 标记），冻结前自验须检查"全绿"清单中无 stage=fixture 型 verdict。
+- **起草规范增补（已立项 T27，冻结前此处仅为提示）**：机测案不得把 fixture 失败呈现为 ok:true——终态 verdict 必须区分 stage（fixture bail 应 ok:false 或显式 skipped 标记），冻结前自验须检查"全绿"清单中无 stage=fixture 型 verdict。该规范修订已并入 T27 范围（spec-fbdfbc03 AC-04 / 三件套编写规范 §2.4），ship 后以规范文档为准、本条退役。
 - **回归 runner 方法学**：历史冻结案（T18/T22 系）依赖每案新鲜 USERPROFILE 的可弃置环境（编排账号预置、薄客户端案每分部独立存储）；裸 for 循环直跑会产生 401/429/重复建号等环境性假红或假绿。operator 复跑历史冻结案必须自建 runner：每案隔离 USERPROFILE + 按需预置编排账号 + 逐案解析 verdict（拒绝 stage=fixture 型假绿入账）。
 
-## operator 观察（2026-11-26，T23 关闭后补登）
+## 队列（remote-platform-usage 链）
 
-- **平台账号库无 GC，探针账号持续累积**：本机 users.json 已积 324 个账号（历史各任务验收探针/编排账号），多批"待验收后批量 disable"从未执行。影响：账号列表噪音、攻击面放大、验收建号撞名风险。建议登记 enhancement：探针账号生命周期管理（建号带 task 标签、任务 close 时批量 disable、账号列表默认过滤已停用）。队列位置建议：backlog 池低优先级，随 REQ-10 任务（编排账号退出 agent 面）一并评估——若单轨落地，agent 面账号大半自然消亡。
-- **remote-platform-usage 链当前队列（2026-11-27 T26 关闭后更新；REQ-10 任务排期与 attest 修门排期待 owner 确认）**：T24 已 Done（11-26，平台仓 beb3367）→ T26 已 Done（11-27，测试分层 #54①② 落地平台仓 0bf62df——待 origin 恢复补推；过程产物：refreeze v2 修冻结案缺陷、attest 门 builtin 矛盾实证为 #55、替身桩抖动登记 #56、4 项 enhancement 转登）→ T27 候选"claim 响应补任务包 + T18 16 案复活重跑"（#53，待 owner 立项）→ attest 修门任务（#55，builtin code_class 解锁前置，建议 T27 前或随同）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。
+- **remote-platform-usage 链当前队列（2026-11-27 T26 关闭后更新；REQ-10 任务排期与 attest 修门排期待 owner 确认）**：T24 已 Done（11-26，平台仓 beb3367）→ T26 已 Done（11-27，测试分层 #54①② 落地平台仓 0bf62df——待 origin 恢复补推；过程产物：refreeze v2 修冻结案缺陷、attest 门 builtin 矛盾实证为 #55、替身桩抖动登记 #56、4 项 enhancement 转登）→ T27 候选"claim 响应补任务包 + T18 16 案复活重跑"（#53，待 owner 立项）→ attest 修门任务（#55，builtin code_class 解锁前置，建议 T27 前或随同）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。（探针账号无 GC 改进点已迁 §15 #61。）
 
 ## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
 
@@ -176,6 +171,7 @@
 - **单线程 HTTPServer 替身桩负载抖动（设计稿 #56）**：test_git_credential_hygiene 的 git ls-remote 30s 超时在 T26 验收日 3/5 失败率（agent v2 首跑、operator verify 首轮、单案复跑各中一次），绿轮 96-98s 正常。快速层成为验收门后此类抖动直接挡闸，修桩（ThreadingHTTPServer/连接管理）随 #53 族测试基建排期。
 - **改进点与经验分通道（#13 裁定再实证，owner 纠正）**：T26 收官 4 项改进点（手册旧语义/zip 探针/commit_hash 通道/projection 健壮性）初误登本文件，已按分通道迁移设计稿 §15 #58（enhancement 池）——hints 只留经验（教下次怎么不上当），backlog 一律进 §15 池。
 - **登记路由三次失效的机理与硬闸（T23 原始、T24 close 146c240 复发未发现、T26 close 再复发，owner 三问引出）**：§1.3 路由表一直在 skill 里且每 session 加载，仍三连犯——①收官"批次"框架把 N 条分类决策压成一次落账；②近期错误先例（146c240）的拉力大于 prose 规则；③"转登保全"框架下条目自带的 enhancement 标签被当内容描述而非路由指令；④drift 护栏只查 skill 文本管不到登记行为。**硬闸（自此执行）**：凡收官/登记批次，close 摘要必须附**逐项路由表**（条目→性质[经验/债务/改进点/判据]→去向），owner 审摘要时一眼可查；摘要无路由表即视为未完成的登记。模板固化已登记 §15 #59。
+- **存疑即问人（owner 建议入闸，2026-11-27）**：分类拿不准的条目**不得自行落笔**——按 §1.3"先问要不要还"仍不清的，连同分类建议报 owner 裁定（与 #47 范围分类由人裁定同原则）；路由表允许第四值「存疑→owner」。宁可多问一次，不可猜着入库。
 
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
