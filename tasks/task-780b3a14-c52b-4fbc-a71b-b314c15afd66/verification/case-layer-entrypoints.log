@@ -1,0 +1,11 @@
+case_id: case-layer-entrypoints
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-layer-entrypoints.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "failures": [], "elapsed_seconds": 7.9, "counts": {"quick": 34, "integration": 41, "all": 75}}
+
+
+--- stderr ---
+

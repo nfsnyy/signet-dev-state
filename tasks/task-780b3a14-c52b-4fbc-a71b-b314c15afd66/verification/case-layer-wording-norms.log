@@ -1,0 +1,11 @@
+case_id: case-layer-wording-norms
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-layer-wording-norms.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "failures": [], "elapsed_seconds": 0.0, "norms": "doc/�����ױ�д�淶.md", "anchors": ["�޲��", "���ٲ�ȫ�� + ���ɲ�Ӱ��������Ӽ�", "��ʱ/����/�ش���ı��", "���в��Լ�����"]}
+
+
+--- stderr ---
+

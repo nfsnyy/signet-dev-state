@@ -1,0 +1,11 @@
+case_id: case-layer-wording-skills
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-layer-wording-skills.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "failures": [], "elapsed_seconds": 0.0, "checked": ["agent_drift_test", "agent_skill", "operator_drift_test", "operator_skill"]}
+
+
+--- stderr ---
+

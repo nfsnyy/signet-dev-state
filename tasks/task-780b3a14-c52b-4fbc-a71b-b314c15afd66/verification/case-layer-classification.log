@@ -1,0 +1,13 @@
+case_id: case-layer-classification
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-layer-classification.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "failures": [], "elapsed_seconds": 2.1, "quick_count": 34, "integration_count": 41, "files_seen": 17}
+
+
+--- stderr ---
+C:\myFolder\dsh\ai-registry\��������ƽ̨\iteration-1\tests\test_evidence_project_routing.py:23: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+
