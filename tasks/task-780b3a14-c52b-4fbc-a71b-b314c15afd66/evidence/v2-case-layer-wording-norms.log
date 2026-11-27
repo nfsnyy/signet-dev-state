@@ -1,0 +1,1 @@
+{"ok": true, "stage": "assert", "failures": [], "elapsed_seconds": 0.0, "norms": "doc/三件套编写规范.md", "anchors": ["无差别", "快速层全绿 + 集成层影响面关联子集", "定时/发布/重大核心变更", "既有测试集跑绿"]}

@@ -1,0 +1,1 @@
+{"ok": true, "stage": "assert", "failures": [], "elapsed_seconds": 0.0, "checked": ["agent_drift_test", "agent_skill", "operator_drift_test", "operator_skill"]}
