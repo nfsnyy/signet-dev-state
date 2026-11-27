@@ -1,0 +1,65 @@
+{
+ "mapping_id": "t26-test-layering-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": [
+    "REQ-1"
+   ],
+   "case_ids": [
+    "case-layer-classification"
+   ]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": [
+    "REQ-1"
+   ],
+   "case_ids": [
+    "case-layer-entrypoints",
+    "case-quick-layer-green"
+   ]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": [
+    "REQ-1"
+   ],
+   "case_ids": [
+    "case-full-run-unchanged"
+   ]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": [
+    "REQ-2"
+   ],
+   "case_ids": [
+    "case-layer-wording-norms"
+   ]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": [
+    "REQ-2"
+   ],
+   "case_ids": [
+    "case-layer-wording-skills"
+   ]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": true,
+   "reqs": [
+    "REQ-1",
+    "REQ-2"
+   ],
+   "case_ids": []
+  }
+ ]
+}

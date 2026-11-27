@@ -1,0 +1,135 @@
+{
+ "contract_id": "t26-test-layering-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {}
+ },
+ "assets": {
+  "task-draft.md": "ebcc9cc8c2dd1da1dfa1e368195e3de902bce40e085fb717a72b914a9d61ef13",
+  "case_t26_common.py": "05ce693f9e6d52a2bac9b1bfa4f60bbb55be53643de4438a39c7ca2c84538cc4",
+  "case-layer-classification.py": "2a5af353db203d44a922eade7ac8e6934bf9dd39d7e1741429698e3d0cff7ade",
+  "case-layer-entrypoints.py": "a6d20d9a58f429a392f2ff1f6f05399fe61e7e89857e703abb489d2223cf5955",
+  "case-full-run-unchanged.py": "0339838406aa60f9315ed50fba03a813a036a202cff16ab7fb1e427cc24edf7b",
+  "case-quick-layer-green.py": "b6dae841edec169179ab23ec2985c6c5c05f6a59ff6b119f598dd3649f622e17",
+  "case-layer-wording-norms.py": "d97bff08e158433ddc44f6fc89a76055cba54a8682191943a4b7cfc597d1294f",
+  "case-layer-wording-skills.py": "64a44ebbdfaab2c91f8007559a7c8b50d58a60622e83bfca728dfd34c99acf95"
+ },
+ "cases": [
+  {
+   "case_id": "case-layer-classification",
+   "title": "REQ-1/AC-01：75 案分层归类落地——layer 类属性逐类显式、逐文件钉扎清单一致（34/41/75）、quick 不触服务/integration 触服务、冻结件钉名模块路径可解析（规格目标红：基线无 layer 属性）",
+   "command": [
+    "python",
+    "case-layer-classification.py"
+   ],
+   "fixtures": [
+    "case-layer-classification.py",
+    "case_t26_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-layer-entrypoints",
+   "title": "REQ-1/AC-02：tests.run 入口服役——quick/integration/all 三档 collect-only 收集钉扎 34/41/75，末行 JSON 结算 ok/layer/count（规格目标红：基线无 tests/run.py）",
+   "command": [
+    "python",
+    "case-layer-entrypoints.py"
+   ],
+   "fixtures": [
+    "case-layer-entrypoints.py",
+    "case_t26_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-full-run-unchanged",
+   "title": "REQ-1/AC-03 must-not：既有全量方式不回归——discover 收集 75 不变且 run all collect-only ≡ discover（75）、冻结件钉名模块路径 tests.test_operator_skill/tests.test_skill/tests.test_freeze_submit_gates 可解析（规格目标红：基线无 tests/run.py，all 档缺失能力即红）",
+   "command": [
+    "python",
+    "case-full-run-unchanged.py"
+   ],
+   "fixtures": [
+    "case-full-run-unchanged.py",
+    "case_t26_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-quick-layer-green",
+   "title": "REQ-1/AC-02：快速层分钟级全绿——python -m tests.run quick 整层 34 案 OK、墙钟 ≤5 分钟（整层执行=单探针不可按案拆，T24 先例声明 timeout_seconds=300；规格目标红：基线无入口且 operator skill ship 动词漂移基线红 1 例）",
+   "command": [
+    "python",
+    "case-quick-layer-green.py"
+   ],
+   "fixtures": [
+    "case-quick-layer-green.py",
+    "case_t26_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 300
+  },
+  {
+   "case_id": "case-layer-wording-norms",
+   "title": "REQ-2/AC-04：三件套编写规范增补分层口径条款——禁\"全量回归\"无差别措辞、必写默认口径（快速层全绿 + 集成层影响面关联子集）与全量触发条件（定时/发布/重大核心变更）、衔接 §7.10 基线+delta（规格目标红：基线无条款）",
+   "command": [
+    "python",
+    "case-layer-wording-norms.py"
+   ],
+   "fixtures": [
+    "case-layer-wording-norms.py",
+    "case_t26_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-layer-wording-skills",
+   "title": "REQ-2/AC-05：双 skill 同步——operator §7.10 前向引用句消失+共享锚两枚、agent skill 共享锚+\"除非卡面另有钉名\"纪律锚、两 skill 防漂移用例同步新增（layering_wording 锚，归快速层）（规格目标红：基线无锚）",
+   "command": [
+    "python",
+    "case-layer-wording-skills.py"
+   ],
+   "fixtures": [
+    "case-layer-wording-skills.py",
+    "case_t26_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}

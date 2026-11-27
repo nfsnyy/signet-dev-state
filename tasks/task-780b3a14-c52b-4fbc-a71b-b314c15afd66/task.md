@@ -2,12 +2,7 @@
 {
   "code_class": true,
   "created_at": "2026-11-26T02:23:21.655Z",
-  "lease": {
-    "claimed_at": "2026-11-26T10:23:42.805Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-11-27T10:23:42.805Z",
-    "proposal_id": null
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "test-layering",
@@ -15,22 +10,23 @@
   "spec_pin": {
     "acceptance_card": {
       "sha256": "8c89e6ca2b8c2f5b0cd7d53becfa0d50cdabc9810f81538daca8df452657130e",
-      "version": "1"
+      "version": "2"
     },
     "contract": {
-      "sha256": "72b79252bba0f303b0681b9f38c13cf189c39fefc5bcde0d21c598ce8b70fa4f",
-      "version": "1"
+      "sha256": "20ef965bc081e9481abfd35f152db3d29bb1963831c95abdf9c23b1775b4d3ba",
+      "version": "2"
     },
     "mapping": {
       "sha256": "e33773e8d6d516c15366276d9f31d1b77a5c262a508a3ff5e4cfcabbcf248ca5",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-0c240888-94ae-4e0c-b345-641796d3473f"
   },
-  "state": "In Progress",
+  "state": "Ready",
   "task_id": "task-780b3a14-c52b-4fbc-a71b-b314c15afd66",
   "title": "T26 测试分层与卡面回归口径：unittest 快速/集成层分离 + 三件套编写规范分层措辞（#54①②）",
-  "updated_at": "2026-11-26T10:23:42.814Z"
+  "updated_at": "2026-11-27T00:45:24.259Z",
+  "void_reason": null
 }
 ---
 # T26 测试分层与卡面回归口径：unittest 快速/集成层分离 + 三件套编写规范分层措辞（任务草稿）
