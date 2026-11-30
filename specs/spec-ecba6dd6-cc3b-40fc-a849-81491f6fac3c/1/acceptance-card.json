@@ -1,0 +1,31 @@
+{
+ "card_id": "t29-req8-guide-portability-card",
+ "title": "T29 req8-guide-portability 验收卡：接入指南 Windows 路径示例修复（REQ-8 字面，T25 AC-09 前置）",
+ "verify_notes": "验收字面环境：1) SIGNET_STATE_REPO=可弃置状态仓克隆（编排基准仓；两案仅读其 project.json/hints.md 合成案级绑定仓、并只读定位 T25 冻结件 specs/spec-36f07fb7-f0d8-48b8-b662-2da03d7087cf/1/，不回写）。2) SIGNET_PLATFORM_REPO=平台仓工作副本（被测代码定位；实现轮修订后须指向含修订的工作副本）。3) 两案净室自建被测实例（8124+ 端口段、案级临时服务端 HOME、绑定可弃置克隆 origin 挂 bare 汇仓 +refspec、HEAD 指 main），不消费 SIGNET_BASE_URL、不占用 8000。4) 红态两态声明（卡面硬条款）：修复前 case-guide-portability 与 case-t25-ac09-rerun 必红（stage=assert 真断言红），修复后两案转绿；起草轮两态冒烟记录随证据（run1 红/run2 绿；run2 绿态在临时 git worktree 应用参考修订录得，平台仓工作副本零改动），实现轮正式修订后 verify 复跑覆盖绿态。5) 终态 verdict 纪律（§2.4）：ok:true 必带 stage=assert；fixture 前置失败 ok:false+stage=fixture；验收对账先剔除 stage=fixture 型。6) 分层归类（T26 口径）：2 案全部集成层；既有快速层 34 案零新增/改动、tests/ 既有断言不动；回归口径=快速层全绿+集成层影响面关联子集（禁无差别'全量回归'，§2.3）。7) 时长口径：起草轮两态实测——case-guide-portability 7.0s（红）/22.9s（绿）、case-t25-ac09-rerun 11.8s（红）/17.2s（绿），均远低于 45s 拆案线，缺省 60s 口径达标、无需 timeout_seconds 声明；freeze 前复测越线则按 T24 先例声明 timeout_seconds=90（裁决项 §8-1）。8) code_class：平台代码改动任务（aidev/web/pages.py render_guide 示例段 2 行量级），freeze 后由 operator 簿记补 code_class 旗标（T24 机制），起草轮不碰 frontmatter；实现轮 verify results 须携 code attest 段。9) interfaces 显式 null、operation_set=null（无新增/变更端点；既有面符合性由 2 案探针守护）。10) 排期约束（卡面钉名）：本案须 T25 verify/close 前 close（T25 workspace_fingerprint 钉平台仓 ls-files，本修复 commit 晚于 T25 verify 会造成 ship 漂移 409）。11) 编排副作用声明：各案真实启动服务端实例、写案级临时目录即弃；不创建任何平台账号，无跨案残留。12) 裁决项见 task-draft §8（等 operator/owner）：复跑案时长声明、AC-03 走查签署人、锚定 v1 路径备查、run2 绿态录得口径。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": [
+    "REQ-8"
+   ],
+   "text": "接入指南 /guide 匿名下载面可移植性：指南 HTML 静态扫描零 Windows 盘符路径（C:\\ 形态）、零 localhost 写死、零 Git Bash 专属形态（/c/Users、taskkill //）——扫描口径与 T25 冻结案 case-portability-hygiene 逐字一致；skill 放置示例段保留且为 OS 中性形态（.kimi-code/skills/aidev-agent 相对示例在场、示例行不含盘符字面，防'删示例凑绿'）。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": [
+    "REQ-8"
+   ],
+   "text": "T25 冻结案复跑转绿（断言口径不弱于 T25 冻结面）：经 SIGNET_STATE_REPO 定位 specs/spec-36f07fb7-f0d8-48b8-b662-2da03d7087cf/1/case-portability-hygiene.py，sha256 与 T25 冻结 contract assets 钉值对账一致后子进程原样复跑——skill/指南/CLI 包静态扫描+凭据卫生全量探针，终态 verdict ok:true 且 stage=assert、退出码 0。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": [
+    "REQ-8"
+   ],
+   "text": "【人工】/guide 渲染走查：验证人浏览器走查修订后接入指南页，确认 OS 中性示例渲染正确（代码段可读、无乱码、无盘符形态残留），且页面其它分发内容（获取 skill/登录并开启 session/凭任务令牌领取任务段）无变化；走查结论落 manual-results（verifier/confirmed_by 均≠实现者，证据含 sha256）。"
+  }
+ ]
+}

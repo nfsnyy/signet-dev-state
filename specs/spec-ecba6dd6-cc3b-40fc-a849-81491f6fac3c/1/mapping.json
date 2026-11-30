@@ -1,0 +1,8 @@
+{
+ "mapping_id": "t29-req8-guide-portability-mapping",
+ "rows": [
+  {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-8"], "case_ids": ["case-guide-portability"]},
+  {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-8"], "case_ids": ["case-t25-ac09-rerun"]},
+  {"criterion_id": "AC-03", "manual": true, "reqs": ["REQ-8"], "case_ids": []}
+ ]
+}
