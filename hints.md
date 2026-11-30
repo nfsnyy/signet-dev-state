@@ -31,9 +31,8 @@
 ## 账号与凭据（本项目约定）
 
 - 人在本机的验收账号：`nfsnyy`（operator 持有，密码本地留存）。
-- 编排用例自建账号一律 `<任务前缀>*` 随机后缀（t2*/t3*…），验收人 close 后在 users.json 批量 disable。
 - 清理账号用 `aidev-admin.py` 时**不要用临时 HOME**（CLI 读本机 `~/.signet/users.json`，临时 HOME 下会落空）。
-- **单机多角色必须为每个工作区会话设私有 HOME**（`USERPROFILE=<工作区>\.home` 后再 login）：`~/.signet/client.json` 只有一份，operator 与 agent 共用默认 HOME 时后登录者覆盖先登录者——本轮连环事故三次：token 串台、agent 误用 operator 令牌占了 8124/8125、agent 提案的 `on_behalf_of` 被污染成 nfsnyy。
+- **operator 多会话须防 client.json 串身份**：`~/.signet/client.json` 全机一份、后登录覆盖先登录（T28 起 agent 面凭票零登录不再 login，本风险收敛为 operator 多会话场景）——账本动作前重 login 校正身份，或会话级私有 HOME（`USERPROFILE=<私有目录>`）隔离。（2026-11-30 改写：原 agent 面三事故语境随零登录落地退役。）
 - **服务 token 按进程实例发放**：服务重启或换端口后旧 token 全部失效，CLI 操作前必须重新 login（簿记跨服务 token 不通用）。
 
 ## 工作习惯
@@ -51,7 +50,6 @@
 - **给 freeze 加全局限门前，先 grep 既有测试的 fixture 走向**：本平台基线测试的任务 requirement 全是自由文本（"test"/"y"），硬门禁会全灭。T9 解法=门禁挂交互会话面（cookie），operator CLI（Bearer）保留自由引用。
 - **需求 requirement.md 重写时务先剥旧「判据条目」节再随参数重建**：否则提交/确认会把条目节重复追加，confirm 全量比对直接 entries_mismatch。
 - **full 层回归（>10 分钟）仅 verify/总验按需触发**：尽早后台起跑并给足超时（SIGNET_REQUEST_TIMEOUT≥600），别放交付前才跑；agent 自验不跑全量（quick 层+卡面机测案，口径见规范 §2.3）。（2026-11-27 改写：T26 分层后语境收窄，原"交付前全量"前提已退役。）
-- **驳回弹回微修复的标准回合**：reject --category implementation（Implemented→Ready）→ 重 login 校正身份 → claim（核事件 actor/obo）→ resubmit；代码零变更也能干净重交（T9 归因修正回合实证）。
 - **常驻 8000 服务实例的代码版本会漂移**：平台仓工作副本在任务执行期间持续被改，常驻实例不重载——执行 session 的写动词经 HTTP 命中的是旧码（T11 首交证据未入库事故：实例为 15:14 启动的 pre-T11 旧码，submit 走了无入库的旧路径）。operator 处置验收前：① 确认被测/常驻实例启动时间晚于本轮首个代码改动；② 探针翻转实证（T11 用例：匿名打证据端点，旧码 401 / 新码 404）；③ 根治候选=api  verb-ready 的服务编排纪律（单实例守护+版本自省端点，入设计稿 #25④）。
 
 ## 起草与验收经验（T12 批次，agent-t12/spec-t12 上报 operator 合入）
@@ -114,13 +112,12 @@
 ## operator 流程教训（T22 返场状态机三连，2026-11-25 用户问责）
 
 - **发返场指令前必须过状态机前置检查**：任务当前状态 → 返场动作需要的状态 → 状态门由谁触发。任务在 Implemented 时 agent 无法 claim，需重 claim 的返场必须 operator 先 reject 回 Ready，且要在指令里写明"若状态卡住等 operator reject"或直接先驳回再发指令。T17、T20、T22 同一坑踩三次，根因是前两次补完 reject 没有把检查固化进协议。
-- **返场指令的四要素缺一不可**：修正内容、执行步骤、身份要求（login 谁 / --on-behalf-of 谁 / 私有 HOME 防 client.json 串身份）、状态前置（含预期卡住时的处置）。漏任一要素必返工一轮。
 - **对账发现身份归因错误时，连同"重操作的状态门"一起设计处置**，不要只设计修正动作本身。
 
 ## operator 流程教训（T24 sigt 转写截断，2026-11-25）
 
 - **派活卡中的 sigt 必须 cat 文件全文原样复制，禁止从验证输出的截断打印手抄**：验证命令常用 [:16] 打印签名段，手抄即得半枚令牌，agent 端报 auth.required 且难定位。出卡前核对签名段长度=32。
-- **共享 HOME client.json 串身份的又一实害**：operator 发卡后另一 session 登录即覆盖身份，签出 actor 错误的 sigt（本次 agent-t23 串号）。每次签发/账本动作前重新 login 不是仪式，是止血。
+- **共享 HOME client.json 串身份实害（operator 面注记）**：`~/.signet/client.json` 只有一份，多 session 登录即互相覆盖身份——账本动作前重 login 不是仪式，是止血（T23 实害：发卡后他 session 登录覆盖，签出 actor 错误的 sigt）。（2026-11-30 改写收窄：agent 面凭票零登录后不再 login。）
 - **sigt 重铸口径已随 api-remote-ready 漂移**：skill §5 模板仍传状态仓路径，现服务端签发口径为逻辑 project_id；mint_sigt 第三参直接传 project_id。skill 模板与 agent skill §1.2 本地预检表述同属已登记的文档漂移（proposal-ce8592ca 应扩面覆盖）。
 
 ## operator 流程教训（T26 sigt 聊天转录再犯，2026-11-26）
@@ -183,11 +180,10 @@
 
 ## 派活铸票教训（T28 入场 block，2026-11-27）
 
-- **派活 sigt 的 actor 一律=签发 operator（nfsnyy），执行者走 `--on-behalf-of`**：sigt-reissue `--actor` 填执行者账号（spec-tN/agent-tN）是错的——sigt actor ≠ 租约持有人时 claim_with_sigt 撞 claim.lease_active（claims.py:170），委托转交路径（takeover，:172）根本不触发。正确形态：actor=签发人（问责锁定，AC-16）、obo=执行者（归因），claim 事件呈 `actor=nfsnyy obo=<执行者>`。REQ-10 落地后 sigt 身份派生自 claim 记录，此类错票问题自然消亡。
+- **派活 sigt 身份口径（T28/REQ-10 已固化）**：sigt-reissue 由服务端按最近一次 task.claimed 记录确定性派生 actor（签发人）/obo（执行者），自由 --actor 已移除；CLI 双处归因（requests.py sigt_attribution / projection.py handoff_claim）显式 `--on-behalf-of` 优先、cli_user 回落、皆无省略——零登录时不得回落共享 HOME 缓存身份。（2026-11-30 由"铸票教训"改写为固化注记，原错票机理见 git 历史。）
 - **入场 block 是健康信号**：spec-t28 拒越权接管他人租约、拒无租约开工、列三选一处置项等 operator——硬性入场顺序被正确执行，block 通道按设计工作。
 
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
-- **sigt 委托流 agent 腿必须先 login 执行者账号再 claim --handoff**：obo 归因记录的是 CLI 本人登录身份，不登录则回落 sigt actor（nfsnyy）——后果链：lease.renewed 而非 task.claimed（obo=执行者）→ latest_claim_implementer 解析为编排人 → verify.self_review 自审闸拦截（夹具 v1 因此 void 重建）。返场四要素「login 谁」不是形式，是归因链的源头。
 - **走查夹具设计两闸必过**：verify.self_review（implementer≠verifier/confirmed_by）与 verify.invalid_roles（verifier≠confirmed_by）——夹具身份规划先过这两闸再冻结。
 - **裸仓 HEAD 未指 main 的连锁坑**：git init --bare 默认 HEAD=master，clone 拿不到检出、任务分支易成无父根提交（服务端合并炸 unrelated histories）——bare 建好即 symbolic-ref HEAD refs/heads/main。
