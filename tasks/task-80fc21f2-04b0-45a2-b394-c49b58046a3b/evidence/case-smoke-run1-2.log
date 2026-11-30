@@ -1,0 +1,6 @@
+{"case": "case-bootstrap-downloads.py", "exit": 0, "seconds": 19.7, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-project-register.py", "exit": 1, "seconds": 23.2, "ok": false, "stage": "fixture", "failures": ["意外异常：AttributeError(\"'NoneType' object has no attribute 'urls'\")"], "stderr_tail": ""}
+{"case": "case-requirement-confirm.py", "exit": 1, "seconds": 67.2, "ok": false, "stage": "assert", "failures": ["需求详情回显 confirmed"], "stderr_tail": ""}
+{"case": "case-task-freeze.py", "exit": 0, "seconds": 80.3, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-dispatch-zero-login.py", "exit": 1, "seconds": 137.8, "ok": false, "stage": "assert", "failures": ["inspect 回显客户端未验签（REQ-2） | actual='{\"ok\": true, \"result\": {\"actor\": \"owner-t25e\", \"note\": \"\\\\u5ba2\\\\u6237\\\\u7aef\\\\u4ec5\\\\u505a\\\\u683c\\\\u5f0f\\\\u89e3\\\\u6790\\\\u5c55\\\\u793a\\\\uff08\\\\u672a\\\\u9a8c\\\\u7b7e\\\\uff09\\\\uff1a\\\\u4ee4\\\\u724c\\\\u771f\\\\u5b9e\\\\u6027\\\\u3001\\\\u6709'"], "stderr_tail": ""}
+{"case": "case-implement-push-submit.py", "exit": 0, "seconds": 176.8, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
