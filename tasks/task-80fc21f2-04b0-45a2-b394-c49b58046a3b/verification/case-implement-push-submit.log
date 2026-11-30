@@ -1,0 +1,11 @@
+case_id: case-implement-push-submit
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-implement-push-submit.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "elapsed_seconds": 138.6, "case": "case-implement-push-submit"}
+
+
+--- stderr ---
+

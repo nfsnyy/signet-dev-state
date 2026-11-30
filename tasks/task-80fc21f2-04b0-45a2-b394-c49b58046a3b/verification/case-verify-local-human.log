@@ -1,0 +1,11 @@
+case_id: case-verify-local-human
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-verify-local-human.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "elapsed_seconds": 219.2, "case": "case-verify-local-human"}
+
+
+--- stderr ---
+

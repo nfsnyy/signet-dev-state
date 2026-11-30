@@ -1,0 +1,11 @@
+case_id: case-portability-hygiene
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-portability-hygiene.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "elapsed_seconds": 8.2, "case": "case-portability-hygiene"}
+
+
+--- stderr ---
+

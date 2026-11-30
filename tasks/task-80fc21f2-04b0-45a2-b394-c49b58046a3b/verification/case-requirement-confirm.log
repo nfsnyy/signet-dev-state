@@ -1,0 +1,11 @@
+case_id: case-requirement-confirm
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-requirement-confirm.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "elapsed_seconds": 59.5, "case": "case-requirement-confirm"}
+
+
+--- stderr ---
+

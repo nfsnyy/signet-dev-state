@@ -1,0 +1,11 @@
+case_id: case-sigt-corrupt-reissue
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-sigt-corrupt-reissue.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "elapsed_seconds": 159.2, "case": "case-sigt-corrupt-reissue"}
+
+
+--- stderr ---
+

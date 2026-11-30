@@ -1,0 +1,11 @@
+case_id: case-task-freeze
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-task-freeze.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "elapsed_seconds": 79.5, "case": "case-task-freeze"}
+
+
+--- stderr ---
+

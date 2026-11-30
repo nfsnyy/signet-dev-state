@@ -1,0 +1,11 @@
+case_id: case-anon-overreach-reject
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-anon-overreach-reject.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert", "elapsed_seconds": 151.1, "case": "case-anon-overreach-reject"}
+
+
+--- stderr ---
+
