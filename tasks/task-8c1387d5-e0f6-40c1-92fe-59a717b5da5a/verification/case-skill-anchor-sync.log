@@ -1,0 +1,11 @@
+case_id: case-skill-anchor-sync
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-skill-anchor-sync.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "case": "case-skill-anchor-sync", "elapsed_seconds": 0.1}
+
+
+--- stderr ---
+

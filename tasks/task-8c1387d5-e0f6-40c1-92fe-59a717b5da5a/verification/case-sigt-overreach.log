@@ -1,0 +1,13 @@
+case_id: case-sigt-overreach
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-sigt-overreach.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "case": "case-sigt-overreach", "elapsed_seconds": 23.5}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\signet-local-verify-kv9mzhqy\case-sigt-overreach.py:34: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+

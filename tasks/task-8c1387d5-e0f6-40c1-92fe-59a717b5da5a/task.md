@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-6548ed80-72f0-465d-832a-e20db31f9c04"
   },
-  "state": "Implemented",
+  "state": "Verified",
   "task_id": "task-8c1387d5-e0f6-40c1-92fe-59a717b5da5a",
   "title": "T28 claim/sigt 安全模型修正（REQ-10：claim 人的授权+sigt 身份派生）",
-  "updated_at": "2026-11-30T02:15:04.132Z",
+  "updated_at": "2026-11-30T02:54:22.295Z",
   "void_reason": null
 }
 ---
