@@ -45,7 +45,6 @@
 
 ## 起草与验收经验（T9 批次，agent-t9 上报 operator 合入）
 
-- **能力令牌（sigt/PAT）严禁经聊天粘贴传输**：T9 入场 sigt 后半段在传递中被改写成不可解码垃圾（本地验签 sigt.invalid 才发现）。正解=operator 文件直传（workspaces/<ws>.sigt）+ 接收端 `handoff-inspect` 本地验签后再 claim，单行勿折行。
 - **机测用例「红态交付」会掩盖代码路径**：冻结用例 case-settings-pat.py 第 204 行对 3 元组按 2 值解包的缺陷，因 else 分支不可达而未暴露。起草三件套后应做一次「直调冒烟」让每条断言路径至少被执行一次（哪怕以红预期）——与 #12g「refreeze 前 fixture 冒烟」同族。
 - **给 freeze 加全局限门前，先 grep 既有测试的 fixture 走向**：本平台基线测试的任务 requirement 全是自由文本（"test"/"y"），硬门禁会全灭。T9 解法=门禁挂交互会话面（cookie），operator CLI（Bearer）保留自由引用。
 - **需求 requirement.md 重写时务先剥旧「判据条目」节再随参数重建**：否则提交/确认会把条目节重复追加，confirm 全量比对直接 entries_mismatch。
@@ -137,7 +136,7 @@
 
 ## 队列（remote-platform-usage 链）
 
-- **remote-platform-usage 链当前队列（2026-11-27 T27 关闭后更新；REQ-10 任务排期待 owner 确认）**：T24 已 Done（11-26，beb3367）→ T26 已 Done（11-27，测试分层，0bf62df）→ T27 已 Done（11-27，#53 claim 补包+#55 attest 修门+T18 16 案复活，平台仓 5f6202a；过程产物：refreeze v2 修两冻结案、§15 #62/#63 新登记）→ REQ-10 实现任务（claim/sigt 安全模型，两修正案已 confirmed，排期待确认；起草须把 tester 权限语义列裁决项）→ T25（REQ-9 端到端净室总验，Draft 待排，用户有意扩充混沌/故障注入场景，收链尾）。hints-review 修正案（REQ-6 退役流）回 draft 待 owner 页面重 confirm；hints-review 实现任务 P2。
+- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。hints-review 修正案仍待 owner 页面重 confirm。
 
 ## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
 
@@ -173,9 +172,10 @@
 
 ## operator 流程教训（T27 关闭，2026-11-27）
 
-- **8000 重启必须显式绑仓**：`python -m aidev.web.server --port 8000 --repo <状态仓>`（或 SIGNET_STATE_REPO）——漏绑时 health/login 正常（账号在 HOME 不在仓），但 verify 等 repo 依赖动词在 ensure_repository 炸 NotADirectoryError（T27 verify 首传实证）。重启后探针除 health 外须加一个 repo 依赖动词（如 log）。
+- **8000 重启必须显式绑仓**：`python -m aidev.web.server --port 8000 --repo <状态仓>`（或 SIGNET_STATE_REPO）——漏绑时 health/login 正常（账号在 HOME 不在仓），但 verify 等 repo 依赖动词在 ensure_repository 炸 NotADirectoryError（T27 verify 首传实证）。重启后探针除 health 外须加一个 repo 依赖动词（如 log）。**（2026-11-30 补强）**：stale 铁证形态=新码必拒的行为被旧码放行（T28 实证：旧实例对无租约 sigt claim 返回 200，新码必 403 claim.not_claimed）——见 200 而非预期 4xx 即查实例启动时间。
 - **verify --execute 与活体服务案的 SIGNET_BASE_URL 冲突（§15 #63 修复前绕行）**：CLI API 基地址与案件被测服务共用同一变量——results 模式手工通道：官方 `execute_cases_locally` 驱动跑案（进程内携 SIGNET_BASE_URL=被测实例）→ `assemble_results_document` 装配 → CLI `verify --results --evidence ...`（不携 SIGNET_BASE_URL，走 client.json 8000）。驱动范式存 `iteration-1/workspaces/t27-verify/run_cases.py`。
 - **外层案超时默认 60s 会杀复活部级案**：local_verify 外层 per-case 超时取 CLI 进程 SIGNET_CASE_TIMEOUT（默认 60）——verify 复活五部（单部 110-320s）必须显式 `SIGNET_CASE_TIMEOUT=900`；该变量不在 allowed_env，内层 runner 仍走冻结默认（v2=180），两层互不干扰。
+- **safety-veto 判据 verify 必须随附 manual_rerun（T28 首跑实证）**：卡面 strength=safety-veto 的判据，results 随件必须含 manual_rerun 段（command 非空字符串数组 + evidence 列表），否则装配即拒 verify.safety_rerun_required——人审复跑=operator 亲跑该案并留日志证据（T28 AC-01/02 亲跑留证 manual-rerun-ac01/02.log 入账）。
 - **语义变更类派活卡必附「失效面盘点」（T28 组卡漏项，owner 一问引出）**："范围=需求已确认条目"的线性映射会漏掉需求的二阶失效面——新语义落地后哪些**现存文本**变成假话（双 skill、规范、模板、hints、本卡自身流程）。T28 实证：REQ-10 正文只写服务端语义，组卡照文本映射，漏列"双 skill 建号纪律修订"（模板 dispatch-card.md 本身就是被改对象，套用即复制旧框架——与 :173 登记路由三连败同机理：现存制品拉力 > 抽象规则）。**硬闸（自此执行）**：凡安全模型/协议语义/流程变更类任务，派活卡"范围+纪律"节必须含失效面盘点条目——枚举将被新语义证伪的现存文本清单（skill/规范/hints/模板），列入三件套合同面与验收锚；拿不准是否语义变更类，按「存疑→owner」报裁。
 
 ## 派活铸票教训（T28 入场 block，2026-11-27）
