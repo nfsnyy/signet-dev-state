@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-11-30T06:52:42.595Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-01T06:52:42.595Z",
+    "expires_at": "2026-12-01T06:56:52.787Z",
     "proposal_id": "proposal-6c6ff67e-6e48-4307-86e0-315449ef83e6"
   },
   "owner": "nfsnyy",
@@ -29,7 +29,7 @@
   "state": "In Progress",
   "task_id": "task-80fc21f2-04b0-45a2-b394-c49b58046a3b",
   "title": "remote-e2e-cleanroom：端到端净室总验收（REQ-9，REQ-8 可移植性约束随卡面固化）",
-  "updated_at": "2026-11-30T06:52:42.595Z",
+  "updated_at": "2026-11-30T06:56:52.816Z",
   "void_reason": null
 }
 ---
