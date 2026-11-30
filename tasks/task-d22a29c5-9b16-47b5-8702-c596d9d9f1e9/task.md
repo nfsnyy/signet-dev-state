@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-11-30T09:13:35.626Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-01T09:13:35.626Z",
+    "expires_at": "2026-12-01T09:48:13.414Z",
     "proposal_id": "proposal-67ea3837-b26a-474e-a097-6d8812a6aed8"
   },
   "owner": "nfsnyy",
@@ -15,7 +15,7 @@
   "state": "In Progress",
   "task_id": "task-d22a29c5-9b16-47b5-8702-c596d9d9f1e9",
   "title": "T30 self-review-gate-fix：verify.self_review/implementer 判定与凭票单轨流对齐（#72，含过渡纪律验收）",
-  "updated_at": "2026-11-30T09:13:35.626Z"
+  "updated_at": "2026-11-30T09:48:13.442Z"
 }
 ---
 # T30 self-review-gate-fix：verify.self_review/implementer 判定与凭票单轨流对齐（#72，含过渡纪律验收）
