@@ -1,0 +1,15 @@
+# T29 实现轮冻结资产零改动核对（2026-11-30）
+命令: sha256sum contract/*.json task-draft.md case_*.py（workspaces/t29-guide-fix 内）
+对账基准: contract/contract.json assets 钉值 + task.md spec_pin 三件套钉值
+
+实测:
+189a313cbec5ac9652973c787f4a50a990cd026bf0d3e1ef7e16b23d6b4eb047 *contract/acceptance-card.json   == spec_pin.acceptance_card ✓
+c1481b057db6d6a2a7db4862fe922d27dc2f85440fafa5b3924feff3520b0cf6 *contract/contract.json           == spec_pin.contract ✓
+c77732e8ae90794a2fe42d00459301282b5b0becc0226fe19a2af0152bb504b4 *contract/mapping.json            == spec_pin.mapping ✓
+0a7f64d9e11111b2ad02a4e381740b3fba766280850a973f85095e795ce6e0c5 *task-draft.md                      == assets.task-draft.md ✓
+59f8359d4a0bdc3851cfb0dd626e7de05a1a1c19404924b37ef3f2c4b7bd80a9 *case_t29_common.py               == assets.case_t29_common.py ✓
+eb3ae580a7f3b7df8dab2ec444296ecbe789d126c214de027b4cf73a8d70bb3a *case-guide-portability.py        == assets.case-guide-portability.py ✓
+e259bcfdfd12837c6e0e456ec62d1ae1b9584c377eb07ce4f17b73d644588ebe *case-t25-ac09-rerun.py           == assets.case-t25-ac09-rerun.py ✓
+
+结论: 7/7 与钉值一致，冻结字节零改动。
+平台仓 git status --short: 仅 ` M aidev/web/pages.py`（唯一改动面=render_guide 示例段）。
