@@ -1,0 +1,5 @@
+ANCHOR T25: spec_dir=specs\spec-36f07fb7-f0d8-48b8-b662-2da03d7087cf\2 files_scanned=18
+ANCHOR T28: spec_dir=specs\spec-6548ed80-72f0-465d-832a-e20db31f9c04\1 files_scanned=10
+ANCHOR T29: spec_dir=specs\spec-ecba6dd6-cc3b-40fc-a849-81491f6fac3c\1 files_scanned=6
+PROBE3 prop-flow self_review shape OK
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 11.6, "case": "case-regression-anchor-static"}

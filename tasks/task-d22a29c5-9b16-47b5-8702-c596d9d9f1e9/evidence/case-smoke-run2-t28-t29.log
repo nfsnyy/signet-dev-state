@@ -1,0 +1,2 @@
+RERAN: ["T28/case-claim-human-only.py 36.8s", "T28/case-sigt-no-lease.py 47.6s", "T28/case-sigt-reissue-derived.py 51.8s", "T28/case-sigt-overreach.py 27.2s", "T28/case-handoff-delegation-regression.py 51.2s", "T28/case-skill-anchor-sync.py 0.0s", "T29/case-guide-portability.py 5.5s", "T29/case-t25-ac09-rerun.py 10.5s"]
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 235.6, "case": "case-t28-t29-frozen-rerun"}

@@ -1,0 +1,2 @@
+RERAN: ["T25/case-bootstrap-downloads.py 10.9s", "T25/case-portability-hygiene.py 14.8s", "T25/case-accounts-maintenance.py 15.7s"]
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 44.1, "case": "case-t25-fast-rerun"}

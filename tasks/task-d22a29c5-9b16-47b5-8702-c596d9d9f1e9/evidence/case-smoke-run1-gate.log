@@ -1,0 +1,3 @@
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t30-init\case-owner-confirm-gate.py:74: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["P1 owner 同身份点确认应 200 Verified，实际 HTTP 400 code=verify.self_review：{'ok': False, 'error': {'code': 'verify.self_review', 'message': 'implementer cannot verify or confirm their own work', 'details': {}}}", "P2 执行者 confirmed_by 应 400 verify.self_review，实际 HTTP 200 code=None", "P2 拒收后任务应保持 Implemented（零副作用）"], "stage": "assert", "elapsed_seconds": 65.4, "case": "case-owner-confirm-gate"}
