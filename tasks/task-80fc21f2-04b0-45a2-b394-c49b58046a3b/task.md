@@ -8,23 +8,23 @@
   "spec_id": "spec-36f07fb7-f0d8-48b8-b662-2da03d7087cf",
   "spec_pin": {
     "acceptance_card": {
-      "sha256": "247865007281f5a8bf72c44edc2c44ef35019e04c05f1f9307702486bdf6e62e",
-      "version": "1"
+      "sha256": "e45853f2cf374dfdf8d1899ccf55cda94f6f5b081fb9614375397786fe874c2e",
+      "version": "2"
     },
     "contract": {
-      "sha256": "9fb9f127e49bfa898c23bc9084a80bf7ba886e96c4ec0b2fd4f77a7614b20cc5",
-      "version": "1"
+      "sha256": "40416ed49e2e322aed36fc5b371655f1fdf807383b1beb84fcb265e187ffefd2",
+      "version": "2"
     },
     "mapping": {
       "sha256": "233632f50e8c1cec97bc666c6afbbe0c444e44a6d487e4a66d4fcc204edec8ba",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-36f07fb7-f0d8-48b8-b662-2da03d7087cf"
   },
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-80fc21f2-04b0-45a2-b394-c49b58046a3b",
   "title": "remote-e2e-cleanroom：端到端净室总验收（REQ-9，REQ-8 可移植性约束随卡面固化）",
-  "updated_at": "2026-11-30T06:32:08.558Z",
+  "updated_at": "2026-11-30T06:51:30.155Z",
   "void_reason": null
 }
 ---
@@ -81,7 +81,7 @@ contract.interfaces 显式 null——本案无新增端点；既有面（公开�
 | case-anon-overreach-reject | AC-12 | 预期绿（safety-veto 提案） | 匿名 401 族+公开面 200 不回退、错任务 403 task_mismatch、operator 面 403 operator_only、?repo= 跨项目 403 project_denied、事件数+元数据零变更| 105.6s（run3 定稿） |
 | case-disconnect-resume | AC-13 | 预期绿 | 凭票接管→中断→同 sigt 重 claim 幂等续期（lease.renewed+expires 顺延）、工作区增量复用、续作 submit 通畅| 150.4s（run3 定稿） |
 
-拆案与时长口径（§2.2/T24 先例）：定稿轮（run3）逐案实测如上表；旅程后段三案（implement-push-submit / verify-local-human / close-ship）为**整链执行类**——旅程探针全集不可再拆（拆案只许分摊探针、不许裁剪探针全集），单案净室预估 >45s，按 T24 先例声明 `timeout_seconds`（240/300/360，对账条款见 verify_notes-10），含项目注册的世界 setup 七案（register/requirement-confirm/task-freeze/dispatch-zero-login/sigt-corrupt-reissue/anon-overreach-reject/disconnect-resume）因平台注册探针克隆在验收机 Windows 实测 1-40s 抖动（平台探针自身 timeout=120s），声明 timeout_seconds=120。其余三案（bootstrap-downloads/portability-hygiene/accounts-maintenance）缺省 60s 口径 <45s。每案自带完整环境隔离（案级临时目录即弃），可单案独立执行。
+拆案与时长口径（§2.2/T24 先例）：定稿轮（run3）逐案实测如上表；旅程后段三案（implement-push-submit / verify-local-human / close-ship）为**整链执行类**——旅程探针全集不可再拆（拆案只许分摊探针、不许裁剪探针全集），单案净室预估 >45s，按 T24 先例声明 `timeout_seconds`（240/300/360，对账条款见 verify_notes-10），含项目注册的世界 setup 七案（register/requirement-confirm/task-freeze/dispatch-zero-login/sigt-corrupt-reissue/anon-overreach-reject/disconnect-resume）因平台注册探针克隆在验收机 Windows 实测抖动超预期（实现轮 run4 四案实测 145-200s，证据 case-smoke-run4.log；平台探针自身 timeout=120s），声明 timeout_seconds=240。其余三案（bootstrap-downloads/portability-hygiene/accounts-maintenance）缺省 60s 口径 <45s。每案自带完整环境隔离（案级临时目录即弃），可单案独立执行。
 
 ## 5. 验收字面环境与红态说明
 

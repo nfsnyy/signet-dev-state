@@ -1,0 +1,270 @@
+{
+ "contract_id": "t25-remote-e2e-cleanroom-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL=被测服务自引用（13 案全部净室自建被测实例于 8124+ 端口段：案级临时服务端 HOME + 案级绑定可弃置克隆；不占用 8000，验收时 8000 须空闲）",
+   "state_repo": "SIGNET_STATE_REPO=可弃置状态仓克隆（编排基准仓；各案仅取其 project.json/hints.md 合成案级最小绑定仓——净室不依赖机器现存状态仓历史，origin 挂 bare 汇仓 +refspec、HEAD 指 main）",
+   "platform_repo": "SIGNET_PLATFORM_REPO=平台仓工作副本（runner/编排仅用它定位被测代码与 aidev-admin 带外入口），禁硬编码绝对路径"
+  },
+  "setup_command": null
+ },
+ "assets": {
+  "task-draft.md": "49a744ec48ed658244f4b58950b3ca11bb2ae6e2ecb4d9595378833c8baf3114",
+  "case_t25_common.py": "24dddb817516756a9b4cfb4a228e86a52753bf99e503bfa81a61a8749a972294",
+  "case-bootstrap-downloads.py": "e2f3ceb79e5961ed3e22419a6c1ee40d2d749ec194beba20dda819077a8aed42",
+  "case-project-register.py": "12d29ba115399129428cc42a2e9fde086fd38fe5b0a45bfbe1881ca74a42e510",
+  "case-requirement-confirm.py": "86f59f6edf833f49a9a898534ba832e8dfb645c1fb6960dcbe661df5314e7fb2",
+  "case-task-freeze.py": "e6d3790e0a937764a598dc46a316d57ad59ccecf762531514239b819e2428f56",
+  "case-dispatch-zero-login.py": "e33a2d411ae94156623401caf220d3aeacf90d28145bb369ee91aea7e62e15c2",
+  "case-implement-push-submit.py": "6ec18b28bab0f244e2355498af8858692ca13b1cc97e60a1ef6ef4664dd03370",
+  "case-verify-local-human.py": "0c35df4d56dd86a8d48d2272596d665e3ef084fe8818668ee01d476f390118f7",
+  "case-close-ship.py": "79dc1fb5e80f74049e133ff72bdee8d333e745524ab024d0f49579d91d90a30d",
+  "case-portability-hygiene.py": "250ddfcaa090a8be961ac6f750e4cb66eb0cc7886b43d8102cd109bef1c53548",
+  "case-accounts-maintenance.py": "abbf258684d978ccbc98e473d5d5223649cbac8a0f2911f13986c6790a613584",
+  "case-sigt-corrupt-reissue.py": "5ac8613d9661534b01d3d1d4f64f5bf3f12a4eed490bc1f84684491c4f6db00d",
+  "case-anon-overreach-reject.py": "988f9effb8a5a21b2985cab9adb726604b72a38de2379fbfe656f9fb7f19afa1",
+  "case-disconnect-resume.py": "fff2e706517665719359f2544a0e8601e60637565d9e89be00fb38f7c281795a"
+ },
+ "cases": [
+  {
+   "case_id": "case-bootstrap-downloads",
+   "title": "REQ-9/AC-01：双干净客户端匿名自举下载（CLI zip 字节/版本面/manifest/骨架 + skill 标识行 + 指南/规范匿名可达 + 无 server-secret + health 免登录）",
+   "command": [
+    "python",
+    "case-bootstrap-downloads.py"
+   ],
+   "fixtures": [
+    "case-bootstrap-downloads.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-project-register",
+   "title": "REQ-9/AC-02：普通新项目注册（八键回显/骨架单笔推送/hints 反哺节+规范引用/project.registered/缺 code_repo 400）（注册探针克隆在验收机 Windows 实测 1-40s 抖动，按 T24 先例声明 timeout_seconds=240，理由见 verify_notes-10/task-draft §4）",
+   "command": [
+    "python",
+    "case-project-register.py"
+   ],
+   "fixtures": [
+    "case-project-register.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 240
+  },
+  {
+   "case_id": "case-requirement-confirm",
+   "title": "REQ-9/AC-03：需求起草→修订→提交→第二人本人确认（状态机 commit 逐笔/详情回显 confirmed）（注册探针克隆在验收机 Windows 实测 1-40s 抖动，按 T24 先例声明 timeout_seconds=240，理由见 verify_notes-10/task-draft §4）",
+   "command": [
+    "python",
+    "case-requirement-confirm.py"
+   ],
+   "fixtures": [
+    "case-requirement-confirm.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 240
+  },
+  {
+   "case_id": "case-task-freeze",
+   "title": "REQ-9/AC-04：起草材料经 API 获取 + init-task 投影 + 双签 freeze push →Ready+spec_pin 钉扎 + 冻结资产经任务包获取 sha256 对账（注册探针克隆在验收机 Windows 实测 1-40s 抖动，按 T24 先例声明 timeout_seconds=240，理由见 verify_notes-10/task-draft §4）",
+   "command": [
+    "python",
+    "case-task-freeze.py"
+   ],
+   "fixtures": [
+    "case-task-freeze.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 240
+  },
+  {
+   "case_id": "case-dispatch-zero-login",
+   "title": "REQ-9/AC-05：权威 claim 携 sigt（claim 与铸票同一动作）+ 文件交接 + inspect 未验签回显 + 执行者零登录接管任务包落地（注册探针克隆在验收机 Windows 实测 1-40s 抖动，按 T24 先例声明 timeout_seconds=240，理由见 verify_notes-10/task-draft §4）",
+   "command": [
+    "python",
+    "case-dispatch-zero-login.py"
+   ],
+   "fixtures": [
+    "case-dispatch-zero-login.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 240
+  },
+  {
+   "case_id": "case-implement-push-submit",
+   "title": "REQ-9/AC-06：实现推送（种 main/task 分支/推送）+ 五段提交+证据+code 恰三键 + 服务端对账远端 commit →Implemented + sync 受理（整链执行类，起草轮预估 >45s，声明 timeout_seconds=240，理由见 verify_notes-10/task-draft §4）",
+   "command": [
+    "python",
+    "case-implement-push-submit.py"
+   ],
+   "fixtures": [
+    "case-implement-push-submit.py",
+    "case_t25_common.py"
+   ],
+   "timeout_seconds": 240,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-verify-local-human",
+   "title": "REQ-9/AC-07：本地独立验收 verify --execute（冻结资产拉取/精确 commit worktree/用例本机执行/结果与证据上传/attest 对账 →Verified）+ manual-results 人审段（整链执行类，声明 timeout_seconds=300）",
+   "command": [
+    "python",
+    "case-verify-local-human.py"
+   ],
+   "fixtures": [
+    "case-verify-local-human.py",
+    "case_t25_common.py"
+   ],
+   "timeout_seconds": 300,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-close-ship",
+   "title": "REQ-9/AC-08：服务端 close --ship 入库（merge+push/Done/task.shipped via=server-push/外部 clone 对账 main/幂等 idempotent）（整链执行类，声明 timeout_seconds=360）",
+   "command": [
+    "python",
+    "case-close-ship.py"
+   ],
+   "fixtures": [
+    "case-close-ship.py",
+    "case_t25_common.py"
+   ],
+   "timeout_seconds": 360,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-portability-hygiene",
+   "title": "REQ-8/AC-09：可移植性静态扫描（下载 skill/指南/CLI 零 localhost/盘符/Git Bash 形态）+ 凭据卫生（客户端输出/证据/审计日志无令牌形态秘密）",
+   "command": [
+    "python",
+    "case-portability-hygiene.py"
+   ],
+   "fixtures": [
+    "case-portability-hygiene.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-accounts-maintenance",
+   "title": "REQ-9/AC-10：账号维护远程通道（create/disable/reset-password 全生命周期 + 审计归因 actor+source=api）",
+   "command": [
+    "python",
+    "case-accounts-maintenance.py"
+   ],
+   "fixtures": [
+    "case-accounts-maintenance.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-sigt-corrupt-reissue",
+   "title": "REQ-9/AC-11：SIGT 单字节翻转拒识（inspect+claim+零副作用）+ sigt-reissue 按 claim 记录确定性重铸逐字一致 + 重发恢复接管（注册探针克隆在验收机 Windows 实测 1-40s 抖动，按 T24 先例声明 timeout_seconds=240，理由见 verify_notes-10/task-draft §4）",
+   "command": [
+    "python",
+    "case-sigt-corrupt-reissue.py"
+   ],
+   "fixtures": [
+    "case-sigt-corrupt-reissue.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 240
+  },
+  {
+   "case_id": "case-anon-overreach-reject",
+   "title": "REQ-8/AC-12（safety-veto 提案）：匿名 401 族+公开面 200 不回退 + 错任务 403 task_mismatch + operator 面 403 operator_only + ?repo= 跨项目 403 project_denied + 事件数/元数据零变更（注册探针克隆在验收机 Windows 实测 1-40s 抖动，按 T24 先例声明 timeout_seconds=240，理由见 verify_notes-10/task-draft §4）",
+   "command": [
+    "python",
+    "case-anon-overreach-reject.py"
+   ],
+   "fixtures": [
+    "case-anon-overreach-reject.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 240
+  },
+  {
+   "case_id": "case-disconnect-resume",
+   "title": "REQ-9/AC-13：断线续作（同 sigt 重 claim 幂等续期 lease.renewed+expires 顺延 + 工作区跨 session 增量复用 + 续作 submit 通畅）（注册探针克隆在验收机 Windows 实测 1-40s 抖动，按 T24 先例声明 timeout_seconds=240，理由见 verify_notes-10/task-draft §4）",
+   "command": [
+    "python",
+    "case-disconnect-resume.py"
+   ],
+   "fixtures": [
+    "case-disconnect-resume.py",
+    "case_t25_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "timeout_seconds": 240
+  }
+ ]
+}

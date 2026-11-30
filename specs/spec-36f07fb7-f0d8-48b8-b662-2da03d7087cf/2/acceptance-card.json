@@ -1,0 +1,135 @@
+{
+ "card_id": "t25-remote-e2e-cleanroom-card",
+ "title": "T25 remote-e2e-cleanroom 验收卡：REQ-9 端到端净室总验收（REQ-8 可移植性约束随卡面固化）",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用——本任务 13 案全部净室自建被测实例（编排案：每案真实启动一个服务端实例于 8124+ 端口段、绑定可弃置状态仓克隆、服务端数据目录在案级临时 HOME），不占用 8000；验收时 8000 须空闲。2) SIGNET_STATE_REPO=可弃置状态仓克隆（编排基准仓；各案由它本地克隆绑定仓、origin 重挂 bare 汇仓 +refspec、HEAD 指 main；编排会真实写入，绝不用开发主仓）。3) SIGNET_PLATFORM_REPO=平台仓工作副本（runner/编排仅用它定位被测代码与 aidev-admin 带外入口）。4) 净室形态（REQ-9 字面）：每案两个干净客户端（operator/executor）各自独立临时 HOME，无共享文件系统、无预置仓库、无 server-secret；凭据只有 operator 交互会话令牌与派活 sigt 文件（二进制无尾换行）。5) 编排副作用声明：各案真实建号（owner-t25* 系）、建项目/任务/事件、写服务端数据目录与案级绑定仓/项目 bare 仓——全部落于案级临时目录，用完即弃；编排账号（owner-t25*）随案级服务端数据目录一并清理，无跨案残留。6) 首个 owner 初始化经带外运维通道（aidev-admin create-user，不经 HTTP，REQ 边界）；executor 为执行者标签（无平台账号，REQ-10）。7) 红态声明：本案为总验收（被测平台 T16–T28 已全量落地），机测案预期即绿=平台被接受；起草轮逐案直调冒烟记录随证据（case-smoke-run1.log），逐案时长见 task-draft §4；若出现红=净室拼接缺口，红理由逐条抄入 submit 报告并按 §8 裁决项处置。8) 终态 verdict 纪律（§2.4）：ok:true 必带 stage=assert；fixture 前置失败 ok:false+stage=fixture；验收对账先剔除 stage=fixture 型。9) 分层归类（T26 口径）：13 案全部集成层；既有快速层 34 案零新增/改动、tests/ 既有断言不动；回归口径=快速层全绿+集成层影响面关联子集（禁无差别'全量回归'，§2.3）。10) 单案时长：起草轮实测见 task-draft §4 表；时长口径——含项目注册的世界 setup 七案（case-project-register/requirement-confirm/task-freeze/dispatch-zero-login/sigt-corrupt-reissue/anon-overreach-reject/disconnect-resume）因平台注册探针克隆在验收机 Windows 实测抖动超预期（实现轮 run4 四案实测 145-200s，证据 case-smoke-run4.log；平台探针自身 timeout=120s），按 T24 先例声明 timeout_seconds=240；旅程后段三案（case-implement-push-submit/case-verify-local-human/case-close-ship）为整链执行类（旅程探针全集不可再拆），声明 timeout_seconds=240/300/360；其余三案（bootstrap-downloads/portability-hygiene/accounts-maintenance）缺省 60s 口径 <45s。拆案纪律不变：拆案只分摊探针、不得裁剪探针全集。11) 基线 HEAD=66285dd（T28 已落地）；本案 code_class=false（交付物=编排验收资产，无平台代码改动）；不 freeze 不宣布完成由本案执行（operator 对账/owner 签署/freeze 钉扎）。12) interfaces 显式 null（无新增端点；既有面符合性由 13 案行为探针守护，沿 T22/T28 裁决）。13) safety-veto 仅 AC-12（匿名/越权零副作用，安全红线）；其强度指派提案列裁决项 §8-1，verify 随附 manual_rerun（operator 亲跑命令+日志证据）。14) 裁决项见 task-draft §8（等 operator/owner）：AC-12 强度；三整链案 timeout 声明；混沌/故障注入范围外确认；净室内 file:// 直连语义；【人工】AC-14 签署。15) REQ-8 条款分工：HTTPS 由生产反向代理承担（带外运维，非机测面）；'示例不写死 localhost/Windows 路径/Git Bash'与'凭据不入日志证据'已固化进 AC-09 机测断言。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-1",
+    "REQ-8"
+   ],
+   "text": "客户端自举下载面：两个无共享文件系统/无预置仓库/无 server-secret 的干净客户端（独立 HOME）各自匿名完成版本化 CLI zip 下载——包 sha256 与 /api/client/version 一致、manifest.api_version 与版本面一致、双角色入口（aidev-agent.py/aidev-operator.py）+signet_client 七件+空 workspaces/ 骨架在场；agent skill（含 signet-skill 版本标识行）、接入指南 /guide、规范 /api/norms/* 全部匿名可达；两客户端 HOME 无 server-secret/无账号表，薄客户端 health 动词免登录可用。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": [
+    "REQ-9"
+   ],
+   "text": "普通新项目注册：operator 干净客户端凭会话经 API 注册普通新项目（用例自建 file:// state/code bare 汇仓）：成功记录八键回显（project_id/name/state_repo/code_repo/status/owner/created_at/builtin=false+active）；服务端克隆建立且引导骨架（project.json/requirements/getting-started.md/hints.md/目录树）单笔提交推送项目状态仓，hints.md 含反哺节、只引用 /api/norms 不内嵌规范全文；project.registered 事件落项目状态仓；缺 code_repo 形态拒绝（400）且零副作用。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-5"
+   ],
+   "text": "需求起草→修订→提交→确认：operator 会话创建需求（entries 为 {id,text} 对象）→draft；update 修订落新 commit；submission →submitted；第二人 owner 本人交互会话 confirm（entries 勾选）→confirmed；draft→submitted→confirmed 状态机逐笔 commit 落项目状态仓，需求详情读面回显 confirmed。confirm 为人动作（无任何代办通道）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-3"
+   ],
+   "text": "任务起草与双签冻结：起草材料经平台 API 获取（/api/norms/三件套编写规范.md 匿名下载成功且为最新内容）；init-task 投影自动落地 operator 工作区（task.md/AGENTS.md/contract 骨架）；起草三件套（验收卡/契约/映射+资产）后经 freeze 动词 h1≠h2 双签 +push 冻结 → 任务 Ready、spec_pin 三件套 sha256 钉扎、冻结后无租约；冻结资产（task-draft.md+用例）经 claims 响应/状态读面可获取且 sha256 清单对账（REQ-3 材料获取随任务包）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-10"
+   ],
+   "text": "派活 sigt 与凭票零登录接管：operator 本人交互会话权威 claim（body on_behalf_of=执行者标签）→200 携 handoff_token（claim 与铸票同一动作），sigt 载荷 actor=签发人、task/repo 与任务/所属项目对账；sigt 经文件落盘交接（二进制、无尾换行）；执行者 handoff-inspect 本地核对 actor/task/v 并回显'未验签'提示（REQ-2 客户端不做真实性裁决）；执行者无 login、无 client.json 前提下 claim --handoff 接管成功，任务包（task.md/AGENTS.md/contract 三件套/资产/.signet-token/hints.md）落地，任务 In Progress、租约 claimed_by=签发人。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-4",
+    "REQ-7",
+    "REQ-10"
+   ],
+   "text": "实现推送与五段提交：执行者凭票工作（工作区 .signet-token 自动附带 sigt，无 --handoff/--actor）；本机克隆项目代码仓、种 main 初始提交、切 task/<task_id> 分支、提交实现并推送；submit 五段报告（implemented/executed/not_executed/deviations/collaboration_requests）+证据文件+code 段（恰三键 code_repo_id/branch/commit_hash，与远端精确 commit 一致）；服务端对账远端分支与 commit（submit.branch_not_on_branch/commit_not_on_branch 守护）→Implemented，task.submitted 事件 report.code 与 frontmatter code_submission 钉扎一致；operator sync 受理提案链。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-6"
+   ],
+   "text": "本地独立机器验收与人审：operator 本机 verify --execute——拉取冻结三件套与资产、项目代码仓精确 commit 建 detached 验收 worktree（HEAD==commit、status 干净）、冻结用例本机执行（SIGNET_CODE_WORKTREE 白名单注入、用例断言通过）、results+逐案证据上传、code attest 段与 code_submission 钉扎对账（verify.source_commit_mismatch 守护）→Verified；人审段 manual-results 随件（verifier/confirmed_by 均≠实现者、证据 sha256 对账）落 verification 记录；验收后冻结资产仍可经平台读面获取（REQ-3/REQ-6 平台可获取性）。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-7"
+   ],
+   "text": "服务端 close 入库：close --decision accept --ship（operator 客户端、零本机 git 副作用）→服务端 clone fetch、task 分支 merge 入 main（merge commit）、推送项目代码仓；账本同落 task.closed/task.shipped（via=server-push），任务终态 Done；外部 clone 对账 main 含 merge commit 与实现内容；重复 close --ship 幂等返回 idempotent=true 且远端不前进。"
+  },
+  {
+   "criterion_id": "AC-09",
+   "strength": "must",
+   "reqs": [
+    "REQ-8"
+   ],
+   "text": "REQ-8 可移植性与凭据卫生固化：匿名下载的 skill/接入指南/CLI 包内容静态扫描——示例零 localhost 写死、零 Windows 盘符路径（C:\\ 形态）、零 Git Bash 专属命令形态（/c/Users、taskkill //）；登录旅程全部客户端输出与证据文件不含会话令牌/sigt/PAT 形态秘密；服务端审计日志 service-audit.jsonl 不含任何令牌明文。"
+  },
+  {
+   "criterion_id": "AC-10",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-5"
+   ],
+   "text": "账号维护远程通道：operator 干净客户端经下载薄客户端 user-create/user-disable/user-reset-password 动词完成账号全生命周期——建号即可登录；停用即不可登录；重置口令后新口令可登录（重置解除停用）；user-list 可见；动作落 service-audit.jsonl（actor=操作者、source=api）。"
+  },
+  {
+   "criterion_id": "AC-11",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-2",
+    "REQ-10"
+   ],
+   "text": "SIGT 损坏拒识与确定性重发：派活 sigt 经文件交接后损坏（单字节翻转）——handoff-inspect 拒识（sigt.invalid）、claim --handoff 本地预检拒绝、账本事件数零变化；operator sigt-reissue 仅按 task_id 由最近一次 claim 记录确定性重铸——响应回显 actor=签发人/repo=项目，sigt 与原件逐字一致（T23 确定性不回退）；重发 sigt 交执行者后可正常凭票零登录接管（重发即恢复派活）。"
+  },
+  {
+   "criterion_id": "AC-12",
+   "strength": "safety-veto",
+   "reqs": [
+    "REQ-8",
+    "REQ-2",
+    "REQ-10"
+   ],
+   "text": "匿名/越权拒绝零副作用（强度提案 safety-veto，裁决项 §8-1）：匿名访问任务/需求/写面/inbox →401（默认鉴权面），公开面（health/skill/指南/客户端下载/版本面）匿名 200 不回退；错任务 sigt 打提交 →403 authz.task_mismatch；错任务 sigt 打读面 →403 authz.task_mismatch；sigt 打 operator 面（/api/sync、/api/projects*）→403 authz.operator_only；显式 ?repo= 跨项目解析读 →404 task.not_found（先定位后鉴权，T17 钉名语义；起草轮实证：sigt 的 project_denied 面仅签名 repo 字段与任务项目不符的伪造令牌可达，正常凭据流以 task_mismatch/404 钉名，PAT 跨项目 project_denied 属 T17 已冻结面）；全部探针后相关任务事件数与任务元数据零变更。"
+  },
+  {
+   "criterion_id": "AC-13",
+   "strength": "must",
+   "reqs": [
+    "REQ-9",
+    "REQ-3"
+   ],
+   "text": "断线续作：执行者凭票接管后 session 中断（无提交）——同执行者持同一 sigt 重 claim --handoff=幂等接管+租约续期（lease.renewed 事件落账、expires_at 顺延、非二次 task.claimed）；工作区跨 session 增量复用（中间产物与 .signet-token 在场）；续作链路通畅：status 读面可用、submit 可完成到 Implemented。"
+  },
+  {
+   "criterion_id": "AC-14",
+   "strength": "must",
+   "reqs": [
+    "REQ-9"
+   ],
+   "text": "【人工】端到端净室总验签署：owner 走查 13 案机测日志与净室旅程证据（注册→需求→起草→冻结→派活→实现→验收→人审→入库→材料全链），确认 REQ-9 旅程字面完成、两干净客户端无共享/无预置/无 server-secret 的净室形态成立、REQ-8 约束随卡面固化无误，结论签署落验收记录（verify --manual-results 随件，证据含 sha256）。"
+  }
+ ]
+}
