@@ -136,7 +136,7 @@
 
 ## 队列（remote-platform-usage 链）
 
-- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ **T29 已 Done**（req8-guide-portability，平台仓 9e488e4：/guide 示例改 OS 中性形态；verify 175aaaaa，close b73951aa——AC-09 前置已清账）→ T25（REQ-9 端到端净室总验，spec-36f07fb7 v2 冻结 609ab2bf，重交轮已落账 06:58 obo=agent-t25，待 verify：13 案全量+AC-12 manual_rerun+AC-14 owner 走查[nfsnyy-c 过渡纪律 #72]）。hints-review 修正案仍待 owner 页面重 confirm。
+- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ **T29 已 Done**（req8-guide-portability，平台仓 9e488e4：/guide 示例改 OS 中性形态；verify 175aaaaa，close b73951aa——AC-09 前置已清账）→ T25（REQ-9 端到端净室总验，spec-36f07fb7 v2 冻结 609ab2bf，重交轮已落账，verify 流水线中：13 案全量+AC-12 manual_rerun+AC-14 owner 走查[nfsnyy-c 过渡纪律 #72]）→ **T30**（#72 self_review 修门，task-d22a29c5 Draft，owner 排期=T25 close 后首派）→ **T31**（#64/#65/#67/#68/#70/#71 六合一 skill/文档触改批，task-755448f2 Draft，T30 后派）。hints-review 修正案仍待 owner 页面重 confirm。
 
 ## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
 
