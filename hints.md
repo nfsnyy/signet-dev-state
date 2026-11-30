@@ -136,7 +136,7 @@
 
 ## 队列（remote-platform-usage 链）
 
-- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ T25（REQ-9 端到端净室总验，2026-11-30 spec-36f07fb7 v1 冻结 59cd1076，实现轮已派活在飞：agent-t25）＋ **T29**（req8-guide-portability tiny 任务，task-8c60ee9d，起草轮已派活在飞：agent-t29；约束=须 T25 verify/close 前 close，#66）。hints-review 修正案仍待 owner 页面重 confirm。
+- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ T25（REQ-9 端到端净室总验，spec-36f07fb7 **v2** 已冻结 609ab2bf——七注册世界案超时 120→240[run4 实测越线]，实现轮 run4=12/13 绿已交，重交轮派活在飞）＋ **T29**（req8-guide-portability，spec-ecba6dd6 v1 冻结 8c0d80f1，实现轮派活在飞：agent-t29；约束=须 T25 verify 前 close）。hints-review 修正案仍待 owner 页面重 confirm。
 
 ## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
 
