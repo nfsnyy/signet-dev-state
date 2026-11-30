@@ -188,6 +188,13 @@
 - **全新 Draft 任务首派 sigt 的引导路径（零 claim 记录时 sigt-reissue 409，勿卡住）**：T28 后 sigt 一律服务端按最近一次 claim 记录派生，新任务无记录——首派=operator 以本人交互会话直打 `POST /api/tasks/<task_id>/claims`（Bearer 会话令牌，body `{"on_behalf_of":"<执行者标签>"}`，身份键不是 actor）；权威 claim 与铸票同一动作，响应 `handoff_token` 即派活 sigt（actor 恒=签发人 nfsnyy，obo 钉执行者）。落盘二进制无尾换行 → `handoff-inspect "$(cat <文件>)"` 实测 → 发卡只写文件路径。有 claim 记录后的重发/返场才走 `sigt-reissue --task-id`（CLI 无 --actor）。本次实测落账 task.claimed actor=nfsnyy obo=agent-t25（9f2a883）。
 - **claim 响应即任务包（REQ-3/T27 起）**：同一响应含 package 七键（task_md/requirement_body/materials/workspace_files 等），operator 出卡前的材料核对可直接读响应，不必另拉。
 
+## 起草与验收经验（T29 req8-guide-portability，2026-11-30，agent-t29 提案 operator 评审合入）
+
+- **复跑历史冻结案的包装案范式**：经 SIGNET_STATE_REPO 定位 `specs/<spec_id>/<v>/` 冻结件 + 读该版冻结 contract assets 钉值做 sha256 对账锁死复跑对象（防漂移/防替换），子进程原样复跑后解析末行 verdict 要求 ok:true+stage=assert——断言口径不弱于冻结面的程序化保证。
+- **起草轮要录「修复后绿」又不碰共享平台仓工作副本（有在飞任务时）**：`git worktree add --detach <tmp> HEAD` 应用参考修订，SIGNET_PLATFORM_REPO 指 worktree 跑案，跑完 `git worktree remove`——两态记录与在飞 session 零冲突，工作副本 git status 留零改动证据。
+- **快速层计数口径必须走模块入口**：`python -m tests.run quick --collect-only`；直接 `python tests/run.py quick` 因 import 模式差异 collect 到 0 案（假绿形态）——计数与跑案都走 `-m`。
+- **被测实例扫描类用例（need_project=False）实测 7-23s 远低于 45s 拆案线**；含注册世界 setup 的案 36.9s 属正常——复跑/新立案时不要照抄旧时长做 timeout 声明，以本轮实测为准。
+
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
 - **走查夹具设计两闸必过**：verify.self_review（implementer≠verifier/confirmed_by）与 verify.invalid_roles（verifier≠confirmed_by）——夹具身份规划先过这两闸再冻结。
