@@ -1,0 +1,466 @@
+diff --git a/aidev/service/__init__.py b/aidev/service/__init__.py
+index 7cf2a45..2ff4f70 100644
+--- a/aidev/service/__init__.py
++++ b/aidev/service/__init__.py
+@@ -11,6 +11,7 @@ from .claims import (
+     claim_with_sigt,
+     collect_expired_leases,
+     last_claim_delegate,
++    last_claim_event,
+     sigt_repo_field,
+ )
+ from .evidence import (
+@@ -118,6 +119,7 @@ __all__ = [
+     "init_repository",
+     "init_task",
+     "last_claim_delegate",
++    "last_claim_event",
+     "load_evidence_limits",
+     "materialize_submit_evidence",
+     "materialize_submit_evidence_bytes",
+diff --git a/aidev/service/claims.py b/aidev/service/claims.py
+index 6ba19d4..ef4c804 100644
+--- a/aidev/service/claims.py
++++ b/aidev/service/claims.py
+@@ -37,7 +37,7 @@ def claim(workspace, actor, on_behalf_of):
+     return {"proposal_id": proposal_id, "task_id": metadata["task_id"], "authoritative": False}
+ 
+ 
+-def claim_authoritative(repository, task_id, actor):
++def claim_authoritative(repository, task_id, actor, on_behalf_of=None):
+     """同步授权模式 claim：直接改写权威账本并签发 handoff 令牌。
+ 
+     用于携带凭据、不带工作区的编排请求；经典提案模式（claim）保持不变。
+@@ -46,6 +46,9 @@ def claim_authoritative(repository, task_id, actor):
+     T27/REQ-3（#53）：响应在既有六键上恰增 package 一键，与 claim_with_sigt
+     任务包同源同构（同一 build_task_package），T18 编排夹具直取
+     package.metadata.spec_pin。
++    REQ-10/修正案二：受理时记录请求体 on_behalf_of（缺省=凭据身份=签发人）
++    于 task.claimed 事件——签发时钉死执行者身份；handoff_token 的 actor 恒为
++    凭据身份（claim 与铸票同一动作）。
+     """
+     repository = ensure_repository(repository)
+     path = task_path(repository, task_id)
+@@ -57,12 +60,13 @@ def claim_authoritative(repository, task_id, actor):
+     if lease_is_active(metadata.get("lease")):
+         raise PlatformError("claim.lease_active", "task already has an active lease")
+     verify_frozen_integrity(repository, metadata, actor, entrypoint="operator")
++    delegate = on_behalf_of or actor
+     proposal = {
+         "proposal_id": new_id("proposal"),
+         "task_id": task_id,
+         "operation": "claim",
+         "actor": actor,
+-        "on_behalf_of": actor,
++        "on_behalf_of": delegate,
+         "created_at": utc_now(),
+         "base": proposal_base(metadata),
+         "parameters": {},
+@@ -126,28 +130,37 @@ def collect_expired_leases(repository, changed_tasks, new_events):
+             changed_tasks[task_id] = (metadata, body)
+ 
+ 
+-def last_claim_delegate(repository, task_id):
+-    """最近一次 task.claimed 的执行者（on_behalf_of 优先，缺省 actor）——sigt 续期判定键。"""
++def last_claim_event(repository, task_id):
++    """最近一次 task.claimed 事件（无记录则 None）——REQ-10 身份派生源。"""
+     for event in reversed(read_jsonl(event_path(repository))):
+         if event.get("task_id") == task_id and event.get("event_type") == "task.claimed":
+-            return event.get("on_behalf_of") or event.get("actor")
++            return event
+     return None
+ 
+ 
++def last_claim_delegate(repository, task_id):
++    """最近一次 task.claimed 的执行者（on_behalf_of 优先，缺省 actor）——sigt 续期判定键。"""
++    event = last_claim_event(repository, task_id)
++    if event is None:
++        return None
++    return event.get("on_behalf_of") or event.get("actor")
++
++
+ def claim_with_sigt(repository, task_id, actor, on_behalf_of=None, sigt_repo=None):
+     """sigt 幂等接管 + 续期：直接改写权威账本并提交，响应携带完整任务包。
+ 
+-    - In Progress 且同执行者（actor 且 on_behalf_of 与最近一次 claim 一致）持活跃租约：
+-      续期（lease.renewed 事件，expires_at 顺延 24h）；
+-    - Ready（含 refreeze 释放租约后）或执行者变更（委托转交另一 agent）：重 claim
+-      （task.claimed 事件，状态进入 In Progress）；
+-    - 他人持活跃租约（actor 不同）：拒绝（claim.lease_active）。
+-    AC-16 委托流归因：事件 actor=签发人（问责锁定），on_behalf_of=执行者（缺省回落 actor）。
++    REQ-10 收敛后只保留一条写路径——In Progress 且活跃租约且
++    claimed_by==sigt.actor：
++    - 委托人与最近一次 claim 一致 → 续期（lease.renewed 事件，expires_at 顺延 24h）；
++    - 委托不一致 → 委托转交（新 task.claimed，执行者归因）。
++    无活跃租约（Ready 无租约、Draft、Void/Done、租约过期未被清收）一律
++    403 claim.not_claimed 零副作用；无租约重 claim 与 Draft 抢占两条旧路径删除。
++    AC-16 委托流归因：事件 actor=签发人（问责锁定），on_behalf_of=执行者
++    （请求体声明优先，缺省回落最近一次 claim 记录的 obo——凭票零登录归因）。
+     T17：sigt 的 repo 字段（项目 project_id 或兼容的仓路径）必须与任务所属项目
+     一致，不符即拒（403 authz.project_denied，零副作用）。
+     """
+     repository = ensure_repository(repository)
+-    on_behalf_of = on_behalf_of or actor
+     if sigt_repo is not None:
+         expected = {sigt_repo_field(repository), str(Path(repository).resolve())}
+         if sigt_repo not in expected:
+@@ -169,6 +182,10 @@ def claim_with_sigt(repository, task_id, actor, on_behalf_of=None, sigt_repo=Non
+     if state == "In Progress" and lease_is_active(lease):
+         if lease.get("claimed_by") != actor:
+             raise PlatformError("claim.lease_active", "task already has an active lease held by another actor")
++        if on_behalf_of is None:
++            # REQ-10/修正案二：缺省回落最近一次 claim 记录的 obo（替代回落 sigt.actor）。
++            claim_event = last_claim_event(repository, task_id)
++            on_behalf_of = (claim_event.get("on_behalf_of") or claim_event.get("actor")) if claim_event else actor
+         if last_claim_delegate(repository, task_id) != on_behalf_of:
+             # 委托转交：同签发人令牌换一个执行者接管——落新的 task.claimed 事件（执行者归因）。
+             takeover = True
+@@ -187,10 +204,13 @@ def claim_with_sigt(repository, task_id, actor, on_behalf_of=None, sigt_repo=Non
+                 payload={"lease": lease, "previous_expires_at": previous_expiry},
+                 entrypoint="agent",
+             ))
+-    if state in ("Ready", "In Progress") and not events:
+-        if not takeover and lease_is_active(lease) and lease.get("claimed_by") != actor:
+-            raise PlatformError("claim.lease_active", "task already has an active lease held by another actor")
+-        before = "In Progress" if takeover else state
++    if not events:
++        if not takeover:
++            raise AuthorizationError(
++                "claim.not_claimed",
++                "sigt 出示于无活跃租约的任务，一律拒收（无租约重 claim 与 Draft 抢占通道已删除）",
++                details={"state": state},
++            )
+         metadata["lease"] = {
+             "claimed_by": actor,
+             "claimed_at": now.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+@@ -204,17 +224,11 @@ def claim_with_sigt(repository, task_id, actor, on_behalf_of=None, sigt_repo=Non
+             task_id,
+             actor,
+             on_behalf_of,
+-            before,
++            "In Progress",
+             "In Progress",
+             payload={"lease": metadata["lease"]},
+             entrypoint="agent",
+         ))
+-    elif not events:
+-        raise PlatformError(
+-            "claim.not_ready",
+-            "only a Ready or In Progress task can be re-claimed with a handoff token",
+-            details={"state": state},
+-        )
+     write_task(path, metadata, body)
+     events_file = event_path(repository)
+     append_jsonl(events_file, stamp_events(repository, events))
+diff --git a/aidev/web/authnz.py b/aidev/web/authnz.py
+index 265791c..80369a9 100644
+--- a/aidev/web/authnz.py
++++ b/aidev/web/authnz.py
+@@ -190,6 +190,15 @@ def require_user_context(request):
+     return context
+ 
+ 
++ORCHESTRATION_LABEL_PREFIXES = ("agent-", "spec-")
++
++
++def is_orchestration_label(actor):
++    """REQ-10/AC-01：编排账号标签判定（裁决项 §8-4 固化口径=仅 agent-*/spec-* 前缀，
++    t18-orch 等历史编排别名不在禁单）。权威 claim 的人本人授权主体门禁用。"""
++    return isinstance(actor, str) and actor.startswith(ORCHESTRATION_LABEL_PREFIXES)
++
++
+ def load_authoritative_task(repository, task_id):
+     path = task_path(repository, task_id)
+     if not path.is_file():
+diff --git a/aidev/web/models.py b/aidev/web/models.py
+index 6a2f3f7..c062922 100644
+--- a/aidev/web/models.py
++++ b/aidev/web/models.py
+@@ -72,9 +72,12 @@ class UserPasswordBody(BaseModel):
+ 
+ 
+ class SigtReissueBody(BaseModel):
+-    """T23/REQ-5（EP-05）：SIGT 重发请求体（repo 省略落任务所属项目）。"""
++    """T23/REQ-5（EP-05）+ REQ-10 修正案二：SIGT 重发请求体。
+ 
+-    actor: str
++    repo 省略落任务所属项目；请求体 actor 字段一律不采纳——执行者身份由服务端
++    派生自该任务最近一次 task.claimed 事件的 actor（自由 --actor 取消）。"""
++
++    actor: str | None = None
+     repo: str | None = None
+ 
+ 
+diff --git a/aidev/web/routes_tasks.py b/aidev/web/routes_tasks.py
+index f4e34c3..43d06a9 100644
+--- a/aidev/web/routes_tasks.py
++++ b/aidev/web/routes_tasks.py
+@@ -6,7 +6,7 @@ from fastapi.responses import Response
+ 
+ from .. import authn, readmodel
+ from ..collaboration import collab_answer, collab_send
+-from ..domain import task_path, validate_actor_alias
++from ..domain import task_path
+ from ..errors import AuthorizationError, NotFoundError, PlatformError
+ from ..service import (
+     block,
+@@ -18,6 +18,7 @@ from ..service import (
+     enhancement,
+     evidence_manifest,
+     init_task,
++    last_claim_event,
+     resolve_spec_asset,
+     resolve_task_evidence,
+     sigt_repo_field,
+@@ -29,7 +30,7 @@ from ..service import (
+ )
+ from ..taskfile import read_task
+ from ..vetoes import settle_expired_vetoes
+-from .authnz import credentials, load_authoritative_task, ok, require_user_context
++from .authnz import credentials, is_orchestration_label, load_authoritative_task, ok, require_user_context
+ from .context import (
+     _sigt_task_guard,
+     _verify_sigt_project,
+@@ -131,29 +132,49 @@ def claims_endpoint(request: Request, task_id: str, body: ClaimBody | None = Non
+     on_behalf_of = body.on_behalf_of if body else None
+     repo_value = body.repo if body else None
+     if context["kind"] == "sigt":
+-        # sigt 幂等接管：同 actor 续期（lease.renewed）/ 无租约重 claim，
+-        # 响应携带完整任务包（AC-01/AC-03）。AC-16：on_behalf_of 记录执行者（CLI 本人登录身份）。
++        # sigt 幂等接管：同 actor 续期（lease.renewed）/ 委托转交（task.claimed），
++        # 响应携带完整任务包（AC-01/AC-03）；无活跃租约一律 403 claim.not_claimed
++        # （REQ-10：无租约重 claim 与 Draft 抢占通道已删除）。
+         # T17：任务按注册表全局定位；sigt 项目绑定不符即拒（403 authz.project_denied）。
+         repository = task_repository(app_ctx, request, task_id, repo_value, for_write=True)
+         return ok(claim_with_sigt(
+             repository, task_id, context["actor"], on_behalf_of, sigt_repo=context.get("repo")))
++    # REQ-10/AC-01：权威 claim 人本人授权主体门禁——交互会话（kind=user）的 actor
++    # 为编排账号标签（agent-*/spec-*，§8-4 口径）一律 403，权威账本零副作用
++    # （门禁先于仓库定位与任何写面）。owner/operator 人本人授权主体受理，
++    # 请求体 on_behalf_of 由 claim_authoritative 记录于 task.claimed（签发钉死执行者）。
++    if context["kind"] == "user" and is_orchestration_label(request_actor(request)):
++        raise AuthorizationError(
++            "authz.claim_human_only",
++            "authoritative claim requires a human principal; orchestration accounts (agent-*/spec-*) are rejected",
++        )
+     repository = task_repository(app_ctx, request, task_id, repo_value, for_write=True)
+-    return ok(claim_authoritative(repository, task_id, request_actor(request)))
++    return ok(claim_authoritative(repository, task_id, request_actor(request), on_behalf_of))
+ 
+ 
+ def task_sigt_reissue_endpoint(request: Request, task_id: str, body: SigtReissueBody):
+     # T23/REQ-5（EP-05）：SIGT 重发授权远程通道——仅本人登录（sigt/PAT 403、匿名 401）。
+-    # 按 (task_id, actor, 项目 project_id) 确定性重铸（mint_sigt 与 claim 签发同源，
+-    # 同参数重发逐字一致）；零账本副作用（不落事件、不动 HEAD）；动作落
+-    # service-audit.jsonl（action=reissue-sigt，actor=操作 operator，source="api"）。
++    # REQ-10/修正案二：执行者身份派生自该任务最近一次 task.claimed 事件的 actor
++    # （签发人，AC-16 问责锁定），请求体所携 actor 一律不采纳（自由 --actor 取消）；
++    # 无 claim 记录 → 409 claim.not_claimed；repo 恒=任务所属项目 project_id；
++    # mint_sigt 与 claim 签发同源，同参数重发逐字一致；零账本副作用（不落事件、
++    # 不动 HEAD）；动作落 service-audit.jsonl（action=reissue-sigt，actor=操作
++    # operator，source="api"）。
+     app_ctx = request.app.state.app_ctx
+     context = require_user_context(request)
+-    validate_actor_alias(body.actor)
+     repository = task_repository(app_ctx, request, task_id, body.repo)
++    claim_event = last_claim_event(repository, task_id)
++    if claim_event is None:
++        raise PlatformError(
++            "claim.not_claimed",
++            "task has no task.claimed record; sigt cannot be derived (REQ-10: identity derives from the claim record)",
++            exit_code=3,
++        )
++    actor = claim_event.get("actor")
+     repo_field = sigt_repo_field(repository)
+-    token = authn.mint_sigt(task_id, body.actor, repo_field)
+-    authn.append_audit("reissue-sigt", body.actor, actor=context["actor"], source="api")
+-    return ok({"task_id": task_id, "actor": body.actor, "repo": repo_field, "sigt": token})
++    token = authn.mint_sigt(task_id, actor, repo_field)
++    authn.append_audit("reissue-sigt", actor, actor=context["actor"], source="api")
++    return ok({"task_id": task_id, "actor": actor, "repo": repo_field, "sigt": token})
+ 
+ 
+ def task_asset_endpoint(request: Request, task_id: str, name: str, repo: str | None = None):
+diff --git a/signet_client/cli.py b/signet_client/cli.py
+index 88114eb..fcbccc7 100644
+--- a/signet_client/cli.py
++++ b/signet_client/cli.py
+@@ -155,7 +155,6 @@ def parser_for(role):
+         subparsers.add_parser("user-list")
+         sigt_reissue = subparsers.add_parser("sigt-reissue")
+         sigt_reissue.add_argument("--task-id", required=True)
+-        sigt_reissue.add_argument("--actor", required=True)
+         sigt_reissue.add_argument("--repo")
+         doc_get = subparsers.add_parser("doc-get")
+         doc_get.add_argument("--name", required=True)
+@@ -210,6 +209,12 @@ def parser_for(role):
+         collab_answer_parser.add_argument("--message-id", required=True)
+         collab_answer_parser.add_argument("--action", choices=["accept", "reject", "counter", "escalate", "close"], required=True)
+         collab_answer_parser.add_argument("--note")
++        # REQ-10 修正案二：sigt-reissue 与 operator 面同构暴露于 agent CLI（薄客户端
++        # 动词映射；服务端仍只认本人交互登录，sigt/PAT 一律 403 authz.operator_only）。
++        # 执行者身份由服务端按最近一次 task.claimed 记录派生，故无 --actor 参数。
++        agent_sigt_reissue = subparsers.add_parser("sigt-reissue")
++        agent_sigt_reissue.add_argument("--task-id", required=True)
++        agent_sigt_reissue.add_argument("--repo")
+     subparsers.add_parser("health")
+     log_parser = subparsers.add_parser("log")
+     log_parser.add_argument("--repo", required=True)
+diff --git a/signet_client/requests.py b/signet_client/requests.py
+index 8965add..878f981 100644
+--- a/signet_client/requests.py
++++ b/signet_client/requests.py
+@@ -237,7 +237,9 @@ def build_request(role, arguments, sigt_payload=None):
+     if command == "user-list":
+         return "GET", "/api/users", None, None
+     if command == "sigt-reissue":
+-        fields = present({"actor": arguments.actor, "repo": getattr(arguments, "repo", None)})
++        # REQ-10 修正案二：服务端按最近一次 task.claimed 记录派生执行者身份，
++        # 客户端不再携带 actor（自由 --actor 已移除）。
++        fields = present({"repo": getattr(arguments, "repo", None)})
+         return "POST", f"/api/tasks/{arguments.task_id}/sigt", fields, None
+     if command == "doc-get":
+         return "GET", f"/api/docs/{urllib.parse.quote(arguments.name, safe='/')}", None, None
+diff --git a/skills/aidev-agent/SKILL.md b/skills/aidev-agent/SKILL.md
+index 1ab27d7..491808c 100644
+--- a/skills/aidev-agent/SKILL.md
++++ b/skills/aidev-agent/SKILL.md
+@@ -30,9 +30,9 @@ whenToUse: 当任务位于 aidev 工作区（目录里含 task.md、AGENTS.md、
+ 
+ | 动词 | 作用 | 关键参数 | 前置条件 |
+ |---|---|---|---|
+-| `login` | 登录平台服务，令牌写入本机 `~/.signet/client.json`（sigt 委托流中作为执行者身份来源） | `--user`、`--password` | 服务可达 |
+-| `status` | 查看任务状态、inbox/outbox-collab 文件列表（只读） | `--workspace` | 已登录（CLI 自动携带令牌） |
+-| `log` | 回放任务事件日志（只读） | `--repo`、`--task-id` | 已登录 |
++| `login` | 登录平台服务（人工/过渡兼容通道；凭票零登录下 agent 会话不使用——执行者身份一律来自 sigt 派生） | `--user`、`--password` | 服务可达 |
++| `status` | 查看任务状态、inbox/outbox-collab 文件列表（只读） | `--workspace` | 已登录或工作区附带 sigt（CLI 自动携带凭据） |
++| `log` | 回放任务事件日志（只读） | `--repo`、`--task-id` | 已登录或工作区附带 sigt（CLI 自动携带凭据） |
+ | `claim` | 领取任务，生成 claim 提案 | `--actor`、`--on-behalf-of` | 任务 Ready、无活跃租约、contract/ 哈希与 pin 一致 |
+ | `submit` | 提交实现，生成 submit 提案 | `--actor`、`--on-behalf-of`、`--report <文件>`、`--evidence <文件>`（可重复） | 任务 In Progress 且**你持有活跃租约** |
+ | `block` | 因定义/前提问题阻塞任务 | `--actor`、`--on-behalf-of`、`--reason`、`--evidence`（可重复） | 任务 In Progress 且你持有租约 |
+@@ -40,19 +40,21 @@ whenToUse: 当任务位于 aidev 工作区（目录里含 task.md、AGENTS.md、
+ | `collab-send` | 向另一个任务发协作消息 | `--type`、`--to-task`、`--summary`、`--details` | 见第 4 节 |
+ | `collab-answer` | 应答发给你任务的协作消息 | `--message-id`、`--action`、`--note` | 消息在 inbox/ 且轮到你 |
+ | `handoff-inspect` | 纯本地解析并验签 handoff 能力令牌（sigt），输出 v/task/actor/repo 与 valid，不联网 | `<令牌>`（位置参数） | 读本机 `~/.signet/server-secret` |
++| `sigt-reissue` | 按 task_id 重发该任务 sigt——执行者身份由服务端派生自最近一次 claim 记录（CLI 无 `--actor`）；服务端实际仅本人交互登录可用，agent 面调用一律 403 | `--task-id`（`--repo` 可省略） | 服务端仅本人登录 |
+ | `health` | 检查平台服务连通性（只读探针） | 无 | 无 |
+ 
+-operator 面动词（`init-repository/init-task/freeze/refreeze/sync/verify/reject/close/ship/void/adjudicate/veto/inbox/login/user-create/user-disable/user-reset-password/user-list/sigt-reissue/doc-get/doc-put`）**不是你用的**，不要尝试调用。
++operator 面动词（`init-repository/init-task/freeze/refreeze/sync/verify/reject/close/ship/void/adjudicate/veto/inbox/login/user-create/user-disable/user-reset-password/user-list/doc-get/doc-put`）**不是你用的**，不要尝试调用。
+ 
+-## 1.1 登录与凭据（T2 起）
++## 1.1 凭票零登录（REQ-10 起）
+ 
+-- 平台全部 API（除 `/api/health` 与 `/api/login`）都要求凭据：CLI 用户先用 `aidev-operator.py login --user <名> --password <口令>` 登录，令牌写入 `~/.signet/client.json`，此后两个 CLI 的所有动词自动以 `Authorization: Bearer` 携带。
++- **凭票零登录**：agent 会话一律 sigt 单轨——不 login、不建号、不读任何本地登录缓存身份；执行者身份一律派生自任务 claim 记录（claim 受理时签发钉死），任何凭据不得携带调用方自由填写的身份字段。
++- 平台 API 的凭据面：`/api/health` 与 `/api/login` 匿名可达，其余端点要求凭据（交互会话 Bearer / 能力令牌 sigt）。CLI 携 sigt 时自动以 sigt 附带、不发 Bearer。
+ - 服务端按凭据身份覆盖请求体中的 `actor` / `on_behalf_of`：事件归因永远等于凭据身份，`--actor` 参数仅保留签名兼容。
+-- 凭据纪律：CLI 令牌与 handoff 令牌只在本机、本工作区内使用，绝不外发；`handoff-inspect` 只读本机 secret，不联网。
++- 凭据纪律：handoff 令牌只在本机、本工作区内使用，绝不外发；`handoff-inspect` 只读本机 secret，不联网。
+ 
+ ## 1.2 handoff 令牌会话启动（claim --handoff）
+ 
+-- 从 operator 拿到 sigt 后，入场第一步：`python <平台路径>\aidev-agent.py claim --handoff <sigt> --workspace <工作区目录>`。CLI 先在**本地预检**验签（复算 HMAC，不发任何请求；坏令牌在指向死端口时也会被拒绝），通过后向服务端幂等接管任务，并把完整任务包落地工作区：`task.md`、`AGENTS.md`、`contract/` 三件套与全部资产（逐项校验 sha256）、`.signet-token`、状态仓根 `hints.md`（有则注入）。
++- 从 operator 拿到 sigt 后（凭票零登录：**无任何先登录步骤**），入场第一步：`python <平台路径>\aidev-agent.py claim --handoff <sigt> --workspace <工作区目录>`。CLI 先在**本地预检**验签（复算 HMAC，不发任何请求；坏令牌在指向死端口时也会被拒绝），通过后向服务端幂等接管任务，并把完整任务包落地工作区：`task.md`、`AGENTS.md`、`contract/` 三件套与全部资产（逐项校验 sha256）、`.signet-token`、状态仓根 `hints.md`（有则注入）。
+ - **工作区自动附带**：含 `.signet-token` 的工作区执行 `status` / `submit` 等动词时，CLI 自动以 sigt 附带（无需 `--handoff`、`--actor`）；`submit` 走服务端直回流，状态立即 Implemented。每轮循环先 `status`；被拒或状态与预期不符时先 `log` 读事件链再决定。
+ - **重 claim（幂等续作）**：同 actor 持 sigt 重跑 claim = 接管 + 续期（`lease.renewed` 事件、`expires_at` 顺延 24h）；换 actor 必须先由 operator 释放租约，令牌不会越权接管他人租约。
+ - **返场**：reject 后若工作区投影未刷新、提案 stale（`proposal.stale` / `proposal.spec_pin_mismatch`），处置 = 请 operator sync 后重 claim；不得手改 `task.md` 强推。
+@@ -112,7 +114,7 @@ operator 面动词（`init-repository/init-task/freeze/refreeze/sync/verify/reje
+ ### 6.2 收尾
+ 
+ - 回归口径分层：自验与收尾的回归默认=快速层全绿 + 集成层影响面关联子集；全量集成层仅在定时/发布/重大核心变更时跑；除非卡面另有钉名，自验与收尾不得自行扩为全量回归。
+-- 收尾必须关闭自己起的全部服务进程（先按端口定位 PID 再杀，注意别只杀掉包装 shell）、清理编排残留（临时工作区、临时 HOME、编排账号）。
++- 收尾必须关闭自己起的全部服务进程（先按端口定位 PID 再杀，注意别只杀掉包装 shell）、清理编排残留（临时工作区、临时 HOME）。
+ - 中断或收尾前在工作区写 `handoff.md` 交接摘要：进展 / 下一步 / 环境残留，供接续者（或返场的自己）入场直读。
+ 
+ ### 6.3 反哺（双通道，勿混）
+diff --git a/skills/aidev-operator/SKILL.md b/skills/aidev-operator/SKILL.md
+index 390e6c4..d50607a 100644
+--- a/skills/aidev-operator/SKILL.md
++++ b/skills/aidev-operator/SKILL.md
+@@ -17,7 +17,7 @@ whenToUse: 当用户要求我接管/执行 operator 职责（建任务、出派
+ 
+ ## 1. 岗位边界（做 / 不做）
+ 
+-- **做**：需求登记与确认（状态仓 `requirements/`）、init-task、签发/重铸 sigt、出派活卡、起草裁决、组织 H1/H2 签署、freeze/refreeze、sync、verify（含人审组织）、close --ship、环境与账号维护（8000 服务、agent-tN 账号建/停）、经验合入（状态仓 hints.md、设计稿 §15）。
++- **做**：需求登记与确认（状态仓 `requirements/`）、init-task、签发/重铸 sigt、出派活卡、起草裁决、组织 H1/H2 签署、freeze/refreeze、sync、verify（含人审组织）、close --ship、环境与平台维护（8000 服务）、经验合入（状态仓 hints.md、设计稿 §15）。
+ - **不做**：不实现任务；不改平台功能代码（那是任务）；不替起草会话写三件套；不把任何口令/令牌传给任务之外的人；confirm/签署类动作只接受用户本人在对话中明确指示后代为执行（凭证身份=nfsnyy，事件留痕）；**不把用户的讨论、局部确认或方向认可扩大解释为下一步流程动作的授权（授权语义见 §1.1）**。
+ 
+ ## 1.1 授权语义（用户的话 ≠ 流程授权）
+@@ -86,7 +86,7 @@ whenToUse: 当用户要求我接管/执行 operator 职责（建任务、出派
+ | `user-disable` | 远程停用账号（停用即不可登录） | `--user` |
+ | `user-reset-password` | 远程重置口令（重置即解除停用） | `--user`、`--password` |
+ | `user-list` | 远程账号列表 | 无 |
+-| `sigt-reissue` | SIGT 重发（确定性重铸，零账本副作用） | `--task-id`、`--actor`（`--repo` 可省略） |
++| `sigt-reissue` | SIGT 重发（确定性重铸：执行者身份服务端派生自最近一次 claim 记录，零账本副作用） | `--task-id`（`--repo` 可省略） |
+ | `doc-get` | 白名单文档读取（hints.md / design/<单段名>.md） | `--name` |
+ | `doc-put` | 白名单文档带版本更新（base 冲突 409 → 退出码 3） | `--name`、`--file`（`--base-sha256` 缺省仅创建） |
+ | `health` | 服务探针 | 无 |
+@@ -114,12 +114,12 @@ python aidev-agent.py login --user nfsnyy --password '<口令，hints.md/口头
+   → init-task（Draft）→ 签发起草 sigt → 出起草派活卡（§6）
+   → 起草会话 submit → 对账（§7）→ 逐项裁决起草方问题
+   → 出 H1/H2 签署摘要 → 用户"签" → freeze
+-  → 建 agent-tN 账号 + 签实现 sigt → 出实现派活卡（强调新开窗口）
++  → 签实现 sigt → 出实现派活卡（强调新开窗口）
+   → 实现会话 submit → 对账 → 独立复跑冻结用例（§7）
+   → 人工 AC：出人审走查清单 → 用户走查"通过" → 写 manual-results（证据 {path,sha256}）
+   → verify --execute --manual-results → 落 verification.initial/confirm/task.verified
+   → close 摘要 → 用户"确认" → close --decision accept --push --ship
+-  → 收尾：清 __pycache__ 等杂散 → disable agent-tN → 设计稿变更历史 + §15 补记
++  → 收尾：清 __pycache__ 等杂散 → 设计稿变更历史 + §15 补记
+ ```
+ 
+ **条件式 mock task 门**：新增页面、改变核心用户旅程、复杂交互或权限状态变化时，先创建独立 mock task，以低成本 HTML、假数据或模拟交互呈现页面；其验收卡覆盖入口、信息、操作顺序及空/错/无权限状态，验收关闭为 Done 后才放行真实实现。此前 operator 不得签发真实实现的 sigt，agent 不得 claim/开工。真实实现任务必须引用 mock task ID 与验收通过版本/commit，以确认的 mockup 为输入。纯 API/CLI、内部重构与明确小修复不强制。mock task 只验设计放行，不替代真实实现的行为用例和最终人工走查；mockup 作为验收判定依据时须列入相应契约资产并随 freeze/refreeze 钉扎。
+@@ -142,7 +142,7 @@ python aidev-agent.py login --user nfsnyy --password '<口令，hints.md/口头
+ 6. 冻结 spec 目录复跑用例后 `find . -name __pycache__` 清杂再 push。
+ 7. 权威 task.md 正文非占位符（债务 #30②）：起草任务 freeze 后账本正文仍是"待补充"=断链复发——当场回填（annex/起草工作区 task-draft.md 为权威来源，回填后对账 contract.assets 钉值）并追 #30 吞并修复排期。
+ 8. 用例时长 lint（T13 起，起草/派活对账条款）：按探针数与子进程调用逐案估算净室时长，SIGNET_CASE_TIMEOUT 缺省 60s 下预估 >45s 必须拆案，并在案题/正文写明拆分理由（范式 = T12 case-interfaces-schema 按 argv 分 core/auth/shape/conflict 四部，拆后探针全集不变）；调大 env 或单案上限不取消缺省口径下的 45s 纪律——本条只约束编写与派活对账，不新增运行期门禁。
+-9. **返场指令前置检查（T17/T20/T22 状态机三连坑）**：发出任何要求 agent 重新 claim/submit 的返场指令前，必查状态机——任务当前状态 → 返场动作需要的状态 → 状态门由谁触发。任务在 Implemented 时 agent 无法 claim：需重 claim 的返场必须 operator 先 reject 回 Ready，再发指令（或指令里写明"若状态卡住，停止并等 operator reject"，由 operator 主动先驳回）。返场指令四要素缺一不可：修正内容、执行步骤、身份要求（login 谁 / `--on-behalf-of` 谁 / 私有 HOME 防 client.json 串身份）、状态前置。发现身份归因错误时，连同重操作的状态门一起设计处置，不要只设计修正动作本身。
++9. **返场指令前置检查（T17/T20/T22 状态机三连坑）**：发出任何要求 agent 重新 claim/submit 的返场指令前，必查状态机——任务当前状态 → 返场动作需要的状态 → 状态门由谁触发。任务在 Implemented 时 agent 无法 claim：需重 claim 的返场必须 operator 先 reject 回 Ready，再发指令（或指令里写明"若状态卡住，停止并等 operator reject"，由 operator 主动先驳回）。返场指令四要素缺一不可：修正内容、执行步骤、身份要求（凭票入场：**sigt 单轨**、无 login、无 agent 账号——签派活/返场 sigt 时 `--on-behalf-of` 钉执行者，签发票 actor=签发人本人）、状态前置。发现身份归因错误时，连同重操作的状态门一起设计处置，不要只设计修正动作本身。
+ 
+ 10. **既有测试集回归的基线+delta 口径（#52/#54，2026-11-26 owner 质疑后固化为纪律）**：卡面"既有测试集跑绿"不得默认等于全量重跑（现全量约 50 分钟，#54 登记分层改进）。满足以下全部条件时可用基线+delta 论证替代：① 存在在案的全量基线轮（operator 实跑留证、含失败清单）；② 本轮 delta 仅限测试/文档/skill 类文件；③ delta 影响的测试模块须全量复跑并绿；④ 裁定与依据写入人工项 manual-results（或 deviations 逐条裁定清单）。缺一条件即回全量实跑，不得用本条跳过测试。全量集成层仅在定时/发布/重大核心变更时跑（#52 方向）。本条是 operator 验收纪律；卡面分层措辞口径已落定（T26，doc/三件套编写规范.md §2.3）：默认=快速层全绿 + 集成层影响面关联子集，全量集成层仅在定时/发布/重大核心变更时跑。
+ 
+diff --git a/skills/aidev-operator/references/dispatch-card.md b/skills/aidev-operator/references/dispatch-card.md
+index ef246c8..befa2a7 100644
+--- a/skills/aidev-operator/references/dispatch-card.md
++++ b/skills/aidev-operator/references/dispatch-card.md
+@@ -2,9 +2,9 @@
+ 
+ > 本文件由 SKILL.md §6 外置。出派活卡前读本文件；对账与返场前置检查见 SKILL.md §7。
+ 
+-卡 = **角色**（任务 id、spec 状态、执行者标签、skill 指针、实现卡加粗"必须新开 session"）→ **入场**（`login` / `claim --handoff <sigt> --workspace <路径> --on-behalf-of <标签>` 命令、sigt 代码块、"单行勿折行/验签失败找 operator 重发勿自行拼接"）→ **输入材料**（需求正文路径、原型页、格式范本 spec 路径、被测代码文件清单）→ **范围+纪律**（以冻结三件套/任务标题为准绳；不 freeze、不宣布完成、不 push；歧义列裁决项等 operator；五段式报告 + evidence）→ **收尾协议**（submit 后汇报"等 operator"，不宣布完成）。operator 侧动词参数示例一律用逻辑 id 或省略（路径形态 repo 已被服务端拒绝，400 repo.invalid_identifier）。
++卡 = **角色**（任务 id、spec 状态、执行者标签、skill 指针、实现卡加粗"必须新开 session"）→ **入场**（sigt 文件路径 `workspaces/<任务>/.sigt-<执行者>.txt`（卡面禁止出现令牌本体）+ `claim --handoff <sigt> --workspace <路径> --on-behalf-of <标签>` 命令、"单行勿折行/验签失败找 operator 重发勿自行拼接"）→ **输入材料**（需求正文路径、原型页、格式范本 spec 路径、被测代码文件清单）→ **范围+纪律**（以冻结三件套/任务标题为准绳；不 freeze、不宣布完成、不 push；歧义列裁决项等 operator；五段式报告 + evidence）→ **收尾协议**（submit 后汇报"等 operator"，不宣布完成）。operator 侧动词参数示例一律用逻辑 id 或省略（路径形态 repo 已被服务端拒绝，400 repo.invalid_identifier）。
+ 
+ - 起草卡：产出三件套 + 用例；新特性用例"红即规格目标"，回归类当场绿；py_compile 全过。
+ - 实现卡：照冻结三件套实现；用例全绿才算完；全量回归基线只增不减。
+ 
+-**返场指令四要素**（SKILL.md §7.9 前置检查通过后发出）：修正内容、执行步骤、身份要求（login 谁 / `--on-behalf-of` 谁 / 私有 HOME 防 client.json 串身份）、状态前置（任务非 Ready 时先由 operator reject，或写明"卡住等 operator reject"）。
++**返场指令四要素**（SKILL.md §7.9 前置检查通过后发出）：修正内容、执行步骤、身份要求（凭票入场：sigt 单轨、无 login、无 agent 账号；签返场 sigt 时 `--on-behalf-of` 钉执行者）、状态前置（任务非 Ready 时先由 operator reject，或写明"卡住等 operator reject"）。
+diff --git a/tests/test_operator_skill.py b/tests/test_operator_skill.py
+index 66ce291..b7f4bfc 100644
+--- a/tests/test_operator_skill.py
++++ b/tests/test_operator_skill.py
+@@ -96,6 +96,8 @@ class OperatorSkillDriftTests(unittest.TestCase):
+     def test_card_template_sections_documented(self):
+         for token in ("角色", "入场", "输入材料", "收尾协议"):
+             self.assertIn(token, self.doc_face)
++        # REQ-10/AC-06：派活/返场卡身份要求 sigt 单轨锚在场（新纪律）。
++        self.assertIn("sigt 单轨", self.doc_face)
+ 
+     def test_reconcile_checklist_documented(self):
+         for token in ("一案一行", "sha256", "__pycache__"):
+diff --git a/tests/test_skill.py b/tests/test_skill.py
+index b54e1b8..8dc7274 100644
+--- a/tests/test_skill.py
++++ b/tests/test_skill.py
+@@ -143,7 +143,9 @@ class SkillDriftTests(unittest.TestCase):
+             self.assertIn(directory, self.body)
+ 
+     def test_handoff_flow_documented(self):
+-        for token in ("--handoff", ".signet-token", "lease.renewed"):
++        # REQ-10/AC-06：handoff 入场凭票零登录锚在场（新纪律），
++        # 原 handoff 三锚不回退。
++        for token in ("--handoff", ".signet-token", "lease.renewed", "凭票零登录"):
+             self.assertIn(token, self.body)
+ 
+ 
