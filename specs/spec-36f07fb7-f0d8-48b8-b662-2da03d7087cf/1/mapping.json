@@ -1,0 +1,19 @@
+{
+ "mapping_id": "t25-remote-e2e-cleanroom-mapping",
+ "rows": [
+  {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-9", "REQ-1", "REQ-8"], "case_ids": ["case-bootstrap-downloads"]},
+  {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-9"], "case_ids": ["case-project-register"]},
+  {"criterion_id": "AC-03", "manual": false, "reqs": ["REQ-9", "REQ-5"], "case_ids": ["case-requirement-confirm"]},
+  {"criterion_id": "AC-04", "manual": false, "reqs": ["REQ-9", "REQ-3"], "case_ids": ["case-task-freeze"]},
+  {"criterion_id": "AC-05", "manual": false, "reqs": ["REQ-9", "REQ-10"], "case_ids": ["case-dispatch-zero-login"]},
+  {"criterion_id": "AC-06", "manual": false, "reqs": ["REQ-9", "REQ-4", "REQ-7", "REQ-10"], "case_ids": ["case-implement-push-submit"]},
+  {"criterion_id": "AC-07", "manual": false, "reqs": ["REQ-9", "REQ-6"], "case_ids": ["case-verify-local-human"]},
+  {"criterion_id": "AC-08", "manual": false, "reqs": ["REQ-9", "REQ-7"], "case_ids": ["case-close-ship"]},
+  {"criterion_id": "AC-09", "manual": false, "reqs": ["REQ-8"], "case_ids": ["case-portability-hygiene"]},
+  {"criterion_id": "AC-10", "manual": false, "reqs": ["REQ-9", "REQ-5"], "case_ids": ["case-accounts-maintenance"]},
+  {"criterion_id": "AC-11", "manual": false, "reqs": ["REQ-9", "REQ-2", "REQ-10"], "case_ids": ["case-sigt-corrupt-reissue"]},
+  {"criterion_id": "AC-12", "manual": false, "reqs": ["REQ-8", "REQ-2", "REQ-10"], "case_ids": ["case-anon-overreach-reject"]},
+  {"criterion_id": "AC-13", "manual": false, "reqs": ["REQ-9", "REQ-3"], "case_ids": ["case-disconnect-resume"]},
+  {"criterion_id": "AC-14", "manual": true, "reqs": ["REQ-9"], "case_ids": []}
+ ]
+}
