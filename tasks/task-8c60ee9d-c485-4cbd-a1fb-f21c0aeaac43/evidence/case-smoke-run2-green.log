@@ -1,0 +1,10 @@
+== run2 修复后绿态冒烟 2026-11-30T06:08:48Z ==
+SIGNET_PLATFORM_REPO=C:/Users/P1323729/AppData/Local/Temp/t29-smoke-vtidsX/platform-fixed (临时 worktree @HEAD 66285dd + 参考修订 pages.py render_guide 示例段)
+ aidev/web/pages.py | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+-- case-guide-portability --
+{"ok": true, "stage": "assert", "elapsed_seconds": 22.9, "case": "case-guide-portability"}
+exit=0
+-- case-t25-ac09-rerun --
+{"ok": true, "stage": "assert", "elapsed_seconds": 17.2, "case": "case-t25-ac09-rerun"}
+exit=0

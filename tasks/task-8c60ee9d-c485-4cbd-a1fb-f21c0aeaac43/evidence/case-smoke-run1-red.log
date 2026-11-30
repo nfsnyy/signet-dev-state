@@ -1,0 +1,11 @@
+== run1 修复前红态冒烟 2026-11-30T06:07:34Z ==
+SIGNET_PLATFORM_REPO=C:/myFolder/dsh/ai-registry/辅助开发平台/iteration-1 (工作副本原样, pages.py 未修)
+-- case-guide-portability --
+FAIL: guide: 无Windows 盘符路径 | actual=['<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>接入指南</title><link rel="stylesheet" href="/static/st']
+{"ok": false, "failures": ["guide: 无Windows 盘符路径 | actual=['<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>接入指南</title><link rel=\"stylesheet\" href=\"/static/st']"], "stage": "assert", "elapsed_seconds": 7.0, "case": "case-guide-portability"}
+exit=1
+-- case-t25-ac09-rerun --
+FAIL: T25 案复跑转绿（ok:true 且 stage=assert） | actual={'exit': 1, 'ok': False, 'stage': 'assert', 'failures': ['guide: 无Windows 盘符路径 | actual=[\'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>接入指南</title><link rel="stylesheet" href="/static/st\']']}
+FAIL: T25 案退出码 0 | actual=1
+{"ok": false, "failures": ["T25 案复跑转绿（ok:true 且 stage=assert） | actual={'exit': 1, 'ok': False, 'stage': 'assert', 'failures': ['guide: 无Windows 盘符路径 | actual=[\\'<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>接入指南</title><link rel=\"stylesheet\" href=\"/static/st\\']']}", "T25 案退出码 0 | actual=1"], "stage": "assert", "elapsed_seconds": 11.8, "case": "case-t25-ac09-rerun"}
+exit=1
