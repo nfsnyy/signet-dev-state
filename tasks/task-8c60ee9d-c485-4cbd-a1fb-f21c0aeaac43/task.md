@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-ecba6dd6-cc3b-40fc-a849-81491f6fac3c"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-8c60ee9d-c485-4cbd-a1fb-f21c0aeaac43",
   "title": "T29 req8-guide-portability：接入指南 Windows 路径示例修复（REQ-8 字面，T25 AC-09 前置）",
-  "updated_at": "2026-11-30T07:30:33.538Z"
+  "updated_at": "2026-11-30T07:32:56.178Z"
 }
 ---
 # T29 req8-guide-portability（接入指南 Windows 路径示例修复，REQ-8 字面，T25 AC-09 前置）任务草稿
