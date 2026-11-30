@@ -1,0 +1,14 @@
+{"case": "case-bootstrap-downloads.py", "exit": 0, "seconds": 17.3, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-project-register.py", "exit": 0, "seconds": 40.1, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-requirement-confirm.py", "exit": 0, "seconds": 82.2, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-task-freeze.py", "exit": 0, "seconds": 145.2, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-dispatch-zero-login.py", "exit": 0, "seconds": 157.3, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-implement-push-submit.py", "exit": 0, "seconds": 153.2, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-verify-local-human.py", "exit": 0, "seconds": 220.5, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-close-ship.py", "exit": 0, "seconds": 193.1, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-portability-hygiene.py", "exit": 1, "seconds": 8.3, "ok": false, "stage": "assert", "failures": ["guide: 无Windows 盘符路径 | actual=['<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>接入指南</title><link rel=\"stylesheet\" href=\"/static/st']"], "stderr_tail": ""}
+{"case": "case-accounts-maintenance.py", "exit": 0, "seconds": 37.8, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-sigt-corrupt-reissue.py", "exit": 0, "seconds": 100.2, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-anon-overreach-reject.py", "exit": 0, "seconds": 200.5, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-disconnect-resume.py", "exit": 0, "seconds": 161.9, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"summary": "12/13 案绿", "total_seconds": 1517.6}
