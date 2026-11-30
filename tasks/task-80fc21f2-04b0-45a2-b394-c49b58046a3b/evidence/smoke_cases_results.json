@@ -1,0 +1,121 @@
+[
+ {
+  "case": "case-bootstrap-downloads.py",
+  "exit": 0,
+  "seconds": 5.7,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-project-register.py",
+  "exit": 0,
+  "seconds": 41.4,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-requirement-confirm.py",
+  "exit": 0,
+  "seconds": 26.4,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-task-freeze.py",
+  "exit": 0,
+  "seconds": 75.1,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-dispatch-zero-login.py",
+  "exit": 0,
+  "seconds": 89.2,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-implement-push-submit.py",
+  "exit": 0,
+  "seconds": 131.0,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-verify-local-human.py",
+  "exit": 0,
+  "seconds": 161.7,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-close-ship.py",
+  "exit": 0,
+  "seconds": 163.3,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-portability-hygiene.py",
+  "exit": 1,
+  "seconds": 7.8,
+  "ok": false,
+  "stage": "assert",
+  "failures": [
+   "guide: 无Windows 盘符路径 | actual=['<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>接入指南</title><link rel=\"stylesheet\" href=\"/static/st']"
+  ],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-accounts-maintenance.py",
+  "exit": 0,
+  "seconds": 8.2,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-sigt-corrupt-reissue.py",
+  "exit": 0,
+  "seconds": 118.6,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-anon-overreach-reject.py",
+  "exit": 0,
+  "seconds": 105.6,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ },
+ {
+  "case": "case-disconnect-resume.py",
+  "exit": 0,
+  "seconds": 150.4,
+  "ok": true,
+  "stage": "assert",
+  "failures": [],
+  "stderr_tail": ""
+ }
+]

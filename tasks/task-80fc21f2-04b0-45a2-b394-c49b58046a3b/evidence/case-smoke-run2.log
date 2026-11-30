@@ -1,0 +1,14 @@
+{"case": "case-bootstrap-downloads.py", "exit": 0, "seconds": 5.8, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-project-register.py", "exit": 1, "seconds": 39.6, "ok": false, "stage": "assert", "failures": ["project.registered 落绑定仓"], "stderr_tail": ""}
+{"case": "case-requirement-confirm.py", "exit": 1, "seconds": 18.3, "ok": false, "stage": "assert", "failures": ["提交 → submitted | actual={'ok': False, 'error': {'code': 'requirement.not_found', 'message': 'requirement does not exist: req-t25-case03', 'details': {}}}", "本人确认 → confirmed | actual={'ok': False, 'error': {'code': 'requirement.invalid_state', 'message': 'only a submitted requirement can be confirmed: req-t25-case03', 'details': {'requirement_id': 'req-t25-case03', 'status': 'draft'}}}", "需求详情回显 confirmed"], "stderr_tail": ""}
+{"case": "case-task-freeze.py", "exit": 0, "seconds": 80.0, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-dispatch-zero-login.py", "exit": 0, "seconds": 91.2, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-implement-push-submit.py", "exit": 0, "seconds": 140.4, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-verify-local-human.py", "exit": 1, "seconds": 161.7, "ok": false, "stage": "assert", "failures": ["验收后冻结资产仍经平台读面可获取 | actual=[]"], "stderr_tail": ""}
+{"case": "case-close-ship.py", "exit": 0, "seconds": 166.3, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-portability-hygiene.py", "exit": 1, "seconds": 36.9, "ok": false, "stage": "assert", "failures": ["guide: 无Windows 盘符路径 | actual=['<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>接入指南</title><link rel=\"stylesheet\" href=\"/static/st']"], "stderr_tail": ""}
+{"case": "case-accounts-maintenance.py", "exit": 0, "seconds": 7.1, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-sigt-corrupt-reissue.py", "exit": 0, "seconds": 94.6, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"case": "case-anon-overreach-reject.py", "exit": 1, "seconds": 139.8, "ok": false, "stage": "assert", "failures": ["sigt ?repo= 跨项目读 → 403 project_denied | actual={'ok': False, 'error': {'code': 'task.not_found', 'message': 'task does not exist in project context: task-ae1bc2f9-2f7b-4f9c-abbe-5b9c5e16a03f', 'details': {}}}"], "stderr_tail": ""}
+{"case": "case-disconnect-resume.py", "exit": 0, "seconds": 154.8, "ok": true, "stage": "assert", "failures": [], "stderr_tail": ""}
+{"summary": "8/13 案绿", "total_seconds": 1136.5}
