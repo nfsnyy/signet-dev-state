@@ -2,9 +2,9 @@
 {
   "created_at": "2026-11-27T09:52:05.966Z",
   "lease": {
-    "claimed_at": "2026-11-30T02:01:53.441Z",
+    "claimed_at": "2026-11-30T02:13:31.424Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-01T02:01:53.441Z",
+    "expires_at": "2026-12-01T02:13:31.424Z",
     "proposal_id": null
   },
   "owner": "nfsnyy",
@@ -29,7 +29,7 @@
   "state": "In Progress",
   "task_id": "task-8c1387d5-e0f6-40c1-92fe-59a717b5da5a",
   "title": "T28 claim/sigt 安全模型修正（REQ-10：claim 人的授权+sigt 身份派生）",
-  "updated_at": "2026-11-30T02:01:53.499Z",
+  "updated_at": "2026-11-30T02:13:31.487Z",
   "void_reason": null
 }
 ---
