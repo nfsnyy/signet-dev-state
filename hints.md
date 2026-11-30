@@ -136,7 +136,7 @@
 
 ## 队列（remote-platform-usage 链）
 
-- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ T25（REQ-9 端到端净室总验，Draft 待排，收链尾）。hints-review 修正案仍待 owner 页面重 confirm。
+- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ T25（REQ-9 端到端净室总验，2026-11-30 起草轮已派活：agent-t25 凭票零登录，首派落账 9f2a883，收链尾在飞）。hints-review 修正案仍待 owner 页面重 confirm。
 
 ## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
 
@@ -182,6 +182,11 @@
 
 - **派活 sigt 身份口径（T28/REQ-10 已固化）**：sigt-reissue 由服务端按最近一次 task.claimed 记录确定性派生 actor（签发人）/obo（执行者），自由 --actor 已移除；CLI 双处归因（requests.py sigt_attribution / projection.py handoff_claim）显式 `--on-behalf-of` 优先、cli_user 回落、皆无省略——零登录时不得回落共享 HOME 缓存身份。（2026-11-30 由"铸票教训"改写为固化注记，原错票机理见 git 历史。）
 - **入场 block 是健康信号**：spec-t28 拒越权接管他人租约、拒无租约开工、列三选一处置项等 operator——硬性入场顺序被正确执行，block 通道按设计工作。
+
+## operator 流程经验（T28 后首个凭票零登录派活实操，2026-11-30 T25 首派）
+
+- **全新 Draft 任务首派 sigt 的引导路径（零 claim 记录时 sigt-reissue 409，勿卡住）**：T28 后 sigt 一律服务端按最近一次 claim 记录派生，新任务无记录——首派=operator 以本人交互会话直打 `POST /api/tasks/<task_id>/claims`（Bearer 会话令牌，body `{"on_behalf_of":"<执行者标签>"}`，身份键不是 actor）；权威 claim 与铸票同一动作，响应 `handoff_token` 即派活 sigt（actor 恒=签发人 nfsnyy，obo 钉执行者）。落盘二进制无尾换行 → `handoff-inspect "$(cat <文件>)"` 实测 → 发卡只写文件路径。有 claim 记录后的重发/返场才走 `sigt-reissue --task-id`（CLI 无 --actor）。本次实测落账 task.claimed actor=nfsnyy obo=agent-t25（9f2a883）。
+- **claim 响应即任务包（REQ-3/T27 起）**：同一响应含 package 七键（task_md/requirement_body/materials/workspace_files 等），operator 出卡前的材料核对可直接读响应，不必另拉。
 
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
