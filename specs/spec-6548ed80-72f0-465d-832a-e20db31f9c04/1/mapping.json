@@ -1,0 +1,47 @@
+{
+ "mapping_id": "t28-claim-sigt-security-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-claim-human-only"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-sigt-no-lease"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-sigt-reissue-derived"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-sigt-overreach"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-handoff-delegation-regression"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-skill-anchor-sync"]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": true,
+   "reqs": ["REQ-10"],
+   "case_ids": []
+  }
+ ]
+}

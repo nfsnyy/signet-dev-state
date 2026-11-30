@@ -1,0 +1,49 @@
+{
+ "card_id": "t28-claim-sigt-security-card",
+ "title": "T28 claim/sigt 安全模型修正（REQ-10：claim 人的授权 + sigt 身份派生）+ 双 skill 凭票零登录同步",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用；本案六案全部 in-proc（TestClient 起应用实例或静态走查，私有 HOME 落账号表/服务端数据目录），不占用 8000、不需活体服务（与 T27 in-proc 五案同口径）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本案夹具自建绑定仓 origin 挂 bare sink，不读状态仓内容、编排真实写绑定仓）。3) SIGNET_PLATFORM_REPO 只定位被测代码（in-proc 夹具 sys.path 与 CLI 子进程探针），禁硬编码绝对路径。4) allowed_env=标准九项 + SIGNET 三件套 + PYTHONUTF8；全部 Python 资产 py_compile。5) 红态声明：AC-01/AC-02/AC-03/AC-06 目标红=缺失能力本身（逐案红理由与起草轮冒烟实测见 task-draft.md §4/§5 表）；AC-04 现行即绿（守护案）；AC-05 混合（主旅程基线绿、零登录 obo 派生探针目标红）。6) 终态 verdict 纪律（§2.4 锚）：机测案终态 ok:true 必带 stage=assert（或纯断言无 stage 归一 assert）；fixture 前置失败一律 ok:false+stage=fixture；验收对账先剔除 stage=fixture 型假绿。7) 分层归类（T26 口径）：本案六案全部集成层；既有快速层 34 案零新增方法（test_operator_skill/test_skill 仅断言内容修订）；回归口径=快速层全绿 + 集成层影响面关联子集（实现轮按 delta 对账钉名，禁\"全量回归\"无差别措辞，§2.3）。8) 单案实测 0.0–34.0s（起草轮冒烟，见 task-draft §4/§5），45s 拆案线内，不拆案、不声明自定义 timeout。9) 基线 HEAD=5f6202a（T27 已落地）；本案 code_class=false（实现面=aidev/ 服务代码 + signet_client CLI + 双 skill + 两测试文件，均 builtin，过渡纪律 freeze 裁定 false，task-draft §7-8）；不 freeze、不宣布完成。10) interfaces 显式 null（沿 T22 裁决 claims/sig POST 不入 interfaces 声明）。11) 裁决项（等 operator/owner，task-draft §8）：tester 权限语义（§8-1）；Draft 预冻结领取与零租约拒收边界（§8-2）；AC 强度指派 §7-3 提案（§8-3）；编排账号前缀清单（§8-4）；PAT claim scope（§8-5）；重发错误码（§8-6）；拒绝留痕（§8-7）；agent 账号退役节奏（§8-8）；unittest 新增例外（§8-9）；提案式 workspace claim 编排面（§8-10）。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "safety-veto",
+   "reqs": ["REQ-10"],
+   "text": "权威 claim 人本人授权主体门禁：POST /api/tasks/{task_id}/claims（无 workspace 路径）凭交互会话时，actor 为编排账号标签（agent-*/spec-* 前缀，最终清单以裁决项 §8-4 为准）一律 403（提案错误码 authz.claim_human_only，码名裁决项 §8-4 关联）且权威账本零副作用（events.jsonl 行数不变、任务 state/lease 不变、无 git 提交）；owner/operator 交互会话 claim Ready/Draft 受理（200），受理时记录请求体 on_behalf_of（缺省=凭据身份）于 task.claimed 事件——签发时钉死执行者身份；响应必携 handoff_token——该任务 sigt 可解析且 payload v/task/actor/repo 与凭据身份、任务、所属项目一致（claim 与铸票同一动作），响应七键（T27 恰增 package 后）语义与类型不回退；Draft 编排预冻结领取（T6）对人本人授权主体保持受理；PAT 凭据在 claims 端点维持 403 authz.pat_scope_denied（矩阵未授 claim scope 前现状保持，裁决项 §8-5）。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "safety-veto",
+   "reqs": ["REQ-10"],
+   "text": "sigt 无租约拒收：有效 sigt 出示于无活跃租约任务（Ready 无租约、Draft、Void/Done、租约已过期未被清收）经 claims 一律拒绝（提案 403 + claim.not_claimed 类）且零副作用（无 task.claimed/lease.* 事件、无 state/lease 变更、无包写入）；无租约重 claim 与 Draft 抢占两条路径删除；保留面不回退——In Progress+活跃租约+claimed_by==sigt.actor 且委托人与最近一次 claim 一致时仍 lease.renewed（+24h），不一致时仍委托转交（新 task.claimed）；既有 submit/block/enhancement 租约卡控（submit.lease_expired/lease_owner_mismatch 家族）不回退。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "sigt-reissue 按 claim 记录确定性重铸：POST /api/tasks/{task_id}/sigt 仅按 task_id 由最近一次 task.claimed 事件确定性派生——响应 actor 恒等于该事件 actor（签发人，AC-16 问责锁定）、repo 恒等于任务所属项目，与请求体所携 actor 无关（请求携带伪造 actor 字段时响应 actor 仍不变，自由 --actor 取消：服务端派生优先且 CLI sigt-reissue --actor 参数移除、以该参数调用时 argparse 拒绝）；同参数重发逐字一致且与 claim 时 handoff_token 全等（T23 确定性不回退）；响应回显 task_id/actor/repo 供操作者核对；无 task.claimed 记录任务拒绝（提案 409 + claim.not_claimed，码名裁决项 §8-6）；授权面不回退——仅本人登录（sigt/PAT 一律 403 authz.operator_only）、动作落 service-audit.jsonl（action=reissue-sigt）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "越权零副作用：越权探针家族全部 HTTP 4xx 且权威账本零变更——错任务 sigt 打 claims/submission → 403 authz.task_mismatch；跨项目 sigt → 403 authz.project_denied；sigt 打 operator 面端点（/api/sync 等）→ 403 authz.operator_only；编排账号 claim → 403（AC-01）；无租约 sigt → claim.not_claimed（AC-02）。零变更判据=相关任务 events.jsonl 行数不变、metadata 不变、无租约创建、绑定仓 git HEAD 不变；拒绝尝试默认不落 service-audit.jsonl（是否留痕裁决项 §8-7）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "既有 handoff 派活流不回归：委托旅程按修正案二通畅——operator 交互会话 claim Draft 任务（T6 预冻结）带 on_behalf_of=执行者 → 200 携 sigt，task.claimed 事件 actor=签发人、on_behalf_of=执行者（签发时钉死）；执行者仅凭 sigt（无 login Bearer、无 client.json 依赖、请求无 on_behalf_of）claim --handoff → 服务端 obo 派生自最近一次 claim 记录（替代现行回落 sigt.actor），与钉死执行者一致 → lease.renewed（expires_at 顺延 24h、非二次 task.claimed）、任务包落地；更换执行者走委托转交通道（新执行者携 sigt 声明 obo → task.claimed 换绑）；sigt 直通道 submit（无 workspace、五段报告）受理。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "双 skill 与机测锚同步修订（凭票零登录、编排账号退出 agent 任务面）：operator SKILL §1 岗位边界删 agent-tN 账号建/停职责（:20 行区）；§4 生命周期流程行删建 agent-tN 账号步骤（:117 行区）；§7.9 返场四要素身份要求与 references/dispatch-card.md 入场/身份段改 sigt 单轨（无 login、无 agent 账号、无 client.json 私有 HOME 要求，:145 行区）。agent SKILL §1 动词表 login 行改写（令牌非身份来源，:33 行区）；§1.1 登录与凭据节改凭票零登录表述（:49 行区）；§1.2 handoff 入场协议 claim --handoff 直起（无先登录依赖）；§6.2 收尾删编排账号清理项（:115 行区）。机测锚：tests/test_operator_skill.py 与 tests/test_skill.py 既有断言同步新纪律、旧 login/账号纪律断言不残留、不新增测试方法（T26 计数钉 34/41/75 不回退；新增例外走裁决项 §8-9）。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "【人工】hints 退役候选清单处置：验收人按 task-draft §2 配套清单逐条裁定 client.json 串身份类（私有 HOME 防串身份、共享 HOME 串身份实害、sigt 委托流先 login）与账号生命周期类（编排用例自建账号、重 login 校正身份、返场卡身份行核对）及铸票教训类（sigt actor=签发 operator）条目的退役/改写/保留，结论写入 close 摘要（处置留痕）；hints.md 本体不在机测面改动。"
+  }
+ ]
+}
