@@ -1,0 +1,128 @@
+{
+ "contract_id": "t30-self-review-gate-fix-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL 指向被测服务自引用；本案五案全部 in-proc（TestClient 起应用实例或直调 verify_task/子进程复跑），不占用 8000、不需常驻活体服务",
+   "state_repo": "SIGNET_STATE_REPO 指向可弃置状态仓克隆（字面环境钉名；AC-03/AC-04 只读定位 T25 v2/T28 v1/T29 v1 冻结件，AC-01/AC-02 夹具自建绑定仓 origin 挂 bare sink、不读状态仓内容、编排真实写案级绑定仓）",
+   "platform_repo": "SIGNET_PLATFORM_REPO 只定位平台被测代码（夹具 sys.path 与快速层子进程探针），禁止硬编码绝对路径"
+  },
+  "setup_command": null
+ },
+ "assets": {
+  "task-draft.md": "5e77ab53c4c87c7ae87359ae0526844e021d6ef89d3a6faca0fa58e861ff3873",
+  "case_t30_common.py": "3294e8e058a118316e7dfec84afca59454fcc50859d3a10ba7f544d3ba3fc9ff",
+  "case-implementer-submit-obo.py": "a7ef8492bea40cd74353051e36f99767d5aba00714dea8a5a88920327bcc4dd6",
+  "case-owner-confirm-gate.py": "f6713cf40820f39a6457f9400bd55a417a4f98344229792785f97b358d812929",
+  "case-regression-anchor-static.py": "d108bc2a7615b0543ab0b63b823fb396635cc4b37d1707bb5c3449fa21765b4e",
+  "case-t28-t29-frozen-rerun.py": "a5db50f3d345e4eb3204aecc73a9c44d91b59abf0aae9bd5ee44355ca464ba44",
+  "case-t25-fast-rerun.py": "462effe857b4b9c093624ad09fdb15a3008500ebe8d7cc4f98dbebb10803273b"
+ },
+ "cases": [
+  {
+   "case_id": "case-implementer-submit-obo",
+   "title": "AC-01（must）：implementer 判定新规——优先取最近一次 task.submitted 归因 obo，无 submit/obo 缺失回落 claim 归因；八探针红绿矩阵（基线红 P1/P2/P3/P6/P7=现行门语义本身，起草轮 run1 实测 177.9s，声明 timeout_seconds=300）",
+   "command": [
+    "python",
+    "case-implementer-submit-obo.py"
+   ],
+   "fixtures": [
+    "case-implementer-submit-obo.py",
+    "case_t30_common.py"
+   ],
+   "timeout_seconds": 300,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-owner-confirm-gate",
+   "title": "AC-02（safety-veto 提案）：鸡生蛋验收路径——T30 形态世界（权威 claim 带 proposal_id + sigt 续期 + sigt 归因 submit）owner 同身份点确认不再撞 verify.self_review 且落账，执行者 confirmed_by 仍拒零副作用、invalid_roles 不回退（基线红 P1/P2，起草轮 run1 实测 65.4s，声明 timeout_seconds=300）",
+   "command": [
+    "python",
+    "case-owner-confirm-gate.py"
+   ],
+   "fixtures": [
+    "case-owner-confirm-gate.py",
+    "case_t30_common.py"
+   ],
+   "timeout_seconds": 300,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-regression-anchor-static",
+   "title": "AC-03（must）：回归锚静态面——T25 v2/T28 v1/T29 v1 冻结件 assets sha256 自洽+零 implementer 断言机器证明；快速层唯一 self_review 断言形貌 in-proc 复核（现行绿，起草轮 run1 实测 11.6s）",
+   "command": [
+    "python",
+    "case-regression-anchor-static.py"
+   ],
+   "fixtures": [
+    "case-regression-anchor-static.py",
+    "case_t30_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-t28-t29-frozen-rerun",
+   "title": "AC-04（must）：回归锚动态面——T28 六案+T29 两案冻结件 sha256 钉值对账后子进程原样复跑全绿（现行绿守护，起草轮 run1 实测 221.3s，声明 timeout_seconds=600）",
+   "command": [
+    "python",
+    "case-t28-t29-frozen-rerun.py"
+   ],
+   "fixtures": [
+    "case-t28-t29-frozen-rerun.py",
+    "case_t30_common.py"
+   ],
+   "timeout_seconds": 600,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-t25-fast-rerun",
+   "title": "AC-04（must）：回归锚动态面·抽样——T25 v2 三快案冻结件原样复跑全绿（现行绿守护，起草轮 run1 实测 44.1s 贴线，声明 timeout_seconds=120）",
+   "command": [
+    "python",
+    "case-t25-fast-rerun.py"
+   ],
+   "fixtures": [
+    "case-t25-fast-rerun.py",
+    "case_t30_common.py"
+   ],
+   "timeout_seconds": 120,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}

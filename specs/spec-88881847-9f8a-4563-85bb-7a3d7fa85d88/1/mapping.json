@@ -1,0 +1,35 @@
+{
+ "mapping_id": "t30-self-review-gate-fix-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-implementer-submit-obo"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-owner-confirm-gate"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-9", "REQ-10"],
+   "case_ids": ["case-regression-anchor-static"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-9", "REQ-10"],
+   "case_ids": ["case-t28-t29-frozen-rerun", "case-t25-fast-rerun"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": true,
+   "reqs": ["REQ-10"],
+   "case_ids": []
+  }
+ ]
+}

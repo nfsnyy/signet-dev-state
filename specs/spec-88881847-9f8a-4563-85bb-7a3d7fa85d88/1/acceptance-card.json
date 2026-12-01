@@ -1,0 +1,37 @@
+{
+ "card_id": "t30-self-review-gate-fix-card",
+ "title": "T30 self-review-gate-fix：verify.self_review/implementer 判定与凭票单轨流对齐（#72，含过渡纪律验收与鸡生蛋验收路径）",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用——本案五案全部 in-proc（TestClient 起应用实例或直调 verify_task/子进程复跑，与 T27/T28 in-proc 口径同），不占用 8000、不需常驻活体服务。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；AC-03/AC-04 只读定位 T25 v2/T28 v1/T29 v1 冻结件，AC-01/AC-02 夹具自建绑定仓 origin 挂 bare sink、不读状态仓内容、编排真实写案级绑定仓）。3) SIGNET_PLATFORM_REPO=平台仓工作副本（夹具 sys.path 与快速层子进程探针定位被测代码），禁硬编码绝对路径。4) allowed_env=标准九项 + SIGNET 三件套 + PYTHONUTF8；全部 Python 资产 py_compile。5) 红态声明：AC-01 八探针红绿矩阵与 AC-02 P1/P2 目标红=现行门语义本身（红理由逐条=task-draft §4 矩阵，stage=assert 真红非 fixture 假绿；起草轮 run1 逐案留证 evidence/case-smoke-run1-*.log），AC-03/AC-04 现行即绿守护案；run2 绿态在临时 git worktree（应用 task-draft §6 参考修订）录得、平台仓工作副本零改动。6) 终态 verdict 纪律（§2.4）：ok:true 必带 stage=assert；fixture 前置失败 ok:false+stage=fixture；验收对账先剔除 stage=fixture 型。7) 分层归类（T26 口径）：本案五案全部集成层；既有快速层 34 案零新增/改动、tests/ 零改动（test_lifecycle 唯一 self_review 断言经解析论证+AC-03 探针 3 in-proc 形貌复核保持绿；该案单机实跑 >200s 不入冻结案，全量实跑为实现轮 §2.3 职责）；回归口径=快速层全绿 + 集成层影响面关联子集（禁无差别'全量回归'，§2.3）。8) 编排副作用声明：AC-01/AC-02 各世界真实 init/freeze/claim/submit/verify 落案级临时目录即弃；AC-03/AC-04 子进程复跑各锚案自建世界；无建平台账号（夹具账号在案级私有 HOME 服务端数据目录随案即弃）、无跨案残留。9) 单案时长与 timeout_seconds 声明（§2.2/T24 先例，freeze 前复测值见裁决项 §8-5）：AC-01=300（八世界 in-proc 全排列，每世界 init+freeze+claim+submit 真实落账，起草轮实测 125.7s；探针全集不可裁）、AC-02=300（三世界 HTTP 面，实测 65.4s）、AC-04a=600（八案串跑实测见 evidence）、AC-04b=120（三快案串跑实测 44.1s 贴线）；AC-03 缺省 60s 口径内。10) 基线 HEAD=9e488e4（T29 已落地）；本案 code_class=true 属平台代码改动（aidev/lifecycle.py 单函数，builtin）——freeze 后 operator 簿记补旗标（T24 机制），attest 口径裁决项 §8-6。11) interfaces 显式 null（无新增/变更端点、表单、事件负载；verify/claims 既有面行为形貌由 AC-01/AC-02 探针守护）。12) 过渡纪律（nfsnyy-c）定位：修复落地前历史参照（T25 verify 941c33fa 首次实战），不作本案验收依赖；本案验收断言形态=修复后 T30 自身 verify 以同身份（owner）点确认不再撞门（AC-02 鸡生蛋路径）。13) 裁决项（等 operator/owner，task-draft §8）：AC-02 强度指派（safety-veto 提案）；备选方向关闭确认；tests/ 零改动口径；【人工】AC-05 签署人；timeout_seconds 声明值；code_class/attest 口径；run2 两态记录口径。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "implementer 判定新规行为面（in-proc verify_task 八探针全排列）：verify 门的实现者判定改为优先取最近一次 task.submitted 事件归因 on_behalf_of（真值）；无 submit 记录或该事件 obo 非真值时回落现行 claim 归因（委托接管 claim 取 obo、否则取 actor，语义原样保留）。sigt 单轨形世界（权威 claim 带 proposal_id：actor=owner/obo=executor；submit 同归因）下：owner 以同身份点确认通过（P1，基线红=verify.self_review，#72 本体形态）；执行者任 verifier（P2）或 confirmed_by（P3）仍被 verify.self_review 拒绝（门语义不松，基线红=现行门不拒执行者）；无 submit 记录形回落 claim 归因（P4）与 submit obo 缺失形回落（P5）保持 self_review 拦截不变（基线绿）；委托转交后（reject→重 claim/submit〔obo=executor-x〕）owner 确认通过（P6，基线红）、现任执行者 confirmed_by 仍拒（P7，基线红）、旧执行者 confirmed_by 放行（P7b，基线绿）。门判定位置/错误码/零副作用形态不变。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "safety-veto",
+   "reqs": ["REQ-10"],
+   "text": "鸡生蛋验收路径（T30 形态世界经 HTTP /api/tasks/{id}/verify multipart）：世界=权威 claim（task.claimed 带 proposal_id，actor=owner/obo=executor）+ sigt 续期（lease.renewed、非二次 task.claimed）+ sigt 归因 submit（actor=owner/obo=executor）——即 T28 后正常派活流与 T30 自身事件形貌。P1：verify(verifier=reviewer, confirmed_by=owner) 应 200 且任务 Verified、verification.confirm 事件以 confirmed_by=owner 落账、task.verified 归因 owner（修复后 T30 自身 verify 以同身份〔owner〕点确认不再撞门；基线红=400 verify.self_review）。P2：confirmed_by=executor 应 400 verify.self_review 且任务保持 Implemented 零副作用（执行者充当 confirmer 仍拒，门语义不松；基线红=200 放行）。P3：verifier==confirmed_by 应 400 verify.invalid_roles（两人规则不回退，基线绿）。过渡纪律 nfsnyy-c 仅作历史参照不作验收依赖。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-9", "REQ-10"],
+   "text": "回归锚静态面+快速层断言形貌复核（现行即绿守护案）：T25 v2（spec-36f07fb7…/2/，13 案）/T28 v1（spec-6548ed80…/1/，6 案）/T29 v1（spec-ecba6dd6…/1/，2 案）三锚冻结 contract 在场、案数钉值一致、assets sha256 重算与钉值自洽；三锚冻结件全量（*.py+三件套 JSON）grep self_review|latest_claim_implementer|implementer 零命中（机器证明'三锚不涉 implementer 判定'，本案改动面〔latest_claim_implementer 唯一消费点=verify 门〕对三锚行为零影响，且防未来 refreeze 偷渡 implementer 断言）；快速层唯一 verify.self_review 断言（tests.test_lifecycle 提案流夹具 actor=agent/obo=owner 形貌，该案经 CLI 子进程驱动单机 >200s 不入冻结案）以 in-proc 同形世界复核：提案流 claim+sync+submit+sync 后 verify(verifier=agent, confirmed_by=owner) 仍 verify.self_review（现行=verifier 臂触发；新规则=confirmed_by 臂触发，同码）——基线绿、修复后绿。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-9", "REQ-10"],
+   "text": "回归锚动态面（现行即绿守护案）：T28 六案+T29 两案冻结件 sha256 与冻结 assets 钉值对账后子进程原样复跑全绿（末行 verdict ok:true 且 stage=assert、退出码 0）；T25 v2 三快案（bootstrap-downloads/portability-hygiene/accounts-maintenance）同口径复跑全绿；T25 其余 10 案（编排世界/整链类，声明 timeout 240-360）由 AC-03 静态锚机器证明零 implementer 断言、不整轮重跑（口径见 task-draft §4）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "【人工】失效面盘点处置与过渡纪律退役：验收人按 task-draft §7 逐项处置——① operator skill command-templates.md:42 verify 模板口径确认（修复前对委托任务必撞 self_review 处于失效态、修复后恢复可用，是否加注过渡纪律退役说明）；② 设计稿 §15 #72 修门后退役注记（owner 确认后 operator 落 close 摘要）；③④ hints.md 队列行刷新（T30 行=已修门）与走查夹具两闸条目按新语义改写；处置结论写入 close 摘要并附逐项路由表（#59 硬闸）。hints/设计稿本体不在机测面改动。"
+  }
+ ]
+}
