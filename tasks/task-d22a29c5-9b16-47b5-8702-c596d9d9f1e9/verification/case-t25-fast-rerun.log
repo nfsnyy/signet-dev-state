@@ -1,0 +1,12 @@
+case_id: case-t25-fast-rerun
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-t25-fast-rerun.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+RERAN: ["T25/case-bootstrap-downloads.py 5.5s", "T25/case-portability-hygiene.py 7.4s", "T25/case-accounts-maintenance.py 8.2s"]
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 22.5, "case": "case-t25-fast-rerun"}
+
+
+--- stderr ---
+

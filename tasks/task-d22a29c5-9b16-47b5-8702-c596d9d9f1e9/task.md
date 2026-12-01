@@ -22,10 +22,10 @@
     },
     "spec_id": "spec-88881847-9f8a-4563-85bb-7a3d7fa85d88"
   },
-  "state": "Implemented",
+  "state": "Verified",
   "task_id": "task-d22a29c5-9b16-47b5-8702-c596d9d9f1e9",
   "title": "T30 self-review-gate-fix：verify.self_review/implementer 判定与凭票单轨流对齐（#72，含过渡纪律验收）",
-  "updated_at": "2026-12-01T01:04:57.225Z"
+  "updated_at": "2026-12-01T01:29:38.908Z"
 }
 ---
 # T30 self-review-gate-fix（verify.self_review/implementer 判定与凭票单轨流对齐，#72）任务草稿

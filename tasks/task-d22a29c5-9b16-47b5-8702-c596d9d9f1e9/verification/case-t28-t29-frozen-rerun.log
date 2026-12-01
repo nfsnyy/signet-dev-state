@@ -1,0 +1,12 @@
+case_id: case-t28-t29-frozen-rerun
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-t28-t29-frozen-rerun.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+RERAN: ["T28/case-claim-human-only.py 24.7s", "T28/case-sigt-no-lease.py 27.8s", "T28/case-sigt-reissue-derived.py 48.2s", "T28/case-sigt-overreach.py 22.7s", "T28/case-handoff-delegation-regression.py 26.4s", "T28/case-skill-anchor-sync.py 0.0s", "T29/case-guide-portability.py 35.6s", "T29/case-t25-ac09-rerun.py 6.4s"]
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 195.7, "case": "case-t28-t29-frozen-rerun"}
+
+
+--- stderr ---
+
