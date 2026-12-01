@@ -1,0 +1,1 @@
+{"ok": false, "failures": ["E1 平台仓根 .gitattributes 缺席（#79 债务本体）", "E2 无法执行：.gitattributes 缺席（随 E1 同红，非 fixture）"], "stage": "assert", "elapsed_seconds": 0.0, "case": "case-gitattributes-eol"}

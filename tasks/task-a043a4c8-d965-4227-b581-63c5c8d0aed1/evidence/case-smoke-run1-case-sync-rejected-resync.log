@@ -1,0 +1,3 @@
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t33-init\case-sync-rejected-resync.py:96: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+{"ok": false, "failures": ["D1 补收目标未达：窗口恢复后旧拒绝提案应受理，实际 {'proposal_id': 'proposal-51031d07-e14c-4f77-9e72-177fb6364bcc', 'accepted': None, 'duplicate': True}（duplicate=历史拒绝事件占用 processed 的债务形态）", "D1 补收后 enhancement.recorded 事件未落账", "D3 重估守护未达：仍无效提案重 sync 应再次拒收（非 duplicate 非受理），实际 {'proposal_id': 'proposal-t33-forged-task-9ff05713-D3', 'accepted': None, 'duplicate': True}"], "stage": "assert", "elapsed_seconds": 36.8, "case": "case-sync-rejected-resync"}
