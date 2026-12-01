@@ -1,0 +1,12 @@
+case_id: case-quick-layer-green
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-quick-layer-green.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+QUICK-LAYER exit=0 verdict={'count': 34, 'layer': 'quick', 'ok': True}
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 71.2, "case": "case-quick-layer-green"}
+
+
+--- stderr ---
+

@@ -1,0 +1,11 @@
+case_id: case-op-templates-anchors
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-op-templates-anchors.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 0.0, "case": "case-op-templates-anchors"}
+
+
+--- stderr ---
+

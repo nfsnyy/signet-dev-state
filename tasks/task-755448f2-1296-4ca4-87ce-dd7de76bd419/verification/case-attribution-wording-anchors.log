@@ -1,0 +1,11 @@
+case_id: case-attribution-wording-anchors
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-attribution-wording-anchors.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 0.0, "case": "case-attribution-wording-anchors"}
+
+
+--- stderr ---
+

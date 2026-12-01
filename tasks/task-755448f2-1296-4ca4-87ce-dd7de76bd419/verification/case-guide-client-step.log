@@ -1,0 +1,15 @@
+case_id: case-guide-client-step
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-guide-client-step.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+PROBE1 guide step anchors done
+PROBE2 client download guard done
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 4.0, "case": "case-guide-client-step"}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\signet-local-verify-86tj7k7k\case-guide-client-step.py:32: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+
