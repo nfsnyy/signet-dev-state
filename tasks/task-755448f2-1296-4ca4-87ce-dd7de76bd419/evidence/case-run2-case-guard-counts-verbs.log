@@ -1,0 +1,5 @@
+PROBE1 cli verb sets pinned OK
+PROBE2 sigt-reissue --actor rejected OK
+PROBE3 drift-guard method count pins OK
+PROBE4 quick layer count pin OK
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 3.1, "case": "case-guard-counts-verbs"}

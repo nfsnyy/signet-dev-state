@@ -1,0 +1,3 @@
+PROBE1 guide step anchors done
+PROBE2 client download guard done
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 11.6, "case": "case-guide-client-step"}

@@ -1,0 +1,2 @@
+QUICK-LAYER exit=0 verdict={'count': 34, 'layer': 'quick', 'ok': True}
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 83.6, "case": "case-quick-layer-green"}

@@ -1,0 +1,31 @@
+=== git status --short ===
+ M aidev/web/pages.py
+ M skills/aidev-agent/SKILL.md
+ M skills/aidev-operator/SKILL.md
+ M skills/aidev-operator/references/command-templates.md
+ M skills/aidev-operator/references/dispatch-card.md
+ M tests/test_operator_skill.py
+ M tests/test_skill.py
+
+=== git diff --stat ===
+warning: in the working copy of 'aidev/web/pages.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'skills/aidev-agent/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'skills/aidev-operator/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'skills/aidev-operator/references/command-templates.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'skills/aidev-operator/references/dispatch-card.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_operator_skill.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_skill.py', LF will be replaced by CRLF the next time Git touches it
+ aidev/web/pages.py                                    |  8 ++++++--
+ skills/aidev-agent/SKILL.md                           |  8 +++++---
+ skills/aidev-operator/SKILL.md                        |  3 ++-
+ skills/aidev-operator/references/command-templates.md | 14 ++++++++------
+ skills/aidev-operator/references/dispatch-card.md     |  3 ++-
+ tests/test_operator_skill.py                          | 11 +++++++++++
+ tests/test_skill.py                                   |  6 ++++++
+ 7 files changed, 40 insertions(+), 13 deletions(-)
+
+=== py_compile ===
+PY_COMPILE_OK
+
+=== apply_reference_edits dry-run（应用前 18/18 唯一匹配）===
+TOTAL 18 BAD 0（应用前校验，见会话记录）

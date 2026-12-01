@@ -1,0 +1,189 @@
+diff --git a/aidev/web/pages.py b/aidev/web/pages.py
+index f5dc41a..6bc6293 100644
+--- a/aidev/web/pages.py
++++ b/aidev/web/pages.py
+@@ -291,13 +291,17 @@ def _render_document(markdown):
+ 
+ 
+ def render_guide():
+-    """接入指南（REQ-3/AC-03）：匿名可读——获取 skill / 放置到本机 skills 目录 /
++    """接入指南（REQ-3/AC-03）：匿名可读——获取薄客户端 / 获取 skill / 放置到本机 skills 目录 /
+     登录并开启 session / 凭任务令牌领取任务；T8 骨架（topbar/h1+muted/无 JS），
+     获取动作一律经 API，无本地路径指引（AC-10 渠道红线）。"""
+     body = (
+         "<h1>接入指南</h1>"
+-        "<p class=\"muted\">首次接入 signet 平台：三步拿到 skill 并开工；"
++        "<p class=\"muted\">首次接入 signet 平台：先取薄客户端，再三步拿到 skill 并开工；"
+         "获取动作一律经平台 API，无需任何本机先验文件。</p>"
++        "<div class=\"card\"><h2>第零步：获取薄客户端</h2>"
++        "<p>下载 <a href=\"/api/client/download\" download>signet-client zip（GET /api/client/download）</a>"
++        "——匿名可达的版本化薄客户端包（双角色 CLI 入口 + 公共客户端模块 + 空 workspaces 骨架）；"
++        "解压到本机任意目录，设环境变量 <code>SIGNET_BASE_URL</code> 指向平台地址即可使用。</p></div>"
+         "<div class=\"card\"><h2>第一步：获取 skill</h2>"
+         "<p>下载 <a href=\"/api/skill\" download=\"SKILL.md\">SKILL.md（GET /api/skill）</a>"
+         "：平台唯一事实源的当前"
+diff --git a/skills/aidev-agent/SKILL.md b/skills/aidev-agent/SKILL.md
+index 491808c..0f59284 100644
+--- a/skills/aidev-agent/SKILL.md
++++ b/skills/aidev-agent/SKILL.md
+@@ -32,7 +32,7 @@ whenToUse: 当任务位于 aidev 工作区（目录里含 task.md、AGENTS.md、
+ |---|---|---|---|
+ | `login` | 登录平台服务（人工/过渡兼容通道；凭票零登录下 agent 会话不使用——执行者身份一律来自 sigt 派生） | `--user`、`--password` | 服务可达 |
+ | `status` | 查看任务状态、inbox/outbox-collab 文件列表（只读） | `--workspace` | 已登录或工作区附带 sigt（CLI 自动携带凭据） |
+-| `log` | 回放任务事件日志（只读） | `--repo`、`--task-id` | 已登录或工作区附带 sigt（CLI 自动携带凭据） |
++| `log` | 回放任务事件日志（只读） | `--repo`（逻辑 project_id）、`--task-id` | 已登录或工作区附带 sigt（CLI 自动携带凭据） |
+ | `claim` | 领取任务，生成 claim 提案 | `--actor`、`--on-behalf-of` | 任务 Ready、无活跃租约、contract/ 哈希与 pin 一致 |
+ | `submit` | 提交实现，生成 submit 提案 | `--actor`、`--on-behalf-of`、`--report <文件>`、`--evidence <文件>`（可重复） | 任务 In Progress 且**你持有活跃租约** |
+ | `block` | 因定义/前提问题阻塞任务 | `--actor`、`--on-behalf-of`、`--reason`、`--evidence`（可重复） | 任务 In Progress 且你持有租约 |
+@@ -43,13 +43,15 @@ whenToUse: 当任务位于 aidev 工作区（目录里含 task.md、AGENTS.md、
+ | `sigt-reissue` | 按 task_id 重发该任务 sigt——执行者身份由服务端派生自最近一次 claim 记录（CLI 无 `--actor`）；服务端实际仅本人交互登录可用，agent 面调用一律 403 | `--task-id`（`--repo` 可省略） | 服务端仅本人登录 |
+ | `health` | 检查平台服务连通性（只读探针） | 无 | 无 |
+ 
++- `log`/`status` 的 `--repo` 口径：传逻辑 project_id 或省略（省略=服务端绑定存储）；文件系统路径形态服务端一律 400 `repo.invalid_identifier`。
++
+ operator 面动词（`init-repository/init-task/freeze/refreeze/sync/verify/reject/close/ship/void/adjudicate/veto/inbox/login/user-create/user-disable/user-reset-password/user-list/doc-get/doc-put`）**不是你用的**，不要尝试调用。
+ 
+ ## 1.1 凭票零登录（REQ-10 起）
+ 
+ - **凭票零登录**：agent 会话一律 sigt 单轨——不 login、不建号、不读任何本地登录缓存身份；执行者身份一律派生自任务 claim 记录（claim 受理时签发钉死），任何凭据不得携带调用方自由填写的身份字段。
+ - 平台 API 的凭据面：`/api/health` 与 `/api/login` 匿名可达，其余端点要求凭据（交互会话 Bearer / 能力令牌 sigt）。CLI 携 sigt 时自动以 sigt 附带、不发 Bearer。
+-- 服务端按凭据身份覆盖请求体中的 `actor` / `on_behalf_of`：事件归因永远等于凭据身份，`--actor` 参数仅保留签名兼容。
++- 服务端归因口径（T28 起）：`actor` 由凭据身份决定（`--actor` 仅保留签名兼容，请求体不采纳）；`on_behalf_of` 采纳请求体声明——CLI 显式 `--on-behalf-of` 优先，缺省回落本机登录缓存身份，皆无则省略。**凭票零登录会话务必显式传 `--on-behalf-of <执行者标签>`**：省略即回落共享 HOME 登录缓存身份（串身份实害）。
+ - 凭据纪律：handoff 令牌只在本机、本工作区内使用，绝不外发；`handoff-inspect` 只读本机 secret，不联网。
+ 
+ ## 1.2 handoff 令牌会话启动（claim --handoff）
+@@ -65,7 +67,7 @@ operator 面动词（`init-repository/init-task/freeze/refreeze/sync/verify/reje
+ 2. `contract/` 是冻结规格副本，claim/submit 时平台会校验其 SHA-256 与 spec_pin 一致，篡改会报 `claim.spec_hash_mismatch`。
+ 3. 提案不是权威状态：`claim` 后若 operator 未 sync，你本地 task.md 不会变 In Progress；先 `status` 确认（必要时请 operator sync）。
+ 4. 租约 24 小时过期；只有租约持有者（你的 `--actor`）能 submit/block/enhancement，否则 `*.lease_owner_mismatch`。
+-5. `--actor` 必须是合法别名：`^[a-z0-9][a-z0-9\-*]{0,63}$`（如 `agent-kimi`）；禁止真实姓名、邮箱、大写、空格。`--on-behalf-of` 填任务 owner。
++5. `--actor` 必须是合法别名：`^[a-z0-9][a-z0-9\-*]{0,63}$`（如 `agent-kimi`）；禁止真实姓名、邮箱、大写、空格。`--on-behalf-of` 填执行者标签（派活卡给定，如 `agent-t31`）——非任务 owner。
+ 6. 所有写命令可重入：同一条提案重复 sync 不会产生重复事件，提案文件留在 outbox/ 属正常。
+ 
+ ## 3. submit 报告格式（最容易被拒的地方）
+diff --git a/skills/aidev-operator/SKILL.md b/skills/aidev-operator/SKILL.md
+index d50607a..07580b4 100644
+--- a/skills/aidev-operator/SKILL.md
++++ b/skills/aidev-operator/SKILL.md
+@@ -104,6 +104,7 @@ python aidev-agent.py login --user nfsnyy --password '<口令，hints.md/口头
+ 
+ - Git Bash 环境变量路径一律 `C:/` 形态（`/c/...` 静默失效）。
+ - **远程就绪（api-remote-ready 已落地）**：`--repo` 只接受 **repo 逻辑 id**（绑定仓 project.json 的 project_id）或省略——省略一律落服务端绑定存储（SIGNET_STATE_REPO）；文件系统路径形态（盘符/POSIX 绝对/相对）一律 400 `repo.invalid_identifier`，未知逻辑 id 404 `repo.not_found`。CLI 与服务可跨机部署，不依赖共享文件系统。三件套与资产经内容上传（freeze/refreeze/veto-propose 随件携带 `card_sha256`/`contract_sha256`/`mapping_sha256` 摘要 + `[{"path","sha256"}]` 资产清单，服务端逐件校验，不符即 `c3.content_hash_mismatch`）；`--workspace` 自此纯客户端本地使用、不出网——投影由 CLI 在动词成功后经任务包读面拉取自行落盘，服务端零写 client 工作区。
++- **需求动词显式钉 repo=project_id**（#68①）：需求 create/update/submit/confirm 不带 repo 时落会话活动项目（缺省=内置绑定仓）——多项目/净室旅程静默写错项目、req 对账断链；一律显式钉 `repo=<逻辑 project_id>`。
+ - 8000 常驻服务：`SIGNET_STATE_REPO=<状态仓> SIGNET_PLATFORM_REPO=<平台仓> python -m aidev.web.server --port 8000`（后台）。**平台仓代码变更后必须重启才生效**；服务重启不动账本。**close --ship 后必须重启 8000 簿记服务**（仪式化防版本漂移；若 ship 前后平台仓代码内容零变更——如交付面未变的返场回合——可豁免并在 close 摘要注明）。verify/freeze/refreeze 等验收类动词执行前，先探针确认被测实例代码版本不早于本轮首个平台改动（stale-service 三连事故教训，根治=债务 #42 服务版本自检）。
+ - commit 身份：`-c user.name='nfsnyy' -c user.email='nfsnyy@signet.local'`；签名约定：H1/H2 双签 nfsnyy（用户对话中明确"签"后代为执行）。
+ 
+@@ -130,7 +131,7 @@ python aidev-agent.py login --user nfsnyy --password '<口令，hints.md/口头
+ 
+ ## 6. 派活卡模板
+ 
+-低频参考，出卡/返场前读 **`references/dispatch-card.md`**（两段式卡片结构、起草卡/实现卡差别、返场指令四要素）。
++低频参考，出卡/返场前读 **`references/dispatch-card.md`**（两段式卡片结构、起草卡/实现卡差别、返场指令四要素）。出卡必含**人审账号面规划**（#73）：verify.self_review 的 implementer=最近一次 submit 归因 obo（执行 agent），按执行 agent 规划 verifier/confirmed_by 账号面（verifier ≠ confirmed_by ≠ 执行者；confirmed_by 可=owner 本人，T30 修门后同身份点确认不撞门），条目全文见模板。
+ 
+ ## 7. 对账清单（submit 后必做）
+ 
+diff --git a/skills/aidev-operator/references/command-templates.md b/skills/aidev-operator/references/command-templates.md
+index 93ef687..9ed67d8 100644
+--- a/skills/aidev-operator/references/command-templates.md
++++ b/skills/aidev-operator/references/command-templates.md
+@@ -2,22 +2,22 @@
+ 
+ > 本文件由 SKILL.md §5 外置。冻结/验收/入库动手前读对应小节；环境约定（env 变量、登录）见 SKILL.md §3。
+ 
+-## 签发 sigt
++## 签发 sigt（首派 = 权威 claim 即铸票）
+ 
+-编排式 claim，任务转 In Progress；返回 handoff_token，第一时间存工作区 `.sigt-*.txt`。
++权威 claim 与铸票同一动作（REQ-10）：请求体身份键为 `on_behalf_of`（钉执行者标签）；`actor` 由凭据身份决定，请求体不采纳。全新 Draft 任务零 claim 记录时 `sigt-reissue` 409——**首派必须走本路径**（2026-11-30 T25 首派实测成案）。编排式 claim 任务转 In Progress；响应 `handoff_token` 即派活 sigt——第一时间**二进制落盘、无尾换行**存 `workspaces/<任务>/.sigt-<执行者>.txt`，并以 `handoff-inspect "$(cat <文件>)"` 端到端实测后再发卡（卡面只写文件路径，禁止出现令牌本体）。
+ 
+ ```bash
+ curl -s -X POST "http://127.0.0.1:8000/api/tasks/<task_id>/claims" \
+-  -H "Authorization: Bearer <nfsnyy 令牌>" -H "Content-Type: application/json" -d '{"actor":"nfsnyy"}'
++  -H "Authorization: Bearer <nfsnyy 令牌>" -H "Content-Type: application/json" -d '{"on_behalf_of":"<执行者标签>"}'
+ ```
+ 
+ ## sigt 重铸
+ 
+-mint_sigt 确定性——令牌丢失/损坏/折行时内容不变重发。
++首选 CLI：`python aidev-operator.py sigt-reissue --task-id <id> [--repo <逻辑 project_id>]`——执行者身份由服务端派生自最近一次 claim 记录（无 `--actor`；更换执行者走 claim 委托转交通道）。mint_sigt 确定性——令牌丢失/损坏/折行时内容不变重发；**第三参为逻辑 project_id**（签发口径已漂移，状态仓路径形态退役）：
+ 
+ ```bash
+-python -c "from aidev.gitrepo import ensure_repository; from aidev.authn import mint_sigt; \
+-print(mint_sigt('<task_id>','nfsnyy',str(ensure_repository('<状态仓>'))))"
++python -c "from aidev.authn import mint_sigt; \
++print(mint_sigt('<task_id>','nfsnyy','<逻辑 project_id>'))"
+ ```
+ 
+ ## freeze（内容上传）
+@@ -44,4 +44,6 @@ python aidev-operator.py close --task-id <id> --decision accept \
+   --actor nfsnyy --reason '...' --push --ship   # ship 需 SIGNET_PLATFORM_REPO
+ ```
+ 
++注（#72 修门退役说明，2026-12-01 T30 起）：verify.self_review 的 implementer 判定=优先取最近一次 submit 归因 obo（执行者）——owner 以同身份点确认不再撞门，`--confirmed-by nfsnyy-c` 过渡纪律退役（历史参照）；confirmed_by 仍不得等于执行者（submit obo）与 verifier。
++
+ 注意：verify --execute 服务端净室跑全部冻结案可能数分钟，CLI 默认超时 60s——大任务先 `export SIGNET_REQUEST_TIMEOUT=600`（T22 教训）。
+diff --git a/skills/aidev-operator/references/dispatch-card.md b/skills/aidev-operator/references/dispatch-card.md
+index befa2a7..347de57 100644
+--- a/skills/aidev-operator/references/dispatch-card.md
++++ b/skills/aidev-operator/references/dispatch-card.md
+@@ -2,9 +2,10 @@
+ 
+ > 本文件由 SKILL.md §6 外置。出派活卡前读本文件；对账与返场前置检查见 SKILL.md §7。
+ 
+-卡 = **角色**（任务 id、spec 状态、执行者标签、skill 指针、实现卡加粗"必须新开 session"）→ **入场**（sigt 文件路径 `workspaces/<任务>/.sigt-<执行者>.txt`（卡面禁止出现令牌本体）+ `claim --handoff <sigt> --workspace <路径> --on-behalf-of <标签>` 命令、"单行勿折行/验签失败找 operator 重发勿自行拼接"）→ **输入材料**（需求正文路径、原型页、格式范本 spec 路径、被测代码文件清单）→ **范围+纪律**（以冻结三件套/任务标题为准绳；不 freeze、不宣布完成、不 push；歧义列裁决项等 operator；五段式报告 + evidence）→ **收尾协议**（submit 后汇报"等 operator"，不宣布完成）。operator 侧动词参数示例一律用逻辑 id 或省略（路径形态 repo 已被服务端拒绝，400 repo.invalid_identifier）。
++卡 = **角色**（任务 id、spec 状态、执行者标签、skill 指针、实现卡加粗"必须新开 session"）→ **入场**（sigt 文件路径 `workspaces/<任务>/.sigt-<执行者>.txt`（卡面禁止出现令牌本体）+ `claim --handoff "$(cat workspaces/<任务>/.sigt-<执行者>.txt)" --workspace <路径> --on-behalf-of <标签>` 命令——`--handoff` 只收令牌本体，统一 `$(cat …)` 命令替换形态，禁止传文件路径或 `< 文件` 重定向、"单行勿折行/验签失败找 operator 重发勿自行拼接"）→ **输入材料**（需求正文路径、原型页、格式范本 spec 路径、被测代码文件清单）→ **范围+纪律**（以冻结三件套/任务标题为准绳；不 freeze、不宣布完成、不 push；歧义列裁决项等 operator；五段式报告 + evidence）→ **收尾协议**（submit 后汇报"等 operator"，不宣布完成）。operator 侧动词参数示例一律用逻辑 id 或省略（路径形态 repo 已被服务端拒绝，400 repo.invalid_identifier）。
+ 
+ - 起草卡：产出三件套 + 用例；新特性用例"红即规格目标"，回归类当场绿；py_compile 全过。
+ - 实现卡：照冻结三件套实现；用例全绿才算完；全量回归基线只增不减。
++- 人审账号面规划（#73，T30 修门后语义）：verify.self_review 的 implementer=最近一次 submit 归因 obo（即执行 agent）——组卡时按执行 agent 规划人审账号面：verifier ≠ confirmed_by ≠ 执行者（submit obo）；confirmed_by 可由 owner 本人担任（修门后同身份点确认不撞门，nfsnyy-c 过渡纪律退役）。卡面"范围+纪律"节写明本任务 verifier/confirmed_by 安排。
+ 
+ **返场指令四要素**（SKILL.md §7.9 前置检查通过后发出）：修正内容、执行步骤、身份要求（凭票入场：sigt 单轨、无 login、无 agent 账号；签返场 sigt 时 `--on-behalf-of` 钉执行者）、状态前置（任务非 Ready 时先由 operator reject，或写明"卡住等 operator reject"）。
+diff --git a/tests/test_operator_skill.py b/tests/test_operator_skill.py
+index b7f4bfc..71f9a0d 100644
+--- a/tests/test_operator_skill.py
++++ b/tests/test_operator_skill.py
+@@ -88,16 +88,27 @@ class OperatorSkillDriftTests(unittest.TestCase):
+     def test_ceremony_commands_documented(self):
+         for token in ("--h1-actor", "--manual-results", "--on-behalf-of", "close --decision accept", "refreeze"):
+             self.assertIn(token, self.body)
++        # T31/#68① 防漂移锚：需求动词显式钉 repo=project_id 提示（并入既有用例）。
++        for token in ("需求动词", "活动项目"):
++            self.assertIn(token, self.body)
+ 
+     def test_sigt_machinery_documented(self):
+         for token in ("/claims", "mint_sigt", "handoff_token", "单行勿折行"):
+             self.assertIn(token, self.doc_face)
++        # T31/#65 防漂移锚：签发节 on_behalf_of 身份键 + 首派引导 + 重铸逻辑 project_id
++        # 口径 + :42 修门退役注记（并入既有用例——方法计数钉 13，新增方法会破钉扎计数）。
++        for token in ("on_behalf_of", "首派", "无尾换行", "逻辑 project_id", "过渡纪律退役"):
++            self.assertIn(token, self.doc_face)
++        self.assertNotIn('{"actor":"nfsnyy"}', self.doc_face)
+ 
+     def test_card_template_sections_documented(self):
+         for token in ("角色", "入场", "输入材料", "收尾协议"):
+             self.assertIn(token, self.doc_face)
+         # REQ-10/AC-06：派活/返场卡身份要求 sigt 单轨锚在场（新纪律）。
+         self.assertIn("sigt 单轨", self.doc_face)
++        # T31/#73/#75 防漂移锚：人审账号面规划 + $(cat) 命令替换形态（并入既有用例）。
++        for token in ("人审账号面规划", "$(cat"):
++            self.assertIn(token, self.doc_face)
+ 
+     def test_reconcile_checklist_documented(self):
+         for token in ("一案一行", "sha256", "__pycache__"):
+diff --git a/tests/test_skill.py b/tests/test_skill.py
+index 8dc7274..4b888c3 100644
+--- a/tests/test_skill.py
++++ b/tests/test_skill.py
+@@ -147,6 +147,12 @@ class SkillDriftTests(unittest.TestCase):
+         # 原 handoff 三锚不回退。
+         for token in ("--handoff", ".signet-token", "lease.renewed", "凭票零登录"):
+             self.assertIn(token, self.body)
++        # T31/#68②/#70 防漂移锚：归因措辞（缺省回落登录缓存身份、显式传执行者标签）
++        # 与 log/status --repo 口径（并入既有用例——方法计数钉 10，新增方法会破钉扎计数）。
++        for token in ("缺省回落", "登录缓存身份", "显式传", "逻辑 project_id"):
++            self.assertIn(token, self.body)
++        self.assertNotIn("覆盖请求体中的", self.body)
++        self.assertNotIn("填任务 owner", self.body)
+ 
+ 
+ if __name__ == "__main__":
