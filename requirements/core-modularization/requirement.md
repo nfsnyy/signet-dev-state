@@ -1,12 +1,12 @@
 ---
 requirement_id: core-modularization
 title: 核心控制面模块化与客户端职责拆分
-status: confirmed
+status: closed
 priority: P1
 owner: nfsnyy
 source: 讨论沉淀
 created_at: 2026-11-23T08:59:40.981Z
-updated_at: 2026-11-24T04:30:10.790Z
+updated_at: 2026-12-01T02:27:34.955Z
 ---
 
 ## 背景
