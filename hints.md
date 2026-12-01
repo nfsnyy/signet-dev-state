@@ -197,3 +197,8 @@
 
 - **走查夹具设计两闸必过**：verify.self_review（implementer≠verifier/confirmed_by；**T30 修门后 implementer 判定=优先取 submit 事件归因 obo**〔§15 #72，2026-12-01〕，委托流按执行 agent 规划夹具身份）与 verify.invalid_roles（verifier≠confirmed_by）——夹具身份规划先过这两闸再冻结。
 - **裸仓 HEAD 未指 main 的连锁坑**：git init --bare 默认 HEAD=master，clone 拿不到检出、任务分支易成无父根提交（服务端合并炸 unrelated histories）——bare 建好即 symbolic-ref HEAD refs/heads/main。
+## 平台仓工作流（2026-12-01 owner 裁定，v1.0.0 release 后生效）
+
+- **main 禁直推**（GitHub ruleset `main-no-direct-push` active：pull_request 0 审批 + 禁 deletion + 禁 force push）：平台仓一切改动走 `feature/<名>` 分支 → push → PR → 合并（含 builtin 任务的带外落地）。状态仓 signet-dev-state 不设保护（服务端机器落账，直推）。
+- v1.0.0 = 首个正式 release（tag+GitHub Release+zip 工件）；发布按 #52 本应全量回归，本次 owner 指令跳过（快速层 34 绿为最近实证）。
+- git 凭据 = GCM 令牌（contents 可写，**administration 不可写**——分支保护类操作走 owner 页面）。
