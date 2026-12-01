@@ -1,30 +1,31 @@
 ---
 {
-  "created_at": "2026-12-01T03:10:26.566Z",
-  "lease": null,
-  "owner": "nfsnyy",
-  "req_items": [],
-  "requirement": "remote-platform-usage",
-  "spec_id": "spec-adf3c1b5-9a3a-4fde-bdbb-cba182003c39",
-  "spec_pin": {
-    "acceptance_card": {
-      "sha256": "8c8848c6d69193b22cabd93da1c55dcd8864f91b587e1eed196f51d13b50a060",
-      "version": "1"
-    },
-    "contract": {
-      "sha256": "acf4940e788e437c5d9dc4f6df512eb07f5ebbb4b41ed0b8cf00925a02fe05b3",
-      "version": "1"
-    },
-    "mapping": {
-      "sha256": "64de5bd86d2577a5fef48c0dc2a07700acb99dbe5bef4d0162320a1e35f104cc",
-      "version": "1"
-    },
-    "spec_id": "spec-adf3c1b5-9a3a-4fde-bdbb-cba182003c39"
+ "created_at": "2026-12-01T03:10:26.566Z",
+ "lease": null,
+ "owner": "nfsnyy",
+ "req_items": [],
+ "requirement": "remote-platform-usage",
+ "spec_id": "spec-adf3c1b5-9a3a-4fde-bdbb-cba182003c39",
+ "spec_pin": {
+  "acceptance_card": {
+   "sha256": "8c8848c6d69193b22cabd93da1c55dcd8864f91b587e1eed196f51d13b50a060",
+   "version": "1"
   },
-  "state": "Ready",
-  "task_id": "task-d24d28d2-4190-45c9-8c6c-0cbee159d590",
-  "title": "T32 cli-platform-batch：CLI SHARED_VERBS 去重 + enhancement sync 时序门 + handoff @file + 需求关账仪仗 + guide login 文案（#64/#74/#75-CLI/#76/#77）",
-  "updated_at": "2026-12-01T04:26:51.102Z"
+  "contract": {
+   "sha256": "acf4940e788e437c5d9dc4f6df512eb07f5ebbb4b41ed0b8cf00925a02fe05b3",
+   "version": "1"
+  },
+  "mapping": {
+   "sha256": "64de5bd86d2577a5fef48c0dc2a07700acb99dbe5bef4d0162320a1e35f104cc",
+   "version": "1"
+  },
+  "spec_id": "spec-adf3c1b5-9a3a-4fde-bdbb-cba182003c39"
+ },
+ "state": "Ready",
+ "task_id": "task-d24d28d2-4190-45c9-8c6c-0cbee159d590",
+ "title": "T32 cli-platform-batch：CLI SHARED_VERBS 去重 + enhancement sync 时序门 + handoff @file + 需求关账仪仗 + guide login 文案（#64/#74/#75-CLI/#76/#77）",
+ "updated_at": "2026-12-01T04:26:51.102Z",
+ "code_class": true
 }
 ---
 # T32 cli-platform-batch（#64 SHARED_VERBS 去重 + #74 enhancement sync 时序门 + #75-CLI handoff @file + #76 requirement-closeout + #77 guide login 文案）任务草稿
