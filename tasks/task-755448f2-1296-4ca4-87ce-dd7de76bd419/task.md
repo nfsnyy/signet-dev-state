@@ -1,31 +1,36 @@
 ---
 {
- "created_at": "2026-11-30T07:46:42.229Z",
- "lease": null,
- "owner": "nfsnyy",
- "req_items": [],
- "requirement": "remote-platform-usage",
- "spec_id": "spec-f1724c38-3e47-485f-8304-d727a3436e0d",
- "spec_pin": {
-  "acceptance_card": {
-   "sha256": "b1a14bf3e9762eb92c7740fb22faec27f0c47ca0f356cb45d9df0ebf45ab7b29",
-   "version": "1"
+  "code_class": true,
+  "created_at": "2026-11-30T07:46:42.229Z",
+  "lease": {
+    "claimed_at": "2026-12-01T02:06:58.526Z",
+    "claimed_by": "nfsnyy",
+    "expires_at": "2026-12-02T02:06:58.526Z",
+    "proposal_id": "proposal-f93206b9-d064-4d6f-bbba-f75fa844a898"
   },
-  "contract": {
-   "sha256": "075ea16926c0e130e2efcf74cff0bec01422069e493f02734463f547a28240de",
-   "version": "1"
+  "owner": "nfsnyy",
+  "req_items": [],
+  "requirement": "remote-platform-usage",
+  "spec_id": "spec-f1724c38-3e47-485f-8304-d727a3436e0d",
+  "spec_pin": {
+    "acceptance_card": {
+      "sha256": "b1a14bf3e9762eb92c7740fb22faec27f0c47ca0f356cb45d9df0ebf45ab7b29",
+      "version": "1"
+    },
+    "contract": {
+      "sha256": "075ea16926c0e130e2efcf74cff0bec01422069e493f02734463f547a28240de",
+      "version": "1"
+    },
+    "mapping": {
+      "sha256": "76e039d48fcde94a8b41142fa7e917d24cc2704b6b940551c0870aabbf3d7914",
+      "version": "1"
+    },
+    "spec_id": "spec-f1724c38-3e47-485f-8304-d727a3436e0d"
   },
-  "mapping": {
-   "sha256": "76e039d48fcde94a8b41142fa7e917d24cc2704b6b940551c0870aabbf3d7914",
-   "version": "1"
-  },
-  "spec_id": "spec-f1724c38-3e47-485f-8304-d727a3436e0d"
- },
- "state": "Ready",
- "task_id": "task-755448f2-1296-4ca4-87ce-dd7de76bd419",
- "title": "T31 skill-doc-batch：CLI 解析器去重+签发模板/首派引导+组卡纪律+§1.1 措辞+log 提示+guide CLI 步骤（#64/#65/#67/#68/#70/#71 六合一）",
- "updated_at": "2026-12-01T02:06:01.228Z",
- "code_class": true
+  "state": "In Progress",
+  "task_id": "task-755448f2-1296-4ca4-87ce-dd7de76bd419",
+  "title": "T31 skill-doc-batch：CLI 解析器去重+签发模板/首派引导+组卡纪律+§1.1 措辞+log 提示+guide CLI 步骤（#64/#65/#67/#68/#70/#71 六合一）",
+  "updated_at": "2026-12-01T02:06:58.526Z"
 }
 ---
 # T31 skill-doc-batch（#64/#65/#67/#68/#70/#71 六合一 skill/文档触改批 + T30 追加面）任务草稿
