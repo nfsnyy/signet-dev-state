@@ -2,12 +2,7 @@
 {
   "code_class": true,
   "created_at": "2026-11-30T07:46:17.566Z",
-  "lease": {
-    "claimed_at": "2026-12-01T00:39:01.760Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-02T00:51:04.696Z",
-    "proposal_id": "proposal-afe0e11b-3074-451e-88a2-92269bac4a4f"
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "remote-platform-usage",
@@ -27,10 +22,10 @@
     },
     "spec_id": "spec-88881847-9f8a-4563-85bb-7a3d7fa85d88"
   },
-  "state": "In Progress",
+  "state": "Implemented",
   "task_id": "task-d22a29c5-9b16-47b5-8702-c596d9d9f1e9",
   "title": "T30 self-review-gate-fix：verify.self_review/implementer 判定与凭票单轨流对齐（#72，含过渡纪律验收）",
-  "updated_at": "2026-12-01T00:51:04.788Z"
+  "updated_at": "2026-12-01T01:04:57.225Z"
 }
 ---
 # T30 self-review-gate-fix（verify.self_review/implementer 判定与凭票单轨流对齐，#72）任务草稿
