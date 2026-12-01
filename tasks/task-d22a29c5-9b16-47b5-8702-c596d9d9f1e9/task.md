@@ -1,31 +1,36 @@
 ---
 {
- "created_at": "2026-11-30T07:46:17.566Z",
- "lease": null,
- "owner": "nfsnyy",
- "req_items": [],
- "requirement": "remote-platform-usage",
- "spec_id": "spec-88881847-9f8a-4563-85bb-7a3d7fa85d88",
- "spec_pin": {
-  "acceptance_card": {
-   "sha256": "acd5e57e3b51d3457e7bbf79ac468c1c7f4ff1369d793325d80f2464e9128667",
-   "version": "1"
+  "code_class": true,
+  "created_at": "2026-11-30T07:46:17.566Z",
+  "lease": {
+    "claimed_at": "2026-12-01T00:39:01.760Z",
+    "claimed_by": "nfsnyy",
+    "expires_at": "2026-12-02T00:39:01.760Z",
+    "proposal_id": "proposal-afe0e11b-3074-451e-88a2-92269bac4a4f"
   },
-  "contract": {
-   "sha256": "4456e97ada7681d599c1c08bd417504b5d2bd98fde06ceeea5cad6f4350cf184",
-   "version": "1"
+  "owner": "nfsnyy",
+  "req_items": [],
+  "requirement": "remote-platform-usage",
+  "spec_id": "spec-88881847-9f8a-4563-85bb-7a3d7fa85d88",
+  "spec_pin": {
+    "acceptance_card": {
+      "sha256": "acd5e57e3b51d3457e7bbf79ac468c1c7f4ff1369d793325d80f2464e9128667",
+      "version": "1"
+    },
+    "contract": {
+      "sha256": "4456e97ada7681d599c1c08bd417504b5d2bd98fde06ceeea5cad6f4350cf184",
+      "version": "1"
+    },
+    "mapping": {
+      "sha256": "b03fc79690801edc4cef6b6220fa0481f230b74d93854f7d69101f58a0c2bf31",
+      "version": "1"
+    },
+    "spec_id": "spec-88881847-9f8a-4563-85bb-7a3d7fa85d88"
   },
-  "mapping": {
-   "sha256": "b03fc79690801edc4cef6b6220fa0481f230b74d93854f7d69101f58a0c2bf31",
-   "version": "1"
-  },
-  "spec_id": "spec-88881847-9f8a-4563-85bb-7a3d7fa85d88"
- },
- "state": "Ready",
- "task_id": "task-d22a29c5-9b16-47b5-8702-c596d9d9f1e9",
- "title": "T30 self-review-gate-fix：verify.self_review/implementer 判定与凭票单轨流对齐（#72，含过渡纪律验收）",
- "updated_at": "2026-12-01T00:37:04.736Z",
- "code_class": true
+  "state": "In Progress",
+  "task_id": "task-d22a29c5-9b16-47b5-8702-c596d9d9f1e9",
+  "title": "T30 self-review-gate-fix：verify.self_review/implementer 判定与凭票单轨流对齐（#72，含过渡纪律验收）",
+  "updated_at": "2026-12-01T00:39:01.760Z"
 }
 ---
 # T30 self-review-gate-fix（verify.self_review/implementer 判定与凭票单轨流对齐，#72）任务草稿
