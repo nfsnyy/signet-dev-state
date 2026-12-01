@@ -1,0 +1,5 @@
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t31-init\case-guide-client-step.py:32: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+PROBE1 guide step anchors done
+PROBE2 client download guard done
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 4.2, "case": "case-guide-client-step"}

@@ -1,0 +1,1 @@
+{"ok": false, "failures": ["dispatch-card.md 在场锚缺席：'人审账号面规划'", "dispatch-card.md 在场锚缺席：'$(cat'", "dispatch-card.md 在场锚缺席：'submit 归因'", "dispatch-card.md 在场锚缺席：'verifier'", "dispatch-card.md 在场锚缺席：'confirmed_by'", "dispatch-card.md 缺席锚仍在：'claim --handoff <sigt>'", "SKILL.md(§6) 在场锚缺席：'人审账号面规划'"], "stage": "assert", "elapsed_seconds": 0.0, "case": "case-dispatch-card-anchors"}
