@@ -136,7 +136,7 @@
 
 ## 队列（remote-platform-usage 链）
 
-- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ **T29 已 Done**（req8-guide-portability，平台仓 9e488e4：/guide 示例改 OS 中性形态；verify 175aaaaa，close b73951aa——AC-09 前置已清账）→ **T25 已 Done**（REQ-9 端到端净室总验收官：13/13 机测绿（AC-09 随 T29 修复码转绿=裁决链闭环）+AC-12 safety-veto 双绿（机测 151.1s+operator 亲跑复跑 206.5s，复跑外壳 480s 宽松化已披露）+AC-14 owner 会话签署；confirmed_by=nfsnyy-c 按 #72 过渡纪律首次实战（§15 #72 已注记执行记录）；verify 941c33fa / close 80cd9449 pushed+shipped；起草轮 4 项 enhancement 因无 In Progress 窗口被拒，转登 T30 窗口处置）→ **T30**（#72 self_review 修门，task-d22a29c5 Draft，owner 排期=T25 close 后首派）→ **T31**（#64/#65/#67/#68/#70/#71 六合一 skill/文档触改批，task-755448f2 Draft，T30 后派）。hints-review 修正案仍待 owner 页面重 confirm。
+- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ **T29 已 Done**（req8-guide-portability，平台仓 9e488e4：/guide 示例改 OS 中性形态；verify 175aaaaa，close b73951aa——AC-09 前置已清账）→ **T25 已 Done**（REQ-9 端到端净室总验收官：13/13 机测绿（AC-09 随 T29 修复码转绿=裁决链闭环）+AC-12 safety-veto 双绿（机测 151.1s+operator 亲跑复跑 206.5s，复跑外壳 480s 宽松化已披露）+AC-14 owner 会话签署；confirmed_by=nfsnyy-c 按 #72 过渡纪律首次实战（§15 #72 已注记执行记录）；verify 941c33fa / close 80cd9449 pushed+shipped；起草轮 4 项 enhancement 因无 In Progress 窗口被拒，转登 T30 窗口处置）→ **T30 已 Done**（#72 self_review 修门偿还：latest_claim_implementer 优先 submit 归因 obo，平台仓 b339721；5/5 冻结案绿+AC-02 safety-veto 双跑；**verify owner 同身份直过门=鸡生蛋点闭环，nfsnyy-c 过渡纪律自此降级历史参照**；§15 #72 已标偿还退役，#73/#74/#75 新登记；verify 704d21d3/close adeb73b6；**github 链路中断两提交+平台仓 b339721 本地在账延后补推，披露**）→ **T31**（#64/#65/#67/#68/#70/#71 六合一 skill/文档触改批，task-755448f2 Draft，T30 后派=当前在飞）。hints-review 修正案仍待 owner 页面重 confirm。
 
 ## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
 
@@ -197,5 +197,5 @@
 
 ## 走查/编排经验（T24-AC11 走查夹具 v1 返工，2026-11-26）
 
-- **走查夹具设计两闸必过**：verify.self_review（implementer≠verifier/confirmed_by）与 verify.invalid_roles（verifier≠confirmed_by）——夹具身份规划先过这两闸再冻结。
+- **走查夹具设计两闸必过**：verify.self_review（implementer≠verifier/confirmed_by；**T30 修门后 implementer 判定=优先取 submit 事件归因 obo**〔§15 #72，2026-12-01〕，委托流按执行 agent 规划夹具身份）与 verify.invalid_roles（verifier≠confirmed_by）——夹具身份规划先过这两闸再冻结。
 - **裸仓 HEAD 未指 main 的连锁坑**：git init --bare 默认 HEAD=master，clone 拿不到检出、任务分支易成无父根提交（服务端合并炸 unrelated histories）——bare 建好即 symbolic-ref HEAD refs/heads/main。
