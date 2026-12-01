@@ -1,0 +1,11 @@
+case_id: case-t28-sigt-reissue-rerun
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-t28-sigt-reissue-rerun.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "frozen_case": "case-sigt-reissue-derived", "frozen_spec": "spec-6548ed80/1", "elapsed_seconds": 18.2, "case": "case-t28-sigt-reissue-rerun"}
+
+
+--- stderr ---
+

@@ -1,0 +1,13 @@
+case_id: case-handoff-at-file
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-handoff-at-file.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 34.1, "case": "case-handoff-at-file"}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\signet-local-verify-j75vc92p\case-handoff-at-file.py:75: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+

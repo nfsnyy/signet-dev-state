@@ -1,0 +1,11 @@
+case_id: case-cli-shared-verbs
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-cli-shared-verbs.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 3.6, "case": "case-cli-shared-verbs"}
+
+
+--- stderr ---
+

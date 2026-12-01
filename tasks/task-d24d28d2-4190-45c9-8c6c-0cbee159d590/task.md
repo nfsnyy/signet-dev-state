@@ -22,10 +22,10 @@
     },
     "spec_id": "spec-adf3c1b5-9a3a-4fde-bdbb-cba182003c39"
   },
-  "state": "Implemented",
+  "state": "Verified",
   "task_id": "task-d24d28d2-4190-45c9-8c6c-0cbee159d590",
   "title": "T32 cli-platform-batch：CLI SHARED_VERBS 去重 + enhancement sync 时序门 + handoff @file + 需求关账仪仗 + guide login 文案（#64/#74/#75-CLI/#76/#77）",
-  "updated_at": "2026-12-01T04:42:38.453Z"
+  "updated_at": "2026-12-01T05:25:36.977Z"
 }
 ---
 # T32 cli-platform-batch（#64 SHARED_VERBS 去重 + #74 enhancement sync 时序门 + #75-CLI handoff @file + #76 requirement-closeout + #77 guide login 文案）任务草稿
