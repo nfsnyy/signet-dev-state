@@ -1,0 +1,49 @@
+{
+ "card_id": "t31-skill-doc-batch-card",
+ "title": "T31 skill-doc-batch：#65 签发模板/首派引导 + #67/#73 人审账号面规划 + #68 归因与 repo 措辞 + #70 log --repo 提示 + #71 guide 薄客户端步骤 + T30 追加面（#64 归口裁决项-1）",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案六案全部 in-proc/子进程——AC-04 TestClient 起应用实例、AC-05/AC-06 子进程 CLI/快速层、AC-01~AC-03 静态读取，不占用 8000、不需常驻活体服务，与 T27/T28/T30 in-proc 口径同）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本案六案均不读状态仓内容，AC-04 夹具自建绑定仓 origin 挂 bare sink、编排真实写案级绑定仓）。3) SIGNET_PLATFORM_REPO=平台仓工作副本（静态锚读取面 + 夹具 sys.path + 快速层/CLI 子进程 cwd），禁硬编码绝对路径。4) allowed_env=标准九项 + SIGNET 三件套 + PYTHONUTF8；全部 Python 资产 py_compile。5) 红态声明（§2.4 纪律）：AC-01~AC-04 目标红=现行文本/页面即债务本体（红理由逐条=task-draft §4 表，stage=assert 真红非 fixture 假绿；起草轮 run1 逐案留证 evidence/case-smoke-run1-*.log），AC-05/AC-06 现行即绿守护案；run2 绿态在临时 git worktree（应用 task-draft §6 参考修订，apply_reference_edits.py 18 对 old→new 唯一匹配）录得、平台仓工作副本零改动（git status 证据随附）。6) 终态 verdict 纪律：ok:true 必带 stage=assert；fixture 前置失败 ok:false+stage=fixture；验收对账先剔除 stage=fixture 型。7) 分层归类（T26 口径）：AC-01~AC-05 静态/轻集成面、AC-06 快速层整层执行（T24/T26 整层类先例，单探针不可按案拆）；回归口径=快速层全绿（AC-06 承载）+ 集成层影响面关联子集——影响面=双 skill 文本/pages.py/tests 两文件，关联集成案=T29 v1 两案（/guide OS 中性面，本案 AC-04 探针 1 同口径断言衔接；冻结件复跑由实现轮按 §2.3 口径评估，本案不重复承载）；禁无差别'全量回归'。8) ship 形态（#71 平台仓改动面）：交付面=skills/ 三文件 + aidev/web/pages.py + tests/ 两文件（全部平台仓跟踪文件）——verify 绑 workspace_fingerprint，close --ship 服务端推送已验收 merge_commit 入库（via=server-push，builtin 范式）；实现轮期间平台仓工作副本保持仅本任务改动（在飞互斥）；推送链路中断按 T30 先例（本地在账+披露+延后补推）报 owner 裁定；pages.py 为服务端渲染面，平台仓代码变更后 8000 常驻实例须重启方可在页面走查见到新文案（AC-07 前置）。9) 编排副作用声明：AC-04 夹具真实建绑定仓/账号（案级私有 HOME 服务端数据目录随案即弃）、origin 挂 bare sink；AC-06 子进程跑快速层（tests 自含夹具）；无跨案残留、不碰开发主状态仓与真实 HOME。10) 单案时长与 timeout_seconds 声明（§2.2/T24 先例，freeze 前复测值见裁决项-8）：AC-01/02/03 纯静态 <10s 缺省口径内；AC-04 in-proc（建 app+zip 构建，起草轮实测 4.2-15.8s）缺省 60s 口径内；AC-05 子进程组（CLI --help×2 + argparse 探针×2 + collect-only，实测 8.2s）缺省口径内；AC-06 整层执行类声明 timeout_seconds=600（起草轮 run1 实测 101.0s，负载抖动宽松化）。11) 基线 HEAD=b339721（T30 已落地）；code_class=true 属平台代码改动面（pages.py 文案 + tests/ 断言锚，builtin）——freeze 后 operator 簿记补旗标（T24 机制），attest 口径=#55（builtin 无 code_repo 豁免，verify results 不携 code 段），裁决项-4。12) interfaces 显式 null（无新增/变更端点、表单、事件负载；/guide 与 /api/client/download 为既有匿名端点，文案/步骤增改非接口声明变更）。13) 计数钉（AC-05）：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数（T26 先例：新断言并入既有方法）、快速层 34 案、双 CLI 动词集 operator 22/agent 12——起草轮实测，freeze 前复测钉入（裁决项-9）。14) 裁决项（等 operator/owner，task-draft §8）：#64 归口（建议拆出 CLI 平台小修批，附件 A 预起草 AC-08）；AC 强度全 must+1 人工无 safety-veto；#71 ship 形态；code_class/attest 口径；#68① 落点；措辞面扩展（§2-5 同族 + §1.2 $(cat) 形态）；guide 第二步 login 文案新发现 enhancement 确认；timeout 声明值；计数钉口径。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "operator skill command-templates 三节改写 + :42 注记（#65 + T30 追加①）：①「签发 sigt」节 body 身份键改 on_behalf_of（钉执行者标签，actor 由凭据身份决定、请求体不采纳）并增首派引导——全新 Draft 零 claim 记录 sigt-reissue 409，首派走权威 claim 即铸票路径（响应 handoff_token 即派活 sigt，二进制落盘无尾换行 + handoff-inspect 实测后发卡）；②「sigt 重铸」节首选 CLI sigt-reissue（身份派生自最近一次 claim 记录），mint_sigt 第三参改逻辑 project_id（状态仓路径形态退役）；③verify/close 模板（:42 区域）加注 #72 修门退役说明（implementer=submit 归因 obo，owner 同身份点确认不撞门，nfsnyy-c 过渡纪律退役=历史参照，confirmed_by 仍不得等于执行者与 verifier）。静态锚：'{\"on_behalf_of\"'/首派/handoff_token/无尾换行/handoff-inspect/sigt-reissue/逻辑 project_id/#72/过渡纪律退役 在场；'{\"actor\":\"nfsnyy\"}' 与 ensure_repository('<状态仓>') 形态缺席。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "组卡「人审账号面规划」双落点 + 派活卡 $(cat) 统一（#67/#73 + #75 模板侧）：①operator SKILL.md §6 组卡节与 references/dispatch-card.md 双落点增「人审账号面规划」条目——T30 修门后语义：verify.self_review 的 implementer=最近一次 submit 归因 obo（执行 agent），组卡按执行 agent 规划 verifier/confirmed_by 账号面（verifier ≠ confirmed_by ≠ 执行者；confirmed_by 可=owner 本人，修门后同身份点确认不撞门，nfsnyy-c 过渡纪律退役），卡面写明本任务 verifier/confirmed_by 安排；②派活卡模板入场段统一 `claim --handoff \"$(cat workspaces/<任务>/.sigt-<执行者>.txt)\"` 命令替换形态（--handoff 只收令牌本体，禁止传文件路径或 < 文件 重定向）。静态锚：人审账号面规划（双落点）/$(cat/submit 归因/verifier/confirmed_by 在场；'claim --handoff <sigt>' 旧占位形态缺席。CLI 侧 @file 间接读取留平台小修批，不进本案。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "归因与 repo 口径措辞（#68①② + #70）：①operator SKILL.md §3 增「需求动词显式钉 repo=project_id」提示（需求 create/update/submit/confirm 不带 repo 落会话活动项目〔缺省=内置绑定仓〕，多项目/净室旅程静默写错项目；锚：需求动词/活动项目/project_id）；②agent SKILL.md §1.1 归因措辞改写——actor 由凭据身份决定（--actor 仅签名兼容），on_behalf_of 采纳请求体声明（CLI 显式 --on-behalf-of 优先、缺省回落本机登录缓存身份、皆无省略），凭票零登录会话务必显式传执行者标签（省略即回落共享 HOME 登录缓存身份=串身份实害）；同族 §2-5「填任务 owner」改「填执行者标签」（裁决项-6a）；旧措辞「覆盖请求体中的」「填任务 owner」缺席；③动词表 log/status 行增「--repo 传逻辑 project_id 或省略（省略=服务端绑定存储），文件系统路径形态一律 400 repo.invalid_identifier」提示（#70）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-1", "REQ-8"],
+   "text": "/guide 增「获取薄客户端」步骤（#71）：第一步前插「第零步：获取薄客户端」卡——GET /api/client/download 匿名可达的版本化 zip 薄客户端包（双角色 CLI 入口+公共客户端模块+空 workspaces 骨架），含解压与设 SIGNET_BASE_URL 指向平台地址一句（OS 中性，无路径/localhost 字面量）；muted 行与 docstring 同步。机测（in-proc TestClient）：GET /guide 匿名 200 含 获取薄客户端+/api/client/download+SIGNET_BASE_URL 且「获取薄客户端」位于「第一步」之前、无 C:\\Users/C:/Users 形态（REQ-8/T29 同口径）；GET /api/client/download 匿名 200 + PK 魔数 + Content-Disposition 含 signet-client-（下载面守护，基线即绿）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must-not",
+   "reqs": ["REQ-10"],
+   "text": "护栏计数钉与 CLI 动词面零回退（守护）：①双 CLI --help 动词集与钉值逐名一致（operator 22/agent 12）——文档批不得触碰 CLI 动词面（#64 拆出后守护）；②sigt-reissue 双 CLI 硬拒 --actor（argparse exit 2，REQ-10 身份派生语义不回退）；③drift 护栏计数钉：tests/test_skill.py=10、tests/test_operator_skill.py=13（T26 先例：新断言并入既有方法，新增测试方法即破钉）；④快速层计数钉=34 案（collect-only 口径）。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-9"],
+   "text": "快速层整层绿（回归守护，T24/T26 整层执行类先例）：子进程 python -m tests.run quick（cwd=平台仓）整层执行退出码 0、末行 verdict ok:true、count=34 钉值对账；声明 timeout_seconds=600（单探针不可按案拆，起草轮 run1 实测 101.0s 宽松化）。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "【人工】owner 走查与失效面处置：①/guide 页面观感走查（第零步卡文案人话、链接可达、步骤序正确——前置：8000 实例重启至本案 ship 后代码）；②双 skill 触改文本通读（人轨可读性，§8.1 口径）；③失效面盘点逐项处置确认（task-draft §7：hints 漂移族退役候选、§15 条目退役注记、T29 案影响面复跑口径）；④enhancement 分流确认（guide 第二步 login 文案 + §1.2 $(cat) 形态两项登记的去向）；⑤裁决项 §8 逐项裁定落 close 摘要（附逐项路由表，#59 硬闸）。"
+  }
+ ]
+}

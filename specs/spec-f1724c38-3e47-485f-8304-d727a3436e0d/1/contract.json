@@ -1,0 +1,142 @@
+{
+ "contract_id": "t31-skill-doc-batch-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL 指向被测服务自引用；本案六案全部 in-proc/子进程（TestClient 起应用实例、CLI/快速层子进程、静态读取），不占用 8000、不需常驻活体服务",
+   "state_repo": "SIGNET_STATE_REPO 指向可弃置状态仓克隆（字面环境钉名；本案六案均不读状态仓内容，AC-04 夹具自建绑定仓 origin 挂 bare sink、编排真实写案级绑定仓）",
+   "platform_repo": "SIGNET_PLATFORM_REPO 只定位平台被测代码与静态锚读取面（夹具 sys.path、快速层/CLI 子进程 cwd、skill/pages/tests 文件读取），禁止硬编码绝对路径"
+  },
+  "setup_command": null
+ },
+ "assets": {
+  "task-draft.md": "6d549ebf4f1eb267b2341fbbbd070866f6ba29e1f25c7a54096a1ee784143536",
+  "case_t31_common.py": "4f148ff2f166cd7da581dc9cca8361b7d07a501230388a53a04952d0d49eaa73",
+  "case-op-templates-anchors.py": "5dbe839a9f3cbc8b5a4da7e7a5162f870075913aad70ea166ccdef0f63410d9f",
+  "case-dispatch-card-anchors.py": "b09a19d9820d066c2da10d284275f1fde88f32f7c0432bbde826994994da31e6",
+  "case-attribution-wording-anchors.py": "813ecc7588635bc0e57c82da254ce142c94df2185edf0e9a3b1b419e4a717ebf",
+  "case-guide-client-step.py": "4dc8b6de9536e0cf2aea15ca59bcf985b06941a3deb4304e09628c8a8941dada",
+  "case-guard-counts-verbs.py": "db54629f353e725eb356b9626dd5130d5a0843e401606032d9da37711bb2a50b",
+  "case-quick-layer-green.py": "1e965bb58389c5eb4fffd9f5d27bfef45443971ffdbc5144469e2c73b852da8b"
+ },
+ "cases": [
+  {
+   "case_id": "case-op-templates-anchors",
+   "title": "AC-01（must）：command-templates 三节改写 + :42 注记——on_behalf_of 身份键/首派引导/重铸逻辑 project_id/#72 退役注记在场，旧 body 与旧 mint 形态缺席（基线红=现行文本即债务本体，起草轮 run1 实测 <1s）",
+   "command": [
+    "python",
+    "case-op-templates-anchors.py"
+   ],
+   "fixtures": [
+    "case-op-templates-anchors.py",
+    "case_t31_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-dispatch-card-anchors",
+   "title": "AC-02（must）：人审账号面规划双落点（SKILL.md §6 + dispatch-card.md）+ 派活卡 $(cat) 命令替换形态统一（基线红=条目与形态缺席，起草轮 run1 实测 <1s）",
+   "command": [
+    "python",
+    "case-dispatch-card-anchors.py"
+   ],
+   "fixtures": [
+    "case-dispatch-card-anchors.py",
+    "case_t31_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-attribution-wording-anchors",
+   "title": "AC-03（must）：归因与 repo 口径措辞——operator §3 需求动词提示 + agent §1.1/§2-5 归因改写 + 动词表 log/status 注在场，旧「覆盖」「填任务 owner」措辞缺席（基线红，起草轮 run1 实测 <1s）",
+   "command": [
+    "python",
+    "case-attribution-wording-anchors.py"
+   ],
+   "fixtures": [
+    "case-attribution-wording-anchors.py",
+    "case_t31_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-guide-client-step",
+   "title": "AC-04（must）：/guide 第零步「获取薄客户端」——步骤序/锚 token/OS 中性断言 + zip 下载面匿名守护（基线红=步骤缺席、下载面基线即绿，起草轮 run1 实测 15.8s，缺省 60s 口径内）",
+   "command": [
+    "python",
+    "case-guide-client-step.py"
+   ],
+   "fixtures": [
+    "case-guide-client-step.py",
+    "case_t31_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-guard-counts-verbs",
+   "title": "AC-05（must-not）：护栏计数钉与 CLI 动词面零回退——双 CLI 动词集 22/12 钉值、sigt-reissue 硬拒 --actor、tests 两文件方法计数 10/13、快速层 34 案钉（现行即绿守护，起草轮 run1 实测 8.2s）",
+   "command": [
+    "python",
+    "case-guard-counts-verbs.py"
+   ],
+   "fixtures": [
+    "case-guard-counts-verbs.py",
+    "case_t31_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-quick-layer-green",
+   "title": "AC-06（must）：快速层整层绿——python -m tests.run quick 退出 0 + 末行 ok:true + count=34 钉（现行即绿回归守护，起草轮 run1 实测 101.0s，整层执行类声明 timeout_seconds=600）",
+   "command": [
+    "python",
+    "case-quick-layer-green.py"
+   ],
+   "fixtures": [
+    "case-quick-layer-green.py",
+    "case_t31_common.py"
+   ],
+   "timeout_seconds": 600,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}

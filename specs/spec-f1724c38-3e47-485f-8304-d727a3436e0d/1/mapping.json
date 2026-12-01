@@ -1,0 +1,47 @@
+{
+ "mapping_id": "t31-skill-doc-batch-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-op-templates-anchors"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-dispatch-card-anchors"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-attribution-wording-anchors"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-1", "REQ-8"],
+   "case_ids": ["case-guide-client-step"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-guard-counts-verbs"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": ["REQ-9"],
+   "case_ids": ["case-quick-layer-green"]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": true,
+   "reqs": ["REQ-10"],
+   "case_ids": []
+  }
+ ]
+}
