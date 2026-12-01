@@ -1,0 +1,55 @@
+{
+ "card_id": "t32-cli-platform-batch-card",
+ "title": "T32 cli-platform-batch：#64 SHARED_VERBS 双角色合并注册 + #74 enhancement sync 时序门 + #75-CLI handoff @文件 + #76 requirement-closeout 动词 + #77 guide 第二步双角色分述",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案八案全部 in-proc/子进程——TestClient 起应用实例或真服务端子进程绑随机空闲端口随案即启即弃，不占用 8000、不需常驻活体服务，与 T27/T28/T30 in-proc 口径同）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本案八案均不读状态仓内容——sync/closeout 案夹具自建绑定仓 origin 挂 bare sink、编排真实写案级绑定仓）。3) SIGNET_PLATFORM_REPO=平台仓工作副本（夹具 sys.path + 快速层/CLI 子进程 cwd + 静态锚读取面），禁硬编码绝对路径；run2 指向临时 git worktree（应用 task-draft §6 参考修订，apply_reference_edits.py 21 对 old→new 唯一匹配断言），平台仓工作副本全程零改动（git status 证据随附）。4) allowed_env=标准九项 + SIGNET 三件套 + PYTHONUTF8；全部 Python 资产 py_compile。5) 红态声明（§2.4 纪律）：AC-01（SHARED_VERBS 锚）/AC-02（M2 时序门）/AC-03（@file）/AC-04（动词与锚）/AC-05（guide 文案）目标红=现行行为/文本即债务本体（stage=assert 真红非 fixture 假绿；起草轮 run1 逐案留证 evidence/case-smoke-run1-*.log）；AC-06 红=新钉值设计使然（operator 23=#76 落地即转绿）；AC-01（T28 复跑）/AC-07 现行即绿守护案；run2 绿态同口径留证 evidence/case-smoke-run2-*.log。6) 终态 verdict 纪律：ok:true 必带 stage=assert；fixture 前置失败 ok:false+stage=fixture；验收对账先剔除 stage=fixture 型。7) 分层归类（T26 口径）：AC-01~AC-06 静态/轻集成/in-proc 面、AC-07 快速层整层执行；回归口径=快速层全绿（AC-07 承载）+ 集成层影响面关联子集——影响面=signet_client/ 两件 + aidev/domain.py + aidev/web/pages.py + skills/ 两件 + tests/ 两件，关联集成案=T28 族（sigt/归因面，AC-01 T28 复跑承载探针 6 守护）/T24 族（zip 出包面，AC-01 探针 d 守护）；禁无差别'全量回归'。8) ship 形态：交付面=signet_client/{cli.py,requests.py} + aidev/{domain.py,web/pages.py} + skills/aidev-operator/{SKILL.md,references/command-templates.md} + skills/aidev-agent/SKILL.md + tests/{test_skill.py,test_operator_skill.py}（全部平台仓跟踪文件）——verify 绑 workspace_fingerprint（git ls-files），close --ship 服务端推送已验收 merge_commit 入库（via=server-push，builtin 范式）；实现轮期间平台仓工作副本须保持仅本任务改动（在飞互斥）；推送链路中断按 T30 先例（本地在账+披露+延后补推）报 owner 裁定；pages.py 为服务端渲染面，平台仓代码变更后 8000 常驻实例须重启方可在页面走查见到新文案（AC-08 人工走查前置）。9) 编排副作用声明：sync/closeout 案夹具真实建绑定仓/需求/任务/事件（案级私有 HOME 服务端数据目录随案即弃）、origin 挂 bare sink；@file 案起真服务端子进程（随机空闲端口，finally 终止）；AC-07 子进程跑快速层（tests 自含夹具）；无跨案残留、不碰开发主状态仓与真实 HOME。10) 单案时长与 timeout_seconds 声明（§2.2/T24 先例，freeze 前复测值见裁决项-7）：AC-01/03/05/06 缺省 60s 口径内（起草轮 run1 实测 3.8s/17.5s/4.1s/3.9s）；AC-01 之 T28 复跑子案 16.2s 缺省口径内；AC-02 声明 timeout_seconds=180（起草轮 run1 实测 84.4s——多 sync 编排+绑定仓 git 操作）；AC-04 声明 timeout_seconds=120（起草轮 run1 实测 54.3s——四态门矩阵+双需求生命周期编排）；AC-07 整层执行类声明 timeout_seconds=600（起草轮 run1 实测 79.3s 宽松化）。11) 基线 HEAD=bb94e72（T31 已落地）；code_class=true 属平台代码改动面——freeze 后 operator 簿记补旗标（T24 机制），attest 口径=#55（builtin 无 code_repo 豁免，verify results 不携 code 段），裁决项-4。12) interfaces 显式 null（无新增/变更端点、表单、事件负载；closeout 为既有 API 端点的 CLI 映射面；enhancement.recorded 事件负载字段集不变，仅 before/after 随受理时权威态记账）。13) 计数钉（AC-06）：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数（T26 先例：新断言并入既有方法）、快速层 34 案、双 CLI 动词集 operator 23（新钉=#76 落地）/agent 12——起草轮实测，freeze 前复测钉入（裁决项-6）。14) 裁决项（等 operator/owner，task-draft §8）：#74 修门语义边界（A' 推荐形态/备选 B/拒收码形态）；zip 重打包影响面归口；guide 文案 ship 形态；code_class/attest 口径；#75-CLI agent skill §1.2 配套注记去留；计数钉新值口径；timeout 声明值；人工走查账号面。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "CLI 双角色共享动词解析器去重（#64，T31 附件 A 预起草正身化）：signet_client/cli.py 抽公共动词表（SHARED_VERBS 声明：login/sigt-reissue/health/log 及后续共享动词），operator/agent 两角色合并注册。行为等价锚：a) 双 CLI --help 动词集钉值逐名一致——operator 22（#76 未落）或 23（#76 同落，新钉）双口径兼容、agent 12 钉死，四共享动词并集在场（case-cli-shared-verbs）；b) sigt-reissue 双 CLI 硬拒 --actor（argparse exit 2 + unrecognized arguments）且 --task-id 必填不回退；c) T28 冻结案 case-sigt-reissue-derived（v1，spec-6548ed80…/1/）sha256 钉值锁死原样复跑绿（含探针 6：agent CLI 识别 sigt-reissue 且硬拒 --actor，case-t28-sigt-reissue-rerun）；d) 真 zip 构建（build_client_package）→确定性字节→解压→import signet_client.cli→双角色 parser 动词集与平台仓直跑一致 + manifest/入口成员在场（T24 返场根因族出包一致性，case-cli-shared-verbs 探针 d）。静态锚：SHARED_VERBS 声明 + 合并注册 helper 在场。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "enhancement sync 时序门（#74）：sync 校验提案 base 态（登记时钉死的在飞窗口）而非权威现态——窗口内登记、operator submit 后补 sync 的提案不再撞 enhancement.invalid_state。行为锚（case-enhancement-sync-window，真 sync 通道 synchronize_uploaded + 案级绑定仓真实写）：M2 债务场景全链（claim→登记 enhancement〔base=In Progress〕→sync#1 submit→Implemented→sync#2 补同步→必须 accepted〔基线红=enhancement.invalid_state〕）；M1 在飞窗口内 sync→accepted（守护）；M3 Ready 任务伪造 base=In Progress 提案→拒收（防绕过守护）；M4 Blocked 任务窗口提案→拒收（防绕过守护）；M5 Implemented 任务再登记→enhancement.invalid_state（登记端门守护）；M6 空 title→enhancement.invalid_payload（载荷守护）。修门语义边界以裁决项-1 裁定为准（推荐 A'：base.state=In Progress 且权威现态∈{In Progress, Implemented}，拒收码保持 enhancement.invalid_state）。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "claim --handoff / handoff-inspect 增 @文件间接读取（#75-CLI，模板侧 T31 已偿）：`--handoff @<文件>` / `handoff-inspect @<文件>` 与传令牌本体完全等价（剥首尾空白，兼容无尾换行与 $(cat) 带尾换行两种落盘形态）。行为锚（case-handoff-at-file，真服务端子进程 + CLI 子进程）：P1 handoff-inspect @文件≡本体（rc 0 + ok:true + task/actor 回显一致 + 输出逐字一致〔基线红=sigt.invalid〕）；P2 带尾换行文件剥尾等价；P3 claim --handoff @文件端到端幂等接管（ok:true + 任务包落地 .signet-token/task.md）；P4 @缺失文件→rc 2 + error.code=sigt.file_missing（清晰客户端错误，不得当令牌解析）；P5 本体直传守护不回退。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-5"],
+   "text": "operator 需求关账仪仗（#76）：CLI 增 requirement-closeout 动词（--requirement 必填、--repo 可选，结算门同 API：confirmed+条目覆盖率 100% 翻 closed，仅本人交互登录可过）+ operator skill 组卡/收官节增「需求关账检查」条目。行为锚（case-requirement-closeout-cli）：P1 静态锚——cli.py 动词注册 + requests.py POST /api/requirements/{id}/closeout[?repo=] 映射 + operator SKILL.md 动词表行/需求关账检查条目 + command-templates.md 关账模板节在场（基线红=全缺席）；P2 build_request 映射（带/不带 --repo 两形态 path 断言）；P3 死端口分发 exit 3（参数面成立已组请求）；P4 端点门 parity（in-proc）：draft→requirement.invalid_state、confirmed+偏覆盖→requirement.not_closable、confirmed+100%→status closed + requirement.closed 事件在场、sigt 凭据→403 authz.session_required。「撤回 confirm」通道不在本案。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-10", "REQ-8"],
+   "text": "/guide 第二步 login 文案双角色分述（#77）：第二步卡改写——operator：经 /login 登录（浏览器工作面或 CLI login 动词）拿本机令牌；agent：凭票零登录——领到任务 sigt 后直接 claim --handoff，无需 login、无需账号（详见 SKILL.md 凭票零登录节）。行为锚（case-guide-login-dual-role，in-proc TestClient）：在场锚（第二步：按角色取得凭据/凭票零登录/claim --handoff/无需 login）；旧文案缺席（CLI 侧用 login 动词写入本机令牌/登录并开启 session〔基线红=旧文案在场〕）；步骤序守护（第零步→第一步→第二步→第三步，T31 第零步不回退）；OS 中性守护（无 C:\\Users/C:/Users/127.0.0.1/localhost，T29 同口径）。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must-not",
+   "reqs": ["REQ-10"],
+   "text": "护栏计数钉与 CLI 动词面零回退（新钉值守护）：①双 CLI --help 动词集与钉值逐名一致——operator 23（新钉=22 现行 + requirement-closeout）/agent 12（基线红=22≠23 设计使然，#76 落地即转绿）；②sigt-reissue 双 CLI 硬拒 --actor（argparse exit 2，REQ-10 身份派生语义不回退）；③drift 护栏计数钉：tests/test_skill.py=10、tests/test_operator_skill.py=13（T26 先例：新断言并入既有方法，新增测试方法即破钉）；④快速层 collect-only 计数钉=34。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": ["REQ-9"],
+   "text": "快速层整层绿（回归守护，T24/T26 整层执行类先例）：子进程 python -m tests.run quick（cwd=平台仓）整层执行退出码 0、末行 verdict ok:true、count=34 钉值对账；声明 timeout_seconds=600（起草轮 run1 实测 85.7s 宽松化）。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": ["REQ-10"],
+   "text": "【人工】owner 走查与失效面处置：①/guide 页面实走查（第二步双角色分述人话、链接可达、步骤序正确——前置：8000 实例重启至本案 ship 后代码）；②双 skill 触改文本通读（人轨可读性，§8.1 口径）；③失效面盘点逐项处置确认（task-draft §7：§15 五条目退役注记、hints :164 时序门条目退役候选、T28/T29 冻结案影响面复跑口径）；④enhancement 分流确认（f3e1cf1c 等三提案随本案落地核销）；⑤裁决项 §8 逐项裁定落 close 摘要（附逐项路由表，#59 硬闸）。"
+  }
+ ]
+}

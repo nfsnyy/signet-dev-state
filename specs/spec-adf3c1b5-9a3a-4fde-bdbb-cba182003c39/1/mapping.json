@@ -1,0 +1,53 @@
+{
+ "mapping_id": "t32-cli-platform-batch-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-cli-shared-verbs", "case-t28-sigt-reissue-rerun"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-enhancement-sync-window"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-handoff-at-file"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-5"],
+   "case_ids": ["case-requirement-closeout-cli"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-10", "REQ-8"],
+   "case_ids": ["case-guide-login-dual-role"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": ["REQ-10"],
+   "case_ids": ["case-guard-counts"]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": false,
+   "reqs": ["REQ-9"],
+   "case_ids": ["case-quick-layer-green"]
+  },
+  {
+   "criterion_id": "AC-08",
+   "manual": true,
+   "reqs": ["REQ-10"],
+   "case_ids": []
+  }
+ ]
+}
