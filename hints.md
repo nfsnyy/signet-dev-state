@@ -117,11 +117,10 @@
 
 - **派活卡中的 sigt 必须 cat 文件全文原样复制，禁止从验证输出的截断打印手抄**：验证命令常用 [:16] 打印签名段，手抄即得半枚令牌，agent 端报 auth.required 且难定位。出卡前核对签名段长度=32。
 - **共享 HOME client.json 串身份实害（operator 面注记）**：`~/.signet/client.json` 只有一份，多 session 登录即互相覆盖身份——账本动作前重 login 不是仪式，是止血（T23 实害：发卡后他 session 登录覆盖，签出 actor 错误的 sigt）。（2026-11-30 改写收窄：agent 面凭票零登录后不再 login。）
-- **sigt 重铸口径已随 api-remote-ready 漂移**：skill §5 模板仍传状态仓路径，现服务端签发口径为逻辑 project_id；mint_sigt 第三参直接传 project_id。skill 模板与 agent skill §1.2 本地预检表述同属已登记的文档漂移（proposal-ce8592ca 应扩面覆盖）。
 
 ## operator 流程教训（T26 sigt 聊天转录再犯，2026-11-26）
 
-- **sigt 聊天粘贴传输第三次出事（T9 全段垃圾、T24 截断、T26 单字符 R→J 致 actor→acror + HMAC 失效），根因是 skill 派活卡模板自身写着"sigt 代码块"（references/dispatch-card.md 入场段），与 T9 hints「严禁经聊天粘贴传输」正面冲突**——照模板出卡即犯规。禁令升级：**派活卡只写 sigt 文件路径（workspaces/<任务>/.sigt-<执行者>.txt），卡面禁止出现令牌本体**；operator 落盘 sigt 必须二进制写、无尾换行（文本模式 \r\n 会被 $(cat) 带入令牌），并以 `handoff-inspect "$(cat <文件>)"` 端到端实测后再发卡。模板修订已挂账 T26 收官 enhancement（与 proposal-ce8592ca 文档漂移同批）。
+- **sigt 聊天粘贴传输第三次出事（T9 全段垃圾、T24 截断、T26 单字符 R→J 致 actor→acror + HMAC 失效），根因是 skill 派活卡模板自身写着"sigt 代码块"（references/dispatch-card.md 入场段），与 T9 hints「严禁经聊天粘贴传输」正面冲突**——照模板出卡即犯规。禁令升级：**派活卡只写 sigt 文件路径（workspaces/<任务>/.sigt-<执行者>.txt），卡面禁止出现令牌本体**；operator 落盘 sigt 必须二进制写、无尾换行（文本模式 \r\n 会被 $(cat) 带入令牌），并以 `handoff-inspect "$(cat <文件>)"` 端到端实测后再发卡。**（2026-12-01 T31 偿还注记）**：dispatch-card 模板已统一 $(cat) 形态（#75 模板侧 ship，平台仓 bb94e72）；CLI @file 侧随 CLI 平台小修批。
 - **agent 端只读探针可定界转录损坏**：handoff-inspect 显示 actor=null + 负载解码键名畸形 + 服务端签发代码写死四键，三条互证即可判定损坏在传输段而非签发侧，无需重签，改文件接力即可（本次实证）。
 
 ## operator 流程教训（init-task 幂等自查，2026-11-25）
@@ -136,7 +135,7 @@
 
 ## 队列（remote-platform-usage 链）
 
-- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ **T29 已 Done**（req8-guide-portability，平台仓 9e488e4：/guide 示例改 OS 中性形态；verify 175aaaaa，close b73951aa——AC-09 前置已清账）→ **T25 已 Done**（REQ-9 端到端净室总验收官：13/13 机测绿（AC-09 随 T29 修复码转绿=裁决链闭环）+AC-12 safety-veto 双绿（机测 151.1s+operator 亲跑复跑 206.5s，复跑外壳 480s 宽松化已披露）+AC-14 owner 会话签署；confirmed_by=nfsnyy-c 按 #72 过渡纪律首次实战（§15 #72 已注记执行记录）；verify 941c33fa / close 80cd9449 pushed+shipped；起草轮 4 项 enhancement 因无 In Progress 窗口被拒，转登 T30 窗口处置）→ **T30 已 Done**（#72 self_review 修门偿还：latest_claim_implementer 优先 submit 归因 obo，平台仓 b339721；5/5 冻结案绿+AC-02 safety-veto 双跑；**verify owner 同身份直过门=鸡生蛋点闭环，nfsnyy-c 过渡纪律自此降级历史参照**；§15 #72 已标偿还退役，#73/#74/#75 新登记；verify 704d21d3/close adeb73b6；**github 链路中断两提交+平台仓 b339721 本地在账延后补推，披露**）→ **T31**（#64/#65/#67/#68/#70/#71 六合一 skill/文档触改批，task-755448f2 Draft，T30 后派=当前在飞）。hints-review 修正案仍待 owner 页面重 confirm。
+- **remote-platform-usage 链当前队列（2026-11-30 T28 关闭后更新）**：T24 已 Done（beb3367）→ T26 已 Done（0bf62df）→ T27 已 Done（5f6202a）→ T28 已 Done（REQ-10 claim/sigt 安全模型，平台仓 66285dd：人本人门禁+无租约拒收+身份派生+凭票零登录，首个无账号派活实证；过程产物：返场修 CLI 两处归因、§15 #64 登记、AC-07 退役 7 条已执行）→ REQ-10 后续（t18-orch 前缀外残留洞随 operator-session-credentials 评估；tester 权限语义随 independent-tester-role 裁定）→ **T29 已 Done**（req8-guide-portability，平台仓 9e488e4：/guide 示例改 OS 中性形态；verify 175aaaaa，close b73951aa——AC-09 前置已清账）→ **T25 已 Done**（REQ-9 端到端净室总验收官：13/13 机测绿（AC-09 随 T29 修复码转绿=裁决链闭环）+AC-12 safety-veto 双绿（机测 151.1s+operator 亲跑复跑 206.5s，复跑外壳 480s 宽松化已披露）+AC-14 owner 会话签署；confirmed_by=nfsnyy-c 按 #72 过渡纪律首次实战（§15 #72 已注记执行记录）；verify 941c33fa / close 80cd9449 pushed+shipped；起草轮 4 项 enhancement 因无 In Progress 窗口被拒，转登 T30 窗口处置）→ **T30 已 Done**（#72 self_review 修门偿还：latest_claim_implementer 优先 submit 归因 obo，平台仓 b339721；5/5 冻结案绿+AC-02 safety-veto 双跑；**verify owner 同身份直过门=鸡生蛋点闭环，nfsnyy-c 过渡纪律自此降级历史参照**；§15 #72 已标偿还退役，#73/#74/#75 新登记；verify 704d21d3/close adeb73b6；**github 链路中断两提交+平台仓 b339721 本地在账延后补推，披露**）→ **T31 已 Done**（六合一触改批：#65/#67/#68/#70/#71+#73/#75-模板侧全偿还，平台仓 bb94e72——command-templates 三节+退役注记/dispatch-card 人审账号面+$(cat)/agent §1.1 归因改写/operator §3+§6/guide 第零步 zip 指引线上实证；#64 按 owner 裁拆出归口 CLI 批；#77 新登记=guide login 文案漂移；hints 漂移族 :120 移除、:124 改写；verify 71d3b8c3/close 36dd585b/ship 双仓已推）→ **T32**（CLI 平台小修批：#64 SHARED_VERBS+#74 sync 时序门+#75-CLI @file+#76 需求关账仪仗+#77，owner 裁拆出后立项）。hints-review 修正案仍待 owner 页面重 confirm。
 
 ## 起草对账经验（T26 测试分层，2026-11-26，spec-t26 提案 operator 评审合入）
 
