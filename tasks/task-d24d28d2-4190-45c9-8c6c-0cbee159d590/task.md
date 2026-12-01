@@ -5,7 +5,7 @@
   "lease": {
     "claimed_at": "2026-12-01T04:27:58.252Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-02T04:27:58.252Z",
+    "expires_at": "2026-12-02T04:31:39.044Z",
     "proposal_id": "proposal-b4c8cb0b-20f8-4c12-9a60-dd36ae72dcd4"
   },
   "owner": "nfsnyy",
@@ -30,7 +30,7 @@
   "state": "In Progress",
   "task_id": "task-d24d28d2-4190-45c9-8c6c-0cbee159d590",
   "title": "T32 cli-platform-batch：CLI SHARED_VERBS 去重 + enhancement sync 时序门 + handoff @file + 需求关账仪仗 + guide login 文案（#64/#74/#75-CLI/#76/#77）",
-  "updated_at": "2026-12-01T04:27:58.252Z"
+  "updated_at": "2026-12-01T04:31:39.076Z"
 }
 ---
 # T32 cli-platform-batch（#64 SHARED_VERBS 去重 + #74 enhancement sync 时序门 + #75-CLI handoff @file + #76 requirement-closeout + #77 guide login 文案）任务草稿
