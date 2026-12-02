@@ -1,0 +1,144 @@
+{
+ "contract_id": "t33-platform-tiny-batch-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL 指向被测服务自引用；本案七案全部 in-proc/子进程（TestClient 起应用实例），不占用 8000、不需常驻活体服务",
+   "state_repo": "SIGNET_STATE_REPO 指向可弃置状态仓克隆（字面环境钉名；本案七案均不读状态仓内容，AC-02 夹具自建绑定仓 origin 挂 bare sink、编排真实写案级绑定仓）",
+   "platform_repo": "SIGNET_PLATFORM_REPO 只定位平台被测代码与静态锚读取面（夹具 sys.path、快速层/CLI 子进程 cwd、context/sync/pages/server/README/skills/tests 文件读取、E2 克隆源），禁止硬编码绝对路径；run2 指向临时 git worktree（应用 task-draft §6 参考修订），平台仓工作副本零改动"
+  },
+  "setup_command": null
+ },
+ "assets": {
+  "task-draft.md": "b615da9b2f66ee75767ffb9829105475857cf53f1912468a2b121d4b05ffa61b",
+  "case_t33_common.py": "fe577d8d1dee55949105dd18f7b4bbddbac42c1fd234f79ada571da57ecdd257",
+  "case-registry-routing-decoupled.py": "855660e2a535e83304d212e276489e36e0e3eae580123e6a2e29f39aa4264f78",
+  "case-sync-rejected-resync.py": "bcaedc5f824643d046f5c32552981cfe876ceb7b0b73a49dda204d3ab2250ffb",
+  "case-gitattributes-eol.py": "4a64744ae61cd640f0dd95cf894c8e615499cd04ebb4be1aab793ac7bf53e940",
+  "case-startup-docs-anchors.py": "640a334c67e296e1b24a7d61afc2067dd2ad55945820f3f1b423dd02a4cd58c5",
+  "case-guard-counts.py": "6074cece5306c3c8e0ca73388e1d599e77aeed96723f69fad3dfaeb26628d101",
+  "case-quick-layer-green.py": "957ef0984c7a31a170ff445c036cac937808d38919de391f7cff9ece537fc10b"
+ },
+ "cases": [
+  {
+   "case_id": "case-registry-routing-decoupled",
+   "title": "AC-01（must）：#80 注册表路由解耦新旅程——P1 引导性错误 repo.no_active_project/P3 切换活动项目走注册表/P4 省略 repo 建任务落克隆/P5 显式逻辑 id 路由（基线红=git.not_repository）+ P2 注册旅程步 + P6/P7 老部署与绑定宿主守护（run2 实测 46.1s，声明超时 120s）",
+   "command": [
+    "python",
+    "case-registry-routing-decoupled.py"
+   ],
+   "fixtures": [
+    "case-registry-routing-decoupled.py",
+    "case_t33_common.py"
+   ],
+   "timeout_seconds": 120,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-sync-rejected-resync",
+   "title": "AC-02（must）：#78 sync duplicate 守卫收窄——D1 旧拒绝提案窗口恢复后补收（基线红=duplicate）+ D2 已受理幂等守护 + D3 仍无效重估仍拒守护（run1 首跑 76.6s 抖动，声明超时 180s）",
+   "command": [
+    "python",
+    "case-sync-rejected-resync.py"
+   ],
+   "fixtures": [
+    "case-sync-rejected-resync.py",
+    "case_t33_common.py"
+   ],
+   "timeout_seconds": 180,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-gitattributes-eol",
+   "title": "AC-03（must）：#79 .gitattributes——E1 在场+内容钉（基线红=缺席）+ E2 临时克隆 renormalize 后工作树干净机器断言（run2 实测 18.2s）",
+   "command": [
+    "python",
+    "case-gitattributes-eol.py"
+   ],
+   "fixtures": [
+    "case-gitattributes-eol.py",
+    "case_t33_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-startup-docs-anchors",
+   "title": "AC-04（must）：失效面文本锚——README 中英启动节/CLI 入口节 + 双 skill §3/§1.1 + /guide 首跑指引（基线红=15 锚缺席/在场，run2 实测 1.2s）",
+   "command": [
+    "python",
+    "case-startup-docs-anchors.py"
+   ],
+   "fixtures": [
+    "case-startup-docs-anchors.py",
+    "case_t33_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-guard-counts",
+   "title": "AC-05（must-not）：护栏计数钉零回退——双 CLI 动词集 operator 23/agent 12 + sigt-reissue 硬拒 --actor + tests 10/13 + 快速层 collect 34（现行即绿守护，run2 实测 4.1s）",
+   "command": [
+    "python",
+    "case-guard-counts.py"
+   ],
+   "fixtures": [
+    "case-guard-counts.py",
+    "case_t33_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-quick-layer-green",
+   "title": "AC-06（must）：快速层整层绿——python -m tests.run quick 退出 0 + 末行 ok:true + count=34（现行即绿守护，run2 实测 44.3s，整层执行类声明超时 600s）",
+   "command": [
+    "python",
+    "case-quick-layer-green.py"
+   ],
+   "fixtures": [
+    "case-quick-layer-green.py",
+    "case_t33_common.py"
+   ],
+   "timeout_seconds": 600,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}

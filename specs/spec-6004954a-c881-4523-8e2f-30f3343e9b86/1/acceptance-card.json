@@ -1,0 +1,49 @@
+{
+ "card_id": "t33-platform-tiny-batch-card",
+ "title": "T33 platform-tiny-batch：新用户零障碍启动——#80 注册表路由解耦 + #78 sync duplicate 守卫 + #79 .gitattributes（首轮体验修复）",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案七案全部 in-proc/子进程——TestClient 起应用实例，不占用 8000、不需常驻活体服务，与 T27/T28/T30/T32 in-proc 口径同）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本案七案均不读状态仓内容——sync 案夹具自建绑定仓 origin 挂 bare sink、编排真实写案级绑定仓）。3) SIGNET_PLATFORM_REPO=平台仓工作副本（夹具 sys.path + 快速层/CLI 子进程 cwd + 静态锚读取面 + E2 克隆源），禁硬编码绝对路径；run2 指向临时 git worktree（应用 task-draft §6 参考修订，apply_reference_edits.py 16 对 old→new 唯一匹配断言 + 1 新建文件），平台仓工作副本全程零改动（git status 证据随附）。4) allowed_env=标准九项 + SIGNET 三件套 + PYTHONUTF8；全部 Python 资产 py_compile。5) 红态声明（§2.4 纪律）：AC-01/02/03/04 目标红=现行行为/文本即债务本体（stage=assert 真红非 fixture 假绿；起草轮 run1 逐案留证 evidence/case-smoke-run1-*.log）；AC-05/AC-06 现行即绿守护案；run2 绿态同口径留证 evidence/case-smoke-run2-*.log。6) 终态 verdict 纪律：ok:true 必带 stage=assert；fixture 前置失败 ok:false+stage=fixture；验收对账先剔除 stage=fixture 型。7) 分层归类（T26 口径）：AC-01~AC-05 静态/轻集成/in-proc 面、AC-06 快速层整层执行；回归口径=快速层全绿（AC-06 承载）+ 集成层影响面关联子集——影响面=aidev/web/{context,pages,server}.py + aidev/service/sync.py + README×2 + skills/ 两件 + tests/ 两件 + .gitattributes（新建），关联集成案=T17 族（repo 解析面，AC-01 P7 守护承载）/T32 族（sync 时序门面，AC-02 D2/D3 守护承载，实现轮按影响面复跑 T32 冻结案 case-enhancement-sync-window，本案不重复承载）；禁无差别'全量回归'。8) ship 形态（main 禁直推新规）：交付面=aidev/web/{context,pages,server}.py + aidev/service/sync.py + README.md + README.en.md + skills/aidev-operator/SKILL.md + skills/aidev-agent/SKILL.md + tests/{test_skill.py,test_operator_skill.py} + .gitattributes（新建），全部平台仓跟踪文件；2026-12-01 owner 裁定 main 禁直推（ruleset active），平台仓改动走 feature 分支→push→PR→合并——本案为新规后首个平台任务，verify 指纹与 close --ship 衔接按裁决项-8 裁定；实现轮期间平台仓工作副本须保持仅本任务改动（在飞互斥）；平台仓代码变更后 8000 常驻实例须重启方可在页面走查见到首跑指引（AC-07 人工走查前置）。9) 编排副作用声明：AC-01 夹具真实注册项目（案级私有 HOME 注册表+clones 随案即弃）、建 bare 仓×4 与老部署仓×1；AC-02 夹具真实建绑定仓/任务/事件（origin 挂 bare sink）；AC-03 临时克隆平台仓（--no-hardlinks，源仓只读）随案即弃；AC-06 子进程跑快速层（tests 自含夹具）；无跨案残留、不碰开发主状态仓与真实 HOME。10) 单案时长与 timeout_seconds 声明（§2.2/T24 先例，freeze 前复测值见裁决项-11）：AC-01 声明 120（起草轮 run2 实测 46.1s——注册表克隆×2+绑定宿主+老部署仓编排）；AC-02 声明 180（run1 首跑 76.6s/复跑 36.8s/run2 40.4s——多 sync 编排+绑定仓 git 操作抖动面按上限声明）；AC-03/04/05 缺省 60s 口径内（run2 实测 18.2s/1.2s/4.1s）；AC-06 整层执行类声明 600（run2 实测 44.3s 宽松化）。11) 基线 HEAD=8bbb587（T32 已落地）；code_class=true 属平台代码改动面——freeze 后 operator 簿记补旗标（T24 机制），attest 口径=#55（builtin 无 code_repo 豁免，verify results 不携 code 段），裁决项-9。12) interfaces 显式 null（无新增/变更端点、表单、事件负载；repo.no_active_project 为既有端点错误信封面的新错误码，非 schema 变更——若裁决项-2 裁定须入声明面，按裁定 refreeze 补）。13) 计数钉（AC-05）：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数、快速层 34 案、双 CLI 动词集 operator 23/agent 12——沿用 T32 钉值（本案零增删动词/测试方法，drift 新锚并入既有方法），起草轮实测，freeze 前复测钉入（裁决项-10）。14) c6 追溯闸前置（freeze 硬阻塞，裁决项-1）：本案任务挂 iteration-3-platform（status=accepted、无判据条目节），c6.traceability_mismatch 要求需求 confirmed 且 AC reqs 锚点命中判据条目——freeze 前须 owner 完成需求修正案（补 REQ-1/2/3 判据条目并确认）或改挂需求；本案 AC 锚已按 REQ-1/2/3 预挂。15) 裁决项（等 operator/owner，task-draft §8）：c6 需求修正案前置；#80 引导性错误码形态（推荐 repo.no_active_project）；显式 repo 解析语义与单机兼容矩阵；会话活动项目判定来源（推荐服务端会话记录 active_project）；#78 补收通道形态（推荐拒绝事件不占 processed）；#79 renormalize 影响面评估确认（起草轮实测零改动面）；README PR docs/readme-multi-project 叠加处置（推荐先合 PR 再叠加）；ship 形态（main 禁直推新规首任务）；code_class/attest；计数钉；timeout 声明值；人审账号面（verifier≠confirmed_by≠agent-t33，confirmed_by=owner 本人）。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "#80 新旅程端到端（头号）：多项目宿主启动不再以绑定默认状态仓为前置——注册表路由与绑定解耦，--repo 降级为可选便利项（老部署兼容）。行为锚（case-registry-routing-decoupled，in-proc TestClient，未绑定应用=create_app() 且进程内 SIGNET_STATE_REPO 暂时摘除，案级私有 HOME 承载注册表与 clones）：P1 未绑定+用户会话无活动项目+省略 repo GET /api/tasks → 引导性错误 repo.no_active_project（400，消息含 /projects 指引，不得再是 git.not_repository）〔基线红〕；P2 未绑定 POST /api/projects 注册项目 200（旅程步，注册不依赖绑定）；P3 页面路由 POST /projects/{pid}/switch 切换活动项目（cookie 会话）→ 省略 repo GET /api/tasks 200 走注册表克隆〔基线红〕；P4 省略 repo POST /api/tasks 建任务落 clones/<pid>/tasks/<tid>/task.md〔基线红〕；P5 显式 repo=<project_id> 于未绑定宿主走注册表路由（加强：看板含 P4 任务，防空看板弱绿）〔基线红由 P1/P3/P4 承载〕；P6 守护——未绑定+显式路径形态 repo 老部署单机语义直用（POST /api/tasks 200 落该本地仓，快速层 34 案同依赖）；P7 守护——绑定宿主零回退：省略 repo 无活动项目落绑定存储 200、显式路径形态 400 repo.invalid_identifier（T17 语义不动）。owner 旅程判据锚：「新用户从 GitHub 下载平台代码按 README 启动，突然让填根本不知道的 signet-dev-state 地址」「平台给很多 project 用，启动为什么要指定一个状态仓」「为什么展示 signet 自身项目，用户根本不关心」。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-2"],
+   "text": "#78 sync duplicate 守卫收窄：历史拒绝事件（proposal.rejected）不再占用 processed，被拒提案在窗口条件满足后可补收（重估），已受理提案幂等语义不回退。行为锚（case-sync-rejected-resync，真 sync 通道 synchronize_uploaded + 案级绑定仓真实写）：D1 债务全链——claim→登记 enhancement P（base=In Progress）→任务 block（Blocked）→sync#1 拒收（enhancement.invalid_state，拒绝事件携 proposal_id 落账）→窗口恢复（In Progress）→sync#2 同一 P 必须受理（accepted=True + enhancement.recorded 事件落账）〔基线红=duplicate，T32 close 实证提案 c025873e 形态〕；D2 守护——已受理提案重 sync → duplicate=True 且零新事件（幂等不回退）；D3 防过度受理守护——Blocked 任务+伪造 base=In Progress 提案 sync#1 拒收 → sync#2 同一提案仍拒收（accepted=False + enhancement.invalid_state，不得 duplicate 也不得受理）〔基线红=duplicate〕。补收通道形态以裁决项-5 裁定为准（推荐=拒绝事件不占 processed 重估）。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-3"],
+   "text": "#79 平台仓补 .gitattributes 根治工作树 EOL 漂移：E1 平台仓根 .gitattributes 在场且含 `* text=auto eol=lf`〔基线红=缺席〕；E2 renormalize 干净机器断言——临时克隆平台仓（--no-hardlinks，源仓只读不碰工作副本索引）→ 覆盖入工作副本的 .gitattributes 并提交 → `git add --renormalize .` → `git status --porcelain` 必须为空（任何 tracked blob 含 CRLF 或属性不生效即红）〔基线红=.gitattributes 缺席无法执行，按断言失败呈报非 fixture 假绿〕。renormalize 提交面规模与冻结件钉值/zip 工件字节影响评估以裁决项-6 确认为准（起草轮实测=零改动面）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "失效面文本锚（语义变更类硬闸，#80 落地后被证伪的现存文本必须同步改写）：①README.md 服务启动节（/projects、活动项目、可选在场；「**显式绑定**权威状态仓」缺席）+ CLI 入口节（活动项目在场；「省略落服务端绑定仓」缺席）；②README.en.md Service Startup（/projects、active project、optional 在场；binds the authoritative state repo explicitly 缺席）+ CLI Entry Points（active project 在场；omission falls to the server-bound repo 缺席）；③operator SKILL.md §3（未绑定、活动项目注记在场；SIGNET_STATE_REPO=<状态仓> 绑定启动命令保留守护）；④agent SKILL.md §1.1（活动项目口径在场）；⑤/guide 首跑指引（首次部署、注册项目并切换活动项目、repo.no_active_project 在场，匿名 200）。行为锚=case-startup-docs-anchors（静态锚逐条 bool 包裹 + in-proc TestClient 匿名 GET /guide）〔基线红=15 锚缺席/在场，stage=assert 真红〕。README 改动与未合并 PR docs/readme-multi-project 协调叠加按裁决项-7 处置。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must-not",
+   "reqs": ["REQ-1"],
+   "text": "护栏计数钉与 CLI 动词面零回退（沿用 T32 钉值，本案零增删）：①双 CLI --help 动词集与钉值逐名一致——operator 23/agent 12；②sigt-reissue 双 CLI 硬拒 --actor（argparse exit 2，REQ-10 身份派生语义不回退）；③drift 护栏计数钉：tests/test_skill.py=10、tests/test_operator_skill.py=13（T26 先例：新断言并入既有方法，新增测试方法即破钉）；④快速层 collect-only 计数钉=34。行为锚=case-guard-counts（现行即绿守护，基线与修后均须绿）。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "快速层整层绿（回归守护，T24/T26 整层执行类先例）：子进程 python -m tests.run quick（cwd=平台仓）整层执行退出码 0、末行 verdict ok:true、count=34 钉值对账——#80 未绑定语义改写后 tests/helpers.py start_service（未绑定服务+显式路径形态 repo 老部署单机语义依赖面）零回退。声明 timeout_seconds=600（起草轮 run2 实测 44.3s 宽松化）。行为锚=case-quick-layer-green（现行即绿守护）。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": ["REQ-1"],
+   "text": "【人工】owner 走查与失效面处置：①新用户旅程实走查（无 --repo 启动 → /projects 注册项目 → 切换活动项目 → 省略 repo 请求可用；无活动项目时引导性错误人话可读——owner 三连质问的旅程判据逐条对；前置：8000 实例重启至本案 ship 后代码）；②/guide 首跑指引页面实走查（链接可达、老部署跳过说明）；③README PR docs/readme-multi-project 叠加处置确认（裁决项-7）；④失效面盘点逐项处置确认（task-draft §7：hints.md 本机部署坐标 8000 启动行改写/退役、§15 #78/#79/#80 退役注记、T32 冻结案影响面复跑口径）；⑤enhancement 分流确认（范围外缺口登记不当契约）；⑥裁决项 §8 逐项裁定落 close 摘要（附逐项路由表，#59 硬闸）。"
+  }
+ ]
+}
