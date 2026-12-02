@@ -2,7 +2,12 @@
 {
   "code_class": true,
   "created_at": "2026-12-02T04:57:46.202Z",
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T05:37:05.390Z",
+    "claimed_by": "nfsnyy",
+    "expires_at": "2026-12-03T05:37:05.390Z",
+    "proposal_id": "proposal-9ef3f3aa-52af-46ed-b897-a8cafa219a60"
+  },
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "iteration-3-platform",
@@ -22,10 +27,10 @@
     },
     "spec_id": "spec-97e57817-863e-40d9-affe-824183e9acf8"
   },
-  "state": "Ready",
+  "state": "In Progress",
   "task_id": "task-cd88eb4d-7123-4c6d-9d71-c625dc71b638",
   "title": "T34 Linux 可移植性环境面（§15 #87）：allowed_env OS 双集 + local_verify env 装配条件化 + skills/hints 环境文本双 OS 口径",
-  "updated_at": "2026-12-02T05:35:39.415Z"
+  "updated_at": "2026-12-02T05:37:05.390Z"
 }
 ---
 # T34 Linux 可移植性环境面（§15 #87）任务草稿
