@@ -1,0 +1,19 @@
+# 主副本零改动证据（run2 冒烟期间平台仓工作副本 git status）
+# 时刻：2026-12-02T02:35:37Z
+# 口径：仅 v1 #80 既有未提交改动（10 文件 M + .gitattributes 新建 + 既有未跟踪 zip），v2 起草轮零新增改动
+ M README.en.md
+ M README.md
+ M aidev/service/sync.py
+ M aidev/web/context.py
+ M aidev/web/pages.py
+ M aidev/web/server.py
+ M skills/aidev-agent/SKILL.md
+ M skills/aidev-operator/SKILL.md
+ M tests/test_operator_skill.py
+ M tests/test_skill.py
+?? .gitattributes
+?? signet-client-v1.0.0.zip
+---
+C:/myFolder/dsh/ai-registry/辅助开发平台/iteration-1                         e7d908d [feature/t33-platform-tiny-batch]
+C:/myFolder/dsh/ai-registry/辅助开发平台/workspaces/operator-cli-head        6dd507f (detached HEAD)
+C:/Users/P1323729/AppData/Local/Temp/t33-delta-worktree                      e7d908d (detached HEAD)
