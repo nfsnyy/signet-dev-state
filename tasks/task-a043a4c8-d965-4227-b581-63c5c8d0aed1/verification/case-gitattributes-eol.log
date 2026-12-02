@@ -1,0 +1,11 @@
+case_id: case-gitattributes-eol
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-gitattributes-eol.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 27.9, "case": "case-gitattributes-eol"}
+
+
+--- stderr ---
+

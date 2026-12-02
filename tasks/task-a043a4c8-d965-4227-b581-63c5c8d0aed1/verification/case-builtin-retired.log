@@ -1,0 +1,13 @@
+case_id: case-builtin-retired
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-builtin-retired.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 22.5, "case": "case-builtin-retired"}
+
+
+--- stderr ---
+C:\Users\P1323729\AppData\Local\Temp\signet-local-verify-ya9xx5k1\case-builtin-retired.py:73: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+
