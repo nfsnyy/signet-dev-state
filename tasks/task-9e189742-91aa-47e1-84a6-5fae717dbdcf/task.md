@@ -5,7 +5,7 @@
   "lease": {
     "claimed_at": "2026-12-02T07:47:00.289Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-03T07:47:00.289Z",
+    "expires_at": "2026-12-03T07:48:21.498Z",
     "proposal_id": "proposal-df990536-ce43-4b0f-a1c0-68fcd1ed0fd7"
   },
   "owner": "nfsnyy",
@@ -30,7 +30,7 @@
   "state": "In Progress",
   "task_id": "task-9e189742-91aa-47e1-84a6-5fae717dbdcf",
   "title": "T35 部署验证缺陷修复与同类全扫（§15 #89/#90 + OS 移植审计）：askpass 执行位 + 注册既有账本拒止 + 权限/路径语义全仓审计 + 核查清单制度化",
-  "updated_at": "2026-12-02T07:47:00.289Z"
+  "updated_at": "2026-12-02T07:48:21.545Z"
 }
 ---
 # T35 部署验证缺陷修复与同类全扫（§15 #89/#90 + OS 移植审计）任务草稿
