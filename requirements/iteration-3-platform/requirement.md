@@ -1,11 +1,11 @@
 ---
 requirement_id: iteration-3-platform
 title: 迭代 3：平台产品化（API-first 平台 + 能力令牌 + 页面）
-status: confirmed
+status: submitted
 priority: P0
 owner: nfsnyy
 created_at: 2026-11-06T00:00:00.000Z
-updated_at: 2026-12-02T05:01:40.065Z
+updated_at: 2026-12-02T07:08:26.000Z
 ---
 
 # 迭代 3：平台产品化
@@ -34,3 +34,4 @@ updated_at: 2026-12-02T05:01:40.065Z
 - REQ-6：#83 项目作用域页面文案跟随活动项目——概况页标题/写死文案取活动项目名；平台级页面保留 signet 品牌。
 - REQ-7：#84 内置项目概念退役——内置记录迁移为普通项目（注册放开本地路径）；builtin 特判代码清零；--repo 降级为无类型语义默认项目指针。
 - REQ-8：#87 Linux 可移植性环境面——验收/执行环境约定跨 OS 可移植：allowed_env 白名单按宿主 OS 取标准集（Windows 9 项现行不回退、Linux 标准集新钉）；local_verify env 装配 OS 条件化（Windows 专有变量仅 Windows 注入、HOME 双 OS）；skills/hints 环境经验文本双 OS 口径（Windows-only 条目标注、Linux 节新增）。
+- REQ-9：#89/#90 部署验证缺陷修复（Linux 凭证与注册安全）——askpass 凭证脚本 POSIX 下带执行位（凭证类远端 git 操作 Linux 可用，#87 环境面遗漏的权限位语义）；注册既有账本仓硬拒（project.existing_ledger，防骨架提交毁账），骨架写盘不覆盖既有文件。
