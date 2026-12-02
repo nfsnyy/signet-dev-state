@@ -1,7 +1,7 @@
 ---
 requirement_id: iteration-3-platform
 title: 迭代 3：平台产品化（API-first 平台 + 能力令牌 + 页面）
-status: confirmed
+status: submitted
 priority: P0
 owner: nfsnyy
 created_at: 2026-11-06T00:00:00.000Z
@@ -29,3 +29,7 @@ updated_at: 2026-12-02T00:29:36.723Z
 - REQ-1：#80 新用户零障碍启动——多项目宿主未绑定默认状态仓可启动；注册/切换活动项目后省略 repo 走注册表路由；无活动项目时返回引导性错误（repo.no_active_project）；--repo 降级为可选便利项（老部署兼容）。
 - REQ-2：#78 sync duplicate 守卫收窄——拒绝事件（proposal.rejected）不占 processed；窗口恢复后被拒提案可补收；已受理提案幂等语义不回退。
 - REQ-3：#79 平台仓补 .gitattributes（* text=auto eol=lf）根治工作树 EOL 漂移。
+- REQ-4：#81 注册表克隆读路径零网络——读请求直接服务本地克隆现状（不触发 git fetch，容忍短暂滞后）；写路径保持写前 fetch+整合强一致；配显式"同步项目"动作与上次同步时间可见性。
+- REQ-5：#82 活动项目生命周期完备——"清除活动项目"通道；切换可用性恢复（切走切回自由）。
+- REQ-6：#83 项目作用域页面文案跟随活动项目——概况页标题/写死文案取活动项目名；平台级页面保留 signet 品牌。
+- REQ-7：#84 内置项目概念退役——内置记录迁移为普通项目（注册放开本地路径）；builtin 特判代码清零；--repo 降级为无类型语义默认项目指针。
