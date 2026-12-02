@@ -5,7 +5,7 @@ status: submitted
 priority: P0
 owner: nfsnyy
 created_at: 2026-11-06T00:00:00.000Z
-updated_at: 2026-12-02T07:08:26.000Z
+updated_at: 2026-12-02T07:09:30.000Z
 ---
 
 # 迭代 3：平台产品化
@@ -34,4 +34,4 @@ updated_at: 2026-12-02T07:08:26.000Z
 - REQ-6：#83 项目作用域页面文案跟随活动项目——概况页标题/写死文案取活动项目名；平台级页面保留 signet 品牌。
 - REQ-7：#84 内置项目概念退役——内置记录迁移为普通项目（注册放开本地路径）；builtin 特判代码清零；--repo 降级为无类型语义默认项目指针。
 - REQ-8：#87 Linux 可移植性环境面——验收/执行环境约定跨 OS 可移植：allowed_env 白名单按宿主 OS 取标准集（Windows 9 项现行不回退、Linux 标准集新钉）；local_verify env 装配 OS 条件化（Windows 专有变量仅 Windows 注入、HOME 双 OS）；skills/hints 环境经验文本双 OS 口径（Windows-only 条目标注、Linux 节新增）。
-- REQ-9：#89/#90 部署验证缺陷修复（Linux 凭证与注册安全）——askpass 凭证脚本 POSIX 下带执行位（凭证类远端 git 操作 Linux 可用，#87 环境面遗漏的权限位语义）；注册既有账本仓硬拒（project.existing_ledger，防骨架提交毁账），骨架写盘不覆盖既有文件。
+- REQ-9：#89/#90 部署验证缺陷修复与同类全扫（Linux 凭证与注册安全，owner 要求举一反三）——①askpass 凭证脚本 POSIX 下带执行位（凭证类远端 git 操作 Linux 可用）；②注册既有账本仓硬拒（project.existing_ledger，防骨架提交毁账），骨架写盘不覆盖既有文件；③同类缺陷全仓审计（POSIX 权限位语义〔可执行脚本/秘密文件 0600〕、路径大小写敏感性、分隔符/行尾、可执行解析等 OS 移植维度逐项扫描），命中项当场修或 §15 登记，审计表入档；④OS 移植核查清单制度化（入 skill/hints，后续移植类工作照单执行，不再靠人肉发现）。
