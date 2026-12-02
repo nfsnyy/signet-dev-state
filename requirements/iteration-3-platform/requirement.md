@@ -1,7 +1,7 @@
 ---
 requirement_id: iteration-3-platform
 title: 迭代 3：平台产品化（API-first 平台 + 能力令牌 + 页面）
-status: accepted
+status: submitted
 priority: P0
 owner: nfsnyy
 created_at: 2026-11-06T00:00:00.000Z
@@ -23,3 +23,9 @@ updated_at: 2026-11-06T00:00:00.000Z
 - T4 任务看板、详情与页面建任务
 - T5 handoff 令牌全流程与 skill 更新
 - T6 迭代 3 收尾验收与债务登记
+
+## 判据条目
+
+- REQ-1：#80 新用户零障碍启动——多项目宿主未绑定默认状态仓可启动；注册/切换活动项目后省略 repo 走注册表路由；无活动项目时返回引导性错误（repo.no_active_project）；--repo 降级为可选便利项（老部署兼容）。
+- REQ-2：#78 sync duplicate 守卫收窄——拒绝事件（proposal.rejected）不占 processed；窗口恢复后被拒提案可补收；已受理提案幂等语义不回退。
+- REQ-3：#79 平台仓补 .gitattributes（* text=auto eol=lf）根治工作树 EOL 漂移。
