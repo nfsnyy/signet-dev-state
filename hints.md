@@ -20,7 +20,7 @@
 - 平台仓（signet）：`C:/myFolder/dsh/ai-registry/辅助开发平台/iteration-1`——CLI 在仓根（aidev-operator.py / aidev-agent.py / aidev-admin.py），operator/agent skill 在仓内 `skills/`。
 - 状态仓（权威账本）：`C:/myFolder/dsh/ai-registry/辅助开发平台/signet-dev-state`——operator CLI 多数动词要 `--repo` 指它；设计稿在 `design/`，经验在根 `hints.md`。
 - 工作区根：`C:/myFolder/dsh/ai-registry/辅助开发平台/workspaces/`——派活 sigt 存 `workspaces/<名>.sigt`，任务工作区为 `workspaces/<名>/`。
-- 8000 常驻服务启动：`SIGNET_STATE_REPO=<状态仓> SIGNET_PLATFORM_REPO=<平台仓> python -m aidev.web.server --port 8000`（env 用 `C:/` 形态；平台仓代码变更后必须重启才生效）。
+- 8000 常驻服务启动：`SIGNET_STATE_REPO=<状态仓> SIGNET_PLATFORM_REPO=<平台仓> python -m aidev.web.server --port 8000`（env 用 `C:/` 形态；平台仓代码变更后必须重启才生效）。**（2026-12-02 T33 v2 后口径）**`--repo`/`SIGNET_STATE_REPO`=**默认项目指针**（可选便利项，无类型语义）：请求省略 repo 落绑定存储（日常推荐，免疫远端断连）；显式 `--repo <pid>` 走注册表克隆路由（state_repo 须可达，GitHub 断连即拒 `project.state_repo_unreachable`，§15 #85）。活动项目粘在远端项目时：项目详情页「同步项目」强一致对齐，或顶栏「清除活动项目」回中立。
 
 ## 端口惯例（本项目单机现状）
 
