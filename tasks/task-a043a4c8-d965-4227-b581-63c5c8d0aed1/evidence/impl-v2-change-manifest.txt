@@ -1,0 +1,55 @@
+# T33 v2 实现轮变更清单（agent-t33, 2026-12-02T03:27:25Z）
+
+## 应用方式
+workspaces/t33-delta/apply_reference_edits.py → 60 对 old→new 唯一匹配替换（应用前只读预检 60/60），叠加于 v1 未提交改动（main e7d908d，裁定 b 工作副本）
+
+## py_compile
+aidev/web/{context,routes_projects,routes_pages,routes_requirements,pages,app}.py aidev/projects/{registry,bootstrap,__init__}.py aidev/{codeflow,lifecycle}.py → OK
+
+## builtin 字面扫描（AC-10 B7）
+aidev/+signet_client/ 残留 2 处/2 文件 = 白名单 {aidev/projects/registry.py:1（pop 迁移行）, signet_client/legacy_ship.py:1（T18 冻结案名 docstring）} ≤2 ✓
+
+## git status --short（分支 main @ e7d908d）
+ M README.en.md
+ M README.md
+ M aidev/codeflow.py
+ M aidev/lifecycle.py
+ M aidev/projects/__init__.py
+ M aidev/projects/bootstrap.py
+ M aidev/projects/registry.py
+ M aidev/service/sync.py
+ M aidev/web/app.py
+ M aidev/web/context.py
+ M aidev/web/pages.py
+ M aidev/web/routes_pages.py
+ M aidev/web/routes_projects.py
+ M aidev/web/routes_requirements.py
+ M aidev/web/server.py
+ M skills/aidev-agent/SKILL.md
+ M skills/aidev-operator/SKILL.md
+ M tests/test_operator_skill.py
+ M tests/test_skill.py
+?? .gitattributes
+?? signet-client-v1.0.0.zip
+
+## git diff --stat
+ README.en.md                     |  10 +--
+ README.md                        |  10 +--
+ aidev/codeflow.py                |  29 +++++---
+ aidev/lifecycle.py               |   2 +-
+ aidev/projects/__init__.py       |   5 +-
+ aidev/projects/bootstrap.py      |  13 +++-
+ aidev/projects/registry.py       |  67 ++++++++---------
+ aidev/service/sync.py            |  10 ++-
+ aidev/web/app.py                 |   5 +-
+ aidev/web/context.py             | 155 +++++++++++++++++++--------------------
+ aidev/web/pages.py               |  56 +++++++++-----
+ aidev/web/routes_pages.py        |  31 +++++++-
+ aidev/web/routes_projects.py     |  50 +++++++------
+ aidev/web/routes_requirements.py |   2 +-
+ aidev/web/server.py              |   2 +-
+ skills/aidev-agent/SKILL.md      |   2 +-
+ skills/aidev-operator/SKILL.md   |   5 +-
+ tests/test_operator_skill.py     |   4 +
+ tests/test_skill.py              |   4 +
+ 19 files changed, 268 insertions(+), 194 deletions(-)

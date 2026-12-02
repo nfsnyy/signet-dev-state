@@ -1,0 +1,13 @@
+# T33 v2 影响面复跑对象锁（run2 用）
+
+## T17 族（repo 解析面）
+- 冻结件来源：signet-dev-state specs/spec-ff8f22b6-8526-4597-b090-6fc6779475bb/4（T21 core-modularization 冻结版，沿行承载 case-regression-t17）
+- case-regression-t17.py sha256=2ba1ea30b491ab7236f2c96b9d08f4658f5e5d2c31fd8d2fe37db09bb9680310
+- case_t18_common.py   sha256=c1e03da335ecaed49f90d9306041a8d5ae0090a96316e32ee820bf9fbb4c8220
+- 形态：T18 系编排案——SIGNET_BASE_URL 在线服务 + 可弃置状态仓克隆（origin 挂 bare sink）+ 案级私有 HOME
+
+## T32 族（sync 时序门面）
+- 冻结件来源：workspaces/t32-impl/contract/case-enhancement-sync-window.py + case_t32_common.py
+- case-enhancement-sync-window.py sha256=7e8abc9c7c7574be10d489dcd8bb8ed17f3077b4ff0cef5adb23795dc5100323
+- case_t32_common.py           sha256=cfcf53d461b3f93dda8f8fa99094d8d6aee4fe6f5e7a2018d51ff8c453c3374b
+- 形态：in-proc TestClient + 案级绑定仓（自包含）
