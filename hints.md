@@ -179,6 +179,7 @@
 ## 派活铸票教训（T28 入场 block，2026-11-27）
 
 - **派活 sigt 身份口径（T28/REQ-10 已固化）**：sigt-reissue 由服务端按最近一次 task.claimed 记录确定性派生 actor（签发人）/obo（执行者），自由 --actor 已移除；CLI 双处归因（requests.py sigt_attribution / projection.py handoff_claim）显式 `--on-behalf-of` 优先、cli_user 回落、皆无省略——零登录时不得回落共享 HOME 缓存身份。（2026-11-30 由"铸票教训"改写为固化注记，原错票机理见 git 历史。）
+- **派活铸票两径不可混（2026-12-02 T33 实现轮 operator 自误、agent 健康 block 兜住）**：**无活跃租约的任务（Draft/Ready/freeze 后）派活=operator 权威 claim**——本人 Bearer 直打 `POST /api/tasks/<id>/claims`（body `{"on_behalf_of":"<执行者>"}`），claim 受理建 24h 租约、响应 `handoff_token` 即派活 sigt；**sigt-reissue 仅用于活跃租约存续期的重发/返场铸票**（只按最近 claim 记录重铸、不建租约）。freeze 会清租约，故冻结后首派实现轮走 reissue 必撞 `claim.not_claimed`（REQ-10 无租约拒收语义）——T33 实证。判断口诀：派活前先查任务租约——lease 活跃→reissue 重发；无租约→权威 claim 铸票。
 - **入场 block 是健康信号**：spec-t28 拒越权接管他人租约、拒无租约开工、列三选一处置项等 operator——硬性入场顺序被正确执行，block 通道按设计工作。
 
 ## operator 流程经验（T28 后首个凭票零登录派活实操，2026-11-30 T25 首派）
