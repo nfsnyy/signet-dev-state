@@ -1,0 +1,171 @@
+ M "doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md"
+ M signet_client/local_verify.py
+ M skills/aidev-agent/SKILL.md
+ M skills/aidev-operator/SKILL.md
+ M skills/aidev-operator/references/troubleshooting.md
+ M tests/test_operator_skill.py
+ M tests/test_verify_async_wiring.py
+?? signet-client-v1.0.0.zip
+----
+ ...245\227\347\274\226\345\206\231\350\247\204\350\214\203.md" |  2 +-
+ signet_client/local_verify.py                                  | 10 +++++++---
+ skills/aidev-agent/SKILL.md                                    |  2 +-
+ skills/aidev-operator/SKILL.md                                 |  6 +++---
+ skills/aidev-operator/references/troubleshooting.md            |  6 +++---
+ tests/test_operator_skill.py                                   |  9 +++++++--
+ tests/test_verify_async_wiring.py                              |  7 +++++--
+ 7 files changed, 27 insertions(+), 15 deletions(-)
+----
+diff --git "a/doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md" "b/doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md"
+index a7e4f43..d16ffe9 100644
+--- "a/doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md"
++++ "b/doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md"
+@@ -29,7 +29,7 @@
+ ## 2. 契约（contract.json）撰写
+ 
+ - `environment`：
+-  - `runner`: "python"；`allowed_env` 白名单——用例子进程**只能**看到这些变量。服务端执行场景三件套：`SIGNET_BASE_URL`（自引用）、`SIGNET_PLATFORM_REPO`（定位被测代码）、`SIGNET_STATE_REPO`（编排基准仓）。系统变量（PATH/SYSTEMROOT/USERPROFILE…）按需加。
++  - `runner`: "python"；`allowed_env` 白名单——用例子进程**只能**看到这些变量。服务端执行场景三件套：`SIGNET_BASE_URL`（自引用）、`SIGNET_PLATFORM_REPO`（定位被测代码）、`SIGNET_STATE_REPO`（编排基准仓）。系统变量按宿主 OS 标准集按需加（#87：Windows 9 项 / Linux 6 项 `PATH/HOME/USER/LANG/LC_ALL/TMPDIR`，钉名全文见 operator skill §7 对账清单第 5 条）。
+   - 不要假设 PATH 之外的任何环境（试点教训 P2）。
+ - `cases[]` 一案一行，每案：`case_id`、`command`（argv 数组，首元素是可执行名）、`operation_set: null`（本迭代全 null，非 null 须 freeze 时传 `--operation-source`）。
+ - 用例脚本规范：
+diff --git a/signet_client/local_verify.py b/signet_client/local_verify.py
+index 1bf2171..6eadf2c 100644
+--- a/signet_client/local_verify.py
++++ b/signet_client/local_verify.py
+@@ -438,10 +438,14 @@ def run_conformance_locally(contract, task_id, worktree, temporary):
+     home = Path(temporary) / "conformance-home"
+     home.mkdir(parents=True, exist_ok=True)
+     env = dict(os.environ)
+-    env["USERPROFILE"] = str(home)
++    # #87（T34）：env 装配 OS 条件化——HOME 双 OS 注入；USERPROFILE/HOMEDRIVE/
++    # HOMEPATH 仅 Windows 注入（Linux 下不存在，注入即语义错位），HOMEDRIVE
++    # 盘符截断逻辑收进 Windows 分支（与 signet_client/http.py user_home 同型）。
+     env["HOME"] = str(home)
+-    env["HOMEDRIVE"] = str(home)[:2] if str(home)[1:2] == ":" else str(home)
+-    env["HOMEPATH"] = str(home)
++    if os.name == "nt":
++        env["USERPROFILE"] = str(home)
++        env["HOMEDRIVE"] = str(home)[:2] if str(home)[1:2] == ":" else str(home)
++        env["HOMEPATH"] = str(home)
+     env["PYTHONPATH"] = str(code_root) + os.pathsep + (os.environ.get("PYTHONPATH") or "")
+     env["PYTHONUTF8"] = "1"
+     env.pop("SIGNET_STATE_REPO", None)
+diff --git a/skills/aidev-agent/SKILL.md b/skills/aidev-agent/SKILL.md
+index a0a3c9f..185b6df 100644
+--- a/skills/aidev-agent/SKILL.md
++++ b/skills/aidev-agent/SKILL.md
+@@ -111,7 +111,7 @@ operator 面动词（`init-repository/init-task/freeze/refreeze/sync/verify/reje
+ 
+ - 验收卡 verify_notes 的字面环境就是完成定义，逐条对齐后再宣布做完：`SIGNET_STATE_REPO` = **可弃置克隆**（可弃置的状态仓克隆；编排会真实写入，绝不用开发主仓）、`SIGNET_PLATFORM_REPO` = 平台仓工作副本（runner 仅用它定位被测代码）、`SIGNET_BASE_URL` = 被测服务自引用（机器用例由服务端执行，取服务端进程环境）；服务端进程环境须自带三者，默认端口 8000 须空闲。
+ - 双变量分工：STATE 变量绑定服务端（唯一权威账本），PLATFORM 变量只给 runner/CLI 定位代码——写反会静默失效。
+-- Git Bash 下环境变量路径必须 `C:/` 形态（`/c/...` 不转换、静默失效）；命令行参数两种形态皆可。
++- 环境变量路径形态按宿主 OS：Windows/Git Bash 下必须 `C:/` 形态（`/c/...` 不转换、静默失效，Windows-only 铁律），命令行参数两种形态皆可；Linux 宿主直用 POSIX 绝对路径（`/...`）。
+ 
+ ### 6.2 收尾
+ 
+diff --git a/skills/aidev-operator/SKILL.md b/skills/aidev-operator/SKILL.md
+index 1a27fe4..9246d29 100644
+--- a/skills/aidev-operator/SKILL.md
++++ b/skills/aidev-operator/SKILL.md
+@@ -99,11 +99,11 @@ agent 面动词（`status`/`claim`/`submit`/`block`/`enhancement`/`collab-send`/
+ 
+ ```bash
+ export SIGNET_BASE_URL=http://127.0.0.1:8000
+-export SIGNET_PLATFORM_REPO='C:/.../iteration-1'   # 仅 verify --execute 本机执行器/分发定位被测代码需要
++export SIGNET_PLATFORM_REPO='C:/.../iteration-1'   # 仅 verify --execute 本机执行器/分发定位被测代码需要（Windows/Git Bash 形态示例；Linux 宿主用 POSIX 绝对路径，如 /opt/iteration-1）
+ python aidev-agent.py login --user nfsnyy --password '<口令，hints.md/口头约定>'   # 每次必做：共享 HOME 的 client.json 会被其它登录覆盖
+ ```
+ 
+-- Git Bash 环境变量路径一律 `C:/` 形态（`/c/...` 静默失效）。
++- 环境变量路径形态按宿主 OS：Windows/Git Bash 下一律 `C:/` 形态（`/c/...` 静默失效，Windows-only 铁律）；Linux 宿主直用 POSIX 绝对路径（`/...`），无此陷阱。
+ - **远程就绪（api-remote-ready 已落地）**：`--repo` 只接受 **repo 逻辑 id**（绑定仓 project.json 的 project_id）或省略——绑定宿主省略落会话活动项目→服务端绑定存储（SIGNET_STATE_REPO）；文件系统路径形态（盘符/POSIX 绝对/相对）一律 400 `repo.invalid_identifier`，未知逻辑 id 404 `repo.not_found`。CLI 与服务可跨机部署，不依赖共享文件系统。三件套与资产经内容上传（freeze/refreeze/veto-propose 随件携带 `card_sha256`/`contract_sha256`/`mapping_sha256` 摘要 + `[{"path","sha256"}]` 资产清单，服务端逐件校验，不符即 `c3.content_hash_mismatch`）；`--workspace` 自此纯客户端本地使用、不出网——投影由 CLI 在动词成功后经任务包读面拉取自行落盘，服务端零写 client 工作区。
+ - **需求动词显式钉 repo=project_id**（#68①）：需求 create/update/submit/confirm 不带 repo 时落会话活动项目（缺省=默认项目指针（绑定仓））——多项目/净室旅程静默写错项目、req 对账断链；一律显式钉 `repo=<逻辑 project_id>`。
+ - **未绑定宿主（#80/T33 起）**：服务可以无 `--repo`/SIGNET_STATE_REPO 零绑仓启动（新用户零障碍）——省略 repo 先落会话活动项目（注册表克隆），无活动项目报引导性错误 `repo.no_active_project`（指引 /projects 注册或切换活动项目）；显式路径形态 repo 维持老部署本地仓直用（tests/helpers.py 快速层同语义依赖）。T33 v2 起：注册放开本地路径形态（本地既有仓可引入为普通项目，内置概念退役）；读路径零网络，「同步项目」动作（页面按钮或 `POST /api/projects/{pid}/sync`）显式与远端对齐、上次同步时间见项目详情；切换器可清除活动项目（清除后回退绑定/引导语义）。
+@@ -144,7 +144,7 @@ python aidev-agent.py login --user nfsnyy --password '<口令，hints.md/口头
+ 2. 平台仓 `git status` 变更面 = 交付摘要（无杂散、未 push）。
+ 3. contract.json assets sha256 逐一对账磁盘；改冻结资产必须同步更新清单（T7 教训）。
+ 4. 用例 py_compile 全过；起草期能跑的跑一遍（failures 落证据）。
+-5. mapping 一案一行（1:1）；strength ∈ must/must-not/safety-veto（人工项 = must + manual:true）；`allowed_env` 含标准 9 项 `PATH/SYSTEMROOT/SYSTEMDRIVE/WINDIR/USERPROFILE/HOMEDRIVE/HOMEPATH/TEMP/TMP`（债务 #21）。
++5. mapping 一案一行（1:1）；strength ∈ must/must-not/safety-veto（人工项 = must + manual:true）；`allowed_env` 按执行宿主 OS 取标准集（#87/T34）——Windows 标准 9 项 `PATH/SYSTEMROOT/SYSTEMDRIVE/WINDIR/USERPROFILE/HOMEDRIVE/HOMEPATH/TEMP/TMP`（债务 #21）不回退，Linux 标准 6 项 `PATH/HOME/USER/LANG/LC_ALL/TMPDIR`；历史已冻结合同不动，新合同按执行宿主 OS 声明对应集。
+ 6. 冻结 spec 目录复跑用例后 `find . -name __pycache__` 清杂再 push。
+ 7. 权威 task.md 正文非占位符（债务 #30②）：起草任务 freeze 后账本正文仍是"待补充"=断链复发——当场回填（annex/起草工作区 task-draft.md 为权威来源，回填后对账 contract.assets 钉值）并追 #30 吞并修复排期。
+ 8. 用例时长 lint（T13 起，起草/派活对账条款）：按探针数与子进程调用逐案估算净室时长，SIGNET_CASE_TIMEOUT 缺省 60s 下预估 >45s 必须拆案，并在案题/正文写明拆分理由（范式 = T12 case-interfaces-schema 按 argv 分 core/auth/shape/conflict 四部，拆后探针全集不变）；调大 env 或单案上限不取消缺省口径下的 45s 纪律——本条只约束编写与派活对账，不新增运行期门禁。
+diff --git a/skills/aidev-operator/references/troubleshooting.md b/skills/aidev-operator/references/troubleshooting.md
+index dfae94f..3ce6b8b 100644
+--- a/skills/aidev-operator/references/troubleshooting.md
++++ b/skills/aidev-operator/references/troubleshooting.md
+@@ -9,12 +9,12 @@
+ | `c1.duplicate_case` | 用例挂多条判据——改回一案一行 |
+ | `c1.invalid_strength` | strength 写了 manual——改 must，人工属性写 mapping |
+ | `c3.asset_hash_mismatch` | 改冻结资产后没更新 contract.json assets 清单 |
+-| verify 净室红（本地全环境绿） | allowed_env 缺标准 9 项（#21）→ refreeze 补清单 |
++| verify 净室红（本地全环境绿） | allowed_env 缺宿主 OS 标准集项（#21/#87：Windows 9 项 / Linux 6 项，按执行宿主 OS 取集）→ refreeze 补清单 |
+ | verify 超时（CLI socket timeout） | 服务端净室跑案超 CLI 默认 60s：`export SIGNET_REQUEST_TIMEOUT=600` 重试（先查事件确认上次是否已受理，避免重复） |
+ | `verify.safety_rerun_required` | safety-veto 判据（如 AC-07）要验证人手动复跑：manual-results 里给该判据加 `manual_rerun: {command, evidence}` 再验 |
+ | `c8.conformance_field_unexpected` | 活面响应字段多于接口声明——起草漏声明（refreeze 补声明）或实现多返回（修实现），对照基线裁定 |
+ | `client.api_incompatible` / `client.version_probe_failed` | 新 CLI 连旧服务端（版本协商拒绝）——重启服务加载新代码，或确认两端版本匹配 |
+-| 共享 HOME client.json 被覆盖 | 每次 CLI 前重新 login（本机多 session 并行固有坑）；Windows 下私有 HOME 要覆盖 USERPROFILE（Path.home() 不读 HOME） |
++| 共享 HOME client.json 被覆盖 | 每次 CLI 前重新 login（本机多 session 并行固有坑）；私有 HOME 按宿主 OS 覆盖：Windows 覆盖 USERPROFILE（Path.home() 不读 HOME），Linux 覆盖 HOME |
+ | sigt 验签失败（agent 报来） | 基本是复制折行——重铸重发（见 command-templates.md「sigt 重铸」），内容不变 |
+ | `ship.code_repo_required` | 未 export SIGNET_CODE_REPO（迁移期旧名 SIGNET_PLATFORM_REPO 兼容） |
+-| 8000 端口杀不掉（Git Bash `kill` 报 No such process 但端口仍占用） | Windows 原生进程用 `taskkill //PID <pid> //F`（Git Bash 里 kill 对非 MSYS 进程无效） |
++| 8000 端口杀不掉（Git Bash `kill` 报 No such process 但端口仍占用） | Windows-only 处置：Windows 原生进程用 `taskkill //PID <pid> //F`（Git Bash 里 kill 对非 MSYS 进程无效）；Linux 宿主无此坑，`kill <pid>`（顽固时 `kill -9 <pid>`）即可 |
+diff --git a/tests/test_operator_skill.py b/tests/test_operator_skill.py
+index f2904b6..ee9bbef 100644
+--- a/tests/test_operator_skill.py
++++ b/tests/test_operator_skill.py
+@@ -6,10 +6,11 @@ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ SKILL_PATH = ROOT / "skills" / "aidev-operator" / "SKILL.md"
+-STANDARD_ENV = [
++STANDARD_ENV_WINDOWS = [
+     "PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR",
+     "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "TEMP", "TMP",
+ ]
++STANDARD_ENV_LINUX = ["PATH", "HOME", "USER", "LANG", "LC_ALL", "TMPDIR"]
+ 
+ sys.path.insert(0, str(ROOT / "tests"))
+ from test_skill import cli_verbs, parse_frontmatter  # noqa: E402
+@@ -82,8 +83,12 @@ class OperatorSkillDriftTests(unittest.TestCase):
+             self.assertIn(verb, line, f"agent verb {verb} must be listed as not usable by the operator")
+ 
+     def test_standard_allowed_env_documented(self):
+-        for name in STANDARD_ENV:
++        # T34/#87 防漂移锚：allowed_env 按执行宿主 OS 取标准集——Windows 9 项不回退 +
++        # Linux 6 项新钉（并入既有用例——方法计数钉 13，新增方法会破钉扎计数）。
++        for name in STANDARD_ENV_WINDOWS + STANDARD_ENV_LINUX:
+             self.assertIn(name, self.body)
++        self.assertIn("`PATH/HOME/USER/LANG/LC_ALL/TMPDIR`", self.body)
++        self.assertIn("按执行宿主 OS", self.body)
+ 
+     def test_ceremony_commands_documented(self):
+         for token in ("--h1-actor", "--manual-results", "--on-behalf-of", "close --decision accept", "refreeze"):
+diff --git a/tests/test_verify_async_wiring.py b/tests/test_verify_async_wiring.py
+index fab24e6..e8403e8 100644
+--- a/tests/test_verify_async_wiring.py
++++ b/tests/test_verify_async_wiring.py
+@@ -12,8 +12,10 @@ import os
+ 
+ try:
+     from .helpers import WorkflowTestCase, start_service
++    from .test_operator_skill import STANDARD_ENV_LINUX, STANDARD_ENV_WINDOWS
+ except ImportError:
+     from helpers import WorkflowTestCase, start_service
++    from test_operator_skill import STANDARD_ENV_LINUX, STANDARD_ENV_WINDOWS
+ 
+ 
+ class VerifyAsyncWiringTests(WorkflowTestCase):
+@@ -47,8 +49,9 @@ class VerifyAsyncWiringTests(WorkflowTestCase):
+                 "runner": "python",
+                 "dependency_files": [],
+                 "endpoints": {},
+-                "allowed_env": ["SIGNET_BASE_URL", "PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR",
+-                                "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "TEMP", "TMP"],
++                # T34/#87：allowed_env 按执行宿主 OS 取标准集（与 test_operator_skill 锚同源）。
++                "allowed_env": ["SIGNET_BASE_URL"] + (
++                    STANDARD_ENV_WINDOWS if os.name == "nt" else STANDARD_ENV_LINUX),
+             },
+         })
+         self.write_json(mapping, {"rows": [{"criterion_id": "AC-001", "case_ids": ["CASE-CALLBACK"], "manual": False}]})

@@ -1,0 +1,73 @@
+{
+ "check": "read-only pre-check before apply",
+ "pairs": 13,
+ "unique_match": 13,
+ "mismatch": 0,
+ "detail": [
+  {
+   "i": 1,
+   "file": "skills/aidev-operator/SKILL.md",
+   "count": 1
+  },
+  {
+   "i": 2,
+   "file": "skills/aidev-operator/SKILL.md",
+   "count": 1
+  },
+  {
+   "i": 3,
+   "file": "skills/aidev-operator/SKILL.md",
+   "count": 1
+  },
+  {
+   "i": 4,
+   "file": "skills/aidev-operator/references/troubleshooting.md",
+   "count": 1
+  },
+  {
+   "i": 5,
+   "file": "skills/aidev-operator/references/troubleshooting.md",
+   "count": 1
+  },
+  {
+   "i": 6,
+   "file": "skills/aidev-operator/references/troubleshooting.md",
+   "count": 1
+  },
+  {
+   "i": 7,
+   "file": "skills/aidev-agent/SKILL.md",
+   "count": 1
+  },
+  {
+   "i": 8,
+   "file": "tests/test_operator_skill.py",
+   "count": 1
+  },
+  {
+   "i": 9,
+   "file": "tests/test_operator_skill.py",
+   "count": 1
+  },
+  {
+   "i": 10,
+   "file": "tests/test_verify_async_wiring.py",
+   "count": 1
+  },
+  {
+   "i": 11,
+   "file": "tests/test_verify_async_wiring.py",
+   "count": 1
+  },
+  {
+   "i": 12,
+   "file": "signet_client/local_verify.py",
+   "count": 1
+  },
+  {
+   "i": 13,
+   "file": "doc/三件套编写规范.md",
+   "count": 1
+  }
+ ]
+}
