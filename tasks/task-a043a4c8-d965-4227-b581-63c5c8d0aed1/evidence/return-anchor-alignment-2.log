@@ -1,0 +1,2 @@
+RETURN_ANCHOR_ALIGN_OK: AC-09→[REQ-5,REQ-6] / AC-10→[REQ-7] / AC-08→REQ-4 不动 / AC-01~07 不动
+assets 11 件哈希零漂移 / 9 案与 mapping 一致 / contract.json 零改动
