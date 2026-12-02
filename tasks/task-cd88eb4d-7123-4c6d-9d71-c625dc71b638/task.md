@@ -5,7 +5,7 @@
   "lease": {
     "claimed_at": "2026-12-02T05:37:05.390Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-03T05:37:05.390Z",
+    "expires_at": "2026-12-03T05:40:14.987Z",
     "proposal_id": "proposal-9ef3f3aa-52af-46ed-b897-a8cafa219a60"
   },
   "owner": "nfsnyy",
@@ -30,7 +30,7 @@
   "state": "In Progress",
   "task_id": "task-cd88eb4d-7123-4c6d-9d71-c625dc71b638",
   "title": "T34 Linux 可移植性环境面（§15 #87）：allowed_env OS 双集 + local_verify env 装配条件化 + skills/hints 环境文本双 OS 口径",
-  "updated_at": "2026-12-02T05:37:05.390Z"
+  "updated_at": "2026-12-02T05:40:15.051Z"
 }
 ---
 # T34 Linux 可移植性环境面（§15 #87）任务草稿
