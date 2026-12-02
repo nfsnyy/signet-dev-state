@@ -1,0 +1,135 @@
+diff --git a/README.md b/README.md
+index 9b31cc6..a1445a8 100644
+--- a/README.md
++++ b/README.md
+@@ -87,7 +87,7 @@ init-task（Draft）→ operator 权威 claim（铸票 sigt）→ 派活卡 →
+ 
+ ## 多项目（单实例）/ Multi-Project
+ 
+-- **项目页 `/projects`**：项目注册（name + state_repo 账本仓 + code_repo 被开发代码仓 + ship 推送凭据；state_repo/code_repo 支持远端 URL 与本地路径形态）、凭据管理、停用/启用、**同步项目**（`/projects/{pid}/sync`，显式与远端对齐）、**顶栏活动项目切换器**（`/projects/{pid}/switch`，可清除活动项目）。注册与配置**只认本人登录**（页面表单或 `POST /api/projects`）。
++- **项目页 `/projects`**：项目注册（name + state_repo 账本仓 + code_repo 被开发代码仓 + ship 推送凭据；state_repo/code_repo 支持远端 URL 与本地路径形态；state_repo 须为无账本仓——含 project.json 的既有账本仓硬拒 project.existing_ledger，迁移走专门通道）、凭据管理、停用/启用、**同步项目**（`/projects/{pid}/sync`，显式与远端对齐）、**顶栏活动项目切换器**（`/projects/{pid}/switch`，可清除活动项目）。注册与配置**只认本人登录**（页面表单或 `POST /api/projects`）。
+ - **定位语义**：显式 `repo=<project_id>` 直达该项目；省略 repo 时先活动/绑定仓，再按任务 id 检索注册表内服务端克隆。项目边界恒生效：PAT 仅限其绑定项目（跨项目 403 `authz.project_denied`），停用项目一律 409 `project.disabled`。
+ - **服务端持有**：注册表 `~/.signet/projects.json` + 每项目状态仓克隆 `~/.signet/clones/` + code 凭据（GIT_ASKPASS 衍生，fail-closed）。
+ - `init-repository` 是低层建账本动词（T0 期语义）；新项目的正路是项目页注册。
+diff --git a/aidev/projects/bootstrap.py b/aidev/projects/bootstrap.py
+index 3fdb8a1..224420f 100644
+--- a/aidev/projects/bootstrap.py
++++ b/aidev/projects/bootstrap.py
+@@ -5,6 +5,7 @@ project_credentials_view。公开导入面为 aidev.projects（纯重导出）
+ """
+ 
+ import json
++import os
+ import shutil
+ import subprocess
+ import tempfile
+@@ -108,6 +109,8 @@ def skeleton_tree(record, actor="signet-platform"):
+     for relative, content in files.items():
+         target = clone / relative
+         target.parent.mkdir(parents=True, exist_ok=True)
++        if target.exists():
++            continue  # #90（T35）：骨架只补缺席文件，不覆盖既有内容
+         target.write_text(content, encoding="utf-8", newline="\n")
+     registered = make_event(
+         "project.registered", None, actor, actor, None, None,
+@@ -179,6 +182,10 @@ def _probe_clone(state_repo, credential):
+     askpass = temporary / "askpass.sh"
+     if credential and credential.get("method") == "https_pat" and credential.get("secret"):
+         askpass.write_text(ASKPASS_TEMPLATE.format(secret=_shquote(credential["secret"])), encoding="utf-8", newline="\n")
++        try:
++            os.chmod(askpass, 0o700)  # #89（T35）：POSIX 执行位——git exec askpass 需可执行（Windows 无害）
++        except OSError:
++            pass
+         env["GIT_ASKPASS"] = str(askpass)
+     if credential and credential.get("method") == "ssh_agent":
+         env["GIT_SSH_COMMAND"] = "ssh -o BatchMode=yes -o StrictHostKeyChecking=no"
+@@ -225,6 +232,28 @@ def register_project(name, state_repo, code_repo, credentials, actor, platform_r
+     }
+     target = clone_dir(project_id)
+     try:
++        # #90（T35）：注册既有账本仓硬拒——探测克隆为 --no-checkout（工作树未填充），
++        # 账本检查须读 git 树（HEAD:project.json）而非工作树（run2 冒烟实证：读工作树
++        # 恒缺席、闸不触发）。在场即非空仓（project_id 相异/缺失/不可解析同拒，裁决项-1
++        # 口径）；骨架提交毁账（events 清骨架/身份改写/既有目录删除）在 move/骨架/push
++        # 前闸住，零副作用零残留。既有账本引入（迁移）走专门通道（§15 #90③ 另立需求），
++        # 注册表单不再受理。
++        ledger_blob = run_git(probed, ["show", "HEAD:project.json"], check=False)
++        if ledger_blob.returncode == 0:
++            try:
++                existing_ledger = json.loads(ledger_blob.stdout)
++            except json.JSONDecodeError:
++                existing_ledger = None
++            if not isinstance(existing_ledger, dict) or (
++                    str(existing_ledger.get("project_id") or "") != project_id):
++                raise PlatformError(
++                    "project.existing_ledger",
++                    "state_repo 已含项目账本（project.json 在场）——注册只接受无账本仓；"
++                    "既有账本引入（迁移）须走专门通道（§15 #90③ 另立需求），注册表单不再受理",
++                    details={"state_repo": state_repo,
++                             "existing_project_id": existing_ledger.get("project_id")
++                             if isinstance(existing_ledger, dict) else None},
++                )
+         if target.exists():
+             shutil.rmtree(target, ignore_errors=True)
+         target.parent.mkdir(parents=True, exist_ok=True)
+@@ -244,7 +273,9 @@ def register_project(name, state_repo, code_repo, credentials, actor, platform_r
+         checkout = run_git(target, ["checkout", "-b", "main"], check=False)
+         if checkout.returncode != 0:
+             run_git(target, ["checkout", "main"], check=False)
+-        run_git(target, ["add", "-A"])
++        # #90（T35）：显式路径清单替代 -A——既有内容（HEAD 已跟踪但工作树
++        # 缺席/未动）不再被暂存为删除或混入骨架提交。
++        run_git(target, ["add", "--", *SKELETON_FILES])
+         run_git(target, ["reset", "-q", "--", PROJECT_MARKER], check=False)
+         if not run_git(target, ["diff", "--cached", "--name-only"]).stdout.strip():
+             raise OperationalError("project.bootstrap_failed", "骨架无可提交内容")
+diff --git a/aidev/projects/credentials.py b/aidev/projects/credentials.py
+index 7b1b29e..1ee3b60 100644
+--- a/aidev/projects/credentials.py
++++ b/aidev/projects/credentials.py
+@@ -147,7 +147,7 @@ def write_askpass_script(project_id, repo_kind, secret):
+     script.parent.mkdir(parents=True, exist_ok=True)
+     script.write_text(ASKPASS_TEMPLATE.format(secret=_shquote(secret)), encoding="utf-8", newline="\n")
+     try:
+-        os.chmod(script, 0o600)
++        os.chmod(script, 0o700)  # #89（T35）：执行位必须——0o600 在 POSIX 下 git exec askpass EACCES
+     except OSError:
+         pass
+     return script
+diff --git a/aidev/projects/registry.py b/aidev/projects/registry.py
+index 71390b7..418fa40 100644
+--- a/aidev/projects/registry.py
++++ b/aidev/projects/registry.py
+@@ -5,6 +5,7 @@
+ """
+ 
+ import json
++import os
+ import re
+ import threading
+ from pathlib import Path
+@@ -176,8 +177,12 @@ def ensure_bound_project(bound_repository):
+ # ---------------------------------------------------------------------------
+ 
+ def normalize_path_value(value):
+-    """AC-02 规范化：斜杠统一为反斜杠、去尾斜杠、小写（路径派生比对用）。"""
+-    return str(value).replace("/", "\\").rstrip("\\").lower()
++    """AC-02 规范化（路径派生比对用）：Windows=斜杠统一为反斜杠、去尾斜杠、小写；
++    POSIX（T35，#90 同批审计维度 b）=路径大小写敏感——不 lower、不做分隔符转换，
++    仅去尾斜杠。"""
++    if os.name == "nt":
++        return str(value).replace("/", "\\").rstrip("\\").lower()
++    return str(value).rstrip("/")
+ 
+ def is_path_form_repo(value):
+     """T16 同构的本地文件系统路径形态判定。"""
+@@ -202,7 +207,8 @@ def is_platform_derived(value, platform_repo, bound_repository, bound_project_id
+     candidate = normalize_path_value(value)
+     if platform_repo:
+         platform_norm = normalize_path_value(platform_repo)
+-        if candidate == platform_norm or (candidate.startswith(platform_norm + "\\")):
++        sep = "\\" if os.name == "nt" else "/"
++        if candidate == platform_norm or (candidate.startswith(platform_norm + sep)):
+             return True
+     if bound_project_id and value.strip() == bound_project_id:
+         return True

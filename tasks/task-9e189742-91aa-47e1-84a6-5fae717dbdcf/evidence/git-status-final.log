@@ -1,0 +1,16 @@
+== git status --short ==
+ M README.md
+ M aidev/projects/bootstrap.py
+ M aidev/projects/credentials.py
+ M aidev/projects/registry.py
+?? signet-client-v1.0.0.zip
+
+== git diff --stat ==
+ README.md                     |  2 +-
+ aidev/projects/bootstrap.py   | 33 ++++++++++++++++++++++++++++++++-
+ aidev/projects/credentials.py |  2 +-
+ aidev/projects/registry.py    | 12 +++++++++---
+ 4 files changed, 43 insertions(+), 6 deletions(-)
+
+== HEAD ==
+9c5dce94de68a932ba290aaa68333e0cc61f82ca
