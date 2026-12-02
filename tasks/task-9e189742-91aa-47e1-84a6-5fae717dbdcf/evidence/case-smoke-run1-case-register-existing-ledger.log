@@ -1,0 +1,1 @@
+{"ok": false, "failures": ["F1 应拒未拒：注册含异 project_id 账本的仓竟成功（#90 毁账路径在场）", "F1 毁账实证（#90 仿真同机理）：远端 main 被推进（cb4045a8→6226fab1）；events.jsonl 3 行→1 行；project.json 身份被改写", "F1 零注册残留断言失败：注册表残留 ['project-17f41417-f0de-424b-9a4b-d8ce8807bcc4']；克隆目录残留：['project-17f41417-f0de-424b-9a4b-d8ce8807bcc4']"], "stage": "assert", "elapsed_seconds": 20.4, "case": "case-register-existing-ledger"}

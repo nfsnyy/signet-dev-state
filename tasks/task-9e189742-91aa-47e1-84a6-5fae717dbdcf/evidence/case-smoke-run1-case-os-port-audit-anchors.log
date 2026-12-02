@@ -1,0 +1,1 @@
+{"ok": false, "failures": ["P1 posix normalize 应保大小写/正斜杠仅去尾斜杠：'\\\\srv\\\\platform'（lower/反斜杠转换为 Windows 语义，Linux 路径大小写敏感）", "P1 posix is_platform_derived 大小写相异路径不得判等（/SRV/PLATFORM vs /srv/platform 在 Linux 是不同目录，误拒=可用性损）"], "stage": "assert", "elapsed_seconds": 0.2, "case": "case-os-port-audit-anchors"}

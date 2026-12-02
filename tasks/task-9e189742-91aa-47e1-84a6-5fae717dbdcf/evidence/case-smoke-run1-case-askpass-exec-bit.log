@@ -1,0 +1,1 @@
+{"ok": false, "failures": ["P1 write_askpass_script 未以 0o700 chmod（实际调用序列：[384]）——POSIX 下 git exec askpass EACCES（#89 病灶②）", "P2 _probe_clone 未以 0o700 chmod（实际调用序列：无）——POSIX 下注册探测克隆即 EACCES（#89 病灶①）"], "stage": "assert", "elapsed_seconds": 0.8, "case": "case-askpass-exec-bit"}
