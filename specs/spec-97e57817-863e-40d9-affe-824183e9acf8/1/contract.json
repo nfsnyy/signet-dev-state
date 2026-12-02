@@ -1,0 +1,130 @@
+{
+ "contract_id": "t34-linux-portability-env-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md",
+   "hints-linux-addendum.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL 指向被测服务自引用；本案五案全部 in-proc/子进程（AC-04 wiring 单测自起 in-proc 服务实例），不占用 8000、不需常驻活体服务",
+   "state_repo": "SIGNET_STATE_REPO 指向可弃置状态仓克隆（字面环境钉名；本案五案均不读状态仓内容，AC-04 单测夹具自建临时状态仓）",
+   "platform_repo": "SIGNET_PLATFORM_REPO 只定位平台被测代码与静态锚读取面（夹具 sys.path、wiring/快速层子进程 cwd、skills/tests/local_verify/norms 文件读取），禁止硬编码绝对路径；run2 指向临时 git worktree（应用 task-draft §6 参考修订），平台仓工作副本零改动",
+   "allowed_env_os": "allowed_env 按执行宿主 OS 取标准集（#87 新口径首例）：本 contract 按 Windows 宿主声明（Windows 9 项 + SIGNET 三件套 + PYTHONUTF8）；Linux 宿主执行 verify 须以 Linux 标准 6 项（PATH/HOME/USER/LANG/LC_ALL/TMPDIR）重声明（refreeze 通道，裁决项-5）"
+  },
+  "setup_command": null
+ },
+ "assets": {
+  "task-draft.md": "76c3311b858b56e70ea84fc49a12b72814f2fd9ca2db22579748f300309109b9",
+  "hints-linux-addendum.md": "6e92fee212c1516b9fc9aeb6a763aeda87f5491a529975929058ba0a082a3a7d",
+  "case_t34_common.py": "e2e4443a94f1284ba60f4e91e097d3aeb48e7a199548daf8f1cfbc7d623c42bb",
+  "case-allowed-env-dual-os-anchors.py": "9a055130ebcdd9d7e3c130ebdcfa553546d36dd1fff9f50da44adf88e883cc4f",
+  "case-local-verify-env-conditional.py": "2142d75a243ead7856fbda3c5c1a413ce26b760990303f866c11c2e2fdd81cd4",
+  "case-windows-set-guard.py": "0b52f18d9f6912a71f323758f6e1e8d403e401d4e12451e85339346cae71cc5f",
+  "case-wiring-usage-follows.py": "77fb79840f2d91bbd19f9126851b37f6d314d573f0ff61d032db447745227afe",
+  "case-quick-layer-green.py": "5d76a25c3139d3f98b2ba5a01c3dea89c7a9fa6f8b4528557e8885ce97230edd"
+ },
+ "cases": [
+  {
+   "case_id": "case-allowed-env-dual-os-anchors",
+   "title": "AC-01（must）：allowed_env OS 双集与环境文本双 OS 口径静态锚——operator SKILL §7-5 双集钉名/tests 双锚/wiring 使用面/troubleshooting 三条/双 skill 环境行/norms 节（基线红=24 锚缺席/在场）+ hints addendum 在场守护",
+   "command": [
+    "python",
+    "case-allowed-env-dual-os-anchors.py"
+   ],
+   "fixtures": [
+    "case-allowed-env-dual-os-anchors.py",
+    "case_t34_common.py",
+    "hints-linux-addendum.md"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-local-verify-env-conditional",
+   "title": "AC-02（must）：local_verify conformance env 装配 OS 条件化——in-proc mock 平台判定（lv 命名空间委托对象，os.name/sys.platform 双钉）断言 L 分支无 USERPROFILE/HOMEDRIVE/HOMEPATH、HOME 双 OS、SIGNET_STATE_REPO 摘除（基线红=三变量注入）+ W 分支盘符截断零回退守护",
+   "command": [
+    "python",
+    "case-local-verify-env-conditional.py"
+   ],
+   "fixtures": [
+    "case-local-verify-env-conditional.py",
+    "case_t34_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-windows-set-guard",
+   "title": "AC-03（must-not）：Windows 标准集与净室纪律零回退——9 项逐名在场 + tests Windows 集定义恰为 9 项 + clean_environment 字面 honoring（不并集）+ 计数钉 13/10/34 + CLI 动词集 23/12 + sigt-reissue 硬拒 --actor（现行即绿守护）",
+   "command": [
+    "python",
+    "case-windows-set-guard.py"
+   ],
+   "fixtures": [
+    "case-windows-set-guard.py",
+    "case_t34_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-wiring-usage-follows",
+   "title": "AC-04（must）：test_verify_async_wiring 使用面随行端到端绿——子进程 unittest 单案 rc=0+OK（allowed_env 按宿主 OS 取集后 T16 全链路零回退；Linux 宿主自动走 Linux 集；run1 实测 57.2s，声明超时 300s）",
+   "command": [
+    "python",
+    "case-wiring-usage-follows.py"
+   ],
+   "fixtures": [
+    "case-wiring-usage-follows.py",
+    "case_t34_common.py"
+   ],
+   "timeout_seconds": 300,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-quick-layer-green",
+   "title": "AC-05（must）：快速层整层绿——python -m tests.run quick 退出 0 + 末行 ok:true + count=34（双集锚断言对改写后 SKILL 文本转绿；run1 实测 71.2s，整层执行类声明超时 600s）",
+   "command": [
+    "python",
+    "case-quick-layer-green.py"
+   ],
+   "fixtures": [
+    "case-quick-layer-green.py",
+    "case_t34_common.py"
+   ],
+   "timeout_seconds": 600,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}

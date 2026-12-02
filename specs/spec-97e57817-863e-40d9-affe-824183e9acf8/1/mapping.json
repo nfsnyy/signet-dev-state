@@ -1,0 +1,41 @@
+{
+ "mapping_id": "t34-linux-portability-env-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-8"],
+   "case_ids": ["case-allowed-env-dual-os-anchors"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-8"],
+   "case_ids": ["case-local-verify-env-conditional"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-8"],
+   "case_ids": ["case-windows-set-guard"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-8"],
+   "case_ids": ["case-wiring-usage-follows"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-8"],
+   "case_ids": ["case-quick-layer-green"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": true,
+   "reqs": ["REQ-8"],
+   "case_ids": []
+  }
+ ]
+}
