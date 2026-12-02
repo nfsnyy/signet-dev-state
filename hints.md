@@ -198,8 +198,8 @@
 
 - **走查夹具设计两闸必过**：verify.self_review（implementer≠verifier/confirmed_by；**T30 修门后 implementer 判定=优先取 submit 事件归因 obo**〔§15 #72，2026-12-01〕，委托流按执行 agent 规划夹具身份）与 verify.invalid_roles（verifier≠confirmed_by）——夹具身份规划先过这两闸再冻结。
 - **裸仓 HEAD 未指 main 的连锁坑**：git init --bare 默认 HEAD=master，clone 拿不到检出、任务分支易成无父根提交（服务端合并炸 unrelated histories）——bare 建好即 symbolic-ref HEAD refs/heads/main。
-## 平台仓工作流（2026-12-01 owner 裁定，v1.0.0 release 后生效）
+## 平台仓工作流（2026-12-01 owner 裁定 → **2026-12-02 owner 改裁〔裁定 b〕**）
 
-- **main 禁直推**（GitHub ruleset `main-no-direct-push` active：pull_request 0 审批 + 禁 deletion + 禁 force push）：平台仓一切改动走 `feature/<名>` 分支 → push → PR → 合并（含 builtin 任务的带外落地）。状态仓 signet-dev-state 不设保护（服务端机器落账，直推）。
+- **main 直推恢复（改裁 b）**：12-01 裁定「main 禁直推、一律 feature→PR」基于 ruleset 无 bypass 的前提；12-01 当日为 close --ship 机器通道给 ruleset 加了 nfsnyy bypass（按身份放行）后，这套凭据的直推实际已通，feature+PR 退化为单人自我审查的纯仪式。**12-02 owner 裁定：取消 feature+PR，平台仓改动恢复 operator 带外直推 main**（verify 后 commit+push 走 bypass 通路）。ruleset 保留（禁 deletion+禁 force push+PR 要求对外部协作者仍生效）；状态仓 signet-dev-state 不设保护（服务端机器落账，直推）；将来出现外部协作者时再设计「机器 bypass + 人类 PR」分轨（候选=GitHub App 凭据做 ship）。**（12-01 原文：main 禁直推〔ruleset active〕，平台仓一切改动走 feature/<名> 分支 → push → PR → 合并——前提已不成立，留档备查）**
 - v1.0.0 = 首个正式 release（tag+GitHub Release+zip 工件）；发布按 #52 本应全量回归，本次 owner 指令跳过（快速层 34 绿为最近实证）。
-- git 凭据 = GCM 令牌（contents 可写，**administration 不可写**——分支保护类操作走 owner 页面）。
+- git 凭据 = GCM 令牌（contents 可写，**administration 不可写**——分支保护/bypass 类操作走 owner 页面）。
