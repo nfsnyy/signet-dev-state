@@ -15,6 +15,16 @@
 - **服务进程只在启动时加载代码**：改完平台仓代码必须重启被测/簿记实例，否则验的是旧代码（白跑一整轮 verify 的教训）。
 - **验收/编排用的状态仓克隆，origin 必须挂 bare 汇仓**（如 `git init --bare t6-sink.git` 再 clone）：直接 clone 带检出分支的工作副本，push 回 origin 会被拒。
 
+## 环境（Linux）
+
+- **环境变量路径直用 POSIX 绝对路径**（`/...` 形态）：Linux 无 Git Bash `C:/` ↔ `/c/...` 转换陷阱（该铁律为 Windows-only）；CLI 命令行参数与环境变量同形态，无两态之分。
+- **allowed_env 按宿主 OS 取标准集**：Linux 标准 6 项 `PATH/HOME/USER/LANG/LC_ALL/TMPDIR`。Windows 9 项中 6 项（SYSTEMROOT/SYSTEMDRIVE/WINDIR/USERPROFILE/HOMEDRIVE/HOMEPATH）在 Linux 不存在——声明了也被净室 `if name in os.environ` 过滤，徒增误读；TEMP/TMP 在 Linux 惯例为 TMPDIR。
+- **杀进程**：按端口定位 PID 后 `kill <pid>`（顽固时 `kill -9 <pid>`）；`taskkill //PID <pid> //F` 为 Windows-only 处置，Linux 无此命令。
+- **私有 HOME 隔离**：覆盖 `HOME` 即够（Linux 下 `Path.home()` 读 HOME）；Windows 需覆盖 USERPROFILE 的手法为 Windows-only（`Path.home()` 不读 HOME）。
+- **服务启动 env 形态**：`SIGNET_STATE_REPO=/path/to/state SIGNET_PLATFORM_REPO=/path/to/platform python -m aidev.web.server --port 8000`——值直用 POSIX 路径，无 `C:/` 形态要求；平台仓代码变更后同样必须重启才生效。
+- **临时目录**：`tempfile` 遵循 `TMPDIR`（Linux 惯例）；Windows 的 TEMP/TMP 变量在 Linux 不存在。
+- **locale 与中文输出**：净室/子进程链路缺省 POSIX/C locale 时中文 JSON 结算可能乱码——合同 allowed_env 声明 LANG/LC_ALL（标准集已含），Python 解释器自身另有 PYTHONUTF8 兜底。
+
 ## 本机部署坐标（2026-11-13 补录——session 无关的自举信息，新 session 照此定位）
 
 - 平台仓（signet）：`C:/myFolder/dsh/ai-registry/辅助开发平台/iteration-1`——CLI 在仓根（aidev-operator.py / aidev-agent.py / aidev-admin.py），operator/agent skill 在仓内 `skills/`。
