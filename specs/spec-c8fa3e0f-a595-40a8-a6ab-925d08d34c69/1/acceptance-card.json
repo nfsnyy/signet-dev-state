@@ -1,0 +1,43 @@
+{
+ "card_id": "t35-deploy-defects-os-port-audit-card",
+ "title": "T35 部署验证缺陷修复与同类全扫（§15 #89/#90 + OS 移植审计）：askpass 执行位 + 注册既有账本拒止 + 权限/路径语义全仓审计 + 核查清单制度化",
+ "verify_notes": "验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案五案全部 in-proc/子进程/本地 git 夹具，不占用 8000、不需常驻活体服务——与 T27~T34 in-proc 口径同）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本案五案均不读状态仓内容——注册探针夹具自建临时 bare 远端与临时 HOME）。3) SIGNET_PLATFORM_REPO=平台仓工作副本（夹具 sys.path + 子进程 cwd + 静态锚/扫描读取面），禁硬编码绝对路径；run2 指向临时 git worktree（应用 task-draft §6 参考修订，apply_reference_edits.py 9 对 old→new 唯一匹配断言），平台仓工作副本全程零改动（git status 证据 evidence/run2-platform-repo-git-status.log）。4) allowed_env=Windows 标准 9 项 + SIGNET 三件套 + PYTHONUTF8——本 contract 按执行宿主 OS=Windows 声明（T34 口径沿用）；Linux 宿主执行 verify 时须以 Linux 标准 6 项重声明（refreeze 通道，裁决项-9）；全部 Python 资产 py_compile。5) 红态声明（§2.4 纪律）：AC-01/AC-02(F1)/AC-03(P1) 目标红=现行行为即债务本体（stage=assert 真红非 fixture 假绿；起草轮 run1 逐案留证 evidence/case-smoke-run1-*.log）；AC-02(F2/F3)/AC-03(A1~A5,P2)/AC-04/AC-05 现行即绿守护面（F3 基线变体相关色，task-draft 偏差-7）；run2 绿态同口径留证 evidence/case-smoke-run2-*.log（run2 首跑 F1 红=参考修订首版闸读工作树缺陷，修正后复跑 5/5 绿，task-draft 偏差-8）。6) 终态 verdict 纪律：ok:true 必带 stage=assert；fixture 前置失败 ok:false+stage=fixture；验收对账先剔除 stage=fixture 型。7) 分层归类（T26 口径）：AC-01/03/04 静态/in-proc 面、AC-02 本地 git 编排面（临时 HOME+bare 夹具自含）、AC-05 快速层整层执行；回归口径=快速层全绿（AC-05 承载）+ 集成层影响面关联子集——影响面=aidev/projects/{bootstrap.py,credentials.py,registry.py}，关联测试面=test_git_credential_hygiene+test_clone_maintenance（快速层承载）；禁无差别'全量回归'。8) ship 形态（2026-12-02 owner 改裁 b 口径）：交付面=aidev/projects/{bootstrap.py,credentials.py,registry.py} 三跟踪文件 + README.md 注册行半句（裁决项-2 确认后）；平台仓改动由 operator 带外直推 main（ruleset bypass 通路）；verify 指纹与 close --ship 衔接沿用 T33/T34 裁定口径；实现轮期间平台仓工作副本须保持仅本任务改动（在飞互斥）。9) 编排副作用声明：AC-01 P2/AC-02 夹具临时 HOME 与 bare 远端随案即弃（isolated_home/临时目录自清理，不碰真实 HOME 与开发主状态仓）；AC-04 ③ in-proc 触发校验门零 git 副作用；AC-05 子进程跑快速层（tests 自含夹具）；无跨案残留。10) 单案时长与 timeout_seconds 声明（§2.2，freeze 前复测值见裁决项-8）：AC-01/03/04 缺省 60s 口径内（run1/run2 实测 0.2~4.4s）；AC-02 声明 180（run1 20.4s/run2 17.9s，Windows 瞬时锁重试冗余按上限宽松化）；AC-05 整层执行类声明 600（run1 49.3s/run2 47.9s）。11) 基线 HEAD=9c5dce9（T34 已 ship）；code_class=true 属平台代码改动面——freeze 后 operator 簿记补旗标，attest 口径=#55（builtin 无 code_repo 豁免，verify results 不携 code 段），裁决项-10。12) interfaces 显式 null（无新增/变更端点、表单、事件负载；project.existing_ledger 经既有 PlatformError→4xx 通道呈现，非 schema 变更）。13) 计数钉（AC-04）：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数、快速层 34 案、双 CLI 动词集 operator 23/agent 12——沿用 T34 钉值（本案零增删动词/测试方法），起草轮实测，freeze 前复测钉入（裁决项-7）。14) c6 追溯闸（已就位，freeze 前对账）：需求 iteration-3-platform status=confirmed 且 REQ-9 判据条目在场（#89/#90+同类全扫+核查清单四面），本案 AC 锚全部预挂 REQ-9；派活卡注记「REQ-9 条目 owner 页面确认进行中，freeze 前完成」——freeze 前 operator 对账页面确认状态（裁决项-11）。15) 裁决项（等 operator/owner，task-draft §9）：#90 拒止语义边界；审计命中处置分流；normalize 修复面并入；Windows 瞬时锁平台健壮性登记；§15 登记编号；hints addendum 落笔形态与 skill 增补去向；计数钉；timeout 声明值；contract allowed_env 口径；code_class/attest；c6 对账；ship 形态；人审账号面（verifier≠confirmed_by≠agent-t35，confirmed_by=owner 本人）。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-9"],
+   "text": "askpass 脚本 POSIX 执行位（§15 #89，部署阻塞）：两处 askpass 生成点——①aidev/projects/credentials.py write_askpass_script（项目常驻）②aidev/projects/bootstrap.py _probe_clone（注册探测临时）——生成脚本必须以 0o700 落 chmod（Windows 无害），POSIX 下生成脚本 st_mode 含执行位（st_mode & 0o111 非零）；修复后 Linux 凭证类远端 git 操作（注册探测克隆/项目 fetch/push 的 https_pat 链路）不再因 git exec askpass EACCES 灭于 project.state_repo_unreachable。行为锚=case-askpass-exec-bit（chmod 间谍双生成点钉 0o700 + POSIX mode 断言，Windows 分支跳过 mode 仅钉调用）〔基线红=P1 chmod 序列 0o600、P2 零 chmod 调用，stage=assert 真红〕。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-9"],
+   "text": "注册既有账本仓硬拒（§15 #90，数据破坏级）：register_project 探测克隆后检查 git 树 HEAD:project.json——在场且（project_id 相异/缺失/不可解析，裁决项-1 口径）即拒 project.existing_ledger（人话+「迁移走专门通道（§15 #90③）」指引），拒止在 move/骨架/push 前=零 push（远端 sha 不变、账本内容原样）+零注册残留（注册表/克隆目录空）；骨架写盘改 skip-if-exists（不覆盖既有文件）；git add -A 改显式路径清单（SKELETON_FILES 六件，既有内容不被暂存删除/混入）。回归面：全新空仓注册成功（record/克隆/单笔骨架提交/六件路径/新 id/单笔 registered）；非账本既有内容仓注册成功且既有提交与内容在史原样。行为锚=case-register-existing-ledger（F1 拒止+零 push+零残留〔基线红=应拒未拒+毁账实证：sha 推进/events 3→1/身份改写/残留〕；F2 空仓回归两态绿；F3 非账本内容仓显式 add 锚〔基线变体相关色，偏差-7〕）。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-9"],
+   "text": "同类缺陷全仓 OS 移植审计（owner 举一反三硬要求）：对 aidev/ + signet_client/ 全仓按 OS 移植维度（POSIX 权限位〔可执行脚本生成点全列/秘密文件 0600 语义〕、路径大小写敏感性、分隔符/行尾、可执行解析 + 专有 API/环境变量复核维）逐项扫描，产出审计表（命中→本案修/§15 登记/无需动+理由）入 task-draft §7 在档；审计命中分流按裁决项-2 执行（本案修=#89 两处/#90 三件/normalize 两件/README 半句；登记=秘密文件显式化/Windows 瞬时锁平台健壮性/argv[0] 跨 OS 注记）。小修并入：normalize_path_value OS 条件化（POSIX 不 lower/不做分隔符转换/仅去尾斜杠）+ is_platform_derived 子路径分隔符随行（消费方唯一=validate_repo_url，Windows 语义零回退）。行为锚=case-os-port-audit-anchors（A1 写盘点恰 2 处+shebang/A2 专有 API 零命中/A3 秘密文件写盘通道/A4 normalize 消费方唯一面/A5 审计表在档——事实锚现行即绿；P1 normalize POSIX 语义〔基线红=2 断言〕/P2 Windows 守护）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must-not",
+   "reqs": ["REQ-9"],
+   "text": "注册/凭据/骨架既有行为与计数钉零回退：①计数钉——tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数、快速层 collect=34、双 CLI 动词集 operator 23/agent 12 逐名一致、sigt-reissue 双 CLI 硬拒 --actor（exit 2）；②askpass 模板与凭据卫生面——ASKPASS_TEMPLATE 四锚（shebang/case 分派/Username/Password）、_shquote POSIX 单引号转义、git_auth_env 三件套（GIT_TERMINAL_PROMPT=0/GCM_INTERACTIVE=never/GCM_MODAL_PROMPT=false）、remote_auth_args 清空 helper、server-secret 显式 0600 不被顺手改成 0700；③注册校验序——name/state_repo/code_repo 必填 → 回退禁 → 形态 → 嵌凭据拒 → 凭据供给先于可达性（project.credential_required），#90 账本闸不得扰动既有门序；④骨架面——SKELETON_FILES 六件/SKELETON_DIRS 四目录钉值、GETTING_STARTED_BODY/HINTS_TEMPLATE 内容锚，skip-if-exists 改写不得增减骨架面。行为锚=case-regression-guard（现行即绿守护，基线与修后均须绿）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-9"],
+   "text": "快速层整层绿（回归守护，T24/T26/T33/T34 整层执行类先例）：子进程 python -m tests.run quick（cwd=平台仓）整层执行退出码 0、末行 verdict ok:true、count=34 钉值对账——#89/#90 修复（projects 三文件）后快速层 34 案零回退，尤其 test_git_credential_hygiene/test_clone_maintenance 两 register_project 消费面（空 bare 远端夹具不受拒止影响）与 test_askpass_script_prompt_dispatch（sh 直跑 askpass，chmod 0o700 无扰）。声明 timeout_seconds=600。行为锚=case-quick-layer-green（现行即绿守护）。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-9"],
+   "text": "【人工】owner 走查与失效面处置：①OS 移植审计表逐项处置确认（task-draft §7：本案修/§15 登记/无需动分流，裁决项-2）；②hints-portability-addendum.md 评审与落笔确认（close 时 operator 落状态仓 hints.md + operator skill/troubleshooting 增补去向，裁决项-6）；③#90 拒止语义边界确认（裁决项-1：在场即拒 vs 严格原文口径）；④§15 #89/#90 退役注记确认（含 #90③ 迁移通道维持登记态）；⑤失效面盘点逐项处置确认（task-draft §7 ①~⑩，含 README:90 注册行补半句）；⑥登记项 §15 落笔与编号确认（审计表 #4/#7/#17 + 裁决项-4 分流，close 摘要附逐项路由表，#59 硬闸）；⑦8000 重启后注册页面拒止人话抽看（ship 后：对含 project.json 仓走注册表单见 project.existing_ledger 人话呈现）；⑧enhancement 分流确认（范围外缺口登记不当契约）；⑨裁决项 §9 逐项裁定落 close 摘要。"
+  }
+ ]
+}

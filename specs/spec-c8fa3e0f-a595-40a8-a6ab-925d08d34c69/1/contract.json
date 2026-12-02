@@ -1,0 +1,130 @@
+{
+ "contract_id": "t35-deploy-defects-os-port-audit-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md",
+   "hints-portability-addendum.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL 指向被测服务自引用；本案五案全部 in-proc/子进程/本地 git 夹具，不占用 8000、不需常驻活体服务",
+   "state_repo": "SIGNET_STATE_REPO 指向可弃置状态仓克隆（字面环境钉名；本案五案均不读状态仓内容——注册探针夹具自建临时 bare 远端与临时 HOME）",
+   "platform_repo": "SIGNET_PLATFORM_REPO 只定位平台被测代码与静态锚/扫描读取面（夹具 sys.path、子进程 cwd、projects 三文件与 skills/tests/README 读取），禁止硬编码绝对路径；run2 指向临时 git worktree（应用 task-draft §6 参考修订），平台仓工作副本零改动",
+   "allowed_env_os": "allowed_env 按执行宿主 OS 取标准集（#87/T34 口径）：本 contract 按 Windows 宿主声明（Windows 9 项 + SIGNET 三件套 + PYTHONUTF8）；Linux 宿主执行 verify 须以 Linux 标准 6 项（PATH/HOME/USER/LANG/LC_ALL/TMPDIR）重声明（refreeze 通道，裁决项-9）"
+  },
+  "setup_command": null
+ },
+ "assets": {
+  "task-draft.md": "5a3a122307929424e55818b0813cca6ad2aefcdeb65e381aa0166024fea85e8b",
+  "hints-portability-addendum.md": "b272cc8db93667066461926f29f7cada8f238d80b0e5715d8a6da82d38835ccd",
+  "case_t35_common.py": "47ff3ec5c6a64cc70b77e615a99825bc2d5f98475c4809aa231e49947aaebaab",
+  "case-askpass-exec-bit.py": "ed601cf05e62647be3c49cb49a4ecadf69d7557a4aca1844faa3c4842753d65c",
+  "case-register-existing-ledger.py": "97fcf6bbbe883180a97920cbf946e54122156ee92c7c70f30bb4cb9ad5488d3e",
+  "case-os-port-audit-anchors.py": "e8ec3e1b6bc07bdcd22bc26d51c4768f62eb060d534f1b28777320ac9cabeda5",
+  "case-regression-guard.py": "93a69377431b255b946624dd199f1cebd6d84e9bda4fc8682d71da50ec42d7b4",
+  "case-quick-layer-green.py": "92c2d7517328a28e11675f19f915d25018f714cb97635fd2e04c43b5135db2bb"
+ },
+ "cases": [
+  {
+   "case_id": "case-askpass-exec-bit",
+   "title": "AC-01（must）：askpass 脚本 POSIX 执行位（§15 #89）——P1 write_askpass_script chmod 间谍钉 0o700〔基线=0o600〕+ P2 _probe_clone 钉 0o700〔基线=零调用〕+ POSIX st_mode&0o111 断言（Windows 分支跳过 mode 仅钉调用）",
+   "command": [
+    "python",
+    "case-askpass-exec-bit.py"
+   ],
+   "fixtures": [
+    "case-askpass-exec-bit.py",
+    "case_t35_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-register-existing-ledger",
+   "title": "AC-02（must）：注册既有账本仓硬拒（§15 #90）——F1 异账本夹具仓拒 project.existing_ledger+零 push+零残留〔基线红=应拒未拒+毁账实证 sha 推进/events 3→1/身份改写/残留〕；F2 全新空仓注册回归（两态绿）；F3 非账本既有内容仓显式 add 锚（基线变体相关色，修后恒绿）；声明 timeout 180（三注册探针+Windows 瞬时锁重试冗余，run1 20.4s/run2 17.9s）",
+   "command": [
+    "python",
+    "case-register-existing-ledger.py"
+   ],
+   "fixtures": [
+    "case-register-existing-ledger.py",
+    "case_t35_common.py"
+   ],
+   "timeout_seconds": 180,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-os-port-audit-anchors",
+   "title": "AC-03（must）：OS 移植审计事实锚 + normalize POSIX 语义——A1 askpass 写盘点恰 2 处+shebang/A2 专有 API 零命中/A3 秘密文件写盘通道/A4 normalize 消费方唯一面/A5 task-draft 审计表六维在档（现行即绿）；P1 normalize POSIX 语义〔基线红=2 断言：lower 判等+反斜杠子路径分隔符〕/P2 Windows 语义零回退守护",
+   "command": [
+    "python",
+    "case-os-port-audit-anchors.py"
+   ],
+   "fixtures": [
+    "case-os-port-audit-anchors.py",
+    "case_t35_common.py",
+    "task-draft.md"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-regression-guard",
+   "title": "AC-04（must-not）：注册/凭据/骨架既有行为与计数钉零回退——tests 10/13+快速层 collect 34+CLI 23/12+sigt-reissue 硬拒 --actor；askpass 模板四锚/_shquote/git_auth_env 三件套/remote_auth_args/server-secret 0600 守护；注册校验序五门 in-proc；骨架六件/四目录/内容锚（现行即绿守护）",
+   "command": [
+    "python",
+    "case-regression-guard.py"
+   ],
+   "fixtures": [
+    "case-regression-guard.py",
+    "case_t35_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-quick-layer-green",
+   "title": "AC-05（must）：快速层整层绿——python -m tests.run quick 退出 0 + 末行 ok:true + count=34（#89/#90 修复后两 register 消费面与 askpass sh 直跑案零回退；run1 49.3s/run2 47.9s，整层执行类声明超时 600s）",
+   "command": [
+    "python",
+    "case-quick-layer-green.py"
+   ],
+   "fixtures": [
+    "case-quick-layer-green.py",
+    "case_t35_common.py"
+   ],
+   "timeout_seconds": 600,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}
