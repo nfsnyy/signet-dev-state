@@ -1,0 +1,11 @@
+case_id: case-windows-set-guard
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-windows-set-guard.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 3.8, "case": "case-windows-set-guard"}
+
+
+--- stderr ---
+
