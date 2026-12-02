@@ -1,0 +1,296 @@
+# T33 实现轮变更清单（agent-t33, 2026-12-02T01:06:17Z）
+
+## 应用方式
+workspaces/t33-impl/apply_reference_edits.py（t33-init 参考修订副本，EDITS[4]/[7] 按裁决项-7 以 README PR 合并后文本 e7d908d 重录，AC-04 行为锚不破）→ 16 对 old→new 唯一匹配替换 + 新建 .gitattributes，共 17 项，应用输出 ok:true pairs=17
+
+## py_compile
+aidev/web/context.py aidev/service/sync.py aidev/web/pages.py aidev/web/server.py tests/test_operator_skill.py tests/test_skill.py → OK
+
+## git status --short（分支 feature/t33-platform-tiny-batch @ e7d908d）
+ M README.en.md
+ M README.md
+ M aidev/service/sync.py
+ M aidev/web/context.py
+ M aidev/web/pages.py
+ M aidev/web/server.py
+ M skills/aidev-agent/SKILL.md
+ M skills/aidev-operator/SKILL.md
+ M tests/test_operator_skill.py
+ M tests/test_skill.py
+?? .gitattributes
+?? signet-client-v1.0.0.zip
+
+## git diff --stat
+ README.en.md                   |  8 ++---
+ README.md                      |  8 ++---
+ aidev/service/sync.py          | 10 +++++-
+ aidev/web/context.py           | 75 ++++++++++++++++++++++--------------------
+ aidev/web/pages.py             |  5 +++
+ aidev/web/server.py            |  2 +-
+ skills/aidev-agent/SKILL.md    |  2 +-
+ skills/aidev-operator/SKILL.md |  3 +-
+ tests/test_operator_skill.py   |  4 +++
+ tests/test_skill.py            |  4 +++
+ 10 files changed, 74 insertions(+), 47 deletions(-)
+
+## .gitattributes（新建）内容
+* text=auto eol=lf
+
+## git diff 全文
+diff --git a/README.en.md b/README.en.md
+index ba285ab..916ecfd 100644
+--- a/README.en.md
++++ b/README.en.md
+@@ -22,11 +22,11 @@ A lightweight human-AI collaborative development platform backed by a Git state
+ The platform runs as a persistent HTTP service; the CLIs are thin shells (argument parsing + HTTP + JSON passthrough, no business logic):
+ 
+ ```bash
+-python -m aidev.web.server --port 8000 --repo <state-repo-path>   # explicit repo binding; code changes take effect only after restart
+-python -m aidev.web.server --host 127.0.0.1 --port 8000
++python -m aidev.web.server --port 8000                      # zero-binding start (recommended for new users): register and switch the active project on /projects afterwards
++python -m aidev.web.server --port 8000 --repo <state-repo-path>   # optional: bind the default project (legacy deployments); code changes take effect only after restart
+ ```
+ 
+-- The service binds the **default project** (the builtin one) via `--repo` (or `SIGNET_STATE_REPO`); other registered projects are resolved by **logical project_id** — an explicit `repo=<project_id>` in the request takes precedence, omission falls to the bound repo, and a task id can also be looked up across the registry (project boundaries enforced). **Restart the service after any platform code change** — code loads at startup only.
++- Startup does **not** require a bound repo: start without `--repo`, then register a project on `/projects` and switch the active project — an omitted `repo` first falls to the session **active project** (registry clone), then the bound repo, or a task id can be looked up across the registry (project boundaries enforced); an unbound host with no active project returns the guided error `repo.no_active_project`. `--repo` (or `SIGNET_STATE_REPO`) is an **optional** convenience binding the default project (the builtin one) for legacy deployments; an explicit `repo=<project_id>` in the request takes precedence, and on an unbound host an explicit filesystem-path repo keeps the legacy direct-use semantics. **Restart the service after any platform code change** — code loads at startup only.
+ - `SIGNET_PLATFORM_REPO` is unrelated to binding: it only helps the runner/CLI locate the **code under test** (platform repo working copy); the server never treats it as the state repo.
+ - Liveness probe: `GET /api/health` returns `{"status": "ok"}`, anonymous.
+ - Except anonymous surfaces (`/api/health`, `/api/login`, `/guide`, norms/client download), all `/api/*` endpoints require credentials — missing/bad credentials get a 401 JSON. Three credential forms: `Authorization: Bearer` session token, Bearer PAT (`pat-` prefix), or a sigt capability token (task-scoped).
+@@ -63,7 +63,7 @@ The CLI resolves the service address in this order:
+ 2. `base_url` in `~/.signet/client.json`.
+ 3. Default `http://127.0.0.1:8000`.
+ 
+-The `--repo` argument accepts only a **logical project_id** or omission (omission falls to the server-bound repo); filesystem path forms get 400 `repo.invalid_identifier`.
++The `--repo` argument accepts only a **logical project_id** or omission — omission falls to the session active project first, then the server-bound repo (an unbound host with no active project returns the guided error `repo.no_active_project`); on a bound host filesystem path forms get 400 `repo.invalid_identifier`, while an unbound host keeps legacy direct-use semantics.
+ 
+ ## Task Lifecycle
+ 
+diff --git a/README.md b/README.md
+index 3f53003..80969aa 100644
+--- a/README.md
++++ b/README.md
+@@ -22,11 +22,11 @@
+ 平台以常驻 HTTP 服务形式运行，CLI 只是薄壳客户端（参数解析 + HTTP 请求 + JSON 透传，不含业务逻辑）：
+ 
+ ```bash
+-python -m aidev.web.server --port 8000 --repo <状态仓路径>   # 显式绑仓，重启后代码变更才生效
+-python -m aidev.web.server --host 127.0.0.1 --port 8000
++python -m aidev.web.server --port 8000                      # 零绑仓启动（新用户推荐）：启动后到 /projects 注册并切换活动项目
++python -m aidev.web.server --port 8000 --repo <状态仓路径>   # 可选：绑定默认项目（老部署兼容）；代码变更重启后生效
+ ```
+ 
+-- 服务用 `--repo` 启动参数（或 `SIGNET_STATE_REPO` 环境变量）**显式绑定**默认项目（内置项目）的状态仓；已注册的其它项目按**逻辑 project_id** 分流定位——请求带显式 `repo=<project_id>` 时尊重请求，省略时落绑定仓，或按任务 id 在注册表内全局检索（带项目边界）。平台仓代码变更后**必须重启服务**才生效。
++- 启动**不以绑仓为前置**：无 `--repo` 启动后，按引导在 `/projects` 注册项目并切换活动项目即可开工——省略 `repo` 的请求先落会话**活动项目**（注册表克隆），再落绑定仓，或按任务 id 在注册表内全局检索（带项目边界）；未绑定宿主无活动项目时报引导性错误 `repo.no_active_project`。`--repo` 启动参数（或 `SIGNET_STATE_REPO` 环境变量）为**可选**便利项：绑定默认项目（内置项目）的状态仓，老部署兼容；请求带显式 `repo=<project_id>` 时尊重请求，未绑定宿主上显式路径形态 repo 维持老部署本地仓直用语义。平台仓代码变更后**必须重启服务**才生效。
+ - `SIGNET_PLATFORM_REPO` 与绑定无关：仅供 runner/CLI 定位**被测代码**（平台仓工作副本），服务端不把它当状态仓。
+ - 存活探针：`GET /api/health` 返回 `{"status": "ok"}`，公开无鉴权。
+ - 除 `/api/health`、`/api/login`、`/guide`、规范/客户端下载等匿名面外，全部 `/api/*` 端点一律要求凭据：无凭据/坏凭据返回 401 JSON。凭据形态三选一：`Authorization: Bearer` 会话令牌、Bearer PAT（`pat-` 前缀）、sigt 能力令牌（任务绑定面）。
+@@ -63,7 +63,7 @@ CLI 以如下顺序确定服务地址：
+ 2. `~/.signet/client.json` 中的 `base_url`。
+ 3. 默认 `http://127.0.0.1:8000`。
+ 
+-`--repo` 参数只接受**逻辑 project_id** 或省略（省略落服务端绑定仓）；文件系统路径形态一律 400 `repo.invalid_identifier`。
++`--repo` 参数只接受**逻辑 project_id** 或省略——省略先落会话活动项目、再落服务端绑定仓（未绑定宿主无活动项目时报引导性错误 `repo.no_active_project`）；绑定宿主上文件系统路径形态一律 400 `repo.invalid_identifier`，未绑定宿主维持老部署本地仓直用。
+ 
+ ## 任务生命周期
+ 
+diff --git a/aidev/service/sync.py b/aidev/service/sync.py
+index 521dfd5..f5467e8 100644
+--- a/aidev/service/sync.py
++++ b/aidev/service/sync.py
+@@ -119,7 +119,15 @@ def _synchronize_core(repository, proposals, evidence_lookup, actor, push, works
+         proposals.sort(key=lambda item: (str(item.get("created_at") or ""), str(item.get("proposal_id") or "")))
+         events_file = event_path(repository)
+         existing_events = read_jsonl(events_file)
+-        processed = {item.get("proposal_id") for item in existing_events if item.get("proposal_id")}
++        # #78（T33）：duplicate 判定收窄为「已受理事件」——proposal.rejected 拒绝
++        # 事件不占用 processed，被拒提案在窗口条件满足后可补收（重估）；已受理
++        # 提案的幂等语义不回退（T32 close 实证：修门前拒绝事件使旧提案永远
++        # duplicate 不可补收，提案 c025873e 两次 sync 均 duplicate、零新事件）。
++        processed = {
++            item.get("proposal_id")
++            for item in existing_events
++            if item.get("proposal_id") and item.get("event_type") != "proposal.rejected"
++        }
+         new_events = []
+         results = list(presorted_results or [])
+         changed_tasks = {}
+diff --git a/aidev/web/context.py b/aidev/web/context.py
+index e9b744f..71b81ee 100644
+--- a/aidev/web/context.py
++++ b/aidev/web/context.py
+@@ -55,48 +55,53 @@ def resolve_repo(app_ctx, request_repo, for_write=False, session=None):
+     ④ 命中注册表 → 该项目服务端克隆（读前 fetch 整合 / 写前 fetch+冲突裁决：
+     behind 自动 ff 整合，diverged 写动词拒 sync.diverged_remote 零副作用）；
+     ⑤ 未知逻辑 id → 404 repo.not_found（T16 钉名）。停用项目 → 409
+-    project.disabled（读写一律，零副作用）。未绑定服务维持本地仓直用语义。"""
++    project.disabled（读写一律，零副作用）。#80（T33）：注册表路由与绑定解耦——
++    未绑定服务省略 repo 先查会话活动项目（注册表克隆），无活动项目报引导性错误
++    repo.no_active_project；显式路径形态 repo 维持老部署本地仓直用语义，
++    --repo 降级为可选便利项。"""
+     configured_repo = app_ctx.configured_repo
+     request_repo = (request_repo or "").strip() or None
+-    if configured_repo:
+-        if not request_repo:
+-            active = (session or {}).get("active_project")
+-            if active:
+-                request_repo = active
+-            else:
+-                return configured_repo
+-        if is_path_form_repo(request_repo):
+-            raise PlatformError(
+-                "repo.invalid_identifier",
+-                "repo 仅接受逻辑 project_id 或省略（落会话活动项目/服务端绑定存储），文件系统路径形态一律拒绝",
+-                details={"repo": request_repo},
+-            )
+-        builtin_pid = project_metadata(configured_repo)
+-        if builtin_pid and request_repo == builtin_pid:
++    if not request_repo:
++        active = (session or {}).get("active_project")
++        if active:
++            request_repo = active
++        elif configured_repo:
+             return configured_repo
+-        record = project_store.get_project(request_repo)
+-        if record is None:
+-            raise NotFoundError(
+-                "repo.not_found",
+-                f"unknown repository project_id: {request_repo}",
+-                details={"repo": request_repo, "bound_project_id": builtin_pid},
+-            )
+-        if record.get("status") == "disabled":
++        else:
+             raise PlatformError(
+-                "project.disabled",
+-                f"project {request_repo} is disabled; all reads and writes are rejected",
+-                exit_code=3,
+-                details={"project_id": request_repo},
++                "repo.no_active_project",
++                "未配置默认项目：请先在 /projects 注册或切换活动项目，"
++                "或服务端以 --repo/SIGNET_STATE_REPO 绑定默认项目",
+             )
+-        clone = project_store.ensure_clone(record)
+-        project_store.fetch_integrate(clone, for_write=for_write)
+-        return str(clone)
+-    if not request_repo:
++    if configured_repo and is_path_form_repo(request_repo):
+         raise PlatformError(
+-            "git.not_repository",
+-            "未指定状态仓库：请在请求中提供 repo，或服务端以 SIGNET_STATE_REPO 启动",
++            "repo.invalid_identifier",
++            "repo 仅接受逻辑 project_id 或省略（落会话活动项目/服务端绑定存储），文件系统路径形态一律拒绝",
++            details={"repo": request_repo},
++        )
++    if not configured_repo and is_path_form_repo(request_repo):
++        # 老部署兼容：未绑定服务维持本地仓直用语义（--repo 降级为可选便利项）
++        return request_repo
++    builtin_pid = project_metadata(configured_repo) if configured_repo else None
++    if builtin_pid and request_repo == builtin_pid:
++        return configured_repo
++    record = project_store.get_project(request_repo)
++    if record is None:
++        raise NotFoundError(
++            "repo.not_found",
++            f"unknown repository project_id: {request_repo}",
++            details={"repo": request_repo, "bound_project_id": builtin_pid},
++        )
++    if record.get("status") == "disabled":
++        raise PlatformError(
++            "project.disabled",
++            f"project {request_repo} is disabled; all reads and writes are rejected",
++            exit_code=3,
++            details={"project_id": request_repo},
+         )
+-    return request_repo
++    clone = project_store.ensure_clone(record)
++    project_store.fetch_integrate(clone, for_write=for_write)
++    return str(clone)
+ 
+ 
+ def request_context(request):
+diff --git a/aidev/web/pages.py b/aidev/web/pages.py
+index e598ee4..a2075eb 100644
+--- a/aidev/web/pages.py
++++ b/aidev/web/pages.py
+@@ -302,6 +302,11 @@ def render_guide():
+         "<p>下载 <a href=\"/api/client/download\" download>signet-client zip（GET /api/client/download）</a>"
+         "——匿名可达的版本化薄客户端包（双角色 CLI 入口 + 公共客户端模块 + 空 workspaces 骨架）；"
+         "解压到本机任意目录，设环境变量 <code>SIGNET_BASE_URL</code> 指向平台地址即可使用。</p></div>"
++        "<div class=\"card\"><h2>首次部署：注册并切换活动项目</h2>"
++        "<p>平台以多项目注册表运行：服务首次启动后（未绑定默认项目时）请先在 "
++        "<a href=\"/projects\">/projects</a> 注册项目并切换活动项目——未注册前省略 "
++        "repo 的请求会收到引导性错误 <code>repo.no_active_project</code>；"
++        "已绑定默认项目的老部署跳过本步。</p></div>"
+         "<div class=\"card\"><h2>第一步：获取 skill</h2>"
+         "<p>下载 <a href=\"/api/skill\" download=\"SKILL.md\">SKILL.md（GET /api/skill）</a>"
+         "：平台唯一事实源的当前"
+diff --git a/aidev/web/server.py b/aidev/web/server.py
+index 577b667..335ffab 100644
+--- a/aidev/web/server.py
++++ b/aidev/web/server.py
+@@ -51,7 +51,7 @@ def main(argv=None):
+     parser.add_argument(
+         "--repo",
+         default=None,
+-        help="服务端状态仓绑定（等同 SIGNET_STATE_REPO；请求未提供可用 repo 时的落点）",
++        help="服务端默认项目绑定（等同 SIGNET_STATE_REPO；可选——省略 repo 的请求先落会话活动项目，无活动项目且未绑定时报引导性错误 repo.no_active_project）",
+     )
+     arguments = parser.parse_args(argv)
+     startup_skill_check()
+diff --git a/skills/aidev-agent/SKILL.md b/skills/aidev-agent/SKILL.md
+index 683dbcc..fd2bd1b 100644
+--- a/skills/aidev-agent/SKILL.md
++++ b/skills/aidev-agent/SKILL.md
+@@ -43,7 +43,7 @@ whenToUse: 当任务位于 aidev 工作区（目录里含 task.md、AGENTS.md、
+ | `sigt-reissue` | 按 task_id 重发该任务 sigt——执行者身份由服务端派生自最近一次 claim 记录（CLI 无 `--actor`）；服务端实际仅本人交互登录可用，agent 面调用一律 403 | `--task-id`（`--repo` 可省略） | 服务端仅本人登录 |
+ | `health` | 检查平台服务连通性（只读探针） | 无 | 无 |
+ 
+-- `log`/`status` 的 `--repo` 口径：传逻辑 project_id 或省略（省略=服务端绑定存储）；文件系统路径形态服务端一律 400 `repo.invalid_identifier`。
++- `log`/`status` 的 `--repo` 口径：传逻辑 project_id 或省略（省略=会话活动项目→服务端绑定存储；未绑定宿主无活动项目时报引导性错误 `repo.no_active_project`）；文件系统路径形态服务端一律 400 `repo.invalid_identifier`（未绑定宿主老部署直用除外）。
+ 
+ operator 面动词（`init-repository/init-task/freeze/refreeze/sync/verify/reject/close/ship/void/adjudicate/veto/inbox/login/user-create/user-disable/user-reset-password/user-list/doc-get/doc-put/requirement-closeout`）**不是你用的**，不要尝试调用。
+ 
+diff --git a/skills/aidev-operator/SKILL.md b/skills/aidev-operator/SKILL.md
+index fb5c9b7..47eb613 100644
+--- a/skills/aidev-operator/SKILL.md
++++ b/skills/aidev-operator/SKILL.md
+@@ -104,8 +104,9 @@ python aidev-agent.py login --user nfsnyy --password '<口令，hints.md/口头
+ ```
+ 
+ - Git Bash 环境变量路径一律 `C:/` 形态（`/c/...` 静默失效）。
+-- **远程就绪（api-remote-ready 已落地）**：`--repo` 只接受 **repo 逻辑 id**（绑定仓 project.json 的 project_id）或省略——省略一律落服务端绑定存储（SIGNET_STATE_REPO）；文件系统路径形态（盘符/POSIX 绝对/相对）一律 400 `repo.invalid_identifier`，未知逻辑 id 404 `repo.not_found`。CLI 与服务可跨机部署，不依赖共享文件系统。三件套与资产经内容上传（freeze/refreeze/veto-propose 随件携带 `card_sha256`/`contract_sha256`/`mapping_sha256` 摘要 + `[{"path","sha256"}]` 资产清单，服务端逐件校验，不符即 `c3.content_hash_mismatch`）；`--workspace` 自此纯客户端本地使用、不出网——投影由 CLI 在动词成功后经任务包读面拉取自行落盘，服务端零写 client 工作区。
++- **远程就绪（api-remote-ready 已落地）**：`--repo` 只接受 **repo 逻辑 id**（绑定仓 project.json 的 project_id）或省略——绑定宿主省略落会话活动项目→服务端绑定存储（SIGNET_STATE_REPO）；文件系统路径形态（盘符/POSIX 绝对/相对）一律 400 `repo.invalid_identifier`，未知逻辑 id 404 `repo.not_found`。CLI 与服务可跨机部署，不依赖共享文件系统。三件套与资产经内容上传（freeze/refreeze/veto-propose 随件携带 `card_sha256`/`contract_sha256`/`mapping_sha256` 摘要 + `[{"path","sha256"}]` 资产清单，服务端逐件校验，不符即 `c3.content_hash_mismatch`）；`--workspace` 自此纯客户端本地使用、不出网——投影由 CLI 在动词成功后经任务包读面拉取自行落盘，服务端零写 client 工作区。
+ - **需求动词显式钉 repo=project_id**（#68①）：需求 create/update/submit/confirm 不带 repo 时落会话活动项目（缺省=内置绑定仓）——多项目/净室旅程静默写错项目、req 对账断链；一律显式钉 `repo=<逻辑 project_id>`。
++- **未绑定宿主（#80/T33 起）**：服务可以无 `--repo`/SIGNET_STATE_REPO 零绑仓启动（新用户零障碍）——省略 repo 先落会话活动项目（注册表克隆），无活动项目报引导性错误 `repo.no_active_project`（指引 /projects 注册或切换活动项目）；显式路径形态 repo 维持老部署本地仓直用（tests/helpers.py 快速层同语义依赖）。
+ - 8000 常驻服务：`SIGNET_STATE_REPO=<状态仓> SIGNET_PLATFORM_REPO=<平台仓> python -m aidev.web.server --port 8000`（后台）。**平台仓代码变更后必须重启才生效**；服务重启不动账本。**close --ship 后必须重启 8000 簿记服务**（仪式化防版本漂移；若 ship 前后平台仓代码内容零变更——如交付面未变的返场回合——可豁免并在 close 摘要注明）。verify/freeze/refreeze 等验收类动词执行前，先探针确认被测实例代码版本不早于本轮首个平台改动（stale-service 三连事故教训，根治=债务 #42 服务版本自检）。
+ - commit 身份：`-c user.name='nfsnyy' -c user.email='nfsnyy@signet.local'`；签名约定：H1/H2 双签 nfsnyy（用户对话中明确"签"后代为执行）。
+ 
+diff --git a/tests/test_operator_skill.py b/tests/test_operator_skill.py
+index 95ae9a5..f2904b6 100644
+--- a/tests/test_operator_skill.py
++++ b/tests/test_operator_skill.py
+@@ -95,6 +95,10 @@ class OperatorSkillDriftTests(unittest.TestCase):
+         # （并入既有用例——方法计数钉 13，新增方法会破钉扎计数）。
+         for token in ("requirement-closeout", "需求关账检查", "条目覆盖率"):
+             self.assertIn(token, self.body)
++        # T33/#80 防漂移锚：未绑定宿主语义注记在场 + 绑定启动命令保留
++        # （并入既有用例——方法计数钉 13）。
++        for token in ("未绑定", "活动项目", "SIGNET_STATE_REPO=<状态仓>"):
++            self.assertIn(token, self.body)
+ 
+     def test_sigt_machinery_documented(self):
+         for token in ("/claims", "mint_sigt", "handoff_token", "单行勿折行"):
+diff --git a/tests/test_skill.py b/tests/test_skill.py
+index ee3e05e..2b669ff 100644
+--- a/tests/test_skill.py
++++ b/tests/test_skill.py
+@@ -156,6 +156,10 @@ class SkillDriftTests(unittest.TestCase):
+         # T32/#75-CLI 防漂移锚：@文件间接读取（并入既有用例——方法计数钉 10）。
+         for token in ("@<文件>", "sigt.file_missing"):
+             self.assertIn(token, self.body)
++        # T33/#80 防漂移锚：--repo 省略口径活动项目优先 + 引导性错误码
++        # （并入既有用例——方法计数钉 10）。
++        for token in ("活动项目", "repo.no_active_project"):
++            self.assertIn(token, self.body)
+ 
+ 
+ if __name__ == "__main__":
