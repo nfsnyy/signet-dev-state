@@ -1,0 +1,11 @@
+case_id: case-register-existing-ledger
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-register-existing-ledger.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 25.8, "case": "case-register-existing-ledger"}
+
+
+--- stderr ---
+

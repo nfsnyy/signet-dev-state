@@ -1,0 +1,11 @@
+case_id: case-askpass-exec-bit
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-askpass-exec-bit.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 1.4, "case": "case-askpass-exec-bit"}
+
+
+--- stderr ---
+

@@ -22,10 +22,10 @@
     },
     "spec_id": "spec-c8fa3e0f-a595-40a8-a6ab-925d08d34c69"
   },
-  "state": "Implemented",
+  "state": "Verified",
   "task_id": "task-9e189742-91aa-47e1-84a6-5fae717dbdcf",
   "title": "T35 部署验证缺陷修复与同类全扫（§15 #89/#90 + OS 移植审计）：askpass 执行位 + 注册既有账本拒止 + 权限/路径语义全仓审计 + 核查清单制度化",
-  "updated_at": "2026-12-02T07:58:29.589Z"
+  "updated_at": "2026-12-02T08:04:55.344Z"
 }
 ---
 # T35 部署验证缺陷修复与同类全扫（§15 #89/#90 + OS 移植审计）任务草稿
