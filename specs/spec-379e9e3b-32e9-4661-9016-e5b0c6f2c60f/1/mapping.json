@@ -1,0 +1,10 @@
+{
+ "mapping_id": "t38-freeze-interfaces-robustness-mapping",
+ "rows": [
+  {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-13"], "case_ids": ["case-type-as-list"]},
+  {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-13"], "case_ids": ["case-interfaces-keys"]},
+  {"criterion_id": "AC-03", "manual": false, "reqs": ["REQ-13"], "case_ids": ["case-full-endpoints-freeze"]},
+  {"criterion_id": "AC-04", "manual": false, "reqs": ["REQ-13"], "case_ids": ["case-c2-regression-guard"]},
+  {"criterion_id": "AC-05", "manual": true, "reqs": ["REQ-13"], "case_ids": []}
+ ]
+}

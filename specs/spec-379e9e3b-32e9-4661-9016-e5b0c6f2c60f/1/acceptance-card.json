@@ -1,0 +1,37 @@
+{
+ "card_id": "t38-freeze-interfaces-robustness-card",
+ "title": "T38 freeze/refreeze interfaces 校验健壮性修复（REQ-13：F-07 type-as-list TypeError 干净拒 + F-08 三键在场性校验，P0 阻断 novel foundation freeze）",
+ "verify_notes": "验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 freeze_task/refreeze_task 定位被测代码，sys.path 注入；禁硬编码绝对路径）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（verify 编排惯例；本批用例自建临时 git 仓+临时 HOME，零状态仓写入、零服务依赖，SIGNET_BASE_URL 不需要）。3) 8000 保持空闲（本地验收惯例；本批用例不占端口）。4) allowed_env 按 Windows 宿主声明（SIGNET_PLATFORM_REPO+9 项）；Linux 宿主执行 verify 须以 Linux 标准 6 项重声明（refreeze 通道）。5) 红态声明（§2.4）：AC-01/AC-02 基线红=债务本体（stage=assert 真红：AC-01 四变体全 TypeError 逃逸、AC-02 八变体应拒实冻）；AC-03/AC-04 现行即绿守护面；fixture 失败一律 ok:false+stage=fixture，ok:true 仅 stage=assert，验收对账先剔除 stage=fixture 型。6) 回归口径（§2.3）：快速层全绿 + 集成层影响面关联子集（影响面=aidev/specs.py 校验函数族，关联集成案实现轮按 delta 点名）；禁无差别『全量回归』。7) 时长纪律（§2.2）：四案均声明 cases[].timeout_seconds（估算见 task-draft 用例表，起草轮实测 ①~25s/②~15s/③~45s/④~75s）；argv[0]='python' 跨 OS 可执行名注记（#93）。8) 计数钉：双 CLI 动词集 operator 25/agent 12 + 快速层 collect=34（AC-04 承载，freeze 前复测钉入）。9) 基线 HEAD=e767fe6；code_class=true（平台代码改动面），freeze 后 operator 簿记补旗标，attest 口径=#55。10) interface_class=false（内部校验修复，无端点/表单/事件面变更），interfaces 显式 null。11) 裁决项（task-draft §裁决项）待 owner 裁定：草案按建议裁决落笔（①干净拒 ②c2.interfaces_invalid ③裁剪最小契约）；任一翻案对应断言翻转已在用例 docstring 注明，refreeze 通道修订。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-13"],
+   "text": "F-07 修复：interfaces 内 JSON Schema \"type\" 为列表（可空写法 [\"object\",\"null\"] 等）时，freeze/refreeze 不再以 TypeError: unhashable type 'list' 崩溃——按裁决项-1 处置（建议=干净拒：c2.interfaces_invalid，错误消息人话、指明不支持联合类型并给出声明位置）；任何 interfaces 输入不得有非 PlatformError 异常逃逸出校验链，拒绝时账本零写入。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-13"],
+   "text": "F-08 修复：interfaces 缺 endpoints/forms/events 任一键、或任一键为 null 时拒冻（错误码按裁决项-2，建议=c2.interfaces_invalid——形状错误非缺席）；携带即按 §2.1 范式校验，与 interface_class 无关；三键齐全且为空列表仍为合法形态不得误伤。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-13"],
+   "text": "合法完整 endpoints 契约（裁剪自 novel-platform-foundation 真实契约：路径模板、嵌套 properties/required/const、auth 矩阵、空 forms/events 列表）freeze 与 refreeze 均成功——修复对合法契约零误伤。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must-not",
+   "reqs": ["REQ-13"],
+   "text": "既有 c2 拒绝面零回退：T12 冻结契约钉死的 22 探针（17 invalid + 4 conflict + 整体类型非法 + 合法范式）错误码逐一不变；interface_class=true 且 interfaces 整体缺席仍 c2.interfaces_missing；计数钉 25/12/34（operator 动词/agent 动词/快速层案数）不漂移。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-13"],
+   "text": "同族隐患全扫留档：对 _validate_schema_subset 与 validate_interfaces 全函数做「不可哈希对象进 set/dict 成员测试」逐行扫描，结论表（命中/安全+理由）入交付物，验证人审阅签署。【人工】"
+  }
+ ]
+}
