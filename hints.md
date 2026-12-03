@@ -227,3 +227,6 @@
 6. **可执行解析**：`shutil.which`（双 OS 正确）优先于字面名假设；禁 `.exe`/`PATHEXT`/`cmd /c` 字面；合同 cases argv[0] 用 `"python"` 在仅 python3 的 Linux 宿主解析失败——新合同注记跨 OS 可执行名（历史合同不动）；shebang 脚本经 `sh <script>` 调用无执行位要求、经 exec 调用必须有执行位（与维 3 联动）。
 
 执行纪律：移植类派活卡「失效面盘点」节必须附本清单逐维结论（命中表+分流），缺表不接受解释性放行；环境经验文本改动按维 2/5 复核双 OS 口径；本清单随平台演进增补（走 hints-proposal/enhancement 通道）。
+
+- `aidev-agent.py log` 的 `--repo` 为必填（argparse 层），省略报用法错而非引导性错误——与 status/submit 自动附带口径不同，新 session 易踩（T36 登记）。
+- 复核「计数钉」时 25/12=双 CLI 动词集（`--help` 动词枚举计数），不是集成层案数；集成层现行 41 案/13 模块（T36 登记，原 23/12 随 release-lease/renew-lease 落地更新为 25/12）。
