@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-12-03T06:43:06.996Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-04T06:43:06.996Z",
+    "expires_at": "2026-12-04T06:43:58.286Z",
     "proposal_id": "proposal-c8b6b31b-74b9-4472-8c22-320a3219c373"
   },
   "owner": "nfsnyy",
@@ -29,7 +29,7 @@
   "state": "In Progress",
   "task_id": "task-98bfbfc3-5fbb-4f13-ae1f-b3f1929c445a",
   "title": "freeze/refreeze interfaces 校验健壮性修复（REQ-13：F-07 endpoints 处理 TypeError + F-08 缺键宽松，P0 阻断 novel foundation freeze）",
-  "updated_at": "2026-12-03T06:43:06.996Z"
+  "updated_at": "2026-12-03T06:43:58.335Z"
 }
 ---
 # freeze/refreeze interfaces 校验健壮性修复（REQ-13：F-07 endpoints 处理 TypeError + F-08 缺键宽松，P0 阻断 novel foundation freeze）
