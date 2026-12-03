@@ -1,17 +1,19 @@
 ---
 requirement_id: operator-session-credentials
 title: Operator session 凭证：PAT 权限矩阵与验收凭据衔接
-status: draft
+status: submitted
 priority: P1
 owner: nfsnyy
 source: 讨论沉淀
 created_at: 2026-11-17T01:06:36.000Z
-updated_at: 2026-11-24T10:56:04.272Z
+updated_at: 2026-12-03T01:20:00.000Z
 ---
 
 ## 背景
 
 T15 正式验收前，operator 服务重启导致旧登录令牌失效。改用 PAT 后发现：当时 PAT 只能调用需求 create/update/submit，其它端点一律 403，无法支撑 operator session 的日常操作。
+
+2026-12-03 dogfood 实证（novel-assistant 项目远程部署）：PAT 可操作面过小，operator session 最终仍退回用户名密码登录——本需求从 draft 转 submitted 排期。矩阵起草时须把 REQ-11④ 新增的 operator 租约救济动词（释放/续期）一并纳入覆盖。
 
 既有 requirement-management REQ-1 将 PAT 定义为需求起草令牌，该需求已经关闭，不重写历史验收范围。设计稿中的 VTKT 尚未实现。2026-11-17 owner 已选择为 PAT 增加显式逐任务验收 scope。
 
