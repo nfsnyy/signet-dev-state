@@ -1,0 +1,67 @@
+{
+ "card_id": "t37-operator-bootstrap-card",
+ "title": "T37 operator 上岗自举批（REQ-12：operator skill 入分发面双角色化 + operator手册重同步 + /guide operator 入场旅程 + 注册动线/文案人话化 + veto 自批通道与冷却 env 化 + #101 租约模板搭车）",
+ "verify_notes": "验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 aidev 模块与自建 uvicorn 临时端口实例定位被测代码，sys.path 注入；禁硬编码绝对路径）。2) 全部用例自建临时 git 状态仓 + 临时 HOME（isolate_home），零真实状态仓写入、零真实 HOME 触碰、零外部服务依赖；SIGNET_STATE_REPO/SIGNET_BASE_URL 不需要。3) 8000 保持空闲（本地验收惯例；用例一律 uvicorn port=0 临时端口，不占 8000）。4) allowed_env 按 Windows 宿主声明（SIGNET_PLATFORM_REPO+9 项）；Linux 宿主执行 verify 须以 Linux 标准 6 项重声明（refreeze 通道）。5) 红态声明（§2.4）：AC-01~AC-07 基线红=需求本体（stage=assert 真红，逐条红理由见起草轮 evidence/red-smoke.log 与 task-draft 用例表）；AC-08/AC-09 现行即绿守护面（AC-09 仅探针⑥红=ack 通道缺席，①~⑤ 安全门现行即绿）；fixture 失败一律 ok:false+stage=fixture，ok:true 仅 stage=assert，验收对账先剔除 stage=fixture 型。6) 回归口径（§2.3）：快速层全绿 + 集成层影响面关联子集（影响面=aidev/distribution.py、aidev/web/routes_core.py、aidev/web/pages.py、aidev/web/context.py、aidev/web/routes_pages.py、aidev/vetoes.py、aidev/web/routes_lifecycle.py、signet_client/cli.py（veto 选项面），关联集成案实现轮按 delta 点名）；禁无差别『全量回归』。7) 时长纪律（§2.2）：九案起草轮实测均 <25s（最长 case-veto-self-approve ≈20s），均声明 cases[].timeout_seconds=120（guard 案含 quick collect 子进程声明 300）；argv[0]='python' 跨 OS 可执行名注记（#93）。8) 计数钉：双 CLI 动词集 operator 25/agent 12 + 快速层 collect=34（AC-08 承载；veto 新选项 --self-approve-ack 是参数不是动词，计数钉不随动；起草轮基线 HEAD=321c4c3 实测 25/12/34 全绿）。9) 基线 HEAD=321c4c3（派活卡写 e767fe6，起草轮实测已漂移，以实测为准入档）；code_class=true（平台代码+skill/文档改动面），freeze 后 operator 簿记补旗标，attest 口径=#55。10) interface_class 裁决项-6（建议=true：/api/skill 增 role 参数面 + /api/vetoes 增 self_approve_ack 字段面，contract 已按建议携 interfaces EP-01/EP-02 草案；若裁=false 则 interfaces 置 null，端点面由机测案承载）。11) 裁决项（task-draft §裁决项）待 owner 裁定：草案按建议裁决落笔（①?role=operator ②匿名可读 ③手册全文重写 ④/guide 并列节 ⑤注册自动设活动项目 ⑥interface_class=true ⑦env 名 SIGNET_VETO_DELAY_HOURS+非法值回落 24）；任一翻案对应断言翻转已在用例 docstring 注明，refreeze 通道修订。12) 明确不做（范围闸 #47）：#102② 活动项目持久化 per-user（涉存储面，§15 单独评估）；F-11 建议③『判据零变更仅修用例缺陷』冷却豁免（缓行另立）——实现轮顺手实现即越界。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-12"],
+   "text": "/api/skill 双角色化：operator skill 可经分发端点获取（形态按裁决项-1，建议 GET /api/skill?role=operator），响应=标识行 <!-- signet-skill v{version}@{commit} --> + 仓内 skills/aidev-operator/SKILL.md 逐字节（事实源单份，禁第二份拷贝，distribution.read_skill 机制泛化）；缺省与显式 role=agent 现行行为逐字节零回退；未知 role 干净拒（建议 400 skill.invalid_role）；operator skill 关键章节锚（动词表/岗位边界/对账清单）在场；匿名可读（裁决项-2，与 agent skill 同口径）。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-12"],
+   "text": "doc/operator手册.md 以 skills/aidev-operator/SKILL.md 为准重同步（#95，裁决项-3 建议=全文重写）：①「建 agent-tN 账号+收官 disable」旧纪律清除（凭票零登录 sigt 单轨取代）；②mint_sigt 本地重铸段退役、改指 sigt-reissue；③硬编码平台仓绝对路径清除（示例 OS 中性）；④手册头部「权威以 skill 为准」声明保留。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-12"],
+   "text": "/guide 补 operator 入场旅程节（裁决项-4 建议=与 agent 三步并列节，页面零新路由）：拿 operator skill（新分发端点）→ login/PAT → 建任务/派活/验收动线，文案级呈现；agent 既有节（第零步~第三步）零回退。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-12"],
+   "text": "注册动线引导与错误消息人话化（#102①③）：①注册成功后自动设为活动项目 + 成功提示一句（裁决项-5 建议形态；备选=成功页显式「切换到该项目」引导）；②repo.no_active_project 错误消息区分「会话活动项目」与「绑定默认」两概念、文案人话化——旧混称句「未配置默认项目」退役。#102②（活动项目持久化 per-user）不入本批。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-12"],
+   "text": "搭车 #101：skills/aidev-operator/references/command-templates.md 补 release-lease/renew-lease 模板节（与其他动词模板节同构的独立节标题），含 409 lease.not_active 与 403 拒止面（仅本人交互登录）说明。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-12"],
+   "text": "veto approve 显式自批通道（REQ-12⑥a）：CLI veto --self-approve-ack \"<理由>\"（卡面钉名）；携 ack 的本人 approve 成功，veto 记录（vetoes.jsonl）与 veto.approved 事件 payload 留痕 self_approved:true + 理由；他人 approve 不需 ack 且不留 self_approved 标记（多人语义零回退）。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": ["REQ-12"],
+   "text": "VETO_DELAY_HOURS env 化（REQ-12⑥b，#46）：冷却时长从环境变量读取（建议命名 SIGNET_VETO_DELAY_HOURS，裁决项-7），缺省 24 不回退；env=1/0 按声明取值生效；非法值回落 24（建议裁决）。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must-not",
+   "reqs": ["REQ-12"],
+   "text": "agent 面与既有行为零回退：GET /api/skill 缺省响应逐字节不变（标识行+agent skill）；/guide agent 既有节锚不缺席；无 ack 同人 veto approve 仍 veto.self_approve 拒；计数钉 25/12/34（operator 动词/agent 动词/快速层案数）不漂移。"
+  },
+  {
+   "criterion_id": "AC-09",
+   "strength": "safety-veto",
+   "reqs": ["REQ-12"],
+   "text": "自批通道授权面：仅本人交互登录（用户令牌/会话 cookie）可用——sigt 凭据携 ack approve 403、PAT 携 ack 403、匿名 401；请求体塞 self_approved 字段不采纳（留痕字段由服务端写，伪造仍 veto.self_approve 拒）。任一凭据面放宽即安全门洞开，机测 + 验证时人工复跑双轨。"
+  },
+  {
+   "criterion_id": "AC-10",
+   "strength": "must",
+   "reqs": ["REQ-12"],
+   "text": "operator手册重同步全文质量人审：以 skill 为源重生成后叙事连贯、与 skill 无相互矛盾表述、无残留已退役纪律/口径（机测锚只钉四处钉名漂移，整体质量归人眼）。owner 走查手册全文并签署。【人工】"
+  }
+ ]
+}

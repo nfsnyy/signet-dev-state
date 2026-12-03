@@ -6,11 +6,25 @@
   "req_items": [],
   "requirement": "iteration-3-platform",
   "spec_id": "spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38",
-  "spec_pin": null,
-  "state": "Implemented",
+  "spec_pin": {
+    "acceptance_card": {
+      "sha256": "d1b54c213da44f3802a4679f50dbeb86c9d79a236e7dd67272681d6e5a727776",
+      "version": "1"
+    },
+    "contract": {
+      "sha256": "b2f71c41aac4d0cb33647aaf62a7275d938b7ed3296ff59d25ded0aca680d5d3",
+      "version": "1"
+    },
+    "mapping": {
+      "sha256": "cfb236dbb73f2c871d03c62819ca418e459df45b3dad833c3ba563b1c31ca2fa",
+      "version": "1"
+    },
+    "spec_id": "spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38"
+  },
+  "state": "Ready",
   "task_id": "task-7458d280-f69b-449e-9de0-4d71b425deeb",
   "title": "operator 上岗自举批（REQ-12：operator skill 入分发面双角色化 + operator手册重同步 + /guide operator 入场旅程 + command-templates 租约双动词示例 #101）",
-  "updated_at": "2026-12-03T09:55:57.349Z"
+  "updated_at": "2026-12-03T10:03:25.559Z"
 }
 ---
 # operator 上岗自举批（REQ-12：operator skill 入分发面双角色化 + operator手册重同步 + /guide operator 入场旅程 + command-templates 租约双动词示例 #101）
