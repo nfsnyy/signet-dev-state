@@ -1,0 +1,53 @@
+{
+ "contract_id": "t38-freeze-interfaces-robustness-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": ["SIGNET_PLATFORM_REPO", "PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "TEMP", "TMP"],
+  "dependency_files": [],
+  "endpoints": {}
+ },
+ "assets": {
+  "t38_freeze_probe.py": "ae05488aa70684ab150b32ae13d2e13aad81abb282d893a0bc1da8037b427233",
+  "case-full-endpoints-freeze.py": "21daaaaf3e23ed7e1e8814c1b983bbd043cd5d2163b9d643cab2d521a0ec9c0f",
+  "case-type-as-list.py": "b92ed3e245b55c2742592fc32cf11e39796fdcdf9cca1bbab36b6f2619f01542",
+  "case-interfaces-keys.py": "ae5671846d5f9bfcb86a5e333643acc7255dad1e4210b39e5c33e6c150d58ce7",
+  "case-c2-regression-guard.py": "1ac522659c65c1f752aba42b6bcd874255093e32bba60596823efd3e07b4263c"
+ },
+ "cases": [
+  {
+   "case_id": "case-full-endpoints-freeze",
+   "title": "完整 endpoints 契约 freeze/refreeze 回归案（机测锚①，现行即绿守护面）",
+   "command": ["python", "case-full-endpoints-freeze.py"],
+   "fixtures": ["t38_freeze_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-type-as-list",
+   "title": "type-as-list 处置案（机测锚②，F-07 红→绿主案，裁决项-1 建议=干净拒）",
+   "command": ["python", "case-type-as-list.py"],
+   "fixtures": ["t38_freeze_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-interfaces-keys",
+   "title": "interfaces 三键在场性拒冻案（机测锚③，F-08 红→绿）",
+   "command": ["python", "case-interfaces-keys.py"],
+   "fixtures": ["t38_freeze_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-c2-regression-guard",
+   "title": "既有 c2 拒绝面零回退守护 + 计数钉 25/12/34（机测锚④，现行即绿守护面）",
+   "command": ["python", "case-c2-regression-guard.py"],
+   "fixtures": ["t38_freeze_probe.py"],
+   "timeout_seconds": 240,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  }
+ ]
+}

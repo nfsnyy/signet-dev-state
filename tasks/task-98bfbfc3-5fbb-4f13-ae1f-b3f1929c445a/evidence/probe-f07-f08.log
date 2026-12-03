@@ -1,0 +1,4 @@
+{"probe": "f07-type-as-list", "outcome": "typeerror_crash", "detail": "TypeError: unhashable type: 'list'（F-07 锚证实：set 成员测试遇 list）"}
+{"probe": "f08-missing-keys", "outcome": "pass", "detail": "validate_interfaces 接受缺三键的 interfaces（F-08 证实：门链宽松）"}
+{"probe": "control-valid-full", "outcome": "pass", "detail": "合法完整声明通过（对照绿）"}
+{"ok": true, "stage": "assert", "f07_confirmed": true, "f08_confirmed": true, "control_pass": true}

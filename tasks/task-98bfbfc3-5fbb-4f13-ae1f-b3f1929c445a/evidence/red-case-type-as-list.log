@@ -1,0 +1,10 @@
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "props-nullable: F-07 未修复——非平台异常逃逸 TypeError: unhashable type: 'list'（应干净拒 c2.interfaces_invalid）",
+  "top-nullable: F-07 未修复——非平台异常逃逸 TypeError: unhashable type: 'list'（应干净拒 c2.interfaces_invalid）",
+  "items-nullable: F-07 未修复——非平台异常逃逸 TypeError: unhashable type: 'list'（应干净拒 c2.interfaces_invalid）",
+  "event-nullable: F-07 未修复——非平台异常逃逸 TypeError: unhashable type: 'list'（应干净拒 c2.interfaces_invalid）"
+ ]
+}
