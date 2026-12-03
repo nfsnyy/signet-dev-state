@@ -1,0 +1,15 @@
+# T36 起草轮基线计数钉复核（HEAD=100b800，2026-12-03T01:00:42Z）
+
+## tests/test_operator_skill.py
+OK
+Ran 13 tests in 1.474s
+## tests/test_skill.py
+Ran 10 tests in 1.475s
+OK
+## quick collect
+{"count": 34, "layer": "quick", "ok": true}
+## integration collect（参考）
+{"count": 41, "layer": "integration", "ok": true}
+## CLI 动词集
+operator: 23
+agent: 12
