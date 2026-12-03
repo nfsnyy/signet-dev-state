@@ -5,7 +5,7 @@ status: submitted
 priority: P0
 owner: nfsnyy
 created_at: 2026-11-06T00:00:00.000Z
-updated_at: 2026-12-02T07:45:39.419Z
+updated_at: 2026-12-03T00:40:56.000Z
 ---
 
 # 迭代 3：平台产品化
@@ -36,3 +36,4 @@ updated_at: 2026-12-02T07:45:39.419Z
 - REQ-8：#87 Linux 可移植性环境面——验收/执行环境约定跨 OS 可移植：allowed_env 白名单按宿主 OS 取标准集（Windows 9 项现行不回退、Linux 标准集新钉）；local_verify env 装配 OS 条件化（Windows 专有变量仅 Windows 注入、HOME 双 OS）；skills/hints 环境经验文本双 OS 口径（Windows-only 条目标注、Linux 节新增）。
 - REQ-9：#89/#90 部署验证缺陷修复与同类全扫（Linux 凭证与注册安全，owner 要求举一反三）——①askpass 凭证脚本 POSIX 下带执行位（凭证类远端 git 操作 Linux 可用）；②注册既有账本仓硬拒（project.existing_ledger，防骨架提交毁账），骨架写盘不覆盖既有文件；③同类缺陷全仓审计（POSIX 权限位语义〔可执行脚本/秘密文件 0600〕、路径大小写敏感性、分隔符/行尾、可执行解析等 OS 移植维度逐项扫描），命中项当场修或 §15 登记，审计表入档；④OS 移植核查清单制度化（入 skill/hints，后续移植类工作照单执行，不再靠人肉发现）。
 - REQ-10：注册页错误/通知可见性 + 双语同步 tiny 批（#88② 部分偿还 + proposal-fac62fc8 路由，owner 2026-12-02 页面实证「这行字应该是红色的」）——①`<p class="error">`（pages.py:890 注册失败呈现面）与 `<p class="notice">`（pages.py:959 成功通知面）**零 CSS 类定义**实证（aidev/web/static/style.css 与 doc/prototype/style.css 双双缺席，错误黑字混排不可见，owner 三次「没反应」体感根因）：style.css 补 .error 红色醒目样式 + .notice 可区分样式（举一反三，同类缺口同批修）；②README.en.md:90 英文孪生行同步账本闸半句（T35 裁决项-2 范围外缺口，与 README.md:90 语义对齐）。
+- REQ-11：远程纯令牌部署写路径端到端修复（dogfood 反馈 F-06 总纲，**P0 最高优先级**，owner 2026-12-03 裁定「拒绝全部绕行方案，这是平台漏点应修平台」；F-01~F-05/E-01/E-03 同根因族——api-remote-ready 声明落地后写动词链路从未在纯令牌远程部署下端到端验证：读路径全正常，写路径 submit/status/enhancement/续租整体不可用，首个真实业务任务 task-fb97a80a 在 In Progress 死锁无合法出口）——①写端点项目解析统一：submission/status/enhancement 等从 sigt 的 repo 声明或显式 repo 参数解析项目，禁止只回退「会话活动项目」单通道（F-01：POST /api/tasks/{id}/submission 报 repo.no_active_project 阻断 submit，与 claims 端点接受 body.repo 行为对齐）；②服务端不得读取客户端文件系统路径：--workspace / claims workspace 字段纯客户端本地、不出网（F-02：status/enhancement 服务端读 C:/ 客户端路径 FileNotFoundError；F-03：claims 请求体 workspace 同族）；③claim --handoff 落地步与接管步项目解析口径一致（F-04：服务端接管成功但 CLI 落地步报 repo.no_active_project 假失败），同 actor 持 sigt 重 claim 幂等续期并落 lease.renewed 事件（F-05：续租语义缺失，expires_at 不顺延与 skill 承诺不符）；④operator 面租约救济动词（释放/续期，与 §15 #22 release-lease 候选合流，E-03：Bearer 会话对 In Progress 任务 claim.not_ready 无法续租、无租约管理动词）；⑤docs 端点（doc-get/doc-put/norms）支持显式 repo 参数，Bearer 令牌会话可用（E-01：仅认会话活动项目且 switch 表单路由不收令牌，远程纯令牌部署下整体不可用）；⑥新增远程纯令牌部署端到端写路径验收用例（claim → submit → freeze 全链），防回归。解除条件=①②修复并部署后 agent 重跑 submit（报告与证据原样备妥），任务流即可继续。
