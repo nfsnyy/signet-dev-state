@@ -1,0 +1,733 @@
+{
+ "contract_id": "t36-remote-sigt-writepath-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": {
+  "version": 1,
+  "endpoints": [
+   {
+    "id": "EP-01",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/submission",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      403
+     ],
+     "sigt": [
+      400
+     ],
+     "session_cookie": [
+      403
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-02",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/blocks",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      400
+     ],
+     "sigt": [
+      400
+     ],
+     "session_cookie": [
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-03",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/enhancements",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      400
+     ],
+     "sigt": [
+      400
+     ],
+     "session_cookie": [
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-04",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/collaborations",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      400
+     ],
+     "sigt": [
+      400
+     ],
+     "session_cookie": [
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-05",
+    "method": "POST",
+    "path": "/api/collaborations/{message_id}/answers",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      400
+     ],
+     "sigt": [
+      400
+     ],
+     "session_cookie": [
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-06",
+    "method": "GET",
+    "path": "/api/tasks/{task_id}/status",
+    "auth": {
+     "anonymous": [
+      200
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      200
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "task_id"
+        ],
+        "properties": {
+         "task_id": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-07",
+    "method": "POST",
+    "path": "/api/tasks/{task_id}/lease",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-08",
+    "method": "GET",
+    "path": "/api/docs/{name}",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "name",
+         "sha256",
+         "content"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "sha256": {
+          "type": "string"
+         },
+         "content": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-09",
+    "method": "POST",
+    "path": "/api/docs/{name}",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "name",
+         "sha256"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "sha256": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ],
+        "properties": {
+         "code": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL 指向被测服务自引用；case-remote-sigt-e2e-writepath 净室自起实例用 8124+ 段端口（8000 保持空闲，收尾按端口杀净），其余案 in-proc（uvicorn port=0 临时端口）/子进程不占用固定端口",
+   "state_repo": "SIGNET_STATE_REPO 指向可弃置状态仓克隆（e2e 案编排真实建号/建任务/写账本；其余案不读状态仓内容，世界夹具全部落临时 HOME/临时目录）",
+   "platform_repo": "SIGNET_PLATFORM_REPO 只定位平台被测代码与静态锚读取面（夹具 sys.path、子进程 cwd、routes_*.py/context.py/claims.py/signet_client 读取），禁止硬编码绝对路径",
+   "allowed_env_os": "allowed_env 按执行宿主 OS 取标准集（#87/T34 口径）：本 contract 按 Windows 宿主声明（9 项 + SIGNET 三件套 + PYTHONUTF8）；Linux 宿主执行 verify 须以 Linux 标准 6 项（PATH/HOME/USER/LANG/LC_ALL/TMPDIR）重声明（refreeze 通道）",
+   "argv0_note": "cases argv[0] 用 'python'——跨 OS 可执行名注记（#93）：仅 python3 的 Linux 宿主须以 python3 重声明（refreeze 通道）",
+   "timeout_note": "timeout_seconds 按 authoring 轮基线实测定稿（#41，evidence/authoring-redstate.log）：AC-01=300(实测80.7s/高负载复跑219.3s)/AC-02=240(97.0s)/AC-03=120(43.3s)/AC-04=240(131.1s)/AC-05=180(46.3s)/AC-06=300(90.0s)/AC-07=240(80.0s)/AC-08=600(117.6s)，声明值按实测×负载余量取档"
+  },
+  "setup_command": null
+ },
+ "assets": {
+  "task-draft.md": "7d24a9997edc2f8ab35ab4117e31ff57d38ec203173bf36d2f8df3e5f1a5dd17",
+  "case_t36_common.py": "6d250f65c19f409b428fbe8a96ce1bbc34179d68a560e1c5f88e3e6de9bb9d78",
+  "case-write-endpoint-repo-resolution.py": "3c487ff014477d1539280baf3be09630c7333f39bdf5b0cbc200781e16148f3e",
+  "case-no-client-fs-path.py": "f765d136bfba3e821416877d88a788a2c6f9122fc341d81e15ce6f4cf80b637c",
+  "case-claim-handoff-semantics.py": "21ae823017a60f5a319128acbae32caaffdee341c1a3a4232b0c2a18319a21b7",
+  "case-operator-lease-verbs.py": "ef2a72d8e9e40608bc4af5935c210204bf8dacb2831f7306bc37ea08b47b86f5",
+  "case-docs-repo-param.py": "a944b2833f0c61a4d29351daee8205450e3e8c419be0f0add5f180a3f4d3baad",
+  "case-remote-sigt-e2e-writepath.py": "faef1585c38c58f70356aa0394a4bc065ea58fb337f74805ea0e1de7c9a3a29e",
+  "case-regression-guard.py": "ecd456956b5d7520f0897e1256c0d17c8f148900584bdcb2a0cb2c5622f06afd",
+  "case-quick-layer-green.py": "7aa31d17675e55bd9cd21e8fce7d0ff91a48b038fad52371897b5fffa5eed196"
+ },
+ "cases": [
+  {
+   "case_id": "case-write-endpoint-repo-resolution",
+   "title": "AC-01（must）：写端点项目解析统一——in-proc 无活动项目+无绑定会话，sigt 携 repo 声明/显式 repo 参数打 submission/blocks/enhancements/collaborations/collab_answers/status，断言按定稿优先级（显式 repo > sigt.repo > 活动项目 > 绑定默认，裁定-2）解析成功；N1 同根修探针（显式 repo=绑定仓 pid 与省略 repo 口径一致，裁定-7）；_verify_sigt_project 拒绝面守护；routes_pages.py 豁免不入面（裁定-3）〔基线红=repo.no_active_project/仅 workspace 通道/N1 分裂〕",
+   "command": [
+    "python",
+    "case-write-endpoint-repo-resolution.py"
+   ],
+   "fixtures": [
+    "case-write-endpoint-repo-resolution.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 300,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-no-client-fs-path",
+   "title": "AC-02（must）：服务端不读客户端文件系统路径（裁定-1 双轨）——静态锚（双轨保留面）+ 行为探针（绑定/注册表部署携不存在客户端路径 workspace 字段请求不触发服务端 FileNotFoundError 族 500，B1/B3/B4/B5 逐点；未绑定老部署本地 workspace 双轨保留面守护；B7 sync 另立 §15 #100 不入本案）〔基线红=B1/B3/B4/B5 服务端直读 500〕",
+   "command": [
+    "python",
+    "case-no-client-fs-path.py"
+   ],
+   "fixtures": [
+    "case-no-client-fs-path.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 240,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-claim-handoff-semantics",
+   "title": "AC-03（must）：claim 链路语义——①F-04 落地步与接管步解析口径一致（handoff_claim 资产拉取携 sigt.repo/等价通道，纯令牌形态全链不假失败）〔基线红〕；②F-05 同 actor 重 claim 幂等续期 lease.renewed+expires_at 顺延（现行即绿守护，起草轮实测已落事件；基线 CLI 面被 F-04 阻断）",
+   "command": [
+    "python",
+    "case-claim-handoff-semantics.py"
+   ],
+   "fixtures": [
+    "case-claim-handoff-semantics.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 120,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-operator-lease-verbs",
+   "title": "AC-04（must）：operator 租约救济动词（E-03/§15 #22 合流，形态=裁定-4）——CLI 双动词 release-lease/renew-lease + 服务端单端点动作体 POST /api/tasks/{id}/lease（{\"action\":\"release\"|\"renew\",\"repo\":<pid 可选>}）：Bearer 会话对 In Progress 任务释放（落 lease.released、租约清空）/续期（落 lease.renewed、expires_at 顺延 24h），事件 actor=操作 operator；无租约/越权/sigt/编排账号拒止〔基线红=动词与端点不存在〕",
+   "command": [
+    "python",
+    "case-operator-lease-verbs.py"
+   ],
+   "fixtures": [
+    "case-operator-lease-verbs.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 240,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-docs-repo-param",
+   "title": "AC-05（must）：docs 端点 repo 参数（E-01，凭据面=裁定-5）——doc-get/doc-put 显式 repo（逻辑 pid）；凭据面放开 user 凭据族（交互 Bearer + PAT），doc-put 不给 sigt（403）；norms 同族核对（匿名 200+X-Signet-Norm 零回退）；省略回退现行绑定默认语义零回退；版本冲突/白名单语义不动〔基线红=硬编码 None+仅会话活动项目+PAT 403〕",
+   "command": [
+    "python",
+    "case-docs-repo-param.py"
+   ],
+   "fixtures": [
+    "case-docs-repo-param.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 180,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-remote-sigt-e2e-writepath",
+   "title": "AC-06（must）：远程纯令牌端到端写路径——净室被测服务（子进程 8124+ 段，无绑定默认仓/无会话活动项目）+ 注册表项目 + operator 权威 claim 铸票 → sigt claim --handoff（接管+落地全链）→ status → enhancement → submit 全链绿 + 权威账本 task.submitted 归因核对（编排类，可弃置临时目录+临时 HOME，收尾按端口杀净）〔基线红=F-01 链阻断 submit〕",
+   "command": [
+    "python",
+    "case-remote-sigt-e2e-writepath.py"
+   ],
+   "fixtures": [
+    "case-remote-sigt-e2e-writepath.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 300,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-regression-guard",
+   "title": "AC-07（must-not）：既有行为与计数钉零回退——计数钉（裁定-8）skill 10/13 + quick 34 + agent 12 逐名 + operator 动词两态钉（23 钉=AC-04 落地前/25 钉=落地后恰多 release-lease/renew-lease，其余漂移即红）+ sigt-reissue 硬拒 --actor + claims/requirements/lifecycle 正面参照面 + sigt 项目绑定拒绝面 + REQ-10 门禁族（claim.not_claimed/claim_human_only）+ 读端点凭据矩阵 + 未绑定部署 workspace 双轨保留面（现行即绿守护）",
+   "command": [
+    "python",
+    "case-regression-guard.py"
+   ],
+   "fixtures": [
+    "case-regression-guard.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 240,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-quick-layer-green",
+   "title": "AC-08（must）：快速层整层绿——python -m tests.run quick 退出 0 + 末行 ok:true + count=34（整层执行类声明超时 600s）",
+   "command": [
+    "python",
+    "case-quick-layer-green.py"
+   ],
+   "fixtures": [
+    "case-quick-layer-green.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 600,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}
