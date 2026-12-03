@@ -1,0 +1,1 @@
+{"h1_actor":"nfsnyy","h2_actor":"nfsnyy","previous_contract_sha256":"95a438ff4863b336b032b4c6eb7ff7521e479a62477176a95e1e094a34383ccd","reason":"契约 fixtures 接线修正（v1 冻结件缺 4 用例文件、不可执行——T38 verify 实证；用例与卡面零改动，assets 哈希与 v1 逐字节一致；c3 单向校验缺口已登记 §15 #103）","refrozen_at":"2026-12-03T07:48:45.968Z","spec_id":"spec-379e9e3b-32e9-4661-9016-e5b0c6f2c60f","supersedes":"1","version":"2"}
