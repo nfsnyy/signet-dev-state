@@ -1,12 +1,7 @@
 ---
 {
   "created_at": "2026-12-03T01:13:28.447Z",
-  "lease": {
-    "claimed_at": "2026-12-03T01:49:01.426Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-04T01:55:38.973Z",
-    "proposal_id": "proposal-08c30eb3-78d9-4103-beaa-b4cd78200bfb"
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "iteration-3-platform",
@@ -14,22 +9,23 @@
   "spec_pin": {
     "acceptance_card": {
       "sha256": "9fbd16ca14fd3a2f515ab0294fc4c385def60958874be5656ae89aea3dd7cd34",
-      "version": "1"
+      "version": "2"
     },
     "contract": {
-      "sha256": "4b2d0360d747ff5909a0220e46d934002d2db6c2c477166939b5a7e5b5470920",
-      "version": "1"
+      "sha256": "32948a655dc0e2dbdf7c12177ad966cd24bb206ab3c1f52184921ba9f2fd7535",
+      "version": "2"
     },
     "mapping": {
       "sha256": "544a63c7f6708cf5eefb4663635af2b958f6c2b8dd526c79268f630cb5c45d76",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a"
   },
-  "state": "In Progress",
+  "state": "Ready",
   "task_id": "task-011b2384-d2f7-4dc1-aa1a-d0c8b182034e",
   "title": "远程纯令牌部署写路径端到端修复（REQ-11）【承接 Void 任务 task-8aeaa574 审计链：起草轮 v2 三件套与十项裁决修订已完成，因 operator 误用 reject--category input 致旧实体 Void，本实体直接复用其交付物】",
-  "updated_at": "2026-12-03T01:55:39.066Z"
+  "updated_at": "2026-12-03T03:16:41.858Z",
+  "void_reason": null
 }
 ---
 # T36 远程纯令牌部署写路径端到端修复（REQ-11）任务草稿（起草轮 v2——裁决落地修订，owner 2026-12-03「按建议」全裁，rework-rulings.md）
