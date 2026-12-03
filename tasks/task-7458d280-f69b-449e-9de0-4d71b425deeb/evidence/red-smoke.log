@@ -1,0 +1,93 @@
+=== case-skill-dual-role.py (17:54:11)
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "role=operator: 标识行以下与仓内 skills/aidev-operator/SKILL.md 不逐字节一致（实长 7758 / 期望 12136）",
+  "role=operator: 关键章节锚缺席 '## 1. 岗位边界'",
+  "role=operator: 关键章节锚缺席 '## 2. 动词清单'",
+  "role=operator: 关键章节锚缺席 '## 7. 对账清单'",
+  "role=bogus: 应 400 干净拒，实际 200"
+ ]
+}
+exit=1
+=== case-operator-manual-resync.py (17:54:14)
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "旧纪律未退役：手册仍含「agent-tN」建号/停用指引（凭票零登录 sigt 单轨已取代）",
+  "旧指引未退役：手册仍含 mint_sigt 本地重铸段（应改指 sigt-reissue）",
+  "新指引缺席：手册应含 sigt-reissue 重铸口径",
+  "硬编码路径未清除：手册仍含 'C:/myFolder'（示例应 OS 中性，如 <平台仓> 占位）"
+ ]
+}
+exit=1
+=== case-guide-operator-journey.py (17:54:15)
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "operator 入场节锚缺席 'operator 入场'（REQ-12③ 未落地）",
+  "operator 入场节锚缺席 '/api/skill?role=operator'（REQ-12③ 未落地）",
+  "operator 入场节锚缺席 '建任务'（REQ-12③ 未落地）",
+  "operator 入场节锚缺席 '派活'（REQ-12③ 未落地）"
+ ]
+}
+exit=1
+=== case-register-guidance.py (17:54:20)
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "注册成功未自动设为活动项目：session.active_project=None，期望 'project-48bb5312-cace-47a9-bfef-7cd7c61b5d01'（裁决项-5 建议形态）",
+  "成功提示锚缺席：项目详情页应含「已设为活动项目」提示（裁决项-5 建议形态）",
+  "文案未区分「会话活动项目」与「绑定默认」两概念：'未配置默认项目：请先在 /projects 注册或切换活动项目，或服务端以 --repo/SIGNET_STATE_REPO 绑定默认项目'",
+  "旧混称句「未配置默认项目」应退役：'未配置默认项目：请先在 /projects 注册或切换活动项目，或服务端以 --repo/SIGNET_STATE_REPO 绑定默认项目'"
+ ]
+}
+exit=1
+=== case-command-templates-lease.py (17:54:35)
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "command-templates.md 锚缺席 'release-lease'（#101 租约双动词模板节未落地）",
+  "command-templates.md 锚缺席 'renew-lease'（#101 租约双动词模板节未落地）",
+  "command-templates.md 锚缺席 'lease.not_active'（#101 租约双动词模板节未落地）",
+  "缺独立「## …lease…」模板节标题（应与其他动词模板节同构）"
+ ]
+}
+exit=1
+=== case-veto-self-approve.py (17:54:36)
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "自批通道缺席：decide_veto 不接受 self_approve_ack（decide_veto() got an unexpected keyword argument 'self_approve_ack'）",
+  "CLI veto --help 缺 --self-approve-ack 选项（卡面钉名）"
+ ]
+}
+exit=1
+=== case-veto-delay-env.py (17:54:57)
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "env=1 应冷却≈1h（env 化主探针）：实际冷却 24.00h，期望≈1.0h",
+  "env=0 应冷却≈0h（单人部署声明面）：实际冷却 24.00h，期望≈0.0h"
+ ]
+}
+exit=1
+=== case-zero-regression-guard.py (17:55:18)
+{"ok": true, "stage": "assert"}
+exit=0
+=== case-veto-self-approve-authz.py (17:55:26)
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "本人携 ack approve 应 200，实际 400: b'{\"ok\":false,\"error\":{\"code\":\"veto.self_approve\",\"message\":\"a veto cannot be approved by its proposer\",\"details\":{}}}'"
+ ]
+}
+exit=1
