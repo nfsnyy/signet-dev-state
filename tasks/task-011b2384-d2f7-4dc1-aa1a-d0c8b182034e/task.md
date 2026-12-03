@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-12-03T01:13:45.808Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-04T01:13:45.808Z",
+    "expires_at": "2026-12-04T01:15:40.711Z",
     "proposal_id": "proposal-f6d4b6ff-3a69-43b8-9edd-1511f84bb971"
   },
   "owner": "nfsnyy",
@@ -15,7 +15,7 @@
   "state": "In Progress",
   "task_id": "task-011b2384-d2f7-4dc1-aa1a-d0c8b182034e",
   "title": "远程纯令牌部署写路径端到端修复（REQ-11）【承接 Void 任务 task-8aeaa574 审计链：起草轮 v2 三件套与十项裁决修订已完成，因 operator 误用 reject--category input 致旧实体 Void，本实体直接复用其交付物】",
-  "updated_at": "2026-12-03T01:13:45.808Z"
+  "updated_at": "2026-12-03T01:15:40.728Z"
 }
 ---
 # 远程纯令牌部署写路径端到端修复（REQ-11）【承接 Void 任务 task-8aeaa574 审计链：起草轮 v2 三件套与十项裁决修订已完成，因 operator 误用 reject--category input 致旧实体 Void，本实体直接复用其交付物】
