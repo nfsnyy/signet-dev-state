@@ -1,0 +1,11 @@
+== skill drift 11:29:21
+Ran 10 tests in 2.133s
+
+OK
+== integration subset 11:29:24
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 24 tests in 1052.486s
+
+FAILED (failures=1)

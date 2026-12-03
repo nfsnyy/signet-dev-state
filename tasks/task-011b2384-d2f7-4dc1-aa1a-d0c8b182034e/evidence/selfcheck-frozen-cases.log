@@ -1,0 +1,84 @@
+# T36b 实现轮自验证据（2026-12-03，实现后，平台仓工作副本未 commit）
+
+## 8 冻结案逐案 verdict（SIGNET_PLATFORM_REPO=平台仓工作副本，实现后代码）
+
+=== case-write-endpoint-repo-resolution（AC-01）===
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 162.8} EXIT=0
+（submission/blocks/enhancements/collaborations/collab_answers/status sigt 权威通道全 200；
+ 显式 repo 优先级 404 repo.not_found 探针绿；N1 显式 pid=绑定仓自身与省略口径一致 200 同载荷；
+ _verify_sigt_project 拒绝面 authz.project_denied 零回退）
+
+=== case-no-client-fs-path（AC-02）===
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 116.2} EXIT=0
+（B1/B3/B4/B5 携不存在客户端路径 workspace + sigt 全部走权威通道 200、零 5xx；
+ 双轨保留面静态锚在场）
+
+=== case-claim-handoff-semantics（AC-03）===
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 60.6} EXIT=0
+（F-04：claim --handoff 纯令牌形态接管+落地全链退出 0，task.md/.signet-token/contract/ 落地；
+ F-05：同 actor 重 claim 幂等续期 lease.renewed 落账、expires_at 顺延）
+
+=== case-operator-lease-verbs（AC-04）===
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 74.0} EXIT=0
+（CLI release-lease/renew-lease 注册且端到端可用；POST /api/tasks/{id}/lease release→
+ lease.released+租约清空、renew→lease.renewed+顺延 24h、事件 actor=操作 operator；
+ 无租约 409/sigt 403/编排账号 403 拒止面全绿）
+
+=== case-docs-repo-param（AC-05）===
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 47.2} EXIT=0
+（doc-get/doc-put?repo=pid Bearer 200 + 回读一致 + 版本冲突 409 不动；PAT 200（user 凭据族）；
+ doc-put 携 sigt 403；白名单/穿越拒止不动；norms 匿名 200+X-Signet-Norm；绑定默认省略回退 200）
+
+=== case-remote-sigt-e2e-writepath（AC-06）——红（冻结夹具缺陷，非实现缺口）===
+{"ok": false, "failures": [
+ "e2e ④ submit 应退出 0 | actual=(2, submit.code_required: report must contain a code object with code_repo_id, branch and commit_hash)",
+ "e2e ⑤ 权威账本应落 task.submitted | actual=(200, [..., task.claimed, lease.renewed, enhancement.recorded])"],
+ "stage": "assert", "elapsed_seconds": 79.5} EXIT=1
+被验链 ① claim --handoff（接管+落地）② status In Progress ③ enhancement 全部转绿——
+F-01/F-04 修复在真实子进程净室（unbound 服务+注册表项目+8124+ 段）实证。
+④ 卡点=冻结夹具缺陷：case REPORT_FIXTURE 五段无 code 段，而夹具注册的项目携 code_repo
+（注册必填）+ 任务 freeze 后 spec_pin 非空 + code_class 旗标缺席（task_code_class 迁移口径
+视同 true）→ T24 submit attest 门（code_task_context 非空）按现行语义拒 submit.code_required。
+红态 authoring 轮该路径被 F-01 链头红掩盖（hints「红态交付掩盖代码路径」同族）。
+T25 先例（spec-36f07fb7 v2 case-implement-push-submit:66）报告携 code 段三键过门。
+修复权属冻结件变更（refreeze），实现侧不得弱门——已 block 报 operator（见 block 提案）。
+
+=== case-regression-guard（AC-07）===
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 57.1} EXIT=0
+（计数钉 10/13/34 + operator 动词 25 钉（release-lease/renew-lease 入列后口径）+ agent 12 钉
+ + sigt-reissue 硬拒 --actor + 正面参照/门禁族/读矩阵/双轨静态锚全绿——25/12/34 全钉转绿）
+
+=== case-quick-layer-green（AC-08）===
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 161.9} EXIT=0
+（python -m tests.run quick：exit 0 + ok:true + count=34——实现改动后快速层零回退）
+
+## skill 漂移测试
+python -m unittest tests.test_skill tests.test_operator_skill：Ran 23 tests OK
+（operator 动词表 23→25 与 CLI 逐名一致；agent skill operator-only 清单同步）
+
+## 回归口径
+- 快速层全绿：AC-08 承载（count=34，上）
+- 集成层影响面关联子集（task-draft §5 影响面=aidev/web/{routes_tasks,routes_core,
+  routes_lifecycle,context}.py + aidev/service/claims.py + signet_client/{projection,
+  requests,cli}.py）：tests.test_core_workflow / test_collaboration /
+  test_global_task_location_boundary / test_evidence_project_routing / test_project /
+  test_sync_conflicts / test_freeze_submit_gates —— 结果见 integration-subset.log
+- 全量集成层未跑（§2.3 口径：禁无差别全量）
+
+## 变更文件清单（git status，未 commit 未 push——close --ship 统一入库）
+ M README.md / README.en.md（解析优先级+租约动词表述，双语）
+ M aidev/web/context.py（sigt.repo 消费 _sigt_declared_repo + N1 绑定仓自身 pid 直返）
+ M aidev/web/routes_tasks.py（submission/blocks repo 参数+双轨收口；enhancements/
+   collaborations/collab_answers 权威通道；status sigt 权威读面；POST /lease 端点）
+ M aidev/web/models.py（Enhancement/CollabSend/CollabAnswer workspace 可选+repo；LeaseBody）
+ M aidev/web/routes_core.py（doc-get/doc-put +repo；_require_doc_context user 凭据族）
+ M aidev/web/authnz.py（pat_path_allowed 放 /api/docs GET/POST）
+ M aidev/service/claims.py（release_lease/renew_lease）
+ M aidev/service/submissions.py（enhancement_authoritative）
+ M aidev/service/__init__.py（重导出新函数）
+ M aidev/collaboration.py（collab_send_authoritative/collab_answer_authoritative）
+ M signet_client/projection.py（F-04：落地步 _sigt_landing_repo 携 sigt.repo）
+ M signet_client/cli.py（release-lease/renew-lease 注册）
+ M signet_client/requests.py（双动词→POST /lease 动作体映射）
+ M skills/aidev-operator/SKILL.md（动词表 23→25）
+ M skills/aidev-agent/SKILL.md（operator-only 清单同步 + repo 解析优先级口径）

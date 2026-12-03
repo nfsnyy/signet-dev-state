@@ -1,0 +1,37 @@
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_global_task_location_boundary.py:18: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\websockets\legacy\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+  warnings.warn(  # deprecated in 14.0 - 2024-11-09
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\uvicorn\protocols\websockets\websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+  from websockets.server import WebSocketServerProtocol
+F.C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F4C0AF5BD0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F4C0AF6A10>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F4C0A602B0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F4C0A630A0>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F4C2488F40>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..C:\Users\P1323729\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\starlette\routing.py:276: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x000001F4C2464310>
+  await self.app(scope, receive, send)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+======================================================================
+FAIL: test_concurrent_claims_are_atomic_and_sync_is_idempotent (tests.test_core_workflow.CoreWorkflowTests.test_concurrent_claims_are_atomic_and_sync_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_core_workflow.py", line 77, in test_concurrent_claims_are_atomic_and_sync_is_idempotent
+    self.assertTrue(all(item.get("duplicate") for item in repeated["result"]["results"]))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 24 tests in 1122.113s
+
+FAILED (failures=1)

@@ -1,0 +1,16 @@
+== case-write-endpoint-repo-resolution 11:21:34
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 69.4, "case": "case-write-endpoint-repo-resolution"}
+== case-no-client-fs-path 11:22:44
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 59.8, "case": "case-no-client-fs-path"}
+== case-claim-handoff-semantics 11:23:46
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 44.8, "case": "case-claim-handoff-semantics"}
+== case-operator-lease-verbs 11:24:32
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 73.7, "case": "case-operator-lease-verbs"}
+== case-docs-repo-param 11:25:48
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 34.2, "case": "case-docs-repo-param"}
+== case-remote-sigt-e2e-writepath 11:26:24
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 73.1, "case": "case-remote-sigt-e2e-writepath"}
+== case-regression-guard 11:27:38
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 36.6, "case": "case-regression-guard"}
+== case-quick-layer-green 11:28:17
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 51.9, "case": "case-quick-layer-green"}
