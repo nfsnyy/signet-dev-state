@@ -1,0 +1,11 @@
+case_id: case-write-endpoint-repo-resolution
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-write-endpoint-repo-resolution.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 71.2, "case": "case-write-endpoint-repo-resolution"}
+
+
+--- stderr ---
+

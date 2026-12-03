@@ -1,0 +1,11 @@
+case_id: case-operator-lease-verbs
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-operator-lease-verbs.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 61.5, "case": "case-operator-lease-verbs"}
+
+
+--- stderr ---
+

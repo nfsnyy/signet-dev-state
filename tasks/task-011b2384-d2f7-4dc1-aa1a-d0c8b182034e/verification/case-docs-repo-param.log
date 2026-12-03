@@ -1,0 +1,11 @@
+case_id: case-docs-repo-param
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-docs-repo-param.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 28.4, "case": "case-docs-repo-param"}
+
+
+--- stderr ---
+

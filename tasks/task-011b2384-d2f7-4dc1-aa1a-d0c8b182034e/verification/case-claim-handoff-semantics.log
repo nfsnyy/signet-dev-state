@@ -1,0 +1,11 @@
+case_id: case-claim-handoff-semantics
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-claim-handoff-semantics.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 38.3, "case": "case-claim-handoff-semantics"}
+
+
+--- stderr ---
+

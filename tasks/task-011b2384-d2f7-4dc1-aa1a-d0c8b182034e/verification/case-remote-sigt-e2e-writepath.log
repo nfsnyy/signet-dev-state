@@ -1,0 +1,11 @@
+case_id: case-remote-sigt-e2e-writepath
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-remote-sigt-e2e-writepath.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "failures": [], "stage": "assert", "elapsed_seconds": 63.0, "case": "case-remote-sigt-e2e-writepath"}
+
+
+--- stderr ---
+
