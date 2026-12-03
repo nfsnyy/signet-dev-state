@@ -1,0 +1,59 @@
+{
+ "mapping_id": "t36-remote-sigt-writepath-mapping",
+ "rows": [
+  {
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": ["REQ-11"],
+   "case_ids": ["case-write-endpoint-repo-resolution"]
+  },
+  {
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": ["REQ-11"],
+   "case_ids": ["case-no-client-fs-path"]
+  },
+  {
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": ["REQ-11"],
+   "case_ids": ["case-claim-handoff-semantics"]
+  },
+  {
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": ["REQ-11"],
+   "case_ids": ["case-operator-lease-verbs"]
+  },
+  {
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": ["REQ-11"],
+   "case_ids": ["case-docs-repo-param"]
+  },
+  {
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": ["REQ-11"],
+   "case_ids": ["case-remote-sigt-e2e-writepath"]
+  },
+  {
+   "criterion_id": "AC-07",
+   "manual": false,
+   "reqs": ["REQ-11"],
+   "case_ids": ["case-regression-guard"]
+  },
+  {
+   "criterion_id": "AC-08",
+   "manual": false,
+   "reqs": ["REQ-11"],
+   "case_ids": ["case-quick-layer-green"]
+  },
+  {
+   "criterion_id": "AC-09",
+   "manual": true,
+   "reqs": ["REQ-11"],
+   "case_ids": []
+  }
+ ]
+}

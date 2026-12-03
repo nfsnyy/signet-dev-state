@@ -1,0 +1,179 @@
+{
+ "contract_id": "t36-remote-sigt-writepath-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_BASE_URL",
+   "SIGNET_STATE_REPO",
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP",
+   "PYTHONUTF8"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {
+   "service": "SIGNET_BASE_URL 指向被测服务自引用；case-remote-sigt-e2e-writepath 净室自起实例用 8124+ 段端口（8000 保持空闲，收尾按端口杀净），其余案 in-proc/子进程不占用端口",
+   "state_repo": "SIGNET_STATE_REPO 指向可弃置状态仓克隆（e2e 案编排真实建号/建任务/写账本；其余案不读状态仓内容）",
+   "platform_repo": "SIGNET_PLATFORM_REPO 只定位平台被测代码与静态锚读取面（夹具 sys.path、子进程 cwd、routes_*.py/context.py/claims.py/signet_client 读取），禁止硬编码绝对路径",
+   "allowed_env_os": "allowed_env 按执行宿主 OS 取标准集（#87/T34 口径）：本 contract 按 Windows 宿主声明（9 项 + SIGNET 三件套 + PYTHONUTF8）；Linux 宿主执行 verify 须以 Linux 标准 6 项（PATH/HOME/USER/LANG/LC_ALL/TMPDIR）重声明（refreeze 通道）",
+   "argv0_note": "cases argv[0] 用 'python'——跨 OS 可执行名注记（#93）：仅 python3 的 Linux 宿主须以 python3 重声明（refreeze 通道）"
+  },
+  "setup_command": null
+ },
+ "assets": {
+  "task-draft.md": "DRAFT-PENDING-SHA256（freeze 前按定稿重算）",
+  "case_t36_common.py": "DRAFT-PENDING（实现轮 authoring 后钉入）",
+  "case-write-endpoint-repo-resolution.py": "DRAFT-PENDING",
+  "case-no-client-fs-path.py": "DRAFT-PENDING",
+  "case-claim-handoff-semantics.py": "DRAFT-PENDING",
+  "case-operator-lease-verbs.py": "DRAFT-PENDING",
+  "case-docs-repo-param.py": "DRAFT-PENDING",
+  "case-remote-sigt-e2e-writepath.py": "DRAFT-PENDING",
+  "case-regression-guard.py": "DRAFT-PENDING",
+  "case-quick-layer-green.py": "DRAFT-PENDING"
+ },
+ "cases": [
+  {
+   "case_id": "case-write-endpoint-repo-resolution",
+   "title": "AC-01（must）：写端点项目解析统一——in-proc 无活动项目+无绑定会话，sigt 携 repo 声明/显式 repo 参数打 submission/blocks/enhancements/collaborations/collab_answers/status，断言按优先级（显式 repo > sigt.repo > 活动项目 > 绑定默认，裁决项-2）解析成功；_verify_sigt_project 拒绝面守护〔基线红=repo.no_active_project/仅 workspace 通道〕",
+   "command": [
+    "python",
+    "case-write-endpoint-repo-resolution.py"
+   ],
+   "fixtures": [
+    "case-write-endpoint-repo-resolution.py",
+    "case_t36_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-no-client-fs-path",
+   "title": "AC-02（must）：服务端不读客户端文件系统路径——静态锚（B1~B5 消费点收口）+ 行为探针（携不存在客户端路径 workspace 字段请求不触发服务端 FileNotFoundError 族 500；处置口径按裁决项-1）〔基线红=B1/B5 服务端直读〕",
+   "command": [
+    "python",
+    "case-no-client-fs-path.py"
+   ],
+   "fixtures": [
+    "case-no-client-fs-path.py",
+    "case_t36_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-claim-handoff-semantics",
+   "title": "AC-03（must）：claim 链路语义——①F-04 落地步与接管步解析口径一致（handoff_claim 资产拉取携 sigt.repo/等价通道，纯令牌形态全链不假失败）〔基线红〕；②F-05 同 actor 重 claim 幂等续期 lease.renewed+expires_at 顺延（现行即绿守护，起草轮实测已落事件）",
+   "command": [
+    "python",
+    "case-claim-handoff-semantics.py"
+   ],
+   "fixtures": [
+    "case-claim-handoff-semantics.py",
+    "case_t36_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-operator-lease-verbs",
+   "title": "AC-04（must）：operator 租约救济动词（E-03/§15 #22 合流）——Bearer 会话对 In Progress 任务释放/续期租约（形态按裁决项-4），落事件；无租约/越权/编排账号拒止〔基线红=动词不存在〕",
+   "command": [
+    "python",
+    "case-operator-lease-verbs.py"
+   ],
+   "fixtures": [
+    "case-operator-lease-verbs.py",
+    "case_t36_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-docs-repo-param",
+   "title": "AC-05（must）：docs 端点 repo 参数（E-01）——doc-get/doc-put/norms 显式 repo（逻辑 pid）+ Bearer 令牌会话可用（凭据面按裁决项-5）；省略回退现行语义零回退；版本冲突/白名单语义不动〔基线红=硬编码 None+仅会话活动项目〕",
+   "command": [
+    "python",
+    "case-docs-repo-param.py"
+   ],
+   "fixtures": [
+    "case-docs-repo-param.py",
+    "case_t36_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-remote-sigt-e2e-writepath",
+   "title": "AC-06（must）：远程纯令牌端到端写路径——净室被测服务（无绑定默认仓/无会话活动项目）+ 注册表项目 + 权威 claim 铸票 → sigt claim --handoff → status → enhancement → submit 全链绿（编排类，可弃置克隆+临时 HOME+8124+ 段自起实例；声明 timeout 300，实测后修正）〔基线红=F-01 链阻断 submit〕",
+   "command": [
+    "python",
+    "case-remote-sigt-e2e-writepath.py"
+   ],
+   "fixtures": [
+    "case-remote-sigt-e2e-writepath.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 300,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-regression-guard",
+   "title": "AC-07（must-not）：既有行为与计数钉零回退——计数钉 10/13/34+CLI 23/12（按裁决项-4/-8 修订）+ claims/requirements/lifecycle 正面参照解析面 + sigt 绑定拒绝面 + REQ-10 门禁族 + 读端点凭据矩阵（现行即绿守护）",
+   "command": [
+    "python",
+    "case-regression-guard.py"
+   ],
+   "fixtures": [
+    "case-regression-guard.py",
+    "case_t36_common.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-quick-layer-green",
+   "title": "AC-08（must）：快速层整层绿——python -m tests.run quick 退出 0 + 末行 ok:true + count=34（基线实测 54.2s，整层执行类声明超时 600s）",
+   "command": [
+    "python",
+    "case-quick-layer-green.py"
+   ],
+   "fixtures": [
+    "case-quick-layer-green.py",
+    "case_t36_common.py"
+   ],
+   "timeout_seconds": 600,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}

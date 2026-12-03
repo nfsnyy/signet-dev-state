@@ -1,0 +1,61 @@
+{
+ "card_id": "t36-remote-sigt-writepath-card",
+ "title": "T36 远程纯令牌部署写路径端到端修复（REQ-11）：写端点项目解析统一 + 服务端不读客户端路径 + claim 链路语义 + operator 租约救济 + docs repo 参数 + 纯令牌 e2e 验收案",
+ "verify_notes": "验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（夹具 sys.path/子进程 cwd/静态锚读取面），禁硬编码绝对路径。2) SIGNET_STATE_REPO=可弃置状态仓克隆（case-remote-sigt-e2e-writepath 编排真实建号/建任务/写账本，绝不用开发主仓）。3) SIGNET_BASE_URL=被测服务自引用；e2e 案净室自起实例用 8124+ 段端口，8000 保持空闲；收尾按端口杀净自起进程。4) allowed_env 按执行宿主 OS 取标准集（#87/T34）：本 contract 按 Windows 宿主声明（9 项+SIGNET 三件套+PYTHONUTF8）；Linux 宿主执行 verify 须以 Linux 标准 6 项重声明（refreeze 通道）。5) 红态声明（§2.4）：AC-01/02/03(落地步)/04/05/06 基线红=债务本体（stage=assert 真红）；AC-03(续期分支)/07/08 现行即绿守护面；fixture 失败一律 ok:false+stage=fixture，ok:true 仅 stage=assert，验收对账先剔除 stage=fixture 型。6) 回归口径（§2.3）：快速层全绿（AC-08 承载）+ 集成层影响面关联子集（影响面=aidev/web/{routes_tasks,routes_core,routes_lifecycle,context}.py + aidev/service/claims.py + signet_client/{projection,requests,cli}.py，关联集成案实现轮按 delta 点名）；禁无差别『全量回归』。7) 时长纪律（§2.2）：e2e 案声明 timeout_seconds=300（编排全链），quick 整层案声明 600，其余缺省 60s 口径；argv[0]='python' 跨 OS 可执行名注记（#93）。8) 计数钉：tests/test_skill.py=10、tests/test_operator_skill.py=13、快速层 collect=34、双 CLI 动词集 operator 23/agent 12（租约动词落地后按裁决项-4 修订为 24/25，freeze 前复测钉入）。9) 基线 HEAD=100b800；code_class=true（平台代码改动面），freeze 后 operator 簿记补旗标，attest 口径=#55。10) interface_class 预判=true：interfaces 段随实现轮端点定稿补齐（c2.interfaces_missing 门，裁决项-6）。11) 裁决项（task-draft §9 共 10 项）：workspace 通道去留/解析优先级/页面豁免/租约动词形态/docs 可用面/interfaces 口径/N1 归属/计数钉修订/人审账号面/集成层口径——freeze 前逐项裁定落卡。12) 编排副作用声明：e2e 案临时 HOME/可弃置克隆/自起服务实例随案即弃；无跨案残留。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-11"],
+   "text": "写端点项目解析统一（F-01/F-02/F-03 根因面）：submission/status/enhancement/blocks/collaborations/collab_answers 写端点从 sigt 的 repo 声明或显式 repo 参数解析项目，禁止只回退『会话活动项目』单通道；解析优先级=显式 repo 参数 > sigt.repo > 会话活动项目 > 绑定默认（裁决项-2 定稿为准）；与 claims 端点既有 body.repo 通道（routes_tasks.py:133/139/151）行为对齐；_verify_sigt_project 事后校验拒绝面（403 authz.project_denied）零回退。行为锚=case-write-endpoint-repo-resolution〔基线红=repo.no_active_project/仅 workspace 通道〕。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-11"],
+   "text": "服务端不读客户端文件系统路径（api-remote-ready 违例面收口）：--workspace / claims workspace 字段纯客户端本地、不出网；绑定/注册表部署下写端点不再以请求 workspace 字段读服务端文件系统（B1~B5 逐点收口；B6/B8 及本地同机通道去留按裁决项-1）；携不存在客户端路径的 workspace 字段请求不得触发服务端 FileNotFoundError 族 500。行为锚=case-no-client-fs-path〔基线红=B1/B5 服务端直读实证〕。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-11"],
+   "text": "claim 链路语义修正：①F-04——claim --handoff 落地步（任务包资产拉取，projection.py handoff_claim/_land_package_files）与接管步（claims 服务端注册表全局定位）项目解析口径一致，纯令牌部署（无会话活动项目+无绑定）下全链不假失败；②F-05——同 actor 持 sigt 重 claim 幂等续期并落 lease.renewed 事件、expires_at 顺延 24h（基线 100b800 服务端分支已在且起草轮实测落事件，task-draft §7-C1/偏差-1；本案钉死防回归）。行为锚=case-claim-handoff-semantics〔落地步基线红/续期分支现行即绿守护〕。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-11"],
+   "text": "operator 面租约救济动词（E-03，与 §15 #22 release-lease 合流）：operator Bearer 会话对 In Progress 任务可执行租约释放/续期（动词形态=裁决项-4：release-lease 单动词 vs 释放+续期双动词），落账本事件（actor=操作 operator）；无租约/越权/非人主体拒止语义与 REQ-10 门禁族一致；CLI 动词注册 + operator skill 动词表同步。行为锚=case-operator-lease-verbs〔基线红=动词不存在〕。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-11"],
+   "text": "docs 端点 repo 参数（E-01）：doc-get/doc-put/norms 支持显式 repo 参数（逻辑 project_id），Bearer 令牌会话可用（可用凭据面=裁决项-5）；省略 repo 回退现行『会话活动项目→绑定默认』语义零回退；版本冲突/白名单/名称校验既有语义不动。行为锚=case-docs-repo-param〔基线红=硬编码 None+仅 cookie/会话活动项目〕。"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "must",
+   "reqs": ["REQ-11"],
+   "text": "远程纯令牌端到端写路径验收案（防回归主案）：净室起被测服务（无绑定默认仓、无会话活动项目纯令牌形态）+ 注册表项目 + operator 权威 claim 铸票 → sigt claim --handoff（接管+落地全链）→ status → enhancement → submit 全链机测绿；编排副作用限可弃置克隆与临时 HOME。声明 timeout_seconds=300。行为锚=case-remote-sigt-e2e-writepath〔基线红=F-01 链阻断 submit〕。"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must-not",
+   "reqs": ["REQ-11"],
+   "text": "既有行为与计数钉零回退：①计数钉——tests/test_skill.py=10、tests/test_operator_skill.py=13、快速层 collect=34、双 CLI 动词集 operator 23/agent 12 逐名一致（租约动词落地后按裁决项-4/-8 修订钉入）；②正面参照面零回退——claims 端点 body.repo 通道、requirements create/update/submit body.repo、lifecycle init body.repo 解析行为不变；③_verify_sigt_project/sigt 项目绑定拒绝面（403 authz.project_denied/authz.task_mismatch）零回退；④REQ-10 凭票零登录门禁族（无租约 403 claim.not_claimed、人本人权威 claim 门禁）零回退；⑤读端点（详情/状态/任务包/证据）既有匿名/凭据矩阵零回退。行为锚=case-regression-guard（现行即绿守护）。"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": ["REQ-11"],
+   "text": "快速层整层绿（回归守护）：子进程 python -m tests.run quick（cwd=平台仓）整层退出码 0、末行 verdict ok:true、count=34 钉值对账——写端点解析改造后既有 34 案零回退（尤其 workspace 通道消费面按裁决项-1 处置后的迁移案）。声明 timeout_seconds=600。行为锚=case-quick-layer-green（现行即绿守护）。"
+  },
+  {
+   "criterion_id": "AC-09",
+   "strength": "must",
+   "reqs": ["REQ-11"],
+   "text": "【人工】owner 走查与裁决处置：①裁决项 §9 逐项裁定落 close 摘要（workspace 通道去留/解析优先级/页面豁免/租约动词形态/docs 可用面/interfaces 口径/N1 归属/计数钉修订/人审账号面/集成层口径）；②同族审计核实表（task-draft §7 A/B/C+N1/N2）逐项处置确认（本案修/§15 登记/无需动+理由）；③失效面盘点（task-draft §8 ①~⑧）逐项处置确认，双 skill 动词表/语义表述修订评审；④解除条件核对——①②修复并部署后 agent 重跑 submit 通道实证（REQ-11 原文解除条件）；⑤§15 #22 合流退役注记与登记项编号确认（close 摘要附逐项路由表，#59 硬闸）；⑥8000 重启后远程纯令牌写路径人话抽看（ship 后）；⑦enhancement 分流确认（范围外缺口登记不当契约，#47 范围闸）。"
+  }
+ ]
+}
