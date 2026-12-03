@@ -230,3 +230,6 @@
 
 - `aidev-agent.py log` 的 `--repo` 为必填（argparse 层），省略报用法错而非引导性错误——与 status/submit 自动附带口径不同，新 session 易踩（T36 登记）。
 - 复核「计数钉」时 25/12=双 CLI 动词集（`--help` 动词枚举计数），不是集成层案数；集成层现行 41 案/13 模块（T36 登记，原 23/12 随 release-lease/renew-lease 落地更新为 25/12）。
+
+- 双服务器共用 ~/.signet/client.json 必翻转（本地 127.0.0.1 与 106 两 operator 上下文互踩，T37/T38 期间四次实害、一次差点把任务建到错误服务器）：operator 动词前必核 client.json 的 base_url 指向预期服务器，不对则改回+重新 login；跨机操作高峰期待 CLI 多 profile 支持（随 operator-session-credentials 评估）。
+- refreeze 后任务回 Ready，账本上必须有一次针对新 pin 的 submit 才能 verify——实现零改动也要走重 claim+resubmit 形式（「实现钉当前规格版本」不变量），返场指令别把这一步省掉。
