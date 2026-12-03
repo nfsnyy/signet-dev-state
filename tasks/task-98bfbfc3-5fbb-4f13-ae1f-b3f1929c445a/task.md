@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-379e9e3b-32e9-4661-9016-e5b0c6f2c60f"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-98bfbfc3-5fbb-4f13-ae1f-b3f1929c445a",
   "title": "freeze/refreeze interfaces 校验健壮性修复（REQ-13：F-07 endpoints 处理 TypeError + F-08 缺键宽松，P0 阻断 novel foundation freeze）",
-  "updated_at": "2026-12-03T08:30:37.502Z",
+  "updated_at": "2026-12-03T08:31:06.182Z",
   "void_reason": null
 }
 ---
