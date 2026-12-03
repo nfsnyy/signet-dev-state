@@ -1,11 +1,11 @@
 ---
 requirement_id: iteration-3-platform
 title: 迭代 3：平台产品化（API-first 平台 + 能力令牌 + 页面）
-status: submitted
+status: confirmed
 priority: P0
 owner: nfsnyy
 created_at: 2026-11-06T00:00:00.000Z
-updated_at: 2026-12-03T01:03:24.573Z
+updated_at: 2026-12-03T06:17:23.262Z
 ---
 
 # 迭代 3：平台产品化
