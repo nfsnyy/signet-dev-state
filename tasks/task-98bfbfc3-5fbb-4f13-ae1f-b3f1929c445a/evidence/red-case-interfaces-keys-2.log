@@ -1,0 +1,14 @@
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "version-only: 应拒 c2.interfaces_invalid，实际 frozen None",
+  "version-only-iface-class: 应拒 c2.interfaces_invalid，实际 frozen None",
+  "missing-endpoints: 应拒 c2.interfaces_invalid，实际 frozen None",
+  "missing-forms: 应拒 c2.interfaces_invalid，实际 frozen None",
+  "missing-events: 应拒 c2.interfaces_invalid，实际 frozen None",
+  "null-endpoints: 应拒 c2.interfaces_invalid，实际 frozen None",
+  "null-forms: 应拒 c2.interfaces_invalid，实际 frozen None",
+  "null-events: 应拒 c2.interfaces_invalid，实际 frozen None"
+ ]
+}
