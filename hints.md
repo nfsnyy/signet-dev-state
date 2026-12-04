@@ -239,3 +239,4 @@
 
 - 「概念退役」类工作的完成标准 = 语义假设全仓扫描，不止显式 if 特判（owner 2026-12-04 问责，F-12 返工实证）：REQ-7 内置项目退役清了身份分支，但漏扫「缺省=平台本体」式默认路径——conformance bootstrap（local_verify.py:392）假设被测对象必为 aidev 应用，首个外部项目 verify 即炸。退役类任务验收口径：除特判分支外，必扫默认路径/缺省行为/import 假设/文档口径四层；区分「客户端 import aidev 与 signet 服务端对话」（合法，服务端恒为 signet）与「执行/验收代码假设被测对象=平台本体」（非法，SUT 是任意项目）。
 - 起草卡收尾节必须显式列交付物形态清单（draft/acceptance-card.json+contract.json+mapping.json+cases/ 红案+task-draft.md），不能只写"五段式 submit+evidence"（T39 返场实证：卡面范围写了七项实现内容但收尾节漏列交付物形态，agent 交付设计文档并期待"operator 定稿冻结三件套"——角色倒置；dispatch-card.md 模板"起草卡：产出三件套+用例"行必须落实到卡面文字）。返场指令四要素照 §7.9。
+- 后台 Bash 任务（run_in_background）启动 cwd=会话 home 而非项目目录，`python -m aidev.web.server` 直接 ModuleNotFoundError（T39 部署三连失败实证）：起服务必须显式传工具 cwd 参数（或命令内 cd 前缀）；8000 重启后旧会话令牌即失效，任何动词前先重新 login（会话在内存，重启不保留）。
