@@ -8,23 +8,23 @@
   "spec_id": "spec-1d5032be-134e-4913-aa5b-0c923af35adb",
   "spec_pin": {
     "acceptance_card": {
-      "sha256": "eab8d11e77a8af2567c783bf49b9ace3e2da998060dbce67316f01f9fb24a3ea",
-      "version": "1"
+      "sha256": "376e6a2b487e7c7c7255fa2ba14f8e5482a02e8e59d347b0b6f23ac69a4ba7c5",
+      "version": "2"
     },
     "contract": {
-      "sha256": "1822aed16f09e8ae6aac0302a98dbaa8139fc2671e0538f75e5788fceb641e02",
-      "version": "1"
+      "sha256": "9d1acfd88c8e24ce9f88583d0b71aa84714abd18edef748e729a22bfb2941b0e",
+      "version": "2"
     },
     "mapping": {
       "sha256": "cec6324706195311f0eb4cece49282e55a77571b32bb70728370c8c817dd6834",
-      "version": "1"
+      "version": "2"
     },
     "spec_id": "spec-1d5032be-134e-4913-aa5b-0c923af35adb"
   },
   "state": "Ready",
   "task_id": "task-766cc10e-7f5c-4009-8479-a95387073528",
   "title": "conformance 被测面适配外部项目（REQ-14：F-12 bootstrap 解耦 aidev 本体 + interfaces surface 声明 + 外部 SUT 凭据注入 + c2 schema/编写规范同步 + client zip 重发行，P0 阻断外部项目 verify）",
-  "updated_at": "2026-12-04T03:59:36.185Z",
+  "updated_at": "2026-12-04T04:42:00.268Z",
   "void_reason": null
 }
 ---

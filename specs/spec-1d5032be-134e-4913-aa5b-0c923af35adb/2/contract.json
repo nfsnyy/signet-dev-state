@@ -1,0 +1,53 @@
+{
+ "contract_id": "t39-conformance-surface-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": null,
+ "environment": {
+  "runner": "python",
+  "allowed_env": ["SIGNET_PLATFORM_REPO", "PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "TEMP", "TMP"],
+  "dependency_files": [],
+  "endpoints": {}
+ },
+ "assets": {
+  "t39_probe.py": "5e2413dfef974412a85c55af25308d6cd4e666e04c32e53260f0129608e9b680",
+  "case-conformance-external-sut.py": "15c69b7ff0e3ec164b80c20b8fae7093d3f4817b712d8cbd7b3d73b31926f9bd",
+  "case-conformance-signet-guard.py": "9b036d8439e37876db13e03613b9f7d15bdbecf0f248ac5113a34976d38cf045",
+  "case-conformance-override.py": "80dd3cb05e785941209aff5c1bc6999e2a9a6813b03a648075ef5d0517caea22",
+  "case-surface-schema-c2.py": "1fd90a34c40a43a2e5200bac84a18f0e4c1b9cc293dad1aa6f4030b645b28702"
+ },
+ "cases": [
+  {
+   "case_id": "case-conformance-external-sut",
+   "title": "外部 SUT conformance asgi surface（机测锚①，AC-01 红→绿主案；F-12 现场复刻=无 aidev worktree + 假 ASGI 工厂/凭据钩子）",
+   "command": ["python", "case-conformance-external-sut.py"],
+   "fixtures": ["case-conformance-external-sut.py", "t39_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-conformance-signet-guard",
+   "title": "signet 本体零回退守护 + 显式声明新范式 + #105 退役注释 + 计数钉 34→38（机测锚②，AC-02；缺省分支子探针现行即绿守护面）",
+   "command": ["python", "case-conformance-signet-guard.py"],
+   "fixtures": ["case-conformance-signet-guard.py", "t39_probe.py"],
+   "timeout_seconds": 300,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-conformance-override",
+   "title": "CLI/env 覆盖通道 + 凭据注入唯一通道 + undeclared 硬失败人话化（机测锚③，AC-03 红→绿；novel v3 免 refreeze 解锁键）",
+   "command": ["python", "case-conformance-override.py"],
+   "fixtures": ["case-conformance-override.py", "t39_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-surface-schema-c2",
+   "title": "surface 键 c2 schema 良构/拒止全集 + 编写规范 §2.1 锚 + #38① 成文锚（机测锚④，AC-04 红→绿）",
+   "command": ["python", "case-surface-schema-c2.py"],
+   "fixtures": ["case-surface-schema-c2.py", "t39_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "card_id": "t39-conformance-surface-card",
+ "title": "T39 conformance 被测面适配外部项目（REQ-14：F-12 bootstrap 解耦 aidev 本体 + interfaces surface 声明双 kind + CLI/env 覆盖与凭据注入 + c2 schema/编写规范同步 + client zip 重发行，P0 阻断外部项目 verify）",
+ "verify_notes": "验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 aidev/signet_client 模块定位被测代码，sys.path 注入；禁硬编码绝对路径）。2) 全部用例自建临时 worktree（外部 SUT 形态=仅假 SUT 模块、无 aidev 包，F-12 现场复刻）+ 临时 HOME（isolate_home）+ uvicorn port=0 临时端口假 SUT；零真实状态仓写入、零真实 HOME 触碰、零外部服务依赖；SIGNET_STATE_REPO/SIGNET_BASE_URL 不需要。3) 8000 保持空闲。4) allowed_env 按 Windows 宿主声明（SIGNET_PLATFORM_REPO+9 项）；Linux 宿主执行 verify 须以 Linux 标准集重声明（refreeze 通道，REQ-8 口径）。5) 红态声明（§2.4）：AC-01~AC-04 基线红=需求本体（stage=assert 真红，逐条红理由见起草轮 evidence/red-smoke.log 与 task-draft.md 用例表；守护子探针——缺省分支零回退面——现行即绿）；fixture 失败一律 ok:false+stage=fixture，ok:true 仅 stage=assert，验收对账先剔除 stage=fixture 型。6) 回归口径（§2.3）：快速层全绿 + 集成层影响面关联子集（影响面=signet_client/local_verify.py、signet_client/cli.py（verify 选项面）、aidev/conformance.py、aidev/specs.py、doc/三件套编写规范.md，关联集成案实现轮按 delta 点名）；禁无差别『全量回归』。7) 时长纪律（§2.2）：四案起草轮实测均 <20s（最长 case-conformance-signet-guard ≈11s 含 quick collect 子进程），均声明 cases[].timeout_seconds（guard 案 300、余 120）；argv[0]='python' 跨 OS 可执行名注记（#93）。8) 计数钉：快速层 collect 34→38（AC-02 承载：实现轮四案入 tests/ quick 层随动；起草轮基线 HEAD=946e26e 实测 34）。9) 基线 HEAD=946e26e；code_class=true（平台代码+规范文档改动面），attest 口径=#55。10) interface_class=false：本批零端点/表单/事件面变更（CLI 参数与客户端内部 + c2 校验 + 文档；api_version 不动），contract interfaces 置 null——surface 键 schema 由 case-surface-schema-c2 以 validate_interfaces 直调承载。11) owner 裁决已烘焙（勿再列裁决项）：A=surface 两 kind 全做；B=无声明且无覆盖硬失败人话化 verify.conformance_surface_undeclared；C=工厂 factory(repository:str) 位置单参 / 钩子 hook(task_id,repository)->dict 键恰好 {user_token,sigt,session_cookie} 值 None=占位、credentials 省略合法；D=zip 0.2.0→0.3.0 minor 走既有 /api/client-package 面；搭车=#38① 写端点探测口径成文入 §2.1，operator skill 条款不搭。12) 明确不做（范围闸 #47）：§15 #105 缺省分支删除（偿还口径=活跃契约全部显式声明之日，本批仅保留+退役注释）；server 端任何 API 面变更；skills/ 文本改动；#102② 等 §15 挂账项。13) client zip 重发行为交付件：实现轮 aidev.__version__ 升 0.3.0 并经 build_client_package 出包，发行说明含 novel operator 复跑指引（verify --execute --conformance-surface/--conformance-user-token 一条命令收尾 task-fb97a80a），AC-05 人审覆盖。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": ["REQ-14"],
+   "text": "外部 SUT conformance（REQ-14①，F-12 根修）：契约 interfaces 携 surface={\"kind\":\"asgi\",\"app\":\"<module>:<factory>\",\"credentials\":\"<module>:<hook>\"} 时，run_conformance_locally 经 importlib 自被测 worktree（外部项目形态，无 aidev 包）装载 ASGI 工厂与凭据钩子完成逐项 diff 全绿；CONFORMANCE_BOOTSTRAP 源零 signet 特化字面量（不含 from aidev import authn / aidev.web / create_app( / mint_sigt 硬编码逻辑——signet 缺省走数据态 legacy surface 常量而非代码分支）；凭据钩子真被调用（钩子 user_token 决定 user_token 族探测结果）；PYTHONPATH=code_root 优先 + client bundle 根（=client zip 解压根，打包须含 aidev 引擎子集）兜底（子进程 import aidev.conformance 引擎仅靠 bundle 根可成）。"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": ["REQ-14"],
+   "text": "signet 本体零回退 + 显式声明新范式 + 计数钉随动：①无 surface 键旧契约缺省分支行为零回退（signet 本体 /api/health 全族探测全绿，缺省=数据态 legacy surface 常量 aidev.web.app:create_app + aidev.conformance:signet_probe_credentials，§15 #105 退役口径注释在场）；②aidev.conformance.signet_probe_credentials(task_id, repository) 公开钩子在场（打包 create_session/mint_sigt，返回键恰好 {user_token,sigt,session_cookie}），signet 新契约显式声明同范式探测全绿；③计数钉 quick 34→38（实现轮四案入 tests/ quick 层，钉随动）。"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": ["REQ-14"],
+   "text": "CLI/env 覆盖通道与凭据注入（P0 解锁键，裁决 B/C）：①SIGNET_CONFORMANCE_SURFACE（kind=http+base_url）+ SIGNET_CONFORMANCE_USER_TOKEN env 覆盖使在飞无声明契约（novel v3 形态）免 refreeze 复跑 verify 全绿；②CLI 显式参数（--conformance-surface/--conformance-user-token，run_conformance_locally surface_override/user_token 注入面）优先于 env；③凭据注入仅此通道：不注入 user_token 时 user_token 族占位值探得 401→auth_mismatch 红（sigt/session_cookie 占位值探 401 本已通用，不新增凭据面）；④无 surface 声明且无覆盖且缺省分支不适用（code_root 无 aidev 包）→ 硬失败人话化 verify.conformance_surface_undeclared，消息指引补覆盖通道或 refreeze 声明 surface；覆盖来源留痕（contract|cli|env）。"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": ["REQ-14"],
+   "text": "surface 键 c2 schema 一次到位 + 编写规范 §2.1 同步（F-08 教训）：①validate_interfaces 认 surface 可选键——kind=asgi（app 必备 module:attr 形态、credentials 可选同形态）/kind=http（base_url 必备 http(s) URL 形态）良构通过；非 object/缺 kind/未知 kind/未知键/asgi 缺 app/形态非法/http 缺 base_url/非 http(s) URL 逐条拒 c2.interfaces_invalid 且消息指向 interfaces.surface.<键>；②doc/三件套编写规范.md §2.1 增 surface 键范式（两 kind 示例 + CLI/env 覆盖通道 + 缺省退役口径警示 + signet 新契约显式声明示例）；③搭车 #38①：T23 写端点探测方法学成文（{user}/{name} 模板替换、最小合法请求体合成、探测账号事后清理）。"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": ["REQ-14"],
+   "text": "文档与发行人审：①§2.1 修订整体质量（surface 范式叙述连贯、与 c2 校验行为一致、无残留旧口径矛盾表述）；②client zip 重发行件——aidev.__version__=0.3.0、build_client_package 出包 manifest 完整、发行说明含 novel operator 复跑指引（换 zip 后 verify --execute --conformance-surface/--conformance-user-token 一条命令收尾 task-fb97a80a，36 机测+人审+manual-results 现场已备妥）。owner 走查并签署。【人工】"
+  }
+ ]
+}
