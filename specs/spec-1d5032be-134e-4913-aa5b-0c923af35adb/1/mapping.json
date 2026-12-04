@@ -1,0 +1,10 @@
+{
+ "mapping_id": "t39-conformance-surface-mapping",
+ "rows": [
+  {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-14"], "case_ids": ["case-conformance-external-sut"]},
+  {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-14"], "case_ids": ["case-conformance-signet-guard"]},
+  {"criterion_id": "AC-03", "manual": false, "reqs": ["REQ-14"], "case_ids": ["case-conformance-override"]},
+  {"criterion_id": "AC-04", "manual": false, "reqs": ["REQ-14"], "case_ids": ["case-surface-schema-c2"]},
+  {"criterion_id": "AC-05", "manual": true, "reqs": ["REQ-14"], "case_ids": []}
+ ]
+}
