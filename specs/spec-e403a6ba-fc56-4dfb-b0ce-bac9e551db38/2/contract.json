@@ -1,0 +1,136 @@
+{
+ "contract_id": "t37-operator-bootstrap-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": {
+  "version": 1,
+  "endpoints": [
+   {
+    "id": "EP-01",
+    "method": "GET",
+    "path": "/api/skill",
+    "auth": {"anonymous": 200, "user_token": 200, "sigt": 200, "session_cookie": 200},
+    "responses": {
+     "success": {"type": "string"},
+     "rejection": {
+      "type": "object",
+      "required": ["ok", "error"],
+      "properties": {
+       "ok": {"const": false},
+       "error": {"type": "object", "required": ["code"],
+                 "properties": {"code": {"type": "string"}}}
+      }
+     }
+    }
+   }
+  ],
+  "forms": [],
+  "events": [
+   {
+    "id": "EVT-01",
+    "event_type": "veto.approved",
+    "payload": {
+     "type": "object",
+     "required": ["veto_id"],
+     "properties": {
+      "veto_id": {"type": "string"},
+      "reason": {"type": "string"},
+      "self_approved": {"type": "boolean"}
+     }
+    }
+   }
+  ]
+ },
+ "environment": {
+  "runner": "python",
+  "allowed_env": ["SIGNET_PLATFORM_REPO", "PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "TEMP", "TMP"],
+  "dependency_files": [],
+  "endpoints": {}
+ },
+ "assets": {
+  "t37_probe.py": "28b9e11f202f2f0021df3cfb22e4ebcb013e56e6380fd0d30f555a6a5ac30c7a",
+  "case-skill-dual-role.py": "b88bc7142d781848cb8d30a450df2053ba8ac02c4fd494c9f02b1a505b968790",
+  "case-operator-manual-resync.py": "dec59eb8f5a52825619464241e51e7f0bfd07742defcd45c24c8abb0faf9223d",
+  "case-guide-operator-journey.py": "0cf91049d103ba8512cf04b8d30a0e44160f192b4e803284b6cfa0bf0e46d9ca",
+  "case-register-guidance.py": "2a957cf1e7a4acbd1649f3d42d420c276332a53a2f554e051fbd91e541b474b1",
+  "case-command-templates-lease.py": "dd0053c608d8bce339f6322bda9a33bec1cdb276e3fd03e48dc13e0c855441ba",
+  "case-veto-self-approve.py": "793e1e3a10d37a7d918038030c0ef71761668d2f9b0cbe5c71ba63725234d027",
+  "case-veto-delay-env.py": "8ac14f4c2b24a75a13b5d6feb319c9ee1e37014a194fe3368851ad6c6de8d48b",
+  "case-zero-regression-guard.py": "269e6c93164022df12b39b2215b4e751bfecf65549eab85834ec4150990b9472",
+  "case-veto-self-approve-authz.py": "97ccceae7bcf96bebbae1a777b2fe81515c23dffc2213d700cb79518ad65b001"
+ },
+ "cases": [
+  {
+   "case_id": "case-skill-dual-role",
+   "title": "/api/skill 双角色化（机测锚①，AC-01 红→绿主案；缺省/agent 面守护断言现行即绿）",
+   "command": ["python", "case-skill-dual-role.py"],
+   "fixtures": ["case-skill-dual-role.py", "t37_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-operator-manual-resync",
+   "title": "operator手册重同步三处钉名漂移 + 权威声明（机测锚②，AC-02 红→绿）",
+   "command": ["python", "case-operator-manual-resync.py"],
+   "fixtures": ["case-operator-manual-resync.py", "t37_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-guide-operator-journey",
+   "title": "/guide operator 入场旅程节 + agent 节零回退（机测锚③，AC-03 红→绿）",
+   "command": ["python", "case-guide-operator-journey.py"],
+   "fixtures": ["case-guide-operator-journey.py", "t37_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-register-guidance",
+   "title": "注册自动设活动项目 + repo.no_active_project 文案人话化（机测锚④，AC-04 红→绿）",
+   "command": ["python", "case-register-guidance.py"],
+   "fixtures": ["case-register-guidance.py", "t37_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-command-templates-lease",
+   "title": "command-templates 租约双动词模板节（机测锚⑤，#101 搭车，AC-05 红→绿）",
+   "command": ["python", "case-command-templates-lease.py"],
+   "fixtures": ["case-command-templates-lease.py", "t37_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-veto-self-approve",
+   "title": "veto 自批通道留痕（机测锚⑥，AC-06 红→绿；无 ack 拒/他人 approve 守护断言现行即绿）",
+   "command": ["python", "case-veto-self-approve.py"],
+   "fixtures": ["case-veto-self-approve.py", "t37_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-veto-delay-env",
+   "title": "VETO_DELAY_HOURS env 化取值（机测锚⑦，AC-07 红→绿；缺省 24/非法值回落守护断言现行即绿）",
+   "command": ["python", "case-veto-delay-env.py"],
+   "fixtures": ["case-veto-delay-env.py", "t37_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-zero-regression-guard",
+   "title": "agent 面零回退守护 + 计数钉 25/12/34（机测锚⑧，AC-08 must-not，现行即绿守护面）",
+   "command": ["python", "case-zero-regression-guard.py"],
+   "fixtures": ["case-zero-regression-guard.py", "t37_probe.py"],
+   "timeout_seconds": 300,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  },
+  {
+   "case_id": "case-veto-self-approve-authz",
+   "title": "自批通道授权面 safety 探针（机测锚⑨，AC-09 safety-veto；①~⑤ 现行即绿，⑥ ack 通道红→绿）",
+   "command": ["python", "case-veto-self-approve-authz.py"],
+   "fixtures": ["case-veto-self-approve-authz.py", "t37_probe.py"],
+   "timeout_seconds": 120,
+   "expect": {"exit_code": 0, "stdout_contains": "\"ok\": true"}
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "mapping_id": "t37-operator-bootstrap-mapping",
+ "rows": [
+  {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-12"], "case_ids": ["case-skill-dual-role"]},
+  {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-12"], "case_ids": ["case-operator-manual-resync"]},
+  {"criterion_id": "AC-03", "manual": false, "reqs": ["REQ-12"], "case_ids": ["case-guide-operator-journey"]},
+  {"criterion_id": "AC-04", "manual": false, "reqs": ["REQ-12"], "case_ids": ["case-register-guidance"]},
+  {"criterion_id": "AC-05", "manual": false, "reqs": ["REQ-12"], "case_ids": ["case-command-templates-lease"]},
+  {"criterion_id": "AC-06", "manual": false, "reqs": ["REQ-12"], "case_ids": ["case-veto-self-approve"]},
+  {"criterion_id": "AC-07", "manual": false, "reqs": ["REQ-12"], "case_ids": ["case-veto-delay-env"]},
+  {"criterion_id": "AC-08", "manual": false, "reqs": ["REQ-12"], "case_ids": ["case-zero-regression-guard"]},
+  {"criterion_id": "AC-09", "manual": false, "reqs": ["REQ-12"], "case_ids": ["case-veto-self-approve-authz"]},
+  {"criterion_id": "AC-10", "manual": true, "reqs": ["REQ-12"], "case_ids": []}
+ ]
+}
