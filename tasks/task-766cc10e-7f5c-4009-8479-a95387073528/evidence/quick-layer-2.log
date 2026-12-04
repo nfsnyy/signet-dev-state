@@ -1,0 +1,32 @@
+﻿python : C:\myFolder\dsh\ai-registry\��������ƽ̨\iteration-1\tests\test_evidence_project_routing.py:23: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is 
+deprecated; install `httpx2` instead.
+At line:1 char:180
++ ... i-registry\辅助开发平台\iteration-1; python -m tests.run quick 2>&1 | Out-F ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\myFolder\dsh...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient
+.........E............................
+======================================================================
+ERROR: test_askpass_script_prompt_dispatch (test_git_credential_hygiene.GitCredentialHygieneTests.test_askpass_script_prompt_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\��������ƽ̨\iteration-1\tests\test_git_credential_hygiene.py", line 96, in test_askpass_script_prompt_dispatch
+    username = subprocess.run(["sh", str(script), "Username for 'https://git.example.invalid':"],
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+----------------------------------------------------------------------
+Ran 38 tests in 169.268s
+
+FAILED (errors=1)
+{"count": 38, "layer": "quick", "ok": false}
