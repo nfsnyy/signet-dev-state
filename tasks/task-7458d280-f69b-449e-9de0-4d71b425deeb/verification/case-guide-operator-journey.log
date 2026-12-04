@@ -1,0 +1,11 @@
+case_id: case-guide-operator-journey
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-guide-operator-journey.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert"}
+
+
+--- stderr ---
+

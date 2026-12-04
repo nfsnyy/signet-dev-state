@@ -1,0 +1,11 @@
+case_id: case-zero-regression-guard
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-zero-regression-guard.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert"}
+
+
+--- stderr ---
+

@@ -1,0 +1,11 @@
+case_id: case-veto-delay-env
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-veto-delay-env.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert"}
+
+
+--- stderr ---
+
