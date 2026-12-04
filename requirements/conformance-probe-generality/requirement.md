@@ -1,12 +1,12 @@
 ---
 requirement_id: conformance-probe-generality
 title: conformance 探测通用化：外部项目路径参数/探测体/探测账号三面去 signet 特化（#107/F-13 根修）
-status: submitted
+status: confirmed
 priority: P1
 owner: nfsnyy
 source: 走查反馈
 created_at: 2026-12-04T07:24:32.251Z
-updated_at: 2026-12-04T07:24:58.949Z
+updated_at: 2026-12-04T07:31:10.621Z
 ---
 
 # conformance 探测通用化
