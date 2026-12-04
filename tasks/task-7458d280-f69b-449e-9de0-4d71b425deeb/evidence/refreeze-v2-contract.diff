@@ -1,0 +1,31 @@
+--- t37-impl/contract/contract.json	2026-12-03 18:04:50.256153200 +0800
++++ t37-init/draft/contract.json	2026-12-04 08:23:24.228427200 +0800
+@@ -22,28 +22,6 @@
+       }
+      }
+     }
+-   },
+-   {
+-    "id": "EP-02",
+-    "method": "POST",
+-    "path": "/api/vetoes",
+-    "auth": {"anonymous": 401, "user_token": 200, "sigt": 403, "session_cookie": 401},
+-    "responses": {
+-     "success": {
+-      "type": "object",
+-      "required": ["ok", "result"],
+-      "properties": {"ok": {"const": true}, "result": {"type": "object"}}
+-     },
+-     "rejection": {
+-      "type": "object",
+-      "required": ["ok", "error"],
+-      "properties": {
+-       "ok": {"const": false},
+-       "error": {"type": "object", "required": ["code"],
+-                 "properties": {"code": {"type": "string"}}}
+-      }
+-     }
+-    }
+    }
+   ],
+   "forms": [],

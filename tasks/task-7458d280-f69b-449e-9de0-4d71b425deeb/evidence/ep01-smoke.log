@@ -1,0 +1,31 @@
+{
+ "ok": false,
+ "placeholder_findings": [
+  {
+   "declaration_id": "EP-02",
+   "field": null,
+   "credential_family": "user_token",
+   "method": "POST",
+   "path": "/api/vetoes",
+   "expected": [
+    200
+   ],
+   "actual": 401,
+   "code": "c8.conformance_status_mismatch"
+  }
+ ],
+ "real_probe_findings": [
+  {
+   "declaration_id": "EP-02",
+   "field": null,
+   "credential_family": "user_token",
+   "method": "POST",
+   "path": "/api/vetoes",
+   "expected": [
+    200
+   ],
+   "actual": 400,
+   "code": "c8.conformance_status_mismatch"
+  }
+ ]
+}

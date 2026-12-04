@@ -1,0 +1,12 @@
+ aidev/distribution.py                              | 14 +++-
+ aidev/vetoes.py                                    | 39 ++++++++-
+ aidev/web/context.py                               |  5 +-
+ aidev/web/pages.py                                 |  9 ++
+ aidev/web/routes_core.py                           |  5 +-
+ aidev/web/routes_lifecycle.py                      |  7 +-
+ aidev/web/routes_pages.py                          | 13 ++-
+ "doc/operator\346\211\213\345\206\214.md"          | 98 ++++++++++++----------
+ signet_client/cli.py                               |  1 +
+ signet_client/requests.py                          |  1 +
+ .../aidev-operator/references/command-templates.md |  9 ++
+ 11 files changed, 143 insertions(+), 58 deletions(-)

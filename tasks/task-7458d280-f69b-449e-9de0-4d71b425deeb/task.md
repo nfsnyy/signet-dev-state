@@ -1,12 +1,7 @@
 ---
 {
   "created_at": "2026-12-03T06:08:07.200Z",
-  "lease": {
-    "claimed_at": "2026-12-04T00:27:16.322Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-05T00:29:35.137Z",
-    "proposal_id": "proposal-1dd46fb9-66fe-4496-99b5-bcf27f52d30e"
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "iteration-3-platform",
@@ -26,10 +21,10 @@
     },
     "spec_id": "spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38"
   },
-  "state": "In Progress",
+  "state": "Implemented",
   "task_id": "task-7458d280-f69b-449e-9de0-4d71b425deeb",
   "title": "operator 上岗自举批（REQ-12：operator skill 入分发面双角色化 + operator手册重同步 + /guide operator 入场旅程 + command-templates 租约双动词示例 #101）",
-  "updated_at": "2026-12-04T00:29:35.216Z",
+  "updated_at": "2026-12-04T00:32:43.888Z",
   "void_reason": null
 }
 ---

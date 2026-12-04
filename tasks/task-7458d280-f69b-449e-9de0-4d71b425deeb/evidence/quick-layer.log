@@ -1,0 +1,8 @@
+C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_evidence_project_routing.py:23: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 67.206s
+
+OK
+{"count": 34, "layer": "quick", "ok": true}
