@@ -1,0 +1,68 @@
+===== case-conformance-external-sut =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "外部 SUT asgi surface 探测应全绿，实际 verify.conformance_failed: conformance 本机探测进程失败: Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nModuleNotFoundError: No module named 'aidev'\n（红态根因=bootstrap 耦合 aidev 本体 / 无 surface 装载通道）",
+  "CONFORMANCE_BOOTSTRAP 仍含 signet 特化字面量 'from aidev import authn'（零特判裁定违例）",
+  "CONFORMANCE_BOOTSTRAP 仍含 signet 特化字面量 'aidev.web'（零特判裁定违例）",
+  "CONFORMANCE_BOOTSTRAP 仍含 signet 特化字面量 'create_app('（零特判裁定违例）",
+  "CONFORMANCE_BOOTSTRAP 仍含 signet 特化字面量 'mint_sigt'（零特判裁定违例）"
+ ]
+}
+exit=1
+===== case-conformance-signet-guard =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "local_verify.py 缺 §15 #105 退役口径注释（缺省分支=legacy surface 常量，活跃契约全部显式声明之日删除）",
+  "计数钉漂移：快速层 collect=34，钉=38（实现轮四案入 tests/ quick 层随动）"
+ ]
+}
+exit=1
+===== case-conformance-override =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "env 覆盖+凭据注入应全绿，实际 verify.conformance_failed: conformance 本机探测进程失败: Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nModuleNotFoundError: No module named 'aidev'\n",
+  "surface_override/user_token 注入面缺席（红态根因）：run_conformance_locally() got an unexpected keyword argument 'surface_override'",
+  "surface_override 注入面缺席（红态根因）：run_conformance_locally() got an unexpected keyword argument 'surface_override'",
+  "硬失败错误码应=verify.conformance_surface_undeclared（裁决 B 人话化），实际 verify.conformance_failed: conformance 本机探测进程失败: Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nModuleNotFoundError: No module named 'aidev'\n"
+ ]
+}
+exit=1
+===== case-surface-schema-c2 =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "非法 surface（surface 非 object）应拒 c2.interfaces_invalid，实际通过",
+  "非法 surface（缺 kind）应拒 c2.interfaces_invalid，实际通过",
+  "非法 surface（未知 kind）应拒 c2.interfaces_invalid，实际通过",
+  "非法 surface（未知键）应拒 c2.interfaces_invalid，实际通过",
+  "非法 surface（asgi 缺 app）应拒 c2.interfaces_invalid，实际通过",
+  "非法 surface（app 非 module:attr 形态）应拒 c2.interfaces_invalid，实际通过",
+  "非法 surface（http 缺 base_url）应拒 c2.interfaces_invalid，实际通过",
+  "非法 surface（base_url 非 http(s) URL）应拒 c2.interfaces_invalid，实际通过",
+  "三件套编写规范.md 缺锚 'surface'（§2.1 surface 键范式）",
+  "三件套编写规范.md 缺锚 '\"kind\"'（§2.1 surface kind 键）",
+  "三件套编写规范.md 缺锚 'asgi'（§2.1 asgi kind）",
+  "三件套编写规范.md 缺锚 'base_url'（§2.1 http kind base_url）",
+  "三件套编写规范.md 缺锚 '--conformance-surface'（§2.1 CLI 覆盖通道）",
+  "三件套编写规范.md 缺锚 '{user}'（#38① 写端点 {user} 模板成文）",
+  "三件套编写规范.md 缺锚 '{name}'（#38① 写端点 {name} 模板成文）",
+  "三件套编写规范.md 缺锚 '事后清理'（#38① 探测账号事后清理成文）"
+ ]
+}
+exit=1
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "aidev.conformance.signet_probe_credentials 公开凭据钩子缺席（打包 create_session/mint_sigt，signet 新契约显式声明的装载目标）",
+  "local_verify.py 缺 §15 #105 退役口径注释（缺省分支=legacy surface 常量，活跃契约全部显式声明之日删除）",
+  "计数钉漂移：快速层 collect=34，钉=38（实现轮四案入 tests/ quick 层随动）"
+ ]
+}
