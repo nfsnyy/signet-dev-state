@@ -1,0 +1,11 @@
+case_id: case-surface-schema-c2
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'case-surface-schema-c2.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert"}
+
+
+--- stderr ---
+
