@@ -1,16 +1,21 @@
 ---
 {
   "created_at": "2026-12-04T01:33:32.593Z",
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T01:33:51.268Z",
+    "claimed_by": "nfsnyy",
+    "expires_at": "2026-12-05T01:33:51.268Z",
+    "proposal_id": "proposal-8b05ca5a-8a94-483b-b8fb-fd11bed27bd2"
+  },
   "owner": "nfsnyy",
   "req_items": [],
   "requirement": "iteration-3-platform",
   "spec_id": "spec-1d5032be-134e-4913-aa5b-0c923af35adb",
   "spec_pin": null,
-  "state": "Draft",
+  "state": "In Progress",
   "task_id": "task-766cc10e-7f5c-4009-8479-a95387073528",
   "title": "conformance 被测面适配外部项目（REQ-14：F-12 bootstrap 解耦 aidev 本体 + interfaces surface 声明 + 外部 SUT 凭据注入 + c2 schema/编写规范同步 + client zip 重发行，P0 阻断外部项目 verify）",
-  "updated_at": "2026-12-04T01:33:32.593Z"
+  "updated_at": "2026-12-04T01:33:51.268Z"
 }
 ---
 # conformance 被测面适配外部项目（REQ-14：F-12 bootstrap 解耦 aidev 本体 + interfaces surface 声明 + 外部 SUT 凭据注入 + c2 schema/编写规范同步 + client zip 重发行，P0 阻断外部项目 verify）
