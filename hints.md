@@ -232,6 +232,7 @@
 - 复核「计数钉」时 25/12=双 CLI 动词集（`--help` 动词枚举计数），不是集成层案数；集成层现行 41 案/13 模块（T36 登记，原 23/12 随 release-lease/renew-lease 落地更新为 25/12）。
 
 - 双服务器共用 ~/.signet/client.json 必翻转（本地 127.0.0.1 与 106 两 operator 上下文互踩，T37/T38 期间四次实害、一次差点把任务建到错误服务器）：operator 动词前必核 client.json 的 base_url 指向预期服务器，不对则改回+重新 login；跨机操作高峰期待 CLI 多 profile 支持（随 operator-session-credentials 评估）。
+- 第五/六次互踩实证（2026-12-04 T39 收官日）：本地 8000 上下文两度被 novel 侧 session 翻到 172.31.7.106（重启机器后仍再翻）。已验证的隔离通道：**双通道并用时不共享 client.json**——106 CLI 用 `USERPROFILE=<专用目录>` 环境变量重定向（PowerShell 会话内 `$env:USERPROFILE='C:\...\_signet106_home'` 后 login，token 落隔离目录 .signet/client.json）；HTTP 脚本通道自带 login 不读共享文件；每次动词前仍核 base_url。106 侧账号口令与本地不同（各自 users.json），凭据以 106 状态仓 design/operator-handover.md 为准。
 - refreeze 后任务回 Ready，账本上必须有一次针对新 pin 的 submit 才能 verify——实现零改动也要走重 claim+resubmit 形式（「实现钉当前规格版本」不变量），返场指令别把这一步省掉。
 
 - 需求切分/裁决项整理按端到端用户旅程自检，不按实现成本切分（T37 #102 教训：注册引导①③入批、持久化②以「涉存储面」推出，结果修了注册第一秒、没修每次登录的主路径，owner 二次被咬）：落笔前问「用户从入口到目标的全路径每一段都通吗」；owner 原始痛点句（「登入登出还是提示」）必须能在批次的 AC 里找到直接对应，找不到就是切错了。
