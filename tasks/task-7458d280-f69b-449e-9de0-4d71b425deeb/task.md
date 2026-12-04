@@ -21,10 +21,10 @@
     },
     "spec_id": "spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38"
   },
-  "state": "Verified",
+  "state": "Done",
   "task_id": "task-7458d280-f69b-449e-9de0-4d71b425deeb",
   "title": "operator 上岗自举批（REQ-12：operator skill 入分发面双角色化 + operator手册重同步 + /guide operator 入场旅程 + command-templates 租约双动词示例 #101）",
-  "updated_at": "2026-12-04T01:30:43.670Z",
+  "updated_at": "2026-12-04T01:31:29.817Z",
   "void_reason": null
 }
 ---
