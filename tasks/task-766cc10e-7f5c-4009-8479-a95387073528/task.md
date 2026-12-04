@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-12-04T01:47:27.356Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-05T01:47:27.356Z",
+    "expires_at": "2026-12-05T01:48:05.824Z",
     "proposal_id": "proposal-a52b3071-7725-435f-a9de-8fb15733aefe"
   },
   "owner": "nfsnyy",
@@ -15,7 +15,7 @@
   "state": "In Progress",
   "task_id": "task-766cc10e-7f5c-4009-8479-a95387073528",
   "title": "conformance 被测面适配外部项目（REQ-14：F-12 bootstrap 解耦 aidev 本体 + interfaces surface 声明 + 外部 SUT 凭据注入 + c2 schema/编写规范同步 + client zip 重发行，P0 阻断外部项目 verify）",
-  "updated_at": "2026-12-04T01:47:27.356Z",
+  "updated_at": "2026-12-04T01:48:06.014Z",
   "void_reason": null
 }
 ---
