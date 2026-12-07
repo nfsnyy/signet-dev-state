@@ -1,0 +1,9 @@
+[GREE] case-retirement-integrity        rc=0 | ok:true stage=assert
+      OBSERVATION 整层红=11 模块 / 推导锚缺席类现量=11（随宿主 workspaces/ 目录状态漂移，仅观察不作件数钉）
+[GREE] case-text-anchor-triad           rc=0 | ok:true stage=assert
+[GREE] case-paradigm-self-anchor        rc=0 | ok:true stage=assert
+[GREE] case-self-anchoring-count        rc=0 | ok:true stage=assert
+      OBSERVATION quick collect 现值=45（rc=0）——按 §2.5 仅作观察注记，本规格不对全仓聚合数作等值断言
+[GREE] case-frozen-face-zero-touch      rc=0 | ok:true stage=assert
+[GREE] case-client-zip-exemption        rc=0 | ok:true stage=assert
+TALLY green=6 red=0 fixture=0 crash=0 of 6 cases

@@ -1,0 +1,9 @@
+[RED] case-retirement-integrity        rc=1 | failures=6 ['① test_conformance_signet_guard 仍在 quick 收集面（未退役或退役未出收集面）', '① test_t40_zero_specialization_guard 仍在 quick 收集面（未退役或退役未出收集面）']
+      OBSERVATION 整层红=10 模块 / 推导锚缺席类现量=9（随宿主 workspaces/ 目录状态漂移，仅观察不作件数钉）
+[RED] case-text-anchor-triad           rc=1 | failures=17 ['规范缺 §2.5 节（自证锚范式落点，REQ-2 指定位置：§2.4 之后、## 3. 之前）', '规范缺 §2.5 锚「案数 + 案体 sha256 集合」（探针①）']
+[RED] case-paradigm-self-anchor        rc=1 | failures=2 ['规范未声明自证锚量纲「案数 + 案体 sha256 集合」——与仪器 B 形态不互洽（REQ-2① 待成文）', '规范未把绝对全局计数钉列为「禁用反模式」——仪器 A 的禁用依据缺席（REQ-2② 待成文）']
+[GREE] case-self-anchoring-count        rc=0 | ok:true stage=assert
+      OBSERVATION quick collect 现值=47（rc=0）——按 §2.5 仅作观察注记，本规格不对全仓聚合数作等值断言
+[GREE] case-frozen-face-zero-touch      rc=0 | ok:true stage=assert
+[GREE] case-client-zip-exemption        rc=0 | ok:true stage=assert
+TALLY green=3 red=3 fixture=0 crash=0 of 6 cases

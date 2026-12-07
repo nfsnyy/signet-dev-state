@@ -1,0 +1,28 @@
+== 1. 冻结案体 sha256（REQ-1 must-not 触碰面钉值） ==
+signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\1\case-conformance-signet-guard.py
+    9b036d8439e37876db13e03613b9f7d15bdbecf0f248ac5113a34976d38cf045  (5469 bytes)
+signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\2\case-conformance-signet-guard.py
+    9b036d8439e37876db13e03613b9f7d15bdbecf0f248ac5113a34976d38cf045  (5469 bytes)
+signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-zero-specialization-guard.py
+    b7c0e54930343c2b10c91a7d36fc3d4ff7ec332fd61210f70a6ed9a1e2a3acb0  (6679 bytes)
+
+== 2. Git Bash 壳口径复验（§15 #106 处置依据） ==
+Git usr/bin exists: True | sh.exe: True
+PATH 注入 Git usr/bin 后单模块复跑 rc=0 耗时=118.5s
+tail: ['Ran 7 tests in 115.467s', '', 'OK']
+
+== 3. 案体是否依赖平台仓未跟踪件（run2 worktree 取证） ==
+  case-client-package-031 引用 generate_client_zip          : False
+  case-client-package-031 引用 signet-client-v1.0.0.zip     : False
+  case-client-package-031 引用 RELEASE_NOTES_0.3.1          : True
+  case-client-package-031 引用 AIDEV_ENGINE_MEMBERS         : True
+  case-client-package-031 引用 import zipfile               : True
+平台仓未跟踪件: generate_client_zip.py=True signet-client-v1.0.0.zip=True
+
+== 4. 文本落点行号复核（REQ-2 三处 + REQ-4 hints） ==
+规范 总行数=127 | §2.4 首行=83 | §2.4 末行=87 | ## 3 首行=89
+operator SKILL 总行数=179 | §7 首行=143 | 第11项行=157 | §8 首行=159
+agent SKILL 总行数=129 | §6.2 首行=116 | §6.3 首行=122
+hints.md 总行数=253
+  计数纪律相关 :232: - 复核「计数钉」时 25/12=双 CLI 动词集（`--help` 动词枚举计数），不是集成层案数；集成层现行 41 案/13 模块（T36 登记，原 23/12 随 release-lease/renew-lease 落地更新为 25
+  计数纪律相关 :249: - **计数钉失效面盘点必须全扫历史冻结案体内嵌钉**（T40 实现轮实证，起草轮漏盘的返场根因）：新卡钉 `quick collect=N` 类全局计数时，盘点面不能只扫 tests/ 与账本——历史规格冻结案体（`specs/*/*/c

@@ -1,0 +1,18 @@
+HEAD before   : 57fb49b4cee4ea5ab5820267ca0426208082e03e
+events lines  : 1159
+
+GET  /api/tasks/{id}/package     -> HTTP 400 {"ok":false,"error":{"code":"task.invalid_frontmatter","message":"task.md must start with JSON frontmatter","details":{}}}
+GET  /api/tasks/{id}             -> HTTP 404 {"ok":false,"error":{"code":"task.not_found","message":"task does not exist: task-126cdb5f-e190-4a36-acd8-93f6f941b3d2","details":{}}}
+GET  /api/tasks/{id}/status      -> HTTP 400 {"ok":false,"error":{"code":"task.invalid_frontmatter","message":"task.md must start with JSON frontmatter","details":{}}}
+POST /api/tasks/{id}/blocks      -> HTTP 400 {"ok":false,"error":{"code":"task.invalid_frontmatter","message":"task.md must start with JSON frontmatter","details":{}}}
+POST /api/tasks/{id}/enhancements -> HTTP 400 {"ok":false,"error":{"code":"task.invalid_frontmatter","message":"task.md must start with JSON frontmatter","details":{}}}
+POST /api/tasks/{id}/collaborations -> HTTP 400 {"ok":false,"error":{"code":"task.invalid_frontmatter","message":"task.md must start with JSON frontmatter","details":{}}}
+GET  /api/tasks                 -> HTTP 200 | T41 行: {"task_id": "task-126cdb5f-e190-4a36-acd8-93f6f941b3d2", "state": "?"}
+
+看板行 state="?" 且元数据全丢 = 损坏对看板是静默的（readmodel._task_metadata 容错），
+而严格读面（package/status/claims/blocks）一律 400/404 = agent 会话完全无法入场。
+
+HEAD after    : 57fb49b4cee4ea5ab5820267ca0426208082e03e
+events lines  : 1159
+worktree dirty: clean
+ZERO SIDE EFFECT: True

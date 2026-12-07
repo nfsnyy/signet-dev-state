@@ -1,0 +1,40 @@
+T41 起草轮 · 再钉扎自检 + run2 复跑核对（2026-12-07 18:23 +08:00）
+
+背景：self-anchor.json / contract.json / mapping.json 于 18:09:41 依最终磁盘字节重产，
+run2 证据文件产出于 18:00:51（早于重钉）。本次对**重钉后的交付面**复跑冒烟，核证据是否失效。
+
+[1] 五件套 + 索引件 sha256（现盘字节）
+    draft/acceptance-card.json             58cd9793a662a06abfc59344c12bf35e7e45711f2ab021ad35262c797884639d  15200 B
+    draft/contract.json                    e27835bcb8e444377460c9ada11d7d1816df95c790b13b0981c67583bb9860ef  5739 B
+    draft/mapping.json                     a2aed91c74b6d9b36f5b9831dd476b1a8886e0e359c4e57750c4bf2e806d8c30  1113 B
+    draft/task-draft.md                    2a28e351e600752b682c387f1e76bcdb5b13f26770db4dae5acd28d5182cb0d7  11900 B
+    draft/cases/self-anchor.json           faa1370f39cb0cfc828fa8c16fb06a475221c27f5d6ebc3511b2998077c1eceb  2318 B
+
+[2] self-anchor.json 钉值逐件核对（案体 6 + 资产 7）
+    case   cases/case-client-zip-exemption.py         MATCH
+    case   cases/case-frozen-face-zero-touch.py       MATCH
+    case   cases/case-paradigm-self-anchor.py         MATCH
+    case   cases/case-retirement-integrity.py         MATCH
+    case   cases/case-self-anchoring-count.py         MATCH
+    case   cases/case-text-anchor-triad.py            MATCH
+    asset  cases/frozen-baseline.json                 MATCH
+    asset  cases/hints-proposal-entries.md            MATCH
+    asset  cases/invalidation-inventory.json          MATCH
+    asset  cases/make_baseline.py                     MATCH
+    asset  cases/make_inventory.py                    MATCH
+    asset  cases/t41_probe.py                         MATCH
+    asset  task-draft.md                              MATCH
+    索引件失配 = 0（case_count=6）
+
+[3] contract.json assets 面逐件核对
+    assets 声明 = 14 件，与磁盘哈希失配 0 件：无
+    （合同面 14 = 索引件 7 资产 + 6 案体 + 夹具 t41_probe.py 已计入，另含 mapping/card 等）
+
+[4] run2 冒烟复跑（T41_SMOKE_PLATFORM=临时 worktree tmp/t41-run2，已应用 R1~R4 参考修订）
+    复跑输出（sandbox-smoke-run2-reconfirm.txt）sha256 = 5d85ee7cb6060e78e17b7db13895e619833f8657559895a36605350fac0fcc5b
+    在案证据（sandbox-smoke-run2.txt）        sha256 = 5d85ee7cb6060e78e17b7db13895e619833f8657559895a36605350fac0fcc5b
+    逐字节相同 = True → run2 证据未因重钉失效，TALLY green=6 red=0 对最终钉扎面成立
+
+[5] 结论：重钉未改案体/资产字节（[2][3] 零失配），两态证据仍然有效；
+    run1 三红为规格目标真红（stage=assert），run2 六全绿 + 整层红 11 == AST 推导锚缺席类 11。
+    复跑通道：draft/sandbox_smoke.py（env T41_SMOKE_PLATFORM / T41_SMOKE_STATE 指向目标平台根）。

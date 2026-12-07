@@ -1,0 +1,30 @@
+== 0. 快速层基线 ==
+collect-only rc=0 last={"count": 47, "layer": "quick", "ok": true}
+
+== 1. T39 冻结案本体（探针④钉=38），案目录实况 ==
+CONTRACT_DIR exists: True | case exists: True
+rc=1
+stdout tail: {
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "计数钉漂移：快速层 collect=47，钉=38（实现轮四案入 tests/ quick 层随动）"
+ ]
+}
+
+stderr tail: 
+
+== 2. T40 wrapper（案体钉=47）锚路径实况 ==
+wrapper 计算的 CASES_DIR : C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases -> exists=False
+案体真实位置             : C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t40-draft\draft\cases -> exists=True
+案体文件存在: True
+unittest rc=1
+      self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+  AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-zero-specialization-guard.py
+  Ran 1 test in 0.001s
+  FAILED (failures=1)
+
+== 3. 结论 ==
+T39 wrapper 红因 = 纯计数钉漂移（现值 47 vs 钉 38），锚在位（卡面称目录不存在有误）；
+T40 wrapper 红因 = 纯机测锚缺席（两个 workspaces 根口径错），与钉值无关。
+两案体均不需修复、也不属本案修复责任（卡面已声明），REQ-1 退役后此两红随 wrapper 消失。

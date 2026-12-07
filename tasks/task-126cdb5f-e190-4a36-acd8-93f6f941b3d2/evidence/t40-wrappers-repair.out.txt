@@ -1,0 +1,36 @@
+== 1. 案体字节一致性（外层 workspace vs specs/ 冻结件） ==
+case                                       workspace      frozen         identical
+case-client-package-031.py                 47e9adcd1278   47e9adcd1278   True
+case-external-project-effect-baseline.py   7cd617729b3c   7cd617729b3c   True
+case-probe-account-scope.py                0d96725575c2   0d96725575c2   True
+case-probe-body-by-declaration.py          5f6fc59090ad   5f6fc59090ad   True
+case-probe-declaration-c2.py               1eff23083cad   1eff23083cad   True
+case-probe-path-generality.py              2b1b3e747551   2b1b3e747551   True
+case-signet-legacy-parity.py               7586fb6a22e8   7586fb6a22e8   True
+case-signet-orchestration-parity.py        a98bae4a3ba5   a98bae4a3ba5   True
+case-zero-specialization-guard.py          b7c0e5493034   b7c0e5493034   True
+
+== 2. 案体内绝对全局计数钉普查 ==
+case-client-package-031.py                 no count pin
+case-external-project-effect-baseline.py   no count pin
+case-probe-account-scope.py                no count pin
+case-probe-body-by-declaration.py          no count pin
+case-probe-declaration-c2.py               no count pin
+case-probe-path-generality.py              no count pin
+case-signet-legacy-parity.py               no count pin
+case-signet-orchestration-parity.py        no count pin
+case-zero-specialization-guard.py          PINS 47
+
+== 3. 从案体真实目录实跑（修锚后的等效结果） ==
+case-client-package-031.py                 rc=0 ok=True stage=assert
+case-external-project-effect-baseline.py   rc=0 ok=True stage=assert
+case-probe-account-scope.py                rc=0 ok=True stage=assert
+case-probe-body-by-declaration.py          rc=0 ok=True stage=assert
+case-probe-declaration-c2.py               rc=0 ok=True stage=assert
+case-probe-path-generality.py              rc=0 ok=True stage=assert
+case-signet-legacy-parity.py               rc=0 ok=True stage=assert
+case-signet-orchestration-parity.py        rc=0 ok=True stage=assert
+case-zero-specialization-guard.py          rc=0 ok=True stage=assert
+
+TALLY: green=9 red=0 error=0 (9 案)
+判定口径（§2.4）：ok:true 且 stage=assert（或无 stage）才算绿；stage=fixture 一律按未执行论。

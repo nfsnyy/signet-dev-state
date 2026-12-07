@@ -1,0 +1,28 @@
+T41 起草轮 submit 载荷清单（2026-12-07 18:24 +08:00，机器产出）
+
+report.json: 0fd76362d2392e95e742a78d2a5a84f68bbde9e17c9a1dabde280e6b64335a28  15092 B
+五段: implemented=1483B executed=16 not_executed=5 deviations=7 collaboration_requests=0
+
+随交证据（--evidence 逐件，本清单自身亦随交）:
+  hash-taskmd.out.txt                       1938 B  cdb942f24eab4c9a
+  hash_taskmd.py                            1802 B  daa2c221db73e827
+  make-deliverables.out.txt                 2106 B  f9491c779e781ff9
+  pin-values-and-shell-basis.out.txt        2177 B  056eeba83ceca326
+  probe-report.out.txt                      1563 B  50f209c86f4b6c7c
+  probe_agent_verbs.py                      4558 B  da9f4a464c631cf6
+  probe_discover.py                         1224 B  4a667043f31487cd
+  probe_pin_values.py                       4266 B  6c34c0f252227004
+  probe_t40_wrappers.py                     4538 B  315ff60bf13ecd35
+  probe_wrapper_reds.py                     4118 B  7494bde7882b6579
+  read_t40_log.py                            848 B  1d6c3611c927ccf0
+  repair-dryrun.out.txt                     1270 B  e7b2b93f3f8fe0d0
+  repair_frontmatter.py                     3641 B  e1c273a514bcc11c
+  repin-check.txt                           2853 B  3e1982897b15e401
+  sandbox-smoke-run1.txt                    1329 B  4f817ae4cb22a642
+  sandbox-smoke-run2-reconfirm.txt           732 B  5d85ee7cb6060e78
+  sandbox-smoke-run2.txt                     732 B  5d85ee7cb6060e78
+  submit-manifest.txt                       1723 B  d5a164df56b19780
+  t40-wrappers-repair.out.txt               2250 B  3f8e7facb2b6575b
+  wrapper-reds.out.txt                      1411 B  cc44fe749f8651ff
+
+证据合计 20 件 / 45079 字节（单件上限 1048576 / 总量上限 10485760）
