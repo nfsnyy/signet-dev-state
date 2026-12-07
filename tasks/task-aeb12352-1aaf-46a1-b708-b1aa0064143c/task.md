@@ -7,10 +7,11 @@
   "requirement": "conformance-probe-generality",
   "spec_id": "spec-36b34c92-f195-4a46-901b-64d33b836902",
   "spec_pin": null,
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-aeb12352-1aaf-46a1-b708-b1aa0064143c",
   "title": "T40 conformance 探测通用化（§15 #107/F-13）：路径参数替换通用化 + 探测体按契约声明合成 + 探测账号作用域修正 + client zip 0.3.1 重发行",
-  "updated_at": "2026-12-07T01:28:54.249Z"
+  "updated_at": "2026-12-07T02:00:55.160Z",
+  "void_reason": null
 }
 ---
 # T40 conformance 探测通用化（§15 #107/F-13）：路径参数替换通用化 + 探测体按契约声明合成 + 探测账号作用域修正 + client zip 0.3.1 重发行
