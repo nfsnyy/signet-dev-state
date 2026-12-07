@@ -1,0 +1,3894 @@
+{
+ "inventory_id": "t40-legacy-signet-endpoint-inventory",
+ "generated_from": "signet-dev-state/specs/*/contract.json（各 spec 最新版本）",
+ "note": "signet 自家契约在飞/存量面全列：端点声明按 (method,path) 去重，auth/responses 逐字段原样。placeholder_names 标占位符集合；legacy_substituted标现行 _check_endpoint 三字面替换是否命中该声明（false=修复前原样发出）。",
+ "counts": {
+  "endpoint_declarations": 46,
+  "specs_with_interfaces": 10,
+  "distinct_form_pages": 4,
+  "distinct_event_types": 13
+ },
+ "placeholder_names": {
+  "message_id": {
+   "declarations": 1,
+   "special": false
+  },
+  "name": {
+   "declarations": 2,
+   "special": true
+  },
+  "pat_id": {
+   "declarations": 1,
+   "special": false
+  },
+  "project_id": {
+   "declarations": 6,
+   "special": false
+  },
+  "task_id": {
+   "declarations": 18,
+   "special": true
+  },
+  "user": {
+   "declarations": 2,
+   "special": true
+  }
+ },
+ "endpoints": [
+  {
+   "method": "GET",
+   "path": "/api/client/download",
+   "auth": {
+    "anonymous": [
+     200
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [],
+     "properties": {}
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-c1ae9bef-adca-4bd5-a592-fad50c6d0182",
+     "version": 2,
+     "endpoint_id": "EP-01"
+    }
+   ],
+   "id": "L-01",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/client/version",
+   "auth": {
+    "anonymous": [
+     200
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "client_version",
+        "api_version",
+        "sha256",
+        "size"
+       ],
+       "properties": {
+        "client_version": {
+         "type": "string"
+        },
+        "api_version": {
+         "type": "integer"
+        },
+        "sha256": {
+         "type": "string"
+        },
+        "size": {
+         "type": "integer"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-c1ae9bef-adca-4bd5-a592-fad50c6d0182",
+     "version": 2,
+     "endpoint_id": "EP-02"
+    }
+   ],
+   "id": "L-02",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/collaborations/{message_id}/answers",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     400
+    ],
+    "sigt": [
+     400
+    ],
+    "session_cookie": [
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a",
+     "version": 2,
+     "endpoint_id": "EP-05"
+    }
+   ],
+   "id": "L-03",
+   "placeholder_names": [
+    "message_id"
+   ],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/docs/{name}",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "name",
+        "sha256",
+        "content"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "sha256": {
+         "type": "string"
+        },
+        "content": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a",
+     "version": 2,
+     "endpoint_id": "EP-08"
+    },
+    {
+     "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f",
+     "version": 1,
+     "endpoint_id": "EP-06"
+    }
+   ],
+   "id": "L-04",
+   "placeholder_names": [
+    "name"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/docs/{name}",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "name",
+        "sha256"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "sha256": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a",
+     "version": 2,
+     "endpoint_id": "EP-09"
+    },
+    {
+     "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f",
+     "version": 1,
+     "endpoint_id": "EP-07"
+    }
+   ],
+   "id": "L-05",
+   "placeholder_names": [
+    "name"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/health",
+   "auth": {
+    "anonymous": [
+     200
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "type": "string"
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-fb64d0cb-bfd4-4b69-9ad9-8b3f0f6ad965",
+     "version": 2,
+     "endpoint_id": "EP-03"
+    }
+   ],
+   "id": "L-06",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/inbox",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "messages"
+       ],
+       "properties": {
+        "messages": {
+         "type": "array"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-02"
+    },
+    {
+     "spec_id": "spec-fb64d0cb-bfd4-4b69-9ad9-8b3f0f6ad965",
+     "version": 2,
+     "endpoint_id": "EP-02"
+    }
+   ],
+   "id": "L-07",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/norms/三件套编写规范.md",
+   "auth": {
+    "anonymous": [
+     200
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "string"
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-5f9fee46-a3ed-40e1-a630-f4df922d7888",
+     "version": 3,
+     "endpoint_id": "EP-02"
+    }
+   ],
+   "id": "L-08",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/pats",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "pat_id",
+        "label",
+        "obo",
+        "scope",
+        "project_id",
+        "expires_at",
+        "token"
+       ],
+       "properties": {
+        "pat_id": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "obo": {
+         "type": "string"
+        },
+        "scope": {
+         "type": "array"
+        },
+        "project_id": {
+         "type": "string"
+        },
+        "expires_at": {
+         "type": "string"
+        },
+        "token": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-08"
+    }
+   ],
+   "id": "L-09",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/pats/{pat_id}/revoke",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     404
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     404
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "pat_id",
+        "status"
+       ],
+       "properties": {
+        "pat_id": {
+         "type": "string"
+        },
+        "status": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-09"
+    }
+   ],
+   "id": "L-10",
+   "placeholder_names": [
+    "pat_id"
+   ],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/projects",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "projects"
+       ],
+       "properties": {
+        "projects": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "project_id",
+           "name",
+           "state_repo",
+           "code_repo",
+           "status",
+           "owner",
+           "created_at",
+           "builtin"
+          ],
+          "properties": {
+           "project_id": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           },
+           "state_repo": {
+            "type": "string"
+           },
+           "code_repo": {
+            "type": "string"
+           },
+           "status": {
+            "type": "string"
+           },
+           "owner": {
+            "type": "string"
+           },
+           "created_at": {
+            "type": "string"
+           },
+           "builtin": {
+            "type": "boolean"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-01"
+    }
+   ],
+   "id": "L-11",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/projects",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "project"
+       ],
+       "properties": {
+        "project": {
+         "type": "object",
+         "required": [
+          "project_id",
+          "name",
+          "state_repo",
+          "code_repo",
+          "status",
+          "owner",
+          "created_at",
+          "builtin"
+         ],
+         "properties": {
+          "project_id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "state_repo": {
+           "type": "string"
+          },
+          "code_repo": {
+           "type": "string"
+          },
+          "status": {
+           "type": "string"
+          },
+          "owner": {
+           "type": "string"
+          },
+          "created_at": {
+           "type": "string"
+          },
+          "builtin": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-02"
+    }
+   ],
+   "id": "L-12",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/projects/{project_id}",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     404
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     404
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "project"
+       ],
+       "properties": {
+        "project": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-03"
+    }
+   ],
+   "id": "L-13",
+   "placeholder_names": [
+    "project_id"
+   ],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/projects/{project_id}/configure",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     404
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     404
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "project"
+       ],
+       "properties": {
+        "project": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-04"
+    }
+   ],
+   "id": "L-14",
+   "placeholder_names": [
+    "project_id"
+   ],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/projects/{project_id}/credentials",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     404
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     404
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "credentials"
+       ],
+       "properties": {
+        "credentials": {
+         "type": "array"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-07"
+    }
+   ],
+   "id": "L-15",
+   "placeholder_names": [
+    "project_id"
+   ],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/projects/{project_id}/credentials/remove",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     404
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     404
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "project_id",
+        "repo"
+       ],
+       "properties": {
+        "project_id": {
+         "type": "string"
+        },
+        "repo": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-13"
+    }
+   ],
+   "id": "L-16",
+   "placeholder_names": [
+    "project_id"
+   ],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/projects/{project_id}/disable",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     404
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     404
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "project"
+       ],
+       "properties": {
+        "project": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-05"
+    }
+   ],
+   "id": "L-17",
+   "placeholder_names": [
+    "project_id"
+   ],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/projects/{project_id}/enable",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     404
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     404
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "project"
+       ],
+       "properties": {
+        "project": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-06"
+    }
+   ],
+   "id": "L-18",
+   "placeholder_names": [
+    "project_id"
+   ],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/repositories",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "repository",
+        "project",
+        "commit"
+       ],
+       "properties": {
+        "repository": {
+         "type": "string"
+        },
+        "project": {
+         "type": "object"
+        },
+        "commit": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-07"
+    }
+   ],
+   "id": "L-19",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/skill",
+   "auth": {
+    "anonymous": [
+     200
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "string"
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-5f9fee46-a3ed-40e1-a630-f4df922d7888",
+     "version": 3,
+     "endpoint_id": "EP-01"
+    },
+    {
+     "spec_id": "spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38",
+     "version": 2,
+     "endpoint_id": "EP-01"
+    }
+   ],
+   "id": "L-20",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/sync",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "commit",
+        "results",
+        "pushed"
+       ],
+       "properties": {
+        "commit": {},
+        "results": {
+         "type": "array"
+        },
+        "pushed": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-06"
+    }
+   ],
+   "id": "L-21",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "tasks"
+       ],
+       "properties": {
+        "tasks": {
+         "type": "array"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-10"
+    }
+   ],
+   "id": "L-22",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "task_id",
+        "spec_id",
+        "state",
+        "commit"
+       ],
+       "properties": {
+        "task_id": {
+         "type": "string"
+        },
+        "spec_id": {
+         "type": "string"
+        },
+        "state": {
+         "type": "string"
+        },
+        "commit": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-08"
+    }
+   ],
+   "id": "L-23",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks/{task_id}",
+   "auth": {
+    "anonymous": [
+     200
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object"
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-11"
+    }
+   ],
+   "id": "L-24",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/adjudication",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object"
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-14"
+    }
+   ],
+   "id": "L-25",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/blocks",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     400
+    ],
+    "sigt": [
+     400
+    ],
+    "session_cookie": [
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a",
+     "version": 2,
+     "endpoint_id": "EP-02"
+    }
+   ],
+   "id": "L-26",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/close",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object"
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-11"
+    },
+    {
+     "spec_id": "spec-9b276a23-1160-4af6-90a3-16c7eec7aa41",
+     "version": 1,
+     "endpoint_id": "EP-02"
+    },
+    {
+     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e",
+     "version": 2,
+     "endpoint_id": "EP-03"
+    }
+   ],
+   "id": "L-27",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/collaborations",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     400
+    ],
+    "sigt": [
+     400
+    ],
+    "session_cookie": [
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a",
+     "version": 2,
+     "endpoint_id": "EP-04"
+    }
+   ],
+   "id": "L-28",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/enhancements",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     400
+    ],
+    "sigt": [
+     400
+    ],
+    "session_cookie": [
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a",
+     "version": 2,
+     "endpoint_id": "EP-03"
+    }
+   ],
+   "id": "L-29",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks/{task_id}/events",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "events"
+       ],
+       "properties": {
+        "events": {
+         "type": "array"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-01"
+    },
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "endpoint_id": "EP-12"
+    },
+    {
+     "spec_id": "spec-fb64d0cb-bfd4-4b69-9ad9-8b3f0f6ad965",
+     "version": 2,
+     "endpoint_id": "EP-01"
+    }
+   ],
+   "id": "L-30",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/freeze",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "task_id",
+        "spec_id",
+        "version",
+        "spec_pin",
+        "state",
+        "commit"
+       ],
+       "properties": {
+        "task_id": {
+         "type": "string"
+        },
+        "spec_id": {
+         "type": "string"
+        },
+        "version": {
+         "type": "string"
+        },
+        "spec_pin": {
+         "type": "object"
+        },
+        "state": {
+         "type": "string"
+        },
+        "commit": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-04"
+    }
+   ],
+   "id": "L-31",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/lease",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a",
+     "version": 2,
+     "endpoint_id": "EP-07"
+    }
+   ],
+   "id": "L-32",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks/{task_id}/package",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object"
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-03"
+    },
+    {
+     "spec_id": "spec-5f9fee46-a3ed-40e1-a630-f4df922d7888",
+     "version": 3,
+     "endpoint_id": "EP-03"
+    },
+    {
+     "spec_id": "spec-c1ae9bef-adca-4bd5-a592-fad50c6d0182",
+     "version": 2,
+     "endpoint_id": "EP-03"
+    }
+   ],
+   "id": "L-33",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/refreeze",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "task_id",
+        "spec_id",
+        "old_version",
+        "version",
+        "supersedes",
+        "spec_pin",
+        "state",
+        "commit"
+       ],
+       "properties": {
+        "task_id": {
+         "type": "string"
+        },
+        "spec_id": {
+         "type": "string"
+        },
+        "old_version": {
+         "type": "string"
+        },
+        "version": {
+         "type": "string"
+        },
+        "supersedes": {
+         "type": "string"
+        },
+        "spec_pin": {
+         "type": "object"
+        },
+        "state": {
+         "type": "string"
+        },
+        "commit": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-05"
+    }
+   ],
+   "id": "L-34",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/reject",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object"
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-10"
+    }
+   ],
+   "id": "L-35",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/ship",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object"
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-12"
+    },
+    {
+     "spec_id": "spec-9b276a23-1160-4af6-90a3-16c7eec7aa41",
+     "version": 1,
+     "endpoint_id": "EP-03"
+    },
+    {
+     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e",
+     "version": 2,
+     "endpoint_id": "EP-04"
+    }
+   ],
+   "id": "L-36",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/sigt",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "task_id",
+        "actor",
+        "repo",
+        "sigt"
+       ],
+       "properties": {
+        "task_id": {
+         "type": "string"
+        },
+        "actor": {
+         "type": "string"
+        },
+        "repo": {
+         "type": "string"
+        },
+        "sigt": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f",
+     "version": 1,
+     "endpoint_id": "EP-05"
+    }
+   ],
+   "id": "L-37",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/tasks/{task_id}/status",
+   "auth": {
+    "anonymous": [
+     200
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     200
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "task_id"
+       ],
+       "properties": {
+        "task_id": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a",
+     "version": 2,
+     "endpoint_id": "EP-06"
+    }
+   ],
+   "id": "L-38",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/submission",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     403
+    ],
+    "sigt": [
+     400
+    ],
+    "session_cookie": [
+     403
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a",
+     "version": 2,
+     "endpoint_id": "EP-01"
+    },
+    {
+     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e",
+     "version": 2,
+     "endpoint_id": "EP-01"
+    }
+   ],
+   "id": "L-39",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/verify",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "commit",
+        "pushed"
+       ],
+       "properties": {
+        "commit": {},
+        "pushed": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-09"
+    },
+    {
+     "spec_id": "spec-9b276a23-1160-4af6-90a3-16c7eec7aa41",
+     "version": 1,
+     "endpoint_id": "EP-01"
+    },
+    {
+     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e",
+     "version": 2,
+     "endpoint_id": "EP-02"
+    }
+   ],
+   "id": "L-40",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{task_id}/void",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object"
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-13"
+    }
+   ],
+   "id": "L-41",
+   "placeholder_names": [
+    "task_id"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/users",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "users"
+       ],
+       "properties": {
+        "users": {
+         "type": "array"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f",
+     "version": 1,
+     "endpoint_id": "EP-01"
+    }
+   ],
+   "id": "L-42",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/users",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "user",
+        "created_at"
+       ],
+       "properties": {
+        "user": {
+         "type": "string"
+        },
+        "created_at": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f",
+     "version": 1,
+     "endpoint_id": "EP-02"
+    }
+   ],
+   "id": "L-43",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/users/{user}/disable",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "user"
+       ],
+       "properties": {
+        "user": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f",
+     "version": 1,
+     "endpoint_id": "EP-03"
+    }
+   ],
+   "id": "L-44",
+   "placeholder_names": [
+    "user"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/users/{user}/password",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object",
+       "required": [
+        "user"
+       ],
+       "properties": {
+        "user": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-88245d3b-fe2f-45eb-85f8-1019586bfc9f",
+     "version": 1,
+     "endpoint_id": "EP-04"
+    }
+   ],
+   "id": "L-45",
+   "placeholder_names": [
+    "user"
+   ],
+   "legacy_substituted": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/vetoes",
+   "auth": {
+    "anonymous": [
+     401
+    ],
+    "user_token": [
+     200,
+     400
+    ],
+    "sigt": [
+     403
+    ],
+    "session_cookie": [
+     200,
+     400
+    ]
+   },
+   "responses": {
+    "success": {
+     "type": "object",
+     "required": [
+      "ok",
+      "result"
+     ],
+     "properties": {
+      "ok": {
+       "const": true
+      },
+      "result": {
+       "type": "object"
+      }
+     }
+    },
+    "rejection": {
+     "type": "object",
+     "required": [
+      "ok",
+      "error"
+     ],
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "error": {
+       "type": "object",
+       "required": [
+        "code"
+       ],
+       "properties": {
+        "code": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "endpoint_id": "EP-15"
+    }
+   ],
+   "id": "L-46",
+   "placeholder_names": [],
+   "legacy_substituted": false
+  }
+ ],
+ "forms": [
+  {
+   "page": "/login",
+   "provenance": [
+    {
+     "spec_id": "spec-fb64d0cb-bfd4-4b69-9ad9-8b3f0f6ad965",
+     "version": 2,
+     "id": "FORM-01"
+    }
+   ]
+  },
+  {
+   "page": "/projects",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "FORM-01"
+    }
+   ]
+  },
+  {
+   "page": "/settings",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "FORM-02"
+    }
+   ]
+  },
+  {
+   "page": "/tasks/new",
+   "provenance": [
+    {
+     "spec_id": "spec-fb64d0cb-bfd4-4b69-9ad9-8b3f0f6ad965",
+     "version": 2,
+     "id": "FORM-02"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "event_type": "git_credential.configured",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "EVT-07"
+    }
+   ]
+  },
+  {
+   "event_type": "git_credential.removed",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "EVT-08"
+    }
+   ]
+  },
+  {
+   "event_type": "pat.issued",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "EVT-05"
+    }
+   ]
+  },
+  {
+   "event_type": "pat.revoked",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "EVT-06"
+    }
+   ]
+  },
+  {
+   "event_type": "project.configured",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "EVT-02"
+    }
+   ]
+  },
+  {
+   "event_type": "project.disabled",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "EVT-03"
+    }
+   ]
+  },
+  {
+   "event_type": "project.enabled",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "EVT-04"
+    }
+   ]
+  },
+  {
+   "event_type": "project.registered",
+   "provenance": [
+    {
+     "spec_id": "spec-392656b0-9517-41b6-9b70-ed0059278910",
+     "version": 5,
+     "id": "EVT-01"
+    }
+   ]
+  },
+  {
+   "event_type": "specification.tamper_detected",
+   "provenance": [
+    {
+     "spec_id": "spec-0a2a49a9-b490-4171-8f78-30c5bf98e9da",
+     "version": 2,
+     "id": "EVT-01"
+    }
+   ]
+  },
+  {
+   "event_type": "task.shipped",
+   "provenance": [
+    {
+     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e",
+     "version": 2,
+     "id": "EVT-03"
+    }
+   ]
+  },
+  {
+   "event_type": "task.submitted",
+   "provenance": [
+    {
+     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e",
+     "version": 2,
+     "id": "EVT-01"
+    },
+    {
+     "spec_id": "spec-fb64d0cb-bfd4-4b69-9ad9-8b3f0f6ad965",
+     "version": 2,
+     "id": "EVT-01"
+    }
+   ]
+  },
+  {
+   "event_type": "verification.initial",
+   "provenance": [
+    {
+     "spec_id": "spec-d2f55adc-278e-47b7-8af7-6a2528941f4e",
+     "version": 2,
+     "id": "EVT-02"
+    }
+   ]
+  },
+  {
+   "event_type": "veto.approved",
+   "provenance": [
+    {
+     "spec_id": "spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38",
+     "version": 2,
+     "id": "EVT-01"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "generated_at_head": "2eb4fd6",
+ "engine": "pre-fix (three-literal substitution + POST whitelist bodies)",
+ "inventory_digest": "fd4a5480594be7aaf4d73ea61cd1bf47f9fe7e90e7b897f79417b1bedb574f58",
+ "findings": [
+  {
+   "code": "c8.conformance_field_unexpected",
+   "declaration_id": "L-04",
+   "field": "result.commit"
+  },
+  {
+   "code": "c8.conformance_field_unexpected",
+   "declaration_id": "L-05",
+   "field": "result.commit"
+  },
+  {
+   "declaration_id": "L-24",
+   "field": null,
+   "credential_family": "anonymous",
+   "method": "GET",
+   "path": "/api/tasks/task-t40-parity-seed",
+   "expected": [
+    200
+   ],
+   "actual": 404,
+   "code": "c8.conformance_status_mismatch"
+  },
+  {
+   "declaration_id": "L-26",
+   "field": null,
+   "credential_family": "user_token",
+   "method": "POST",
+   "path": "/api/tasks/task-t40-parity-seed/blocks",
+   "expected": [
+    400
+   ],
+   "actual": 404,
+   "code": "c8.conformance_status_mismatch"
+  },
+  {
+   "declaration_id": "L-30",
+   "field": null,
+   "credential_family": "user_token",
+   "method": "GET",
+   "path": "/api/tasks/task-t40-parity-seed/events",
+   "expected": [
+    200
+   ],
+   "actual": 404,
+   "code": "c8.conformance_status_mismatch"
+  },
+  {
+   "declaration_id": "L-32",
+   "field": null,
+   "credential_family": "sigt",
+   "method": "POST",
+   "path": "/api/tasks/task-t40-parity-seed/lease",
+   "expected": [
+    403
+   ],
+   "actual": 400,
+   "code": "c8.conformance_status_mismatch"
+  },
+  {
+   "declaration_id": "L-33",
+   "field": null,
+   "credential_family": "user_token",
+   "method": "GET",
+   "path": "/api/tasks/task-t40-parity-seed/package",
+   "expected": [
+    200
+   ],
+   "actual": 404,
+   "code": "c8.conformance_status_mismatch"
+  },
+  {
+   "declaration_id": "L-37",
+   "field": null,
+   "credential_family": "user_token",
+   "method": "POST",
+   "path": "/api/tasks/task-t40-parity-seed/sigt",
+   "expected": [
+    200
+   ],
+   "actual": 404,
+   "code": "c8.conformance_status_mismatch"
+  },
+  {
+   "declaration_id": "L-38",
+   "field": null,
+   "credential_family": "anonymous",
+   "method": "GET",
+   "path": "/api/tasks/task-t40-parity-seed/status",
+   "expected": [
+    200
+   ],
+   "actual": 404,
+   "code": "c8.conformance_status_mismatch"
+  },
+  {
+   "declaration_id": "L-39",
+   "field": null,
+   "credential_family": "user_token",
+   "method": "POST",
+   "path": "/api/tasks/task-t40-parity-seed/submission",
+   "expected": [
+    403
+   ],
+   "actual": 400,
+   "code": "c8.conformance_status_mismatch"
+  }
+ ]
+}

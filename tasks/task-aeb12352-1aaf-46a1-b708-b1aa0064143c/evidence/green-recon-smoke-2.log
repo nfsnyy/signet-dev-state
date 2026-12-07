@@ -1,0 +1,39 @@
+# T40 两态冒烟 [green-recon]  head-cwd=C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t40-draft\draft\cases
+
+===== [case-client-package-031] exit=0 elapsed=5.5s =====
+{"ok": true, "stage": "assert"}
+VERDICT[case-client-package-031] ok=True stage=assert failures=0
+
+===== [case-external-project-effect-baseline] exit=0 elapsed=7.3s =====
+{"ok": true, "stage": "assert"}
+VERDICT[case-external-project-effect-baseline] ok=True stage=assert failures=0
+
+===== [case-probe-account-scope] exit=0 elapsed=2.5s =====
+{"ok": true, "stage": "assert"}
+VERDICT[case-probe-account-scope] ok=True stage=assert failures=0
+
+===== [case-probe-body-by-declaration] exit=0 elapsed=2.7s =====
+{"ok": true, "stage": "assert"}
+VERDICT[case-probe-body-by-declaration] ok=True stage=assert failures=0
+
+===== [case-probe-declaration-c2] exit=0 elapsed=2.0s =====
+{"ok": true, "stage": "assert"}
+VERDICT[case-probe-declaration-c2] ok=True stage=assert failures=0
+
+===== [case-probe-path-generality] exit=0 elapsed=1.6s =====
+{"ok": true, "stage": "assert"}
+VERDICT[case-probe-path-generality] ok=True stage=assert failures=0
+
+===== [case-signet-legacy-parity] exit=0 elapsed=25.9s =====
+{"ok": true, "stage": "assert"}
+VERDICT[case-signet-legacy-parity] ok=True stage=assert failures=0
+
+===== [case-signet-orchestration-parity] exit=0 elapsed=13.0s =====
+{"ok": true, "stage": "assert"}
+VERDICT[case-signet-orchestration-parity] ok=True stage=assert failures=0
+
+===== [case-zero-specialization-guard] exit=0 elapsed=13.3s =====
+{"ok": true, "stage": "assert"}
+VERDICT[case-zero-specialization-guard] ok=True stage=assert failures=0
+
+TALLY {"assert": 0, "fixture": 0, "crash": 0, "green": 9, "red": 0}

@@ -1,0 +1,774 @@
+﻿diff --git a/RELEASE_NOTES_0.3.1.md b/RELEASE_NOTES_0.3.1.md
+new file mode 100644
+index 0000000..115fa4c
+--- /dev/null
++++ b/RELEASE_NOTES_0.3.1.md
+@@ -0,0 +1,52 @@
++# Release Notes: aidev-client 0.3.1
++
++## Overview
++This release implements the conformance probe generality fix (task T40, ledger debt §15 #107 / dogfood finding F-13): the checker no longer carries signet-specific path/request/account assumptions. External projects verify cleanly without proving their own correct 404/422 responses as contract mismatches.
++
++## Key Changes
++
++### 1. Generic Path Placeholder Synthesis (REQ-1)
++- `_check_endpoint` now parses **all** template placeholders (`{...}`) instead of hardcoding three signet names.
++- Unknown parameter names synthesize deterministic, syntactically-valid probe ids (`probe-<sha256[:12]>` of declaration id + name): stable across credential families within a declaration, distinct per slot, no brace leakage.
++- Orchestration-semantic names (`task_id` from probe credentials; `user`/`name` from the supply hook, see 3) keep special supply.
++- Effect: external path templates are no longer sent verbatim (fake-404 class eliminated).
++
++### 2. Declaration-Driven Request Bodies (REQ-2)
++- Endpoints may declare `"request": {"body": <object schema subset>}`; the checker synthesizes a minimal legal body (required keys only, types matched, array → `[]`, const → literal).
++- Undeclared write methods keep empty-body probing, and the default expectation now **tolerates 400/404/422** on empty bodies (audit note `probe.status_tolerated`). GET faces and declared/supplied-body failures still report — tolerance never swallows drift.
++- The old hardcoded signet body whitelist (`/api/users`, `/api/users/{user}/password`, `/api/tasks/{task_id}/sigt`, `/api/docs/{name}`) is retired from the engine into the signet supply module.
++
++### 3. Probe Resource Supply Hook (REQ-3)
++- New optional `surface.probe_supplies` declaration (`module:attr`, both kinds), loaded by local_verify bootstrap and injected as `check_contract(..., probe_supplies=hook)`.
++- Hook shape: `hook(task_id, repository) -> {"params": {...}, "bodies": {...}, "cleanup": callable}`; body values may be dicts or per-family callables (fresh alias per family for account-creating faces).
++- Without a hook, endpoints whose positive families depend on unsatisfiable placeholders degrade explicitly (single aggregated note `probe.resource_unavailable` per declaration with the skipped `families` list): no requests sent, no findings, **zero writes to the SUT store**. Hook errors fold into `probe.supplies_failed`.
++- `skips` is an optional list out-param of `check_contract`; bootstrap prints findings + skips together.
++- The engine no longer writes signet's `users.json` directly; account creation/teardown semantics moved to `aidev/probes_signet.py` (platform-side module, not part of the client zip).
++
++### 4. Signet Semantics Moved Out of the Engine (REQ-4)
++- `aidev/conformance.py` is free of business-path literals and signet resource-name supply literals (AST guard test enforces this going forward).
++- `signet_probe_credentials` remains importable from `aidev.conformance` (T39 pinned face) and is re-exported by `aidev.probes_signet`.
++- Live parity anchor: findings over the full 46-declaration legacy endpoint inventory against a real `create_app` instance are identical to the pre-fix baseline (10 findings @ 2eb4fd6) modulo attributable clearances only.
++
++### 5. c2 + Documentation Dual Carrier (REQ-2/5)
++- `validate_interfaces` accepts and validates the new `request` and `surface.probe_supplies` keys (strict: malformed forms rejected as `c2.interfaces_invalid`).
++- doc/三件套编写规范.md §2.1 rewritten: placeholder synthesis, declaration-driven bodies, default 4xx tolerance, supply-hook paradigm, probe-account scoping/cleanup — T39 surface anchors preserved verbatim.
++
++### 6. Client Package
++- Version bump 0.3.0 → 0.3.1; `api_version` unchanged (protocol face intact).
++- Zip members unchanged in shape (double entry + signet_client 7 files + aidev engine subset `__init__.py`/`conformance.py` + manifest + directories). `probes_signet` is a platform-side module (imports `aidev.authn`) and deliberately does not ride the zip; external projects point `probe_supplies` at their own supply modules loaded from the SUT worktree.
++
++## Operator Migration Note (novel re-run)
++After upgrading to this zip, re-run verify for any external task that previously reported `c8.conformance_*` findings caused by the checker (brace-literal paths, empty-body 4xx vs [200]-declared POSTs): most of those findings disappear without contract edits. For signet-side tasks whose contracts reference orchestration placeholders, declare `surface.probe_supplies = "aidev.probes_signet:signet_probe_supplies"` (or rely on the platform default path for signet's own surfaces). Contracts may now additionally declare `request.body` for write endpoints to get precise body synthesis instead of relying on supply maps.
++
++## Breaking Changes
++None for contract semantics. `check_contract` gains two optional trailing keyword parameters (`skips`, `probe_supplies`); positional call shape `(interfaces, surface, repository)` unchanged.
++
++## Files Modified
++- aidev/conformance.py (generic synthesis, declaration bodies, tolerance, degrade notes, whitelist retirement)
++- aidev/probes_signet.py (new, platform-side supply hook + credentials re-export)
++- aidev/specs.py (request / probe_supplies c2 validation)
++- signet_client/local_verify.py (bootstrap loads probe_supplies, forwards skips)
++- aidev/__init__.py (0.3.0 → 0.3.1)
++- doc/三件套编写规范.md (§2.1 rewrite)
++- tests/test_t40_*.py (nine quick-layer cases; count 38 → 47)
+diff --git a/aidev/__init__.py b/aidev/__init__.py
+index e5d0fd8..8d318a9 100644
+--- a/aidev/__init__.py
++++ b/aidev/__init__.py
+@@ -1,4 +1,4 @@
+-__version__ = "0.3.0"
++__version__ = "0.3.1"
+ 
+ # 平台 API 协议版本（T22/REQ-1：EP-02 /api/client/version 下发，客户端登录前核对；
+ # 与 signet_client 包内客户端侧协议版本常量分属两侧，随发布对齐）。
+diff --git a/aidev/conformance.py b/aidev/conformance.py
+index 9e2c873..dd78a0f 100644
+--- a/aidev/conformance.py
++++ b/aidev/conformance.py
+@@ -1,11 +1,20 @@
+-"""verify conformance 阶段对账（T12/REQ-2）。
++"""verify conformance 阶段对账（T12/REQ-2；T40/REQ-1~3 探测通用化）。
+ 
+-对账入口（钉名）：``check_contract(interfaces, surface, repository=None)``
++对账入口（钉名）：``check_contract(interfaces, surface, repository=None,
++skips=None, probe_supplies=None)``
+ 
+ - ``interfaces``：冻结契约的 interfaces 声明段；None/缺省时本步零输出跳过。
+ - ``surface``：活体面——in-proc ASGI app（可调用对象）或 base URL 字符串。
+ - ``repository``：状态仓路径；事件对账读取其 ``events/events.jsonl``，为 None 时
+   事件项跳过。
++- ``skips``：可选 list 出参，收集探测降级/容纳留痕（不属 findings——降级非
++  漂移，findings 语义保持「逐项 diff 不符」纯净）。
++- ``probe_supplies``：可选供给钩子 ``hook(task_id, repository) -> dict``，键
++  ``{"params","bodies","cleanup"}``：params 供编排语义占位（signet 面 {user}/
++  {name}），bodies 按路径模板供无声明写端点的等价请求体（值可为 dict，或每
++  凭据族重新求值的 callable 工厂——一族一号语义用工厂承载），cleanup 为收尾
++  callable（探测账号事后清理等副作用纪律随迁被测面供给侧）。引擎零项目先验：
++  具体业务语义不住本模块，signet 侧载体见 ``aidev.probes_signet``。
+ 
+ 逐类 diff（findings 去重键 = code + declaration_id + field）：
+ 
+@@ -26,16 +35,19 @@
+ 探测凭据由 verify 环境在进程内经 ``configure_probes`` 注入；未注入时各凭据族
+ 按上述请求形状发占位值（对账面按请求形态分流时仍可四族全覆盖）。
+ 
+-T23/REQ-5 写端点探测方法学（偿还设计稿债务 #38① 的本任务批次）：
+-
+-- 路径模板除 ``{task_id}`` 外增补 ``{user}``（探测账号）与 ``{name}``（探测
+-  文档 hints.md）替换；
+-- POST 端点按钉名路径合成最小合法请求体（账号建/停/重置、SIGT 重发、文档
+-  幂等回写），四凭据族共用同形请求——匿名/sigt 在授权层被拒（401/403），
+-  user_token/session_cookie 走通正向 2xx；
+-- 副作用纪律：探测账号（conf-probe-* 随机别名）在 check_contract 收尾从
+-  users.json 移除（事后清理）；SIGT 重发与文档幂等回写（base 匹配 + 内容
+-  逐字节不变 → 服务端零写盘/零 commit/零审计）本身零账本副作用。
++T40 探测通用化（§15 #107/F-13，偿还 T23 方法学的 signet 特化）：
++
++- 路径模板替换通用化（REQ-1）：解析模板全部占位符——编排语义名（task_id 从
++  探测凭据解析；user/name 经供给钩子 params）保留特殊供给，其余参数名一律
++  按 (declaration_id, 参数名) 确定性合成 syntactically-valid 探测 id；编排
++  名无供给时正向 2xx 族显式降级（skips 留痕 probe.resource_unavailable），
++  非 2xx 族照常探测。
++- 探测体按契约声明合成（REQ-2）：端点可选 ``request.body`` 声明（object
++  schema 子集）→ 合成最小合法体（required 键集恰出、类型对位）；无声明写
++  方法保持空体探测，缺省期望容纳 400/404/422（留痕 probe.status_tolerated，
++  外部项目正确拒空体不再判 mismatch；允许/拒绝位反转仍判 auth_mismatch）。
++- 副作用纪律（REQ-3）：引擎对存储面零直接写入——建号/回写类副作用全部经
++  供给钩子承接，其 cleanup 在 check_contract finally 调用（best-effort）。
+ """
+ 
+ import asyncio
+@@ -57,15 +69,20 @@ CODE_TYPE_DRIFT = "c8.conformance_type_drift"
+ CODE_STATUS_MISMATCH = "c8.conformance_status_mismatch"
+ CODE_AUTH_MISMATCH = "c8.conformance_auth_mismatch"
+ 
++_SKIP_RESOURCE_UNAVAILABLE = "probe.resource_unavailable"
++_SKIP_SUPPLIES_FAILED = "probe.supplies_failed"
++_SKIP_STATUS_TOLERATED = "probe.status_tolerated"
++
+ _PROBE = {"user_token": None, "sigt": None, "session_cookie": None, "task_id": None}
+ 
+-# T23 写端点探测状态：本次 check_contract 创建的探测账号（收尾统一清理）与
+-# {user} 模板替换账号（直建编排账号，与 EP-02 探测副作用解耦——匿名/sigt 族
+-# 探测在授权层被拒，并不真正建号）。
+-_PROBE_STATE = {"accounts": [], "user": None}
++# 编排语义占位名（REQ-1 特殊供给面）：task_id 从探测凭据解析，user/name 经
++# 供给钩子 params 提供；具体值语义住在被测面供给模块，不在引擎。
++ORCHESTRATION_PARAMS = ("user", "name")
++WRITE_METHODS = ("POST", "PUT", "PATCH", "DELETE")
++# 无 request 声明的写方法空体探测，活体面返这些状态视为合法拒空体（REQ-2）。
++EMPTY_BODY_TOLERATED_STATUSES = frozenset({400, 404, 422})
+ 
+-PROBE_DOC_NAME = "hints.md"
+-PROBE_SIGT_ACTOR = "conformance-probe"
++_PLACEHOLDER = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)(?::[^{}]*)?\}")
+ 
+ 
+ def configure_probes(user_token=None, sigt=None, session_cookie=None, task_id=None):
+@@ -81,17 +98,29 @@ def configure_probes(user_token=None, sigt=None, session_cookie=None, task_id=No
+     _PROBE["task_id"] = task_id
+ 
+ 
+-def check_contract(interfaces, surface, repository=None):
+-    """对冻结 interfaces 声明与活体面逐项 diff，返回 finding 字典列表（空 = 全合）。"""
++def check_contract(interfaces, surface, repository=None, skips=None, probe_supplies=None):
++    """对冻结 interfaces 声明与活体面逐项 diff，返回 finding 字典列表（空 = 全合）。
++
++    ``skips``（可选 list）收集降级/容纳留痕；``probe_supplies``（可选 callable）
++    为被测面探测资源供给钩子——装载/异常处置见 _load_supplies。
++    """
+     if not interfaces:
+         return []
++    notes = skips if isinstance(skips, list) else []
+     task_id = _probe_task_id()
++    supplies = _load_supplies(probe_supplies, task_id, repository, notes)
++    cleanup = supplies.get("cleanup") if isinstance(supplies, dict) else None
+     findings = []
+     try:
+         for endpoint in interfaces.get("endpoints") or []:
+-            findings.extend(_check_endpoint(endpoint, surface, task_id, repository=repository))
++            findings.extend(_check_endpoint(endpoint, surface, task_id, supplies, notes,
++                                            repository=repository))
+     finally:
+-        _teardown_probe_accounts()
++        if callable(cleanup):
++            try:
++                cleanup()
++            except Exception:  # noqa: BLE001 —— 清理失败不影响对账结论
++                pass
+     for form in interfaces.get("forms") or []:
+         findings.extend(_check_form(form, surface))
+     if repository is not None:
+@@ -99,6 +128,18 @@ def check_contract(interfaces, surface, repository=None):
+     return _dedup(findings)
+ 
+ 
++def _load_supplies(probe_supplies, task_id, repository, notes):
++    if not callable(probe_supplies):
++        return None
++    try:
++        supplies = probe_supplies(task_id, repository)
++    except Exception as error:  # noqa: BLE001 —— 供给面故障折算降级，不炸对账
++        notes.append({"code": _SKIP_SUPPLIES_FAILED,
++                      "reason": f"{type(error).__name__}: {error}"})
++        return None
++    return supplies if isinstance(supplies, dict) else None
++
++
+ # ---------------------------------------------------------------------------
+ # 探测传输：in-proc ASGI 直调或 base URL
+ # ---------------------------------------------------------------------------
+@@ -192,103 +233,127 @@ def _probe_task_id():
+ 
+ 
+ # ---------------------------------------------------------------------------
+-# T23 写端点探测：请求体合成、探测账号生命周期与事后清理
++# T40 REQ-1：路径占位符通用合成
+ # ---------------------------------------------------------------------------
+ 
+-def _probe_account():
+-    """{user} 模板探测账号：直建编排账号（债务 #38①「编排账号 + 事后清理」），
+-    不依赖 EP-02 探测副作用（其匿名/sigt 族探测并不真正建号）；直写存储不经
+-    管理动词，审计零噪音。"""
+-    if _PROBE_STATE["user"]:
+-        return _PROBE_STATE["user"]
+-    from . import authn
+-    from .jsonio import utc_now
+-    alias = f"conf-probe-{secrets.token_hex(4)}"
+-    users = authn.load_users()
+-    salt = secrets.token_hex(16)
+-    users[alias] = {
+-        "salt": salt,
+-        "password_hash": authn.password_digest(secrets.token_hex(8), salt),
+-        "created_at": utc_now(),
+-        "disabled": False,
+-    }
+-    authn.save_users(users)
+-    _PROBE_STATE["accounts"].append(alias)
+-    _PROBE_STATE["user"] = alias
+-    return alias
++def _synthesized_probe_value(declaration_id, name):
++    """未知参数名的确定性合成探测 id（syntactically-valid 形态族）。"""
++    digest = hashlib.sha256(f"{declaration_id}:{name}".encode("utf-8")).hexdigest()
++    return f"probe-{digest[:12]}"
+ 
+ 
+-def _probe_doc_body(repository):
+-    """EP-07 正向探测体：现行字节原样回写——base 匹配 + 内容逐字节不变时服务端
+-    幂等零副作用（零写盘/零 commit/零审计），探测不污染权威账本。"""
+-    if not repository:
+-        return None
+-    target = Path(repository) / PROBE_DOC_NAME
+-    try:
+-        raw = target.read_bytes()
+-    except OSError:
+-        return None
+-    return {"base_sha256": hashlib.sha256(raw).hexdigest(), "content": raw.decode("utf-8")}
++def _resolve_path(endpoint, task_id, supplies):
++    """按模板全部占位符合成实际路径。
++
++    返回 (template, path, orchestration_unavailable)：编排名（user/name）无供给
++    时以通用合成值占位（仅服务非 2xx 族探测——正向 2xx 族由调用方降级跳过）。
++    """
++    template = endpoint.get("path") or ""
++    declaration_id = endpoint.get("id")
++    params = supplies.get("params") if isinstance(supplies, dict) else None
++    if not isinstance(params, dict):
++        params = {}
++    path = template
++    unavailable = False
++    for match in _PLACEHOLDER.finditer(template):
++        name = match.group(1)
++        token = match.group(0)
++        if name == "task_id":
++            path = path.replace(token, task_id or "")
++            continue
++        if name in ORCHESTRATION_PARAMS:
++            value = params.get(name)
++            if value:
++                path = path.replace(token, str(value))
++            else:
++                unavailable = True
++                path = path.replace(token, _synthesized_probe_value(declaration_id, name))
++            continue
++        path = path.replace(token, _synthesized_probe_value(declaration_id, name))
++    return template, path, unavailable
+ 
+ 
+-def _probe_body(method, path_template, repository):
+-    """按钉名路径合成写端点最小合法探测体（四凭据族共用同形请求；无声明体的
+-    端点返回 None，保持 T12 读端点探测形态零变更）。"""
+-    if method != "POST":
+-        return None
+-    if path_template == "/api/users":
+-        alias = f"conf-probe-{secrets.token_hex(4)}"
+-        _PROBE_STATE["accounts"].append(alias)
+-        return {"user": alias, "password": secrets.token_hex(8)}
+-    if path_template == "/api/users/{user}/password":
+-        return {"password": secrets.token_hex(8)}
+-    if path_template == "/api/tasks/{task_id}/sigt":
+-        return {"actor": PROBE_SIGT_ACTOR}
+-    if path_template == "/api/docs/{name}":
+-        return _probe_doc_body(repository)
++# ---------------------------------------------------------------------------
++# T40 REQ-2：探测体按契约声明合成（signet 白名单已退役至供给面）
++# ---------------------------------------------------------------------------
++
++def _request_declaration(endpoint):
++    declaration = endpoint.get("request")
++    if isinstance(declaration, dict) and isinstance(declaration.get("body"), dict):
++        return declaration
+     return None
+ 
+ 
+-def _teardown_probe_accounts():
+-    """探测账号事后清理（债务 #38① 纪律）：从 users.json 移除本次探测创建的
+-    全部账号；best-effort，清理失败不影响对账结论。"""
+-    aliases = _PROBE_STATE["accounts"]
+-    _PROBE_STATE["accounts"] = []
+-    _PROBE_STATE["user"] = None
+-    if not aliases:
+-        return
+-    try:
+-        from . import authn
+-        users = authn.load_users()
+-        changed = False
+-        for alias in aliases:
+-            if alias in users:
+-                users.pop(alias)
+-                changed = True
+-        if changed:
+-            authn.save_users(users)
+-    except Exception:
+-        pass
++def _synthesize_value(subschema):
++    """按 schema 子集合成最小合法值（键集=required 集，见 _synthesize_body）。"""
++    if not isinstance(subschema, dict):
++        return secrets.token_hex(6)
++    if "const" in subschema:
++        return subschema["const"]
++    kind = subschema.get("type")
++    if kind == "integer":
++        return secrets.randbelow(9000) + 1000
++    if kind == "number":
++        return secrets.randbelow(9000) + 1000
++    if kind == "boolean":
++        return True
++    if kind == "array":
++        return []
++    if kind == "object":
++        return {}
++    if kind == "null":
++        return None
++    return secrets.token_hex(6)
++
++
++def _synthesize_body(schema):
++    body = {}
++    properties = schema.get("properties")
++    if not isinstance(properties, dict):
++        properties = {}
++    for key in schema.get("required") or []:
++        body[key] = _synthesize_value(properties.get(key))
++    return body
++
++
++def _probe_body(method, path_template, endpoint, supplies):
++    """写端点探测体：request 声明合成优先，其次被测面供给 bodies（等价旧白名单），
++    否则空体（配合缺省 4xx 容纳）。非写方法一律 None。"""
++    if method not in WRITE_METHODS:
++        return None
++    declaration = _request_declaration(endpoint)
++    if declaration is not None:
++        return _synthesize_body(declaration["body"])
++    bodies = supplies.get("bodies") if isinstance(supplies, dict) else None
++    if isinstance(bodies, dict) and path_template in bodies:
++        value = bodies[path_template]
++        if callable(value):
++            # 工厂形态：每凭据族调用重新求值——旧白名单逐族新建探测账号/口令的
++            # 等价语义（同一具名请求体四族复用会被活体面判重复/串写而误报）。
++            value = value()
++        if isinstance(value, dict):
++            return dict(value)
++    return None
+ 
+ 
+ def signet_probe_credentials(task_id: str, repository: str) -> dict:
+     """signet 平台专用凭据钩子（surface 声明的 credentials 装载目标）。
+-    
+-    打包 create_session/mint_sigt 逻辑，返回键恰好 {user_token, sigt, session_cookie}。
+-    外部项目应实现自己的凭据钩子，不要依赖此函数。
+-    
++
++    打包 create_session/mint_sigt 逻辑，返回键恰好 {user_token, sigt,
++    session_cookie}。外部项目应实现自己的凭据钩子，不要依赖此函数。
++
+     Args:
+         task_id: 任务 ID（用于 mint_sigt）
+         repository: 状态仓路径（用于 mint_sigt）
+-    
++
+     Returns:
+         dict: {user_token, sigt, session_cookie}，值 None=该族占位
+     """
+     from . import authn
+-    
++
+     probe_session = authn.create_session("conformance-probe")
+     sigt = authn.mint_sigt(task_id, "conformance-probe", repository)
+-    
++
+     return {
+         "user_token": probe_session,
+         "sigt": sigt,
+@@ -387,25 +452,28 @@ def _json_document(body):
+ # 端点：auth 矩阵探测 + 响应体 diff
+ # ---------------------------------------------------------------------------
+ 
+-def _check_endpoint(endpoint, surface, task_id, repository=None):
++def _check_endpoint(endpoint, surface, task_id, supplies=None, notes=None, repository=None):
+     findings = []
++    notes = notes if isinstance(notes, list) else []
+     method = endpoint.get("method") or "GET"
+-    path_template = endpoint.get("path") or ""
+-    path = path_template.replace("{task_id}", task_id or "")
+-    if "{user}" in path:
+-        path = path.replace("{user}", _probe_account())
+-    if "{name}" in path:
+-        path = path.replace("{name}", PROBE_DOC_NAME)
+     declaration_id = endpoint.get("id")
++    _template, path, unavailable = _resolve_path(endpoint, task_id, supplies)
+     auth = endpoint.get("auth") or {}
+     responses = endpoint.get("responses") or {}
++    declared_body = _request_declaration(endpoint) is not None
++    skipped_families = []
+     for family in CREDENTIAL_FAMILIES:
+         if family not in auth:
+             continue
+         declared = auth[family]
+         declared_list = declared if isinstance(declared, list) else [declared]
++        declared_allow = any(200 <= int(code) <= 299 for code in declared_list)
++        if unavailable and declared_allow:
++            # REQ-3：编排语义占位无供给——正向族显式降级（不发探测、不判红）。
++            skipped_families.append(family)
++            continue
+         headers = _family_headers(family)
+-        body_fields = _probe_body(method, path_template, repository)
++        body_fields = _probe_body(method, _template, endpoint, supplies)
+         request_body = None
+         if body_fields is not None:
+             request_body = json.dumps(body_fields, ensure_ascii=False).encode("utf-8")
+@@ -414,26 +482,50 @@ def _check_endpoint(endpoint, surface, task_id, repository=None):
+         actual = status if status is not None else 0
+         actual_allow = 200 <= actual <= 299
+         if actual not in declared_list:
+-            declared_allow = any(200 <= int(code) <= 299 for code in declared_list)
+-            # 允许/拒绝位反转 = 声明只拒（无非 2xx）而实际放行；其余不符（含声明
+-            # 含 2xx 而实际为其他状态码）按状态码不符处理（钉扎：403 ∉ [200]
+-            # → status_mismatch；200 ∉ [401] → auth_mismatch）。
+-            finding = {
+-                "declaration_id": declaration_id,
+-                "field": None,
+-                "credential_family": family,
+-                "method": method,
+-                "path": path,
+-                "expected": declared_list,
+-                "actual": actual,
+-            }
+-            finding["code"] = CODE_AUTH_MISMATCH if (actual_allow and not declared_allow) else CODE_STATUS_MISMATCH
+-            findings.append(finding)
++            if (method in WRITE_METHODS and not declared_body and body_fields is None
++                    and not actual_allow
++                    and actual in EMPTY_BODY_TOLERATED_STATUSES):
++                # REQ-2：无声明写方法空体探得 400/404/422——缺省容纳，留痕不判红
++                # （外部项目正确拒空体不再判 mismatch）。供给体/声明体探得 4xx 不容纳
++                # （合成体已按声明合法，失败=真漂移）；允许/拒绝位反转仍判 auth_mismatch。
++                notes.append({
++                    "code": _SKIP_STATUS_TOLERATED,
++                    "declaration_id": declaration_id,
++                    "credential_family": family,
++                    "method": method,
++                    "path": path,
++                    "declared": declared_list,
++                    "actual": actual,
++                })
++            else:
++                # 允许/拒绝位反转 = 声明只拒（无非 2xx）而实际放行；其余不符（含声明
++                # 含 2xx 而实际为其他状态码）按状态码不符处理（钉扎：403 ∉ [200]
++                # → status_mismatch；200 ∉ [401] → auth_mismatch）。
++                finding = {
++                    "declaration_id": declaration_id,
++                    "field": None,
++                    "credential_family": family,
++                    "method": method,
++                    "path": path,
++                    "expected": declared_list,
++                    "actual": actual,
++                }
++                finding["code"] = CODE_AUTH_MISMATCH if (actual_allow and not declared_allow) else CODE_STATUS_MISMATCH
++                findings.append(finding)
+         schema = responses.get("success") if actual_allow else responses.get("rejection")
+         if isinstance(schema, dict):
+             document = _json_document(body)
+             if document is not None:
+                 findings.extend(_diff_json(document, schema, "", actual_allow, declaration_id))
++    if skipped_families:
++        notes.append({
++            "code": _SKIP_RESOURCE_UNAVAILABLE,
++            "declaration_id": declaration_id,
++            "families": skipped_families,
++            "method": method,
++            "path": _template,
++            "reason": "编排语义占位符无探测资源供给（signet 侧见 aidev.probes_signet）",
++        })
+     return findings
+ 
+ 
+diff --git a/aidev/probes_signet.py b/aidev/probes_signet.py
+new file mode 100644
+index 0000000..c7bf4d4
+--- /dev/null
++++ b/aidev/probes_signet.py
+@@ -0,0 +1,105 @@
++# -*- coding: utf-8 -*-
++"""signet 平台探测供给面（T40/REQ-1·REQ-3，D-3 裁决口径载体）。
++
++conformance 引擎零项目先验后，signet 编排语义的特殊供给（{user} 探测账号、
++{name} 探测文档、白名单四路等价请求体）全部收归本模块——check_contract 引擎
++不 import 本模块；本模块由 local_verify 的 surface.probe_supplies 装载（或
++signet 自身缺省 surface 常量指向），经参数注入引擎。
++
++signet_probe_credentials 自 conformance.py re-export（T39/REQ-14 冻结面钉名，
++函数级 import 消费保留——hints「历史冻结案钉名面」评估结论=保留）。
++"""
++import hashlib
++import secrets
++from pathlib import Path
++
++from . import authn
++from .conformance import signet_probe_credentials  # T39 钉名 re-export（勿删）
++from .jsonio import utc_now
++
++PROBE_DOC_NAME = "hints.md"
++PROBE_SIGT_ACTOR = "conformance-probe"
++_ACCOUNTS = []
++
++
++def _probe_account():
++    """{user} 探测账号：直建编排账号（债务 #38① 口径随迁 signet 侧）。"""
++    alias = f"conf-probe-{secrets.token_hex(4)}"
++    users = authn.load_users()
++    salt = secrets.token_hex(16)
++    users[alias] = {
++        "salt": salt,
++        "password_hash": authn.password_digest(secrets.token_hex(8), salt),
++        "created_at": utc_now(),
++        "disabled": False,
++    }
++    authn.save_users(users)
++    _ACCOUNTS.append(alias)
++    return alias
++
++
++def _doc_body(repository):
++    """EP-07 等价幂等回写体（base 匹配 + 逐字节不变 → 服务端零副作用）。"""
++    if not repository:
++        return None
++    target = Path(repository) / PROBE_DOC_NAME
++    try:
++        raw = target.read_bytes()
++    except OSError:
++        return None
++    return {"base_sha256": hashlib.sha256(raw).hexdigest(), "content": raw.decode("utf-8")}
++
++
++def _cleanup():
++    """探测账号事后清理（原 _teardown_probe_accounts 语义随迁）。"""
++    if not _ACCOUNTS:
++        return
++    aliases = list(_ACCOUNTS)
++    _ACCOUNTS.clear()
++    try:
++        users = authn.load_users()
++        changed = False
++        for alias in aliases:
++            if alias in users:
++                users.pop(alias)
++                changed = True
++        if changed:
++            authn.save_users(users)
++    except Exception:  # noqa: BLE001 —— best-effort，清理失败不影响对账结论
++        pass
++
++
++def _user_create_body():
++    """EP-02 建号探测体工厂（每凭据族重新求值）。
++
++    旧白名单 `_probe_body` 在族循环内逐族新建 conf-probe-* 别名，四族共用同一
++    具名用户会撞 admin.user_exists 400（第 2 族起）——相对存量基线即新增红（
++    零回归违例），故等价体必须以工厂供，保持「一族一号」现行语义。
++    """
++    alias = f"conf-probe-{secrets.token_hex(4)}"
++    _ACCOUNTS.append(alias)
++    return {"user": alias, "password": secrets.token_hex(8)}
++
++
++def signet_probe_supplies(task_id, repository):
++    """signet 编排语义供给钩子（surface.probe_supplies 装载目标）。
++
++    返回恰好 {"params","bodies","cleanup"}：params 供 {user}/{name} 占位替换
++    （task_id 族由引擎从探测凭据解析，不经此面），bodies 按路径模板供白名单
++    四路等价请求体（退役自引擎字面量；建号体为工厂 callable，逐族新建等价
++    旧白名单），cleanup 为收尾 callable。
++    """
++    alias = _probe_account()
++    doc = _doc_body(repository)
++    bodies = {
++        "/api/users": _user_create_body,
++        "/api/users/{user}/password": {"password": secrets.token_hex(8)},
++        "/api/tasks/{task_id}/sigt": {"actor": PROBE_SIGT_ACTOR},
++    }
++    if doc is not None:
++        bodies["/api/docs/{name}"] = doc
++    return {
++        "params": {"user": alias, "name": PROBE_DOC_NAME},
++        "bodies": bodies,
++        "cleanup": _cleanup,
++    }
+diff --git a/aidev/specs.py b/aidev/specs.py
+index a309aa2..6d17073 100644
+--- a/aidev/specs.py
++++ b/aidev/specs.py
+@@ -324,6 +324,35 @@ def _validate_schema_subset(schema, where):
+         _validate_schema_subset(items, f"{where}.items")
+ 
+ 
++VALID_REQUEST_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
++
++
++def _validate_endpoint_request(endpoint, endpoint_id):
++    """T40/REQ-2：端点可选 request 键——{"body": <schema 子集>}，仅写方法可携。
++
++    非法形态一律 c2.interfaces_invalid，消息指向 endpoint <id>.request 面。
++    """
++    request = endpoint.get("request")
++    if request is None:
++        return
++    where = f"endpoint {endpoint_id}.request"
++    if not isinstance(request, dict):
++        _interfaces_invalid(f"{where} must be an object")
++    unknown = set(request) - {"body"}
++    if unknown:
++        _interfaces_invalid(f"{where} has unsupported keys: {sorted(unknown)}")
++    method = endpoint.get("method")
++    if method not in VALID_REQUEST_METHODS:
++        _interfaces_invalid(f"{where} is only allowed for write methods "
++                            f"{sorted(VALID_REQUEST_METHODS)}, got method {method!r}")
++    body = request.get("body")
++    if body is None:
++        _interfaces_invalid(f"{where}.body is required")
++    _validate_schema_subset(body, f"{where}.body")
++    if body.get("type") != "object":
++        _interfaces_invalid(f"{where}.body must declare type=object")
++
++
+ def _validate_auth_matrix(auth, where):
+     if not isinstance(auth, dict):
+         _interfaces_invalid(f"{where}.auth must be an object")
+@@ -377,6 +406,7 @@ def validate_interfaces(interfaces):
+             if not isinstance(path, str) or not path.startswith("/"):
+                 _interfaces_invalid(f"endpoint {endpoint_id}.path must be an absolute path")
+             _validate_auth_matrix(endpoint.get("auth"), f"endpoint {endpoint_id}")
++            _validate_endpoint_request(endpoint, endpoint_id)
+             responses = endpoint.get("responses")
+             if not isinstance(responses, dict) or "success" not in responses or "rejection" not in responses:
+                 _interfaces_invalid(f"endpoint {endpoint_id}.responses must declare success and rejection")
+@@ -454,7 +484,7 @@ def _validate_surface(surface):
+     if kind not in ("asgi", "http"):
+         _interfaces_invalid(f"interfaces.surface.kind must be 'asgi' or 'http', got {kind!r}")
+     if kind == "asgi":
+-        allowed_keys = {"kind", "app", "credentials"}
++        allowed_keys = {"kind", "app", "credentials", "probe_supplies"}
+         unknown = set(surface) - allowed_keys
+         if unknown:
+             _interfaces_invalid(f"interfaces.surface has unknown keys for kind=asgi: {sorted(unknown)}")
+@@ -464,8 +494,9 @@ def _validate_surface(surface):
+         credentials = surface.get("credentials")
+         if credentials is not None and (not isinstance(credentials, str) or ":" not in credentials):
+             _interfaces_invalid("interfaces.surface.credentials must be module:attr form if present")
++        _validate_probe_supplies(surface)
+     elif kind == "http":
+-        allowed_keys = {"kind", "base_url"}
++        allowed_keys = {"kind", "base_url", "probe_supplies"}
+         unknown = set(surface) - allowed_keys
+         if unknown:
+             _interfaces_invalid(f"interfaces.surface has unknown keys for kind=http: {sorted(unknown)}")
+@@ -474,6 +505,16 @@ def _validate_surface(surface):
+             _interfaces_invalid("interfaces.surface.base_url is required for kind=http")
+         if not (base_url.startswith("http://") or base_url.startswith("https://")):
+             _interfaces_invalid("interfaces.surface.base_url must be an http(s) URL")
++        _validate_probe_supplies(surface)
++
++
++def _validate_probe_supplies(surface):
++    """T40/REQ-3：surface 可选 probe_supplies 键（module:attr 形态，两 kind 皆可）。"""
++    supplies = surface.get("probe_supplies")
++    if supplies is None:
++        return
++    if not isinstance(supplies, str) or ":" not in supplies:
++        _interfaces_invalid("interfaces.surface.probe_supplies must be module:attr form if present")
+ 
+ 
+ def validate_interfaces_presence(metadata, contract):
+diff --git "a/doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md" "b/doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md"
+index 5751a71..d7ececd 100644
+--- "a/doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md"
++++ "b/doc/\344\270\211\344\273\266\345\245\227\347\274\226\345\206\231\350\247\204\350\214\203.md"
+@@ -46,22 +46,23 @@
+ - **判型信号**：task.md frontmatter `interface_class`（operator 建任务/派生时按「新增/变更端点、表单、事件负载」标注，缺省 false）。
+ - **强制条款**：接口类任务（`interface_class: true`）freeze/refreeze 时 contract 必须携带非空 `interfaces` 段——缺省或为 null 一律拒冻（`c2.interfaces_missing`，c2 族新校验并入既有 c1–c7 门链）；非接口类任务 `interfaces` 可显式 `null`（亦容许携带声明，携带即按下方范式校验）。
+ - **编写范式**：`interfaces = {version: 1, endpoints[], forms[], events[], surface?}`——
+-  - `endpoints[]`：`id`（全声明唯一，EP-NN）+ `method` + `path`（绝对路径；任务相关端点用 `{task_id}` 模板）+ `auth` 四凭据族授权矩阵（键恰好为 `anonymous`/`user_token`/`sigt`/`session_cookie`，值为 100–599 状态码或其列表）+ `responses.success`/`responses.rejection` 响应 JSON schema（覆盖成功与拒绝两形态）；
++  - `endpoints[]`：`id`（全声明唯一，EP-NN）+ `method` + `path`（绝对路径；任务相关端点用 `{task_id}` 模板）+ `auth` 四凭据族授权矩阵（键恰好为 `anonymous`/`user_token`/`sigt`/`session_cookie`，值为 100–599 状态码或其列表）+ `responses.success`/`responses.rejection` 响应 JSON schema（覆盖成功与拒绝两形态）+ `request`（可选，T40/REQ-2 起：`{"body": <object schema 子集>}`，仅 POST/PUT/PATCH/DELETE 可携——声明即命令检查器**按声明合成最小合法探测体**：required 键集恰出、类型对位（string→随机 hex、integer/number→随机 int、boolean→true、array→`[]`、object→`{}`、const→字面值）；非法形态 `c2.interfaces_invalid` 指向 `endpoint <id>.request`）。
+   - `forms[]`：`id` + `page`（绝对路径）+ `fields[]`（`name`/`type`/`required` 三键齐全）；
+   - `events[]`：`id` + `event_type` + `payload` 事件负载形貌声明。
+   - schema 子集仅允许 `type`（∈ object/array/string/integer/number/boolean/null）、`required`（必须 ⊆ properties 键）、`properties`、`items`、`const`；其余关键字视为结构非法。
+   - **`surface` 可选键（T39/REQ-14 起）**：声明被测对象的活体面形态，使 conformance 探测零平台特化假设。两 kind 范式：
+     - `kind=asgi`：`app`（必备，`module:attr` 形态的 ASGI 工厂 dotted path，签名 `factory(repository: str) -> ASGI app`）+ `credentials`（可选，`module:attr` 形态的凭据钩子 dotted path，签名 `hook(task_id: str, repository: str) -> dict`，返回键恰好 `{user_token, sigt, session_cookie}`，值 `None`=该族占位；省略=全族占位）。
+     - `kind=http`：`base_url`（必备，`http(s)://...` URL 形态，对活实例 HTTP 探测）。
+-    - 校验：未知 kind / 未知键 / asgi 缺 app / app 非 `module:attr` / http 缺 base_url / 非 http(s) URL → 一律 `c2.interfaces_invalid`，消息指向 `interfaces.surface.<键>`。
++    - `probe_supplies`（T40/REQ-3 起，两 kind 皆可，可选）：`module:attr` 形态的**探测资源供给钩子** dotted path，签名 `hook(task_id: str, repository: str) -> dict`，返回键恰好 `{params, bodies, cleanup}`——`params` 供编排语义占位替换（如 `{user}`/`{name}`），`bodies` 按路径模板供无声明写端点的等价请求体（值为 dict，或 callable 工厂——工厂形态每凭据族重新求值一次，承载「一族一号」等价语义：同一具名请求体四族复用会撞活体面重复/串写判红），`cleanup` 为收尾 callable（探测账号事后清理等副作用纪律随迁供给侧）。省略=无供给（编排名占位的正向 2xx 族探测显式降级留痕 `probe.resource_unavailable`，零被测面写入、不造假凭据）；钩子异常折算 `probe.supplies_failed` 不炸对账。signet 侧载体示例：`aidev.probes_signet:signet_probe_supplies`。
++    - 校验：未知 kind / 未知键 / asgi 缺 app / app 非 `module:attr` / http 缺 base_url / 非 http(s) URL / probe_supplies 非 `module:attr` → 一律 `c2.interfaces_invalid`，消息指向 `interfaces.surface.<键>`。
+     - **CLI/env 覆盖通道**：`verify --execute --conformance-surface '<json>' --conformance-user-token <token>`（env 等价 `SIGNET_CONFORMANCE_SURFACE` / `SIGNET_CONFORMANCE_USER_TOKEN`，CLI 显式参数优先于 env）；覆盖来源留痕（contract | cli | env），供验收对账。在飞无声明契约免 refreeze 直接复跑 verify。
+     - **缺省退役口径（§15 #105）**：无 surface 声明且无覆盖时，若被测 worktree 含 `aidev` 包（signet 平台 checkout）→ 取 `LEGACY_DEFAULT_SURFACE` 数据态常量；否则 → `verify.conformance_surface_undeclared` 硬失败人话化。退役条件：所有活跃契约均已显式声明 surface。**本批不得新增任何依赖缺省路径的内容**；signet 后续新契约按新范式强制显式声明。
+     - **signet 显式声明示例**：`{"kind": "asgi", "app": "aidev.web.app:create_app", "credentials": "aidev.conformance:signet_probe_credentials"}`。
+ - **校验口径**：结构非法 → `c2.interfaces_invalid`；声明间冲突（endpoint id 重复、(method,path) 重复、form page 重复、event_type 重复）→ `c2.interfaces_conflict`。verify `--execute` 另起 conformance 阶段（对账入口 `aidev.conformance.check_contract`）按冻结声明对活体面逐项 diff——缺字段/多字段/类型漂移/状态码矩阵不符/授权位反转必红（`c8.conformance_*`），错误详情指向声明条目（endpoint/field/声明 id）。
+-- **T23 写端点探测方法学（#38① 成文，conformance.py 模块 docstring 为事实源）**：
+-  - **路径模板替换**：除 `{task_id}` 外，`{user}` 替换为探测账号（conf-probe-* 随机别名，直建编排账号）、`{name}` 替换为探测文档 hints.md。
+-  - **POST 最小合法请求体合成**：按钉名路径合成——`/api/users` 建号（user+password）、`/api/users/{user}/password` 改密、`/api/tasks/{task_id}/sigt` 重发、`/api/docs/{name}` 幂等回写（base_sha256+content）；四凭据族共用同形请求，匿名/sigt 在授权层被拒（401/403），user_token/session_cookie 走通正向 2xx。
+-  - **探测账号事后清理**：conf-probe-* 随机别名在 `check_contract` 收尾从 users.json 移除（`_teardown_probe_accounts`）；best-effort，清理失败不影响对账结论。
++- **写端点探测方法学（#38① 成文 → T40/§15 #107 通用化改写；conformance.py 模块 docstring 为事实源）**：
++  - **路径模板替换（占位符通用合成）**：检查器解析模板**全部**占位符——`{task_id}` 从探测凭据（configure_probes/sigt 段）解析；`{user}`/`{name}` 等编排语义名经 `surface.probe_supplies` 供给钩子的 `params` 特殊供给（signet 侧：`{user}`=探测账号 conf-probe-* 随机别名、直建编排账号；`{name}`=探测文档 hints.md）；其余未知参数名一律按 (声明 id, 参数名) 确定性合成 syntactically-valid 探测 id（`probe-<sha256[:12]>` 形态）。无供给时编排名占位的正向 2xx 族显式降级（留痕见 probe_supplies 条目），**外部项目模板不再原样发出致假 404**。
++  - **POST 最小合法请求体合成（按声明，白名单退役）**：有 `request.body` 声明 → 按声明合成（见 endpoints 条目）；无声明 → 供给钩子 `bodies` 按路径模板供等价体（signet 白名单四路 `/api/users` 建号（user+password）、`/api/users/{user}/password` 改密、`/api/tasks/{task_id}/sigt` 重发、`/api/docs/{name}` 幂等回写 base_sha256+content 已自引擎退役至 `aidev.probes_signet`）；再无 → 空体探测且**缺省期望容纳** 400/404/422（留痕 `probe.status_tolerated`；允许/拒绝位反转仍判 auth_mismatch，GET/HEAD 面与非空体面不容纳）。
++  - **探测账号事后清理**：conf-probe-* 随机别名在 `check_contract` 收尾经供给钩子 `cleanup` 从 users.json 移除；best-effort，清理失败不影响对账结论（作用域收归供给侧，引擎对存储面零直接写入）。
+   - **写探测副作用纪律**：SIGT 重发与文档幂等回写（base 匹配 + 内容逐字节不变 → 服务端零写盘/零 commit/零审计）本身零账本副作用；建号/改密为真实副作用，靠事后清理偿还。
+ - **编写示例**：状态仓 `specs/spec-fb64d0cb-bfd4-4b69-9ad9-8b3f0f6ad965/1/contract.json` 的 interfaces 段（T12 冻结契约，EP-01~03 / FORM-01~02 / EVT-01）即按此范式的完整样例，新声明照抄其形。
+ 
+diff --git a/signet_client/local_verify.py b/signet_client/local_verify.py
+index 91df33b..e60b0f6 100644
+--- a/signet_client/local_verify.py
++++ b/signet_client/local_verify.py
+@@ -410,6 +410,12 @@ surface = json.loads(Path(surface_file).read_text(encoding="utf-8"))
+ 
+ from aidev.conformance import check_contract, configure_probes
+ 
++supplies_path = surface.get("probe_supplies")
++supplies = None
++if supplies_path:
++    supplies_module_name, supplies_attr_name = supplies_path.rsplit(":", 1)
++    supplies = getattr(importlib.import_module(supplies_module_name), supplies_attr_name)
++
+ kind = surface.get("kind")
+ if kind == "asgi":
+     app_path = surface["app"]
+@@ -448,10 +454,13 @@ else:
+     sys.exit(1)
+ 
+ try:
+-    findings = check_contract(interfaces, surface_obj, repository)
++    skips = []
++    findings = check_contract(interfaces, surface_obj, repository,
++                              skips=skips, probe_supplies=supplies)
+ finally:
+     configure_probes()
+-print(json.dumps({"findings": findings}, ensure_ascii=False))
++print(json.dumps({"findings": findings, "skips": skips}, ensure_ascii=False))
++
+ """
+ 
+ 

@@ -1,0 +1,136 @@
+# T40 两态冒烟 [red-recon]  head-cwd=C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t40-draft\draft\cases
+
+===== [case-client-package-031] exit=1 elapsed=5.0s =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "aidev.__version__=0.3.0 ≠ 0.3.1（REQ-5 重发行钉）",
+  "manifest.client_version=0.3.0 ≠ 0.3.1",
+  "分发副本含业务路径字面量: ['/api/docs/{name}', '/api/tasks/{task_id}/sigt', '/api/users', '/api/users/{user}/password']",
+  "RELEASE_NOTES_0.3.1.md 缺席（REQ-5 交付件：重发行说明须落盘，含 novel operator 换包复跑指引）"
+ ]
+}
+VERDICT[case-client-package-031] ok=False stage=assert failures=4
+
+===== [case-external-project-effect-baseline] exit=1 elapsed=12.2s =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "外部项目端到端（http surface + 假 SUT）应全绿（不抛），实际红：c8.conformance_status_mismatch codes=['c8.conformance_status_mismatch'] :: conformance 本机探测未过（对被测代码活体面逐项 diff 有 findings）（修复前红态=三类缺陷合集：占位符原样发出假 404 / 空体撞缺省 4xx / {user} 造号语义错位）",
+  "外部面探测污染本机凭据存储: C:\\Users\\P1323729\\AppData\\Local\\Temp\\aidev-t40-e2e-bkh1qb2d\\run\\conformance-home\\.signet\\users.json（REQ-3 作用域违例）"
+ ]
+}
+VERDICT[case-external-project-effect-baseline] ok=False stage=assert failures=2
+
+===== [case-probe-account-scope] exit=1 elapsed=2.7s =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "check_contract 无 skips/probe_supplies 目标参数面（红态根因=现行无降级通道）: [{'code': 'probe.channel_absent', 'reason': \"check_contract 目标形态参数缺席: check_contract() got an unexpected keyword argument 'skips'\", 'actual_signature': '(interfaces, surface, repository=None)'}]",
+  "降级须留痕 probe.resource_unavailable（含 declaration_id 与正向族清单），实际 notes=['probe.channel_absent']",
+  "无供给时正向族不得发探测（造假凭据违例），实际 [('/api/v1/thing/conf-probe-b628338e/meta', 'user_token'), ('/api/v1/thing/conf-probe-b628338e/meta', 'session_cookie'), ('/api/v1/docs/hints.md', 'user_token'), ('/api/v1/docs/hints.md', 'session_cookie')]",
+  "非 signet 面探测污染凭据存储: C:\\Users\\P1323729\\AppData\\Local\\Temp\\aidev-t40-scope-q_ncs9j1\\.signet\\users.json（REQ-3 直写 users.json 实害）",
+  "check_contract 不接受 probe_supplies 参数（供给通道缺席）: [{'code': 'probe.channel_absent', 'reason': \"check_contract 目标形态参数缺席: check_contract() got an unexpected keyword argument 'skips'\", 'actual_signature': '(interfaces, surface, repository=None)'}]",
+  "供给值未用于路径替换: ['/api/v1/docs/hints.md', '/api/v1/thing/conf-probe-a857689b/meta']",
+  "外部供给路径仍写 signet 凭据存储: C:\\Users\\P1323729\\AppData\\Local\\Temp\\aidev-t40-scope-q_ncs9j1\\.signet\\users.json",
+  "供给异常须留痕 probe.supplies_failed，实际 notes=['probe.channel_absent']"
+ ]
+}
+VERDICT[case-probe-account-scope] ok=False stage=assert failures=8
+
+===== [case-probe-body-by-declaration] exit=1 elapsed=1.8s =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "按声明合成探测体应全绿，实际 [('c8.conformance_status_mismatch', 422)]（红态根因：/api/v1/orders 不在钉死白名单，现行发空体被拒 422）",
+  "有声明 POST 应发 JSON 对象探测体，实际 None",
+  "有声明 POST 应发 JSON 对象探测体，实际 None",
+  "无声明 POST 空体探得 400 应容纳（零 findings），实际 ['c8.conformance_status_mismatch']（红态根因：缺省期望不含 4xx，外部项目正确拒空体被误判）",
+  "4xx 容纳须留痕 probe.status_tolerated（actual=400，含 declaration_id/family），实际 notes=['probe.channel_absent']（容纳无痕=无法审计吞掉了什么）",
+  "无声明 POST 空体探得 404 应容纳（零 findings），实际 ['c8.conformance_status_mismatch']（红态根因：缺省期望不含 4xx，外部项目正确拒空体被误判）",
+  "4xx 容纳须留痕 probe.status_tolerated（actual=404，含 declaration_id/family），实际 notes=['probe.channel_absent']（容纳无痕=无法审计吞掉了什么）",
+  "无声明 POST 空体探得 422 应容纳（零 findings），实际 ['c8.conformance_status_mismatch']（红态根因：缺省期望不含 4xx，外部项目正确拒空体被误判）",
+  "4xx 容纳须留痕 probe.status_tolerated（actual=422，含 declaration_id/family），实际 notes=['probe.channel_absent']（容纳无痕=无法审计吞掉了什么）",
+  "嵌套 array 声明应合成最小合法体（tags=[]）全绿，实际 [422]",
+  "tags 应合成为 array，实际体 {}",
+  "tags 应合成为 array，实际体 {}"
+ ]
+}
+VERDICT[case-probe-body-by-declaration] ok=False stage=assert failures=10
+
+===== [case-probe-declaration-c2] exit=1 elapsed=1.0s =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "非法 request（request 非 object）应拒 c2.interfaces_invalid，实际通过",
+  "非法 request（request 未知键）应拒 c2.interfaces_invalid，实际通过",
+  "非法 request（body 缺 type）应拒 c2.interfaces_invalid，实际通过",
+  "非法 request（body type 非 object）应拒 c2.interfaces_invalid，实际通过",
+  "非法 request（body 越界关键字）应拒 c2.interfaces_invalid，实际通过",
+  "非法 request（GET 携 request）应拒 c2.interfaces_invalid，实际通过",
+  "良构 probe_supplies（kind=asgi）应通过，实际 c2.interfaces_invalid: interfaces.surface has unknown keys for kind=asgi: ['probe_supplies']（红态根因：现行 surface 未知键拒止=无该声明位）",
+  "良构 probe_supplies（kind=http）应通过，实际 c2.interfaces_invalid: interfaces.surface has unknown keys for kind=http: ['probe_supplies']（红态根因：现行 surface 未知键拒止=无该声明位）",
+  "三件套编写规范.md 缺新范式锚 'request.body'（§2.1 请求体声明范式（REQ-2））",
+  "三件套编写规范.md 缺新范式锚 'probe_supplies'（§2.1 探测资源供给钩子范式（REQ-3））",
+  "三件套编写规范.md 缺新范式锚 '占位符通用合成'（§2.1 路径参数通用化口径（REQ-1））",
+  "三件套编写规范.md 缺新范式锚 '缺省期望容纳'（§2.1 无声明 4xx 容纳口径（REQ-2））"
+ ]
+}
+VERDICT[case-probe-declaration-c2] ok=False stage=assert failures=12
+
+===== [case-probe-path-generality] exit=1 elapsed=1.6s =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "未知参数名模板应通用合成探测值后全绿，实际 [('c8.conformance_status_mismatch', '/api/v1/items/{itemId}/tags/{tag_name}/meta'), ('c8.conformance_status_mismatch', '/api/v1/ledger/{ledger_id}')]（红态根因：仅三字面替换，其余原样发出致 404 假 mismatch）",
+  "探测路径残留占位符字面: ['/api/v1/items/{itemId}/tags/{tag_name}/meta', '/api/v1/ledger/{ledger_id}']",
+  "EP-01 动态段 '{itemId}' 非合法合成 id 形态",
+  "EP-01 动态段 '{tag_name}' 非合法合成 id 形态",
+  "EP-02 动态段 '{ledger_id}' 非合法合成 id 形态",
+  "静态+模板并存案应全绿，实际 ['c8.conformance_status_mismatch']"
+ ]
+}
+VERDICT[case-probe-path-generality] ok=False stage=assert failures=6
+
+===== [case-signet-legacy-parity] exit=1 elapsed=18.6s =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "aidev.probes_signet 供给模块缺席（signet 编排语义供给通道未落地——REQ-1 {user}/{name} 特殊供给 + REQ-3 作用域修正的signet 侧载体）"
+ ]
+}
+VERDICT[case-signet-legacy-parity] ok=False stage=assert failures=1
+
+===== [case-signet-orchestration-parity] exit=1 elapsed=5.4s =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "conformance.signet_probe_supplies 供给钩子缺席（REQ-1 编排特殊供给 + REQ-3 作用域修正的 signet 侧载体；红态=现行 _probe_account 直写 users.json 无边界）"
+ ]
+}
+VERDICT[case-signet-orchestration-parity] ok=False stage=assert failures=1
+
+===== [case-zero-specialization-guard] exit=1 elapsed=11.7s =====
+{
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "conformance.py 执行态含业务路径字面量: ['/api/docs/{name}', '/api/tasks/{task_id}/sigt', '/api/users', '/api/users/{user}/password']（§15 #107 零特判违例；红态根因=存量 _probe_body 四路钉白名单）",
+  "conformance.py 执行态字符串含 /api/ 子串: ['/api/docs/{name}', '/api/tasks/{task_id}/sigt', '/api/users', '/api/users/{user}/password']",
+  "conformance.py 执行态残留 探测账号前缀供给 字面: ['conf-probe-']——应改经探测资源供给通道注入，引擎零 signet 先验",
+  "conformance.py 执行态残留 探测文档名供给（PROBE_DOC_NAME） 字面: ['hints.md']——应改经探测资源供给通道注入，引擎零 signet 先验",
+  "钉名路径白名单分支残留（比较字面 operand）: ['/api/docs/{name}', '/api/tasks/{task_id}/sigt', '/api/users', '/api/users/{user}/password']",
+  "计数钉漂移：快速层 collect=38，钉=47（起草轮实测 38；本 worktree 九案 wrapper 已入 tests/ quick 层——38+9=47，缺案或多案皆属随动破坏）"
+ ]
+}
+VERDICT[case-zero-specialization-guard] ok=False stage=assert failures=6
+
+TALLY {"assert": 0, "fixture": 0, "crash": 0, "green": 0, "red": 9}
