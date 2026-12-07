@@ -1,9 +1,17 @@
 ---
 {
+  "code_class": true,
   "created_at": "2026-12-04T07:32:33.910Z",
+  "interface_class": true,
   "lease": null,
   "owner": "nfsnyy",
-  "req_items": [],
+  "req_items": [
+    "REQ-1",
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5"
+  ],
   "requirement": "conformance-probe-generality",
   "spec_id": "spec-36b34c92-f195-4a46-901b-64d33b836902",
   "spec_pin": null,
