@@ -1,0 +1,13 @@
+{
+ "mapping_id": "t40-conformance-probe-generality-mapping",
+ "rows": [
+  {"criterion_id": "AC-01", "manual": false, "reqs": ["REQ-1"], "case_ids": ["case-probe-path-generality"]},
+  {"criterion_id": "AC-02", "manual": false, "reqs": ["REQ-2"], "case_ids": ["case-probe-body-by-declaration"]},
+  {"criterion_id": "AC-03", "manual": false, "reqs": ["REQ-3"], "case_ids": ["case-probe-account-scope"]},
+  {"criterion_id": "AC-04", "manual": false, "reqs": ["REQ-4"], "case_ids": ["case-signet-legacy-parity", "case-signet-orchestration-parity"]},
+  {"criterion_id": "AC-05", "manual": false, "reqs": ["REQ-2", "REQ-4"], "case_ids": ["case-probe-declaration-c2", "case-external-project-effect-baseline"]},
+  {"criterion_id": "AC-06", "manual": false, "reqs": ["REQ-4"], "case_ids": ["case-zero-specialization-guard"]},
+  {"criterion_id": "AC-07", "manual": false, "reqs": ["REQ-5"], "case_ids": ["case-client-package-031"]},
+  {"criterion_id": "AC-08", "manual": true, "reqs": ["REQ-5"], "case_ids": []}
+ ]
+}
