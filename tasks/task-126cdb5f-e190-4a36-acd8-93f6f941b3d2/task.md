@@ -1,6 +1,7 @@
----
-{
+---{
+  "code_class": true,
   "created_at": "2026-12-07T06:55:07.571Z",
+  "interface_class": false,
   "lease": {
     "claimed_at": "2026-12-07T06:56:31.235Z",
     "claimed_by": "nfsnyy",
@@ -8,7 +9,13 @@
     "proposal_id": "proposal-ccd393b7-e334-4b4e-881f-73deed93ed2e"
   },
   "owner": "nfsnyy",
-  "req_items": [],
+  "req_items": [
+    "REQ-1",
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5"
+  ],
   "requirement": "count-pin-mechanism",
   "spec_id": "spec-a49fb4ad-684a-499e-be39-99eef72eed55",
   "spec_pin": null,
