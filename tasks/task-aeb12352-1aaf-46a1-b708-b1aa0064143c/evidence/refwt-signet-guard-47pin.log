@@ -1,0 +1,29 @@
+﻿python : F
+At line:1 char:623
++ ... _REPO=$ref; python -X utf8 -m unittest tests.test_conformance_signet_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (F:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+======================================================================
+FAIL: test_signet_guard (tests.test_conformance_signet_guard.SignetGuardTest.test_signet_guard)
+signet 本体零回退守护 + 显式声明新范式 + #105 退役注释 + 计数钉 34→38。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t40-draft\tmp-ref-wt\tests\test_conformance_signet_guard.py", line 34, in test_signet_guard
+    self.assertEqual(result.returncode, 0, f"用例失败:\nstdout: {result.stdout}\nstderr: {result.stderr}")
+AssertionError: 1 != 0 : 用例失败:
+stdout: {
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "计数钉漂移：快速层 collect=47，钉=38（实现轮四案入 tests/ quick 层随动）"
+ ]
+}
+
+stderr: 
+
+----------------------------------------------------------------------
+Ran 1 test in 13.693s
+
+FAILED (failures=1)

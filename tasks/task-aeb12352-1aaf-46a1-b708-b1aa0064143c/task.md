@@ -3,12 +3,7 @@
   "code_class": true,
   "created_at": "2026-12-04T07:32:33.910Z",
   "interface_class": true,
-  "lease": {
-    "claimed_at": "2026-12-07T02:27:03.619Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-08T02:37:38.274Z",
-    "proposal_id": "proposal-312f03f1-2c8d-4de2-ae7b-34f9ef92d4f3"
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "req_items": [
     "REQ-1",
@@ -34,10 +29,10 @@
     },
     "spec_id": "spec-36b34c92-f195-4a46-901b-64d33b836902"
   },
-  "state": "In Progress",
+  "state": "Implemented",
   "task_id": "task-aeb12352-1aaf-46a1-b708-b1aa0064143c",
   "title": "T40 conformance 探测通用化（§15 #107/F-13）：路径参数替换通用化 + 探测体按契约声明合成 + 探测账号作用域修正 + client zip 0.3.1 重发行",
-  "updated_at": "2026-12-07T02:37:38.433Z",
+  "updated_at": "2026-12-07T04:24:54.352Z",
   "void_reason": null
 }
 ---

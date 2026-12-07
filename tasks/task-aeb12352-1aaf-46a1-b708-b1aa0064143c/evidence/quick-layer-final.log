@@ -1,0 +1,33 @@
+﻿python : C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t40-impl\tmp-impl-wt\tests\test_evidence_project_routing.py:23: StarletteDeprecationWarning: Using `httpx` with 
+`starlette.testclient` is deprecated; install `httpx2` instead.
+At line:1 char:311
++ ... ATFORM_REPO=$PWD.Path; python -X utf8 -m tests.run quick 2>&1 | Out-F ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\myFolder\dsh...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient
+......F........................................
+======================================================================
+FAIL: test_signet_guard (test_conformance_signet_guard.SignetGuardTest.test_signet_guard)
+signet 本体零回退守护 + 显式声明新范式 + #105 退役注释 + 计数钉 34→38。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t40-impl\tmp-impl-wt\tests\test_conformance_signet_guard.py", line 34, in test_signet_guard
+    self.assertEqual(result.returncode, 0, f"用例失败:\nstdout: {result.stdout}\nstderr: {result.stderr}")
+AssertionError: 1 != 0 : 用例失败:
+stdout: {
+ "ok": false,
+ "stage": "assert",
+ "failures": [
+  "计数钉漂移：快速层 collect=47，钉=38（实现轮四案入 tests/ quick 层随动）"
+ ]
+}
+
+stderr: 
+
+----------------------------------------------------------------------
+Ran 47 tests in 119.817s
+
+FAILED (failures=1)
+{"count": 47, "layer": "quick", "ok": false}

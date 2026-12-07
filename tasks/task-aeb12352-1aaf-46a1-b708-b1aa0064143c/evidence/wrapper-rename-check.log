@@ -1,0 +1,17 @@
+﻿python : test_account_scope_case (tests.test_t40_probe_account_scope.T40ProbeAccountScopeTest.test_account_scope_case)
+At line:1 char:311
++ ... =$PWD.Path; python -X utf8 -m unittest tests.test_t40_probe_account_s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_account_sc...unt_scope_case):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+探测作用域收归供给钩子：降级留痕/零写入/供给等价（子进程跑 draft/cases/case-probe-account-scope.py，净室 <45s）。 ... ok
+test_body_by_declaration_case (tests.test_t40_probe_body_by_declaration.T40ProbeBodyByDeclarationTest.test_body_by_declaration_case)
+探测体按契约声明合成 + 无声明空体 4xx 容纳 + GET 严格（子进程跑 draft/cases/case-probe-body-by-declaration.py，净室 <45s）。 ... ok
+test_test_zero_specialization_guard (tests.test_t40_zero_specialization_guard.T40ZeroSpecializationGuardTest.test_test_zero_specialization_guard)
+零特判结构守卫（AST 字面量/白名单退役/计数钉）（子进程跑 draft/cases/case-zero-specialization-guard.py，净室 <45s）。 ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.565s
+
+OK

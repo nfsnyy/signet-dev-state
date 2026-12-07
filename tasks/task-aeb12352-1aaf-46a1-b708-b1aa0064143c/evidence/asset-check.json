@@ -1,0 +1,9 @@
+{
+ "assets_checked": 13,
+ "mismatch": [],
+ "frozen_three_sha": {
+  "acceptance-card.json": "350cd270a3cf389f6072b8bc30954f1fca4abd6b0178973a59475a00aeeb401c",
+  "contract.json": "3de035a5f4c6d9afe30ee6cf2708c2961df00b6401e5bfa75970d406bb8f8387",
+  "mapping.json": "d86c96a162c30cc85220c4bcd1f0aac54e2dc0e76e42ce20b50b5536fbd6d6f3"
+ }
+}

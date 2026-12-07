@@ -1,0 +1,15 @@
+python : C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t40-impl\tmp-red-wt\tests\test_evidence_project_routing.py:23: StarletteDeprecationWarning: Using `httpx` with 
+`starlette.testclient` is deprecated; install `httpx2` instead.
+At line:1 char:738
++ ... ATFORM_REPO=$PWD.Path; python -X utf8 -m tests.run quick 2>&1 | Tee-O ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\myFolder\dsh...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient
+......................................
+----------------------------------------------------------------------
+Ran 38 tests in 124.831s
+
+OK
+{"count": 38, "layer": "quick", "ok": true}
