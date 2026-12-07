@@ -4,7 +4,7 @@
   "lease": {
     "claimed_at": "2026-12-07T00:30:20.558Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-08T00:30:20.558Z",
+    "expires_at": "2026-12-08T01:24:16.439Z",
     "proposal_id": "proposal-169b63a6-d0c4-4a22-9f2d-df5765f478b5"
   },
   "owner": "nfsnyy",
@@ -15,7 +15,7 @@
   "state": "In Progress",
   "task_id": "task-aeb12352-1aaf-46a1-b708-b1aa0064143c",
   "title": "T40 conformance 探测通用化（§15 #107/F-13）：路径参数替换通用化 + 探测体按契约声明合成 + 探测账号作用域修正 + client zip 0.3.1 重发行",
-  "updated_at": "2026-12-07T00:30:20.558Z"
+  "updated_at": "2026-12-07T01:24:16.566Z"
 }
 ---
 # T40 conformance 探测通用化（§15 #107/F-13）：路径参数替换通用化 + 探测体按契约声明合成 + 探测账号作用域修正 + client zip 0.3.1 重发行
