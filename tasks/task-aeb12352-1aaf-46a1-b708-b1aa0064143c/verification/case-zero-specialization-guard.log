@@ -1,0 +1,11 @@
+case_id: case-zero-specialization-guard
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'cases/case-zero-specialization-guard.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"ok": true, "stage": "assert"}
+
+
+--- stderr ---
+
