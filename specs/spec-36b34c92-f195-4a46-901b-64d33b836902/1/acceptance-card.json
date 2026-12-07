@@ -1,0 +1,72 @@
+{
+ "card_id": "t40-conformance-probe-generality-card",
+ "title": "T40 conformance 探测通用化（§15 #107/F-13：路径参数替换通用化 + 探测体按契约声明合成 + 探测账号作用域修正 + client zip 0.3.1 重发行）",
+ "verify_notes": "验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 aidev/signet_client 模块定位被测代码，sys.path 经夹具注入；禁硬编码绝对路径——T39 案 tests/test_conformance_* 系钉名 workspaces/t39-impl/contract 属历史钉名，不随本任务动）。2) 全部用例自建临时 HOME（isolate_home）+ 假 SUT（in-proc ASGI，uvicorn port=0 仅 e2e 案）；活体 parity/orchestration 案用临时 git 状态仓（自 init，零真实状态仓写入、零真实 HOME 触碰、零 8000 依赖）。3) 8000 保持空闲（本批用例零常驻服务依赖）。4) allowed_env 按 Windows 宿主标准 9 项 + SIGNET_PLATFORM_REPO（净室 env 白名单）；Linux 宿主执行 verify 须以 Linux 标准 6 项重声明（refreeze 通道，REQ-8 口径）。5) 红态声明（§2.4）：AC-01~AC-06 基线红=规格目标（stage=assert 真红；起草轮 evidence/red-smoke.log 9 案全红实录（TALLY red=9，0 crash/0 fixture）——其中 parity 案 --snapshot 模式生成 legacy-findings-baseline.json 冻结基线，目标态对面须走恒等律；orchestration 案混合态=守护子探针 A/B 现行即绿、C/D 红→绿；case-7 c2 的 T39 既有锚保留子探针现行即绿）；fixture 失败一律 ok:false+stage=fixture，ok:true 仅 stage=assert，验收对账先剔除 stage=fixture 型。6) 回归口径（§2.3）：快速层全绿 + 集成层影响面关联子集（影响面=aidev/conformance.py、aidev/specs.py、aidev/probes_signet.py 新增、signet_client/local_verify.py（bootstrap 注入面）、doc/三件套编写规范.md、RELEASE_NOTES；关联集成案实现轮按 delta 点名，重点=test_core_workflow/test_skill/test_operator_skill（§2.1 锚文本随动核对））；禁无差别全量回归。7) 时长纪律（§2.2）：九案两态实测 red 态 0.6~5.3s / green 态 0.5~13.1s（最长=parity 案 green 13.1s，双态其余 ≤4s；逐案 elapsed 见 red/green-smoke.log），全部 <45s 无需拆案；cases[].timeout_seconds 全部声明（e2e/parity/orchestration=180，余 120）。8) 计数钉：快速层 collect 38→47（AC-06 承载：实现轮九案入 tests/ quick 层随动；起草轮基线 HEAD=2eb4fd6 实测 38；25/12 双 CLI 动词集计数钉不触改——本任务零动词面变更，失效面③盘点结论）。9) 基线 HEAD=2eb4fd6；code_class=true（平台代码+规范文档改动面），attest 口径=#55；interface_class=true（c2 interfaces schema 触改：端点 request 可选键 + surface.probe_supplies 可选键——本卡 contract.interfaces 非空，声明本任务交付的新范式自身）。10) 两态证据：red-smoke.log（修复前 9 案全红=规格目标，TALLY red=9）+ green-smoke.log（参考修复 worktree 全绿 TALLY green=9，§29 先例通道）+ reference-implementation.diff（参考实现全量 diff：conformance/specs/probes_signet/local_verify/§2.1 六件）随 submit evidence 交；parity 案基线资产 legacy-findings-baseline.json（10 findings @ 2eb4fd6）+ 声明全列 legacy-signet-endpoints.json（46 端点声明含 placeholder_names/legacy_substituted 标记）均入 contract assets 钉值。11) owner 已裁口径（烘焙勿再列）：执行者 agent-t40、verify verifier=operator-nfsnyy、confirmed_by=nfsnyy；三面根修+一交付面按 REQ-1~5 判据条目；novel A 案（refreeze v4）不并入。12) 裁决项（owner 2026-12-07 照准建议口径，已定稿）：D-1=check_contract 增 skips list 出参、随 bootstrap JSON 与 findings 并列输出（不新增 c8 finding 码，降级非漂移）；D-2=零特判守卫豁免探测协议运载面（signet_session cookie 名 / sigt / Bearer 前缀 / 占位值 \\conformance-probe\\ 字面、docstring 面），红线仅钉执行态业务路径字面与 signet 资源名供给字面（cookie 名一并通用化=独立需求另登）；D-3=signet 供给面住新文件 aidev/probes_signet.py（保 signet_probe_credentials 名位）、AIDEV_ENGINE_MEMBERS 不增（probes_signet 不入 client zip）、LEGACY_DEFAULT_SURFACE 不补 probe_supplies 键。13) client zip 0.3.1 重发行为交付件：实现轮 aidev.__version__ 0.3.0→0.3.1、AIDEV_ENGINE_MEMBERS 零改动（client zip 维持 0.3.0 同引擎子集 __init__+conformance——probes_signet 为平台侧模块、import aidev.authn，不入 client 包，随 D-3 裁定；外部项目 surface.probe_supplies 指向被测面自有模块，经 worktree PYTHONPATH 装载）、RELEASE_NOTES_0.3.1.md 随行（含 novel operator 换包复跑指引）、/api/client-package 既有面零改动；skill 文本不触改（探测方法学文本不住 agent/operator skill，起草轮全库 grep 取证——REQ-5 skill 同步面=零命中即达成，见 task-draft §4 失效面 5）。",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "strength": "must",
+   "reqs": [
+    "REQ-1"
+   ],
+   "text": "路径参数替换通用化（三面根修①）：_check_endpoint 按 path 模板解析全部占位符并通用合成探测值——未知参数名一律合成 syntactically-valid 稳定探测 id（^[A-Za-z0-9][A-Za-z0-9._-]{5,63}$ 族），同声明内四凭据族取值稳定、同请求多槽位互异、不撞同前缀静态路由；signet 编排语义 {task_id}/{user}/{name} 保留特殊供给通道（供给缺席时按 AC-03 降级）。效果基准=外部项目模板不再原样发出致假 404：假 SUT（strict 路由=合法 id 才匹配）四族矩阵全绿、零花括号残留。【机测 case-probe-path-generality】"
+  },
+  {
+   "criterion_id": "AC-02",
+   "strength": "must",
+   "reqs": [
+    "REQ-2"
+   ],
+   "text": "探测体按契约声明合成（三面根修②）：interfaces 端点可选 request.body 声明（schema 子集复用既有良构校验面）→ 按声明合成最小合法探测体（required 键集恰出、类型对位、array 合成 []）；无声明 POST/PUT/PATCH/DELETE 保持空体探测且缺省期望容纳 4xx（活体面 400/404/422 不再判 mismatch）；GET 面与非空体面 4xx 容纳不越界（读端点 404 仍报、声明只拒而放行仍报 auth_mismatch）。signet 白名单四路以等价声明式承接（不再依赖源码字面量）。【机测 case-probe-body-by-declaration】"
+  },
+  {
+   "criterion_id": "AC-03",
+   "strength": "must",
+   "reqs": [
+    "REQ-3"
+   ],
+   "text": "探测账号作用域修正（三面根修③）：_probe_account 直写 signet 服务端 users.json 的行为收归被测面声明的探测资源供给钩子（surface.probe_supplies / check_contract probe_supplies=，形态同 credentials）；非 signet 面无供给时编排语义占位不可得 → 正向 2xx 族探测显式降级（skips 留痕 code=probe.resource_unavailable 含 declaration_id/族清单，不出 finding、不造假凭据、零被测面写入——隔离 HOME 下 users.json 不得出现）；声明非 2xx 族照常探测；供给抛错折算 probe.supplies_failed 不炸对账；无供给路径重复探测存储字节恒等。signet in-proc 面现行正向探测行为零回归（AC-04/AC-05 承载）。【机测 case-probe-account-scope】"
+  },
+  {
+   "criterion_id": "AC-04",
+   "strength": "must",
+   "reqs": [
+    "REQ-4"
+   ],
+   "text": "signet 本体零回归（机测锚②，失效面①可机检形态）：存量 46 条去重端点声明全集（legacy-signet-endpoints.json 冻结资产）对真 signet 活体面（create_app+临时 HOME+临时 git 状态仓确定种子）的 findings 与修复前基线快照（legacy-findings-baseline.json，10 findings @ 2eb4fd6）恒等——基线无红集修复后必仍无红；红条目清除仅限可归因集（无声明 POST 空体 4xx 族 + 未知占位符假 404 族），越界清除/新增红均违例；signet 供给路径（users/password/sigt/docs 白名单四路等价面）修复后仍绿。signet 编排语义面（{user} 建号+收尾清理、{name} 幂等文档体）经 signet 侧供给钩子承接后四族探测全绿、users.json 零探测账号残留（事后清理纪律随迁）。【机测 case-signet-legacy-parity + case-signet-orchestration-parity】"
+  },
+  {
+   "criterion_id": "AC-05",
+   "strength": "must",
+   "reqs": [
+    "REQ-2",
+    "REQ-4"
+   ],
+   "text": "c2 双载体同步 + 外部项目端到端效果基准：①validate_interfaces 认端点 request 可选键（body=object schema 子集、仅写方法可携、非法形态逐条拒 c2.interfaces_invalid 且消息指向 endpoint.request 面）与 surface.probe_supplies 可选键（module:attr 形态、两 kind 皆可、非法拒）；②doc/三件套编写规范.md §2.1 同步声明范式（request.body 示例、probe_supplies 范式、占位符通用合成口径、缺省 4xx 容纳口径），T39 既有锚（surface/kind/asgi/base_url/--conformance-surface/{user}/{name}/事后清理）零擦除；③verify 真实装载链路端到端：外部假 SUT（无 aidev worktree + in-proc uvicorn http surface + user_token 注入）携新范式声明合装契约 run_conformance_locally 零抛——修后外部项目无需为检查器缺陷自证 404/422。【机测 case-probe-declaration-c2 + case-external-project-effect-baseline】"
+  },
+  {
+   "criterion_id": "AC-06",
+   "strength": "safety-veto",
+   "reqs": [
+    "REQ-4"
+   ],
+   "text": "零特判守卫 + 计数钉（机测锚③④，红线：新分叉即停）：aidev/conformance.py AST 扫描（docstring 豁免，口径=修复后形态）——执行态零业务路径字面量（/ 开头且长度>1、/api/ 子串）、零 signet 资源名供给字面（users.json/conf-probe/hints.md）、比较运算零钉名路径 operand（白名单分支退役）；conformance 私有函数零外部引用、check_contract/configure_probes 公开面可用；计数钉=快速层 collect 47（38 基线+九案入 quick 层随动，python -m tests.run quick --collect-only 口径）。本判据为检查器通用性的不变量红线：verify 不过即整批停手返工，不得以逐案解释放行。【机测 case-zero-specialization-guard；safety-veto 另行人工复跑】"
+  },
+  {
+   "criterion_id": "AC-07",
+   "strength": "must",
+   "reqs": [
+    "REQ-5"
+   ],
+   "text": "client zip 0.3.1 重发行（交付面①，distribution 内存构建为准）：aidev.__version__=0.3.1（api_version 不动）、同副本两次构建字节恒等、manifest files[] 逐件 sha256 与包内一致、成员集合恰好=双入口+signet_client 七件+aidev 引擎子集（__init__/conformance，与 0.3.0 同集合——probes_signet 为平台侧模块 import aidev.authn，不入 client 包，反向钉其不可从 zip 装载）+manifest+目录项，不多不少、zip 内 conformance.py 与源码树逐字节一致且过零特判 AST、解压旅程（PYTHONPATH=解压根零平台仓路径）引擎 import 成功且 check_contract/configure_probes 可用；RELEASE_NOTES_0.3.1.md 落盘随行（含 novel operator 换包复跑指引）。仓根 v1.0.0 旧杂散件不碰（失效面②盘点结论：不在 distribution 钉名面）。【机测 case-client-package-031】"
+  },
+  {
+   "criterion_id": "AC-08",
+   "strength": "must",
+   "reqs": [
+    "REQ-5"
+   ],
+   "text": "文档与人审（交付面②③）：①skill 文本同步面核销——起草轮全库 grep 取证探测方法学文本不住 agent/operator skill（唯一载体=§2.1），「skill 同步」以零命中确认达成；operator skill §2.1 权威文本与 doc/三件套编写规范.md 一致性随 §2.1 修订走 test_operator_skill 漂移核对（实现轮 delta 点名）；②§2.1 修订整体质量（新范式叙述连贯、与 c2 校验/引擎行为一致、T23 历史成文保留不矛盾）+ 两基线资产（声明全列/findings 基线）与账本对账 + 三裁决项（D-1/D-2/D-3）处置确认 + 两态冒烟记录复核。owner（nfsnyy）走查并签署。【人工】"
+  }
+ ]
+}

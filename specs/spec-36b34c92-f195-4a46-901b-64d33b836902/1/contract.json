@@ -1,0 +1,540 @@
+{
+ "contract_id": "t40-conformance-probe-generality-contract",
+ "contract_type": "target",
+ "operation_set": null,
+ "interfaces": {
+  "version": 1,
+  "endpoints": [
+   {
+    "id": "EP-01",
+    "method": "GET",
+    "path": "/api/health",
+    "auth": {
+     "anonymous": [
+      200
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      200
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "status"
+      ],
+      "properties": {
+       "status": {
+        "const": "ok"
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-02",
+    "method": "GET",
+    "path": "/api/client/version",
+    "auth": {
+     "anonymous": [
+      200
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      200
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "client_version",
+         "api_version",
+         "sha256",
+         "size"
+        ],
+        "properties": {
+         "client_version": {
+          "type": "string"
+         },
+         "api_version": {
+          "type": "integer"
+         },
+         "sha256": {
+          "type": "string"
+         },
+         "size": {
+          "type": "integer"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-03",
+    "method": "POST",
+    "path": "/api/users",
+    "request": {
+     "body": {
+      "type": "object",
+      "required": [
+       "user",
+       "password"
+      ],
+      "properties": {
+       "user": {
+        "type": "string"
+       },
+       "password": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200,
+      400
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200,
+      400
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "user"
+        ]
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-04",
+    "method": "GET",
+    "path": "/api/users",
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "users"
+        ],
+        "properties": {
+         "users": {
+          "type": "array"
+         }
+        }
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "EP-05",
+    "method": "POST",
+    "path": "/api/users/{user}/password",
+    "request": {
+     "body": {
+      "type": "object",
+      "required": [
+       "password"
+      ],
+      "properties": {
+       "password": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "auth": {
+     "anonymous": [
+      401
+     ],
+     "user_token": [
+      200
+     ],
+     "sigt": [
+      403
+     ],
+     "session_cookie": [
+      200
+     ]
+    },
+    "responses": {
+     "success": {
+      "type": "object",
+      "required": [
+       "ok",
+       "result"
+      ],
+      "properties": {
+       "ok": {
+        "const": true
+       },
+       "result": {
+        "type": "object",
+        "required": [
+         "user"
+        ]
+       }
+      }
+     },
+     "rejection": {
+      "type": "object",
+      "required": [
+       "ok",
+       "error"
+      ],
+      "properties": {
+       "ok": {
+        "const": false
+       },
+       "error": {
+        "type": "object",
+        "required": [
+         "code"
+        ]
+       }
+      }
+     }
+    }
+   }
+  ],
+  "forms": [],
+  "events": [],
+  "surface": {
+   "kind": "asgi",
+   "app": "aidev.web.app:create_app",
+   "credentials": "aidev.conformance:signet_probe_credentials"
+  }
+ },
+ "environment": {
+  "runner": "python",
+  "allowed_env": [
+   "SIGNET_PLATFORM_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP"
+  ],
+  "dependency_files": [
+   "task-draft.md"
+  ],
+  "endpoints": {}
+ },
+ "assets": {
+  "task-draft.md": "77752b29b8b3d7cc904892f6349ccc9b4a35e5e817a0f5f0c5058f35a9586110",
+  "cases/t40_probe.py": "3a696dd01c33c1147806b58226565b1bcc14819148ab8ba8bfdfc51f72d39ca7",
+  "cases/legacy-signet-endpoints.json": "fd4a5480594be7aaf4d73ea61cd1bf47f9fe7e90e7b897f79417b1bedb574f58",
+  "cases/legacy-findings-baseline.json": "5b8124301ed4793a6e09bde872270f1905f75ff067044ca0e641ac844a643582",
+  "cases/case-probe-path-generality.py": "2b1b3e7475517dcb5bf72147969dfcce7c2c92c823b7c8f3428bb26f4266333e",
+  "cases/case-probe-body-by-declaration.py": "5f6fc59090ad42e3930b1b1fb0ae1b9ba58a41456e085565aa167e7a256d4224",
+  "cases/case-probe-account-scope.py": "0d96725575c2a939a18f29ef757c4ca85a176f6d64c11f9fce369fbfa1ddee02",
+  "cases/case-probe-declaration-c2.py": "1eff23083cada85f0ba624426f16bf7c1cf03fc0d40558f579e452fb0412943b",
+  "cases/case-external-project-effect-baseline.py": "7cd617729b3cab942cdc3882c6ec53af4596ce7cc41256219aff93a569c33706",
+  "cases/case-signet-legacy-parity.py": "7586fb6a22e89dfa7d42b83656c8f1531cf3798cd64203160192368763902874",
+  "cases/case-signet-orchestration-parity.py": "a98bae4a3ba5d4d418ae9752ea302c36956b0052027fb99cdc25ef24141deeb7",
+  "cases/case-zero-specialization-guard.py": "b7c0e54930343c2b10c91a7d36fc3d4ff7ec332fd61210f70a6ed9a1e2a3acb0",
+  "cases/case-client-package-031.py": "47e9adcd12783cf5b5b593d582e8e585cbb9f80ea7bbaff0e7b3bd5afa2988bb"
+ },
+ "cases": [
+  {
+   "case_id": "case-probe-path-generality",
+   "title": "路径占位符通用合成（REQ-1：未知参数名合成合法探测值，槽位互异/族内稳定/不撞静态/零占位零回退；AC-01 规格目标红）",
+   "command": [
+    "python",
+    "cases/case-probe-path-generality.py"
+   ],
+   "fixtures": [
+    "cases/case-probe-path-generality.py",
+    "cases/t40_probe.py"
+   ],
+   "timeout_seconds": 120,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-probe-body-by-declaration",
+   "title": "探测体按契约声明合成（REQ-2：request.body 最小合法体合成/无声明空体 4xx 容纳/GET 严格边界/auth 反转仍报/嵌套 array；AC-02 规格目标红）",
+   "command": [
+    "python",
+    "cases/case-probe-body-by-declaration.py"
+   ],
+   "fixtures": [
+    "cases/case-probe-body-by-declaration.py",
+    "cases/t40_probe.py"
+   ],
+   "timeout_seconds": 120,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-probe-account-scope",
+   "title": "探测账号作用域修正（REQ-3：无供给降级留痕零 findings 零污染/有供给等价现行/钩子异常折算/幂等零写入；AC-03 规格目标红）",
+   "command": [
+    "python",
+    "cases/case-probe-account-scope.py"
+   ],
+   "fixtures": [
+    "cases/case-probe-account-scope.py",
+    "cases/t40_probe.py"
+   ],
+   "timeout_seconds": 120,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-probe-declaration-c2",
+   "title": "c2 双载体同步（REQ-2/REQ-5：request 键良构/拒止全集 + probe_supplies 键 + §2.1 新范式锚在场 + T39 既有锚零擦除；AC-05 规格目标红）",
+   "command": [
+    "python",
+    "cases/case-probe-declaration-c2.py"
+   ],
+   "fixtures": [
+    "cases/case-probe-declaration-c2.py",
+    "cases/t40_probe.py"
+   ],
+   "timeout_seconds": 120,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-external-project-effect-baseline",
+   "title": "外部假 SUT 端到端效果基准（REQ-1~3 合装：verify 真实装载链路 http surface + 新范式声明合装契约零抛——三类红案现场复刻；AC-05 规格目标红）",
+   "command": [
+    "python",
+    "cases/case-external-project-effect-baseline.py"
+   ],
+   "fixtures": [
+    "cases/case-external-project-effect-baseline.py",
+    "cases/t40_probe.py"
+   ],
+   "timeout_seconds": 180,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-signet-legacy-parity",
+   "title": "signet 存量声明全量活体 findings 恒等（REQ-4②：46 声明全集×真 create_app×基线快照①无红必仍无红②清除仅可归因集③白名单六路仍绿；AC-04 目标态对面红）",
+   "command": [
+    "python",
+    "cases/case-signet-legacy-parity.py"
+   ],
+   "fixtures": [
+    "cases/case-signet-legacy-parity.py",
+    "cases/legacy-signet-endpoints.json",
+    "cases/legacy-findings-baseline.json",
+    "cases/t40_probe.py"
+   ],
+   "timeout_seconds": 300,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-signet-orchestration-parity",
+   "title": "signet 编排语义供给零回归（REQ-1/3 混合态：health/T23 声明守护面现行即绿 + signet_probe_credentials 签名钉 + 供给通道 {user}/{name} 等价面 + 清理零残留；AC-04）",
+   "command": [
+    "python",
+    "cases/case-signet-orchestration-parity.py"
+   ],
+   "fixtures": [
+    "cases/case-signet-orchestration-parity.py",
+    "cases/t40_probe.py"
+   ],
+   "timeout_seconds": 180,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-zero-specialization-guard",
+   "title": "零特判结构守卫 + 计数钉（REQ-4③④ safety-veto：AST 零业务路径/零资源名供给字面 docstring 豁免 + 白名单分支退役 + 私有引用零断裂 + quick 38→47；红线新分叉即停）",
+   "command": [
+    "python",
+    "cases/case-zero-specialization-guard.py"
+   ],
+   "fixtures": [
+    "cases/case-zero-specialization-guard.py",
+    "cases/t40_probe.py"
+   ],
+   "timeout_seconds": 300,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  },
+  {
+   "case_id": "case-client-package-031",
+   "title": "client zip 0.3.1 重发行一致性（REQ-5：版本钉/构建确定性/manifest 逐件哈希/成员集合恰好=引擎子集同 0.3.0（probes_signet 反向钉不入包）/解压旅程；AC-07 规格目标红）",
+   "command": [
+    "python",
+    "cases/case-client-package-031.py"
+   ],
+   "fixtures": [
+    "cases/case-client-package-031.py",
+    "cases/t40_probe.py"
+   ],
+   "timeout_seconds": 120,
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   }
+  }
+ ]
+}
