@@ -1,4 +1,5 @@
----{
+---
+{
   "code_class": true,
   "created_at": "2026-12-07T06:55:07.571Z",
   "interface_class": false,
