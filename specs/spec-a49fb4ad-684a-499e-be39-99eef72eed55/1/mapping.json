@@ -1,0 +1,93 @@
+{
+ "mapping_id": "t41-count-pin-paradigm-mapping",
+ "rows": [
+  {
+   "case_ids": [
+    "case-retirement-integrity"
+   ],
+   "criterion_id": "AC-01",
+   "manual": false,
+   "reqs": [
+    "REQ-1",
+    "REQ-3",
+    "REQ-6"
+   ]
+  },
+  {
+   "case_ids": [
+    "case-text-anchor-triad"
+   ],
+   "criterion_id": "AC-02",
+   "manual": false,
+   "reqs": [
+    "REQ-2",
+    "REQ-4"
+   ]
+  },
+  {
+   "case_ids": [
+    "case-paradigm-self-anchor"
+   ],
+   "criterion_id": "AC-03",
+   "manual": false,
+   "reqs": [
+    "REQ-2",
+    "REQ-3"
+   ]
+  },
+  {
+   "case_ids": [
+    "case-self-anchoring-count"
+   ],
+   "criterion_id": "AC-04",
+   "manual": false,
+   "reqs": [
+    "REQ-3"
+   ]
+  },
+  {
+   "case_ids": [
+    "case-client-zip-exemption"
+   ],
+   "criterion_id": "AC-05",
+   "manual": false,
+   "reqs": [
+    "REQ-4"
+   ]
+  },
+  {
+   "case_ids": [
+    "case-frozen-face-zero-touch"
+   ],
+   "criterion_id": "AC-06",
+   "manual": false,
+   "reqs": [
+    "REQ-5"
+   ]
+  },
+  {
+   "case_ids": [
+    "case-req6-anchor-zero"
+   ],
+   "criterion_id": "AC-08",
+   "manual": false,
+   "reqs": [
+    "REQ-5",
+    "REQ-6"
+   ]
+  },
+  {
+   "case_ids": [],
+   "criterion_id": "AC-07",
+   "manual": true,
+   "reqs": [
+    "REQ-1",
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5",
+    "REQ-6"
+   ]
+  }
+ ]
+}

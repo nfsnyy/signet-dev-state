@@ -1,0 +1,177 @@
+{
+ "assets": {
+  "cases/case-client-zip-exemption.py": "d9be3f283de5619f14a785fc2bd1028e4a02283313448cdc663bb6747db7639d",
+  "cases/case-frozen-face-zero-touch.py": "c54492ffff5575e2cb3991a45c9f76e2f01221a19c1647ef3d9b40303cc6964b",
+  "cases/case-paradigm-self-anchor.py": "d628a11124bb7a143b64452015860216c6dcb14f893af55b39923dc58a83fb27",
+  "cases/case-req6-anchor-zero.py": "77bf4df2bb454e183218228c6eada2ee2458f4cb053bb2f73524ca8ea5d8b440",
+  "cases/case-retirement-integrity.py": "6a5a551cce0263d560d556e36da1953222f55fdde721cfcabb2646363bd092a4",
+  "cases/case-self-anchoring-count.py": "dd886dc7f26eef7d446c14d7b05a283ec218e619ad73df4b33cc4e89c315d960",
+  "cases/case-text-anchor-triad.py": "d1d0287cc9cb7ec17882adb6b99a3f6df4d654f06dd2ad715f4286843fa14d49",
+  "cases/frozen-baseline.json": "be196420ed58bebf10698fb1633378b3e025fdcc715789ebc23b98eeb2a62b9f",
+  "cases/hints-proposal-entries.md": "eed676a34dbf5c9463c4de4d0cae40d80d9efa9980c72da88dd07593a69d7294",
+  "cases/invalidation-inventory.json": "69634dab7883811a0e88bb13f9fa31548faab7281c24a68d69ffbf7690906729",
+  "cases/make_baseline.py": "b3a665ee6d029ff7035611f118c2e6676749311703867f3bf82fdd63c407daeb",
+  "cases/make_inventory.py": "4544ba2a90d5121f3a6e214c786ffc20eb92835807fe25da198d39fd00ed7cad",
+  "cases/self-anchor.json": "59592f02276ae9c52361bf03d4aa8fcc6196ed5a27e446b57b830453e3501473",
+  "cases/t41_probe.py": "b7e79f5b118ee9c3d26bd7db056eb8387d998b23a8d024ef5da22b0eb195ca8e",
+  "task-draft.md": "976a4ecc8869a1b9f40eadd84502d87be621d7759b88121f86fcfba8ebd680be"
+ },
+ "cases": [
+  {
+   "case_id": "case-retirement-integrity",
+   "command": [
+    "python",
+    "cases/case-retirement-integrity.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "fixtures": [
+    "cases/case-retirement-integrity.py",
+    "cases/t41_probe.py",
+    "cases/frozen-baseline.json"
+   ],
+   "timeout_seconds": 1200,
+   "title": "REQ-1 退役完整性 + REQ-6 硬验收门（合并为唯一整层执行探针，返场卡超时纪律）：两 wrapper 退出 quick 真实收集面 + tests/_retired_t41/ 归档（无 __init__.py）+ 退役注记三锚（#109/案体钉值过期/防漏交职能由自证锚承接）+ 整层跑在干净检出（HEAD 临时 clone，须含 .git）上执行：无归因红=0（既有案零回归）且 workspaces 锚形态模块集合=空集 + #106 Git Bash 壳口径落锚〔整层执行单探针〕"
+  },
+  {
+   "case_id": "case-text-anchor-triad",
+   "command": [
+    "python",
+    "cases/case-text-anchor-triad.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "fixtures": [
+    "cases/case-text-anchor-triad.py",
+    "cases/t41_probe.py",
+    "cases/hints-proposal-entries.md"
+   ],
+   "timeout_seconds": 300,
+   "title": "REQ-2/REQ-4 三载体文本互洽：规范 §2.5 五锚+强制范围+引注 #109、operator §7.12 对账侧、agent 观察注记口径；编号三处一致；规范 §2.1 既有十二锚与双 skill 分层锚零擦除；hints 换轨条目〔规格目标红〕"
+  },
+  {
+   "case_id": "case-paradigm-self-anchor",
+   "command": [
+    "python",
+    "cases/case-paradigm-self-anchor.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "fixtures": [
+    "cases/case-paradigm-self-anchor.py",
+    "cases/t41_probe.py"
+   ],
+   "timeout_seconds": 300,
+   "title": "REQ-3① 范式有效性两态对照：假仓真实扰动四态真值表——他规加/删案 A 红 B 绿、本规漏交双红、本规偷换 A 绿（旧量纲漏检实证）B 红〔规格目标红〕"
+  },
+  {
+   "case_id": "case-self-anchoring-count",
+   "command": [
+    "python",
+    "cases/case-self-anchoring-count.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "fixtures": [
+    "cases/case-self-anchoring-count.py",
+    "cases/t41_probe.py",
+    "cases/self-anchor.json",
+    "cases/frozen-baseline.json",
+    "cases/invalidation-inventory.json",
+    "cases/make_baseline.py",
+    "cases/make_inventory.py",
+    "task-draft.md"
+   ],
+   "timeout_seconds": 300,
+   "title": "REQ-3④ 计数随动·本规格首个吃新范式（当场绿）：self-anchor 索引自洽 + 案体逐件哈希对账 + 交付案体零绝对全局计数钉形态 + quick collect 仅观察注记"
+  },
+  {
+   "case_id": "case-frozen-face-zero-touch",
+   "command": [
+    "python",
+    "cases/case-frozen-face-zero-touch.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "fixtures": [
+    "cases/case-frozen-face-zero-touch.py",
+    "cases/t41_probe.py",
+    "cases/frozen-baseline.json",
+    "cases/invalidation-inventory.json"
+   ],
+   "timeout_seconds": 300,
+   "title": "REQ-5/REQ-4 零写入与失效面盘点：specs/ 两冻结目录 33 件逐件哈希恒等 + 引擎三件恒等（zip 豁免依据）+ 盘点七面齐备（含否定性结论留证）〔safety-veto〕"
+  },
+  {
+   "case_id": "case-client-zip-exemption",
+   "command": [
+    "python",
+    "cases/case-client-zip-exemption.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "fixtures": [
+    "cases/case-client-zip-exemption.py",
+    "cases/t41_probe.py",
+    "cases/frozen-baseline.json"
+   ],
+   "timeout_seconds": 300,
+   "title": "REQ-4① client zip 重发行评估：引擎成员集合与包内同源 + tests/workspaces 不入包 + 版本钉 0.3.1 + 引擎漂移即改判（豁免非无限免责）〔当场绿〕"
+  },
+  {
+   "case_id": "case-req6-anchor-zero",
+   "command": [
+    "python",
+    "cases/case-req6-anchor-zero.py"
+   ],
+   "expect": {
+    "exit_code": 0,
+    "stdout_contains": "\"ok\": true"
+   },
+   "fixtures": [
+    "cases/case-req6-anchor-zero.py",
+    "cases/t41_probe.py"
+   ],
+   "timeout_seconds": 300,
+   "title": "REQ-6 清零面静态判定（纯只读零整层跑；整层执行由 case-retirement-integrity ④ 单探针承载）：tests/ workspaces 锚形态 AST 集合（工作副本+HEAD 两面）=空集 + HEAD 树零 workspaces 条目（禁塞草稿绕闸）+ 迁移产物在案可达（形态 A case_dir 解析/形态 B 副本+同源台账）+ 新增件零全局计数钉〔规格目标红〕〔safety-veto〕"
+  }
+ ],
+ "contract_id": "t41-count-pin-paradigm-contract",
+ "contract_type": "target",
+ "environment": {
+  "allowed_env": [
+   "SIGNET_PLATFORM_REPO",
+   "SIGNET_STATE_REPO",
+   "PATH",
+   "SYSTEMROOT",
+   "SYSTEMDRIVE",
+   "WINDIR",
+   "USERPROFILE",
+   "HOMEDRIVE",
+   "HOMEPATH",
+   "TEMP",
+   "TMP"
+  ],
+  "dependency_files": [
+   "task-draft.md",
+   "cases/self-anchor.json"
+  ],
+  "endpoints": {},
+  "runner": "python",
+  "setup_command": null
+ },
+ "interfaces": null,
+ "operation_set": null
+}

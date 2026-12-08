@@ -1,0 +1,41 @@
+{
+ "asset_sha256": {
+  "cases/frozen-baseline.json": "be196420ed58bebf10698fb1633378b3e025fdcc715789ebc23b98eeb2a62b9f",
+  "cases/hints-proposal-entries.md": "eed676a34dbf5c9463c4de4d0cae40d80d9efa9980c72da88dd07593a69d7294",
+  "cases/invalidation-inventory.json": "69634dab7883811a0e88bb13f9fa31548faab7281c24a68d69ffbf7690906729",
+  "cases/make_baseline.py": "b3a665ee6d029ff7035611f118c2e6676749311703867f3bf82fdd63c407daeb",
+  "cases/make_inventory.py": "4544ba2a90d5121f3a6e214c786ffc20eb92835807fe25da198d39fd00ed7cad",
+  "cases/t41_probe.py": "b7e79f5b118ee9c3d26bd7db056eb8387d998b23a8d024ef5da22b0eb195ca8e",
+  "task-draft.md": "976a4ecc8869a1b9f40eadd84502d87be621d7759b88121f86fcfba8ebd680be"
+ },
+ "case_count": 7,
+ "case_ids": [
+  "case-client-zip-exemption",
+  "case-frozen-face-zero-touch",
+  "case-paradigm-self-anchor",
+  "case-req6-anchor-zero",
+  "case-retirement-integrity",
+  "case-self-anchoring-count",
+  "case-text-anchor-triad"
+ ],
+ "case_sha256": {
+  "cases/case-client-zip-exemption.py": "d9be3f283de5619f14a785fc2bd1028e4a02283313448cdc663bb6747db7639d",
+  "cases/case-frozen-face-zero-touch.py": "c54492ffff5575e2cb3991a45c9f76e2f01221a19c1647ef3d9b40303cc6964b",
+  "cases/case-paradigm-self-anchor.py": "d628a11124bb7a143b64452015860216c6dcb14f893af55b39923dc58a83fb27",
+  "cases/case-req6-anchor-zero.py": "77bf4df2bb454e183218228c6eada2ee2458f4cb053bb2f73524ca8ea5d8b440",
+  "cases/case-retirement-integrity.py": "6a5a551cce0263d560d556e36da1953222f55fdde721cfcabb2646363bd092a4",
+  "cases/case-self-anchoring-count.py": "dd886dc7f26eef7d446c14d7b05a283ec218e619ad73df4b33cc4e89c315d960",
+  "cases/case-text-anchor-triad.py": "d1d0287cc9cb7ec17882adb6b99a3f6df4d654f06dd2ad715f4286843fa14d49"
+ },
+ "discipline": {
+  "banned_form": "python -m tests.run quick --collect-only 全仓聚合数等值断言",
+  "debt_ref": "§15 #109",
+  "effective": "自下一个新冻结契约起强制；历史件不回填、随触发换轨",
+  "norm_ref": "§2.5",
+  "operator_ref": "§7.12",
+  "replacement": "案数 + 案体 sha256 集合（contract.assets 可机械对账）"
+ },
+ "kind": "self-specification-set",
+ "note": "§2.5 自证锚量纲载体：本规格自身（案数 + 案体 sha256 集合 + 全交付件哈希）。绝对全局 collect 等值钉=禁用反模式（§15 #109）。quick 现值仅观察注记。本件是被 contract.assets 钉值的独立索引件（contract 无法钉自身哈希）。",
+ "schema": 1
+}

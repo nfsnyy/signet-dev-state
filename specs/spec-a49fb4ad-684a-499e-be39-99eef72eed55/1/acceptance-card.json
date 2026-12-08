@@ -1,0 +1,79 @@
+{
+ "card_id": "t41-count-pin-paradigm-card",
+ "criteria": [
+  {
+   "criterion_id": "AC-01",
+   "reqs": [
+    "REQ-1",
+    "REQ-3"
+   ],
+   "strength": "must",
+   "text": "碍事老钉退役 + 退役完整性（REQ-3③）：两 wrapper（tests/test_conformance_signet_guard.py、tests/test_t40_zero_specialization_guard.py）已退出 `python -m tests.run quick` 真实收集面（按收集 id 集合判定，非文件存在性），形态=移入 tests/_retired_t41/ 且该目录**无 __init__.py**（否则重新入 discover 收集面=退役无效）；归档件在位且退役注记三锚齐备——引用 §15 #109、「案体钉值过期」、「防漏交职能由自证锚承接」；tests/ 顶层不留同名双份；两案体在 specs/ 冻结目录零触碰（由 AC-06 逐件哈希承证）；整层跑按**红因归属**判定（不用件数钉）：两退役对象不得仍红、askpass 案在注入 Git Bash usr/bin 的净室 env 下须绿（#106 字面环境兑现）、其余每一个红模块必须落在由平台仓源码 AST 推导出的「workspaces/ 锚路径不可得」既有缺陷类内（`unresolvable_anchor_modules`），出现类外红即判既有案回归破坏——既有 45 案零回归由该归因约束承载；#106 采 Git Bash 壳口径声明并在规范文本落锚。返场增量（REQ-6 并入，owner 2026-12-08 裁定 D-1 全量入批）：本探针的整层跑**迁移到干净检出面**执行（HEAD 临时 clone（git clone --no-hardlinks，tracked 面≡worktree --detach HEAD；检出面须含 .git——archive 裸解包实证使活体 conformance 假红 400），workspaces/ 天然缺席），同一次整层执行同时承载 REQ-1 退役完整性与 REQ-6 硬验收门（锚缺席类红=0），**全场只许这一个整层探针**（返场卡超时纪律，禁双探针跑同一现场）。【机测 case-retirement-integrity】"
+  },
+  {
+   "criterion_id": "AC-02",
+   "reqs": [
+    "REQ-2",
+    "REQ-4"
+   ],
+   "strength": "must",
+   "text": "自证锚范式成文 + 三载体互洽（REQ-3②双载体漂移锚的同族扩展）：①doc/三件套编写规范.md 新增 **§2.5**（落点 §2.4 之后、## 3. 之前），在场锚=「案数 + 案体 sha256 集合」「绝对全局计数钉」「禁用反模式」「本规格自身案集合」「contract.assets/mapping 可机械对账」「自下一个新冻结契约起强制」「历史件不回填」并引注 #109；②operator SKILL §7 新增 **§7.12** 清单项（对账侧落点：禁用反模式 + 案集合对账动作，与规范双落点齐）；③agent SKILL 同步新条款（含「观察注记」口径）；④三载体共享锚逐件字面在场且编号一致（§2.5/§7.12/#109 三处互洽，单一事实源=t41_probe.PARADIGM_ANCHORS）；⑤既有锚零擦除——规范 §2.1 T39/T40 十二锚（surface/kind/asgi/base_url/--conformance-surface/{user}/{name}/事后清理/request.body/probe_supplies/占位符通用合成/缺省期望容纳）全保留，双 skill 分层口径两锚不回退；⑥REQ-4 簿记提案面：被 contract 钉值的独立件 cases/hints-proposal-entries.md 在场，含「计数钉换轨完成」口径条目、给旧计数纪律条（账本 :232 计数口径 / :249 全扫历史内嵌钉）的「换轨注记」、且 §2.5/§7.12/#109 三枚编号锚与之互洽（账本 hints.md 与 design §15 的实际写入归 operator，列 AC-07 人工核销）。【机测 case-text-anchor-triad】"
+  },
+  {
+   "criterion_id": "AC-03",
+   "reqs": [
+    "REQ-2",
+    "REQ-3"
+   ],
+   "strength": "safety-veto",
+   "text": "范式有效性两态对照（REQ-3①，新量纲的成立性红线）：临时假仓真实执行扰动（复制平台 tests/run.py + 真跑 `python -m tests.run quick --collect-only` 与真收集面），两把仪器同扰动对照，四态真值表逐条命中——①他规加案：绝对全局钉红（误伤）/自证锚绿（免伤）；②他规删案：绝对全局钉红/自证锚绿；③本规漏交一案：两者皆红（防漏交职能达成）；④本规偷换案体（案数与案名不变、仅字节变）：**绝对全局钉绿（漏检=旧量纲真实盲区，本案实证其collect值恒等基线）**/自证锚红（防偷换达成）。任一态偏离期望即新范式未达成「防漏交/偷换且他规免伤」双目标，本批换轨依据不成立，须当场停手返工。另须规范文本声明的量纲与本案仪器 B 形态互洽（锚缺席即红）。【机测 case-paradigm-self-anchor；safety-veto 另行人工复跑】"
+  },
+  {
+   "criterion_id": "AC-04",
+   "reqs": [
+    "REQ-3"
+   ],
+   "strength": "must",
+   "text": "计数随动·本规格首个吃新范式（当场绿自证，禁再用绝对全局钉）：①contract.assets 逐件与磁盘哈希相符且交付件无漏登（改件未同步清单=freeze c3 必拒）；②三处案集合恒等——contract.cases 案集 == mapping.rows 案集并集 == cases/self-anchor.json 的 case_ids（索引件本身由 contract.assets 钉值；量纲不住 contract 本体，因 c3 要求每个 dependency/fixture 有 64 位哈希而 contract 无法钉自身哈希）；③自证锚量纲三件齐对：声明案数(6)==实际案数、case_sha256 键集==各案 command 指向案体集、逐件哈希相符；④全部交付案体（剥 docstring）内零绝对全局计数钉形态（QUICK_PIN=<int> / count==<int> / collect==<int>）——新范式禁用条款对交付物自身生效；⑤quick collect 现值仅作观察注记打印，不参与判定（卡面「观察注记而非断言目标」兑现）。【机测 case-self-anchoring-count】"
+  },
+  {
+   "criterion_id": "AC-05",
+   "reqs": [
+    "REQ-4"
+   ],
+   "strength": "must",
+   "text": "client zip 重发行评估（豁免须可机检，非口头结论）：①AIDEV_ENGINE_MEMBERS 集合恒等 (__init__.py, conformance.py)，包内 aidev 成员集合恰好 {aidev/__init__.py, aidev/conformance.py} 且逐件与源码树字节同源；②真 zip（distribution.build_client_package 内存构建，与出包同源）成员零 tests/ 面、workspaces/ 仅空目录占位项（CLIENT_WORKSPACES_ENTRY 既有语义）；③aidev.__version__==0.3.1（本任务零版本触改）；④反向自证：conformance/specs/distribution 三件引擎面任一无基线漂移而版本未升 → 红，即「引擎面零改动即豁免重发行」一旦被自身改动证伪必须改判重发行升版本。novel 侧外部项目无涉（其验证链不跑 signet 内部 quick 层）。【机测 case-client-zip-exemption】"
+  },
+  {
+   "criterion_id": "AC-06",
+   "reqs": [
+    "REQ-5"
+   ],
+   "strength": "safety-veto",
+   "text": "零写入约束与语义变更失效面盘点（施工纪律红线）：①specs/spec-1d5032be-*/{1,2}/ 与 specs/spec-36b34c92-*/1/ 两冻结目录全部 33 件逐文件 sha256 与 frozen-baseline.json 基线恒等（施工期间零写入实证，含 REQ-1 两案体——只读复跑允许、写入一律违例）；②引擎面 aidev/{conformance,specs,distribution}.py 三件哈希恒等（AC-05 豁免依据的同源证据）；③失效面盘点资产 invalidation-inventory.json **八面**齐备（specs-frozen-cases/specs-cards/platform-tests/norms/skills/hints/dispatch-template + 返场新增 workspaces-anchor-sites 逐站点行号留痕），specs 冻结案体面命中>0（证明「计数钉失效面盘点必须全扫历史冻结案体内嵌钉」纪律真执行，实测 23 件/77 行 + 卡面 33 件/82 行）、norms/skills/dispatch-template 三面命中==0 的**否定性结论留证**（支撑「三处文本只需增新条款、无需删旧句」）；④两退役 wrapper 在盘点 disposition 登记 retire_actions，REQ-6 迁移 11 件登记 migrate_actions（两面零重复；静态锚 13=退役 2+迁移 11 仅叙述非断言）。任一动账即停手报 operator（REQ-5 时序：施工起点=T40 close --ship 完成后，已满足 4466d88）。【机测 case-frozen-face-zero-touch；safety-veto 另行人工复跑】"
+  },
+  {
+   "criterion_id": "AC-08",
+   "reqs": [
+    "REQ-5",
+    "REQ-6"
+   ],
+   "strength": "safety-veto",
+   "text": "REQ-6 清零面静态判定 + 迁移形态在案可达（结果层不得锚定出生层）：①tests/ 现役面（排除 _ 前缀归档目录）AST 含 `…/\"workspaces\"/…` 锚段的模块=**空集**——判定按推导集合，禁写死件数/名单（扩案改名自动跟随）；②同一判据在 HEAD 树内容上成立（改了未提交=未交付）；③HEAD 树内 workspaces/ 条目=空（迁移不得靠把出生层草稿塞进 git 绕闸达成）；④迁移产物在案可达且形态无关：引用 frozen_cases.case_dir 者（形态 A）其 spec/案体在 SIGNET_STATE_REPO/specs/ 最新版可解析，引用 tests/cases_t41 者（形态 B）副本与 COPY_SOURCE.json 台账及 specs/ 原件三方哈希恒等；⑤本轮迁移新增件零绝对全局计数钉形态。硬验收门的整层执行面由 AC-01 合并探针承载（本案零整层跑）。【机测 case-req6-anchor-zero；safety-veto 另行人工复跑】"
+  },
+  {
+   "criterion_id": "AC-07",
+   "reqs": [
+    "REQ-1",
+    "REQ-2",
+    "REQ-3",
+    "REQ-4",
+    "REQ-5"
+   ],
+   "strength": "must",
+   "text": "人工走查与簿记签署（机测覆盖不到的整体判断）：①§15 #109 已偿还注记随 close 落 design 文档，含「退役形态=移出 quick 层归档」与 REQ-5 时序记录；②退役归档两件 wrapper 的注记措辞人读可追溯（后人能据此明白为何不在快速层、职能由谁承接）；③规范 §2.5 / operator §7.12 / agent 条款三处文本**读来互洽**（不只字面锚一致，叙述连贯、与 §2.3 分层纪律不打架、无「全量回归」无差别措辞回潮）；④两枚观察注记在案（quick collect 现值、整层红模块数）并核对与预期扰动方向一致（run1 47/10 非绿 → run2 45/11，退役 -2 加本案新案后同因红类不变）；⑤五裁决项（D-1 workspaces 锚路径缺陷类 10 件归属 / D-2 quick 全绿按红因归属的口径定义 / D-3 退役形态归档 vs 删除 / D-4 #109 已偿还注记与 47 钉换轨措辞 / D-5 夹具 Git Bash env 注入与 allowed_env 标准 9 项的关系）逐条处置确认；⑥两态冒烟记录（run1 基线红绿分布、run2 参考修订全绿）与本案三件套对账。owner（nfsnyy）走查并签署，verifier 另交 safety-veto 两案复跑证据（AC-03/AC-06 manual_rerun）。【人工】"
+  }
+ ],
+ "title": "T41 计数钉机制修复：退役绝对全局计数钉（T39/T40 两处 wrapper）+ 自证锚新范式成文开钉（§15 #109）",
+ "verify_notes": "验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（全部六案经其定位被测文本/tests 面与子进程 cwd；禁硬编码绝对路径，规范 §2）。2) SIGNET_STATE_REPO=权威账本工作副本（case-frozen-face-zero-touch 与 case-text-anchor-triad 读 specs/ 冻结件与 hints.md；本案六案对账本与平台仓**全程只读**，零写入、零建号、零 freeze，故无需可弃置克隆——需求边界内的静态/子进程案，与 T39/T40 in-proc 口径同）。3) SIGNET_BASE_URL 不使用：六案零服务端依赖、零编排副作用，8000 保持空闲（条款仅声明，不参与判定）。4) allowed_env 按执行宿主 OS 取标准集（#87/T34）：本 contract 按 Windows 宿主声明 9 项 + SIGNET 两件套；Linux 宿主执行 verify 须以 Linux 标准 6 项重声明（refreeze 通道）。夹具另按 §15 #106 卡面口径在 Windows 子进程 env 注入 Git usr/bin（sh.exe 所在），使整层跑不受启动壳漂移影响。5) **quick 全绿口径（本案核心，按红因归属判定而非件数钉）**：基线实测 47 案 = 36 绿 + 11 非绿（1 件 T39 钉漂移红 + 9 件 T40 wrapper 锚缺席红 + 1 件 #106 壳敏感错）。本案处置面=REQ-1 两钉 wrapper（REQ-1 字面对象）+ #106 壳口径声明（Git Bash 壳口径，夹具注入 Git `usr/bin`，实测该模块 7/7 绿 118.5s）。其余红属**既有布局缺陷类**：wrapper 锚路径指 `iteration-1/workspaces/…`，而该根被 `iteration-1/.git/info/exclude:7` 排除、未被 git 跟踪（`git ls-tree HEAD workspaces` 空）→ clean checkout / 临时 worktree 一律取不到，**本地绿仅因工作副本恰好留有该目录**；实测同类隐患共 12 件（9 件 T40 + 3 件 T39 系 test_conformance_external_sut / test_conformance_override / test_surface_schema_c2，后者本地绿正因 t39-impl/contract 目录在机），本案退役其中 2 件，余 10 件列裁决项 **D-1**。该类件数随宿主目录状态漂移，故 AC-01 **不写死红名单**，改为从平台仓源码 AST 推导红因集合（`unresolvable_anchor_modules`）：整层红集中凡不在推导集内的模块即判真回归红（run2 实测整层红=推导类=11，零无归因红）。这些锚缺席红既非绝对全局计数钉、也非跨规格互斥，不属 REQ-1 字面对象，且修复须触 `specs/spec-36b34c92-*` 冻结件面（违 REQ-5）→ 不并入本案处置。6) 红态声明（§2.4）：AC-02/AC-03 基线红=规格目标（文本/规范锚未成文，stage=assert 真红；两态实录见 submit evidence/sandbox-smoke-run1.txt / -run2.txt——由 draft/sandbox_smoke.py 模拟 local_verify 执行面产出（临时 exec_dir 只复制 contract.dependency_files ∪ 各案 fixtures，env 按 allowed_env 白名单装配；run1=工作副本基线 TALLY green=3/red=3，run2=临时 worktree 应用 draft/apply_reference_edits.py 后 TALLY green=6/red=0）；AC-01 基线红=退役对象仍在收集面（stage=assert）；AC-04/AC-05/AC-06 现行即绿守护案（新范式自证 + zip 豁免 + 零写入）。fixture 失败一律 ok:false+stage=fixture，ok:true 仅 stage=assert，对账先剔除 stage=fixture 型。7) 计数随动口径（§2.5 新范式首例）：本规格钉**自身**案数 6 + 六件案体 sha256 集合（声明于被 contract.assets 钉值的独立索引件 cases/self-anchor.json——c3 要求每个 dependency/fixture 都有 64 位哈希，而 contract 无法钉自身哈希，故范式落地必须带一枚索引资产件；逐件再对 contract.assets 交叉核对），**不对** `python -m tests.run quick --collect-only` 全仓聚合数作任何等值断言；quick collect 现值（基线 47，实现轮退役 -2 + 新增若干 = 观察值）**仅作观察注记**（AC-04/AC-07 记录，不作判定）。8) 时长纪律（§2.2）：六案实测 net 室耗时——AC-05 1.5s / AC-06 1.8s / AC-02 0.4s / AC-03 ~4s（假仓 4 次 collect）/ AC-04 ~6s（1 次 collect）/ AC-01 整层执行实测约 305s（单探针不可按案拆，按 T24 先例声明 cases[].timeout_seconds=1200 并写进本条对账条款；其余五案声明 300s，全部 <45s 除整层案）。9) 回归口径（§2.3）：快速层全绿（按第 5 条口径）+ 集成层影响面关联子集——影响面=tests/ 两 wrapper 位移 + doc/三件套编写规范.md + 双 SKILL.md 文本 + 状态仓 hints.md/design #109 注记（零 aidev/ 引擎改动），关联集成案实现轮按 delta 点名（预期=test_skill/test_operator_skill 两族文本漂移核对，本案已并入既有方法不破 10/13 方法计数钉）；禁无差别全量回归。10) 基线：平台仓 HEAD 以入场时实测记录（起草轮取证 37ffc5c 后续）、状态仓 HEAD=d09b37c；code_class=true（改动面含 tests/ 与平台文档，无端点/表单/事件触改）、interface_class=false（零 interfaces 触改，contract.interfaces=null）。11) 交付纪律：本批**只起草三件套与机测锚**，退役落地（tests/ 两文件位移 + 归档注记 + 三处文本成文 + hints/§15 簿记）由实现轮按冻结件执行；freeze 前自验以 draft/cases/ 实跑红绿两态留证（红态=规格目标，绿态=临时 worktree 参考修订，§29/T34 先例通道）。12) 人审账号面规划（verify 阶段）：执行者=agent-t41，verifier=operator-nfsnyy（独立通道），confirmed_by=nfsnyy（owner 本人，T30 修门后同身份点确认不撞门）。13) 裁决项（随 submit deviations 交，不在本案自行处置）：D-1=workspaces 锚路径缺陷类（除本案退役 2 件外的 10 件：8 件 T40 + 3 件 T39 系隐患中未退役者，见第 5 条）的归属——建议转 enhancement 或由 owner 扩本批处置面一并修（修=改 wrapper 锚指向 specs/ 冻结件，案体零触碰，属 tests/ 面低风险改动）；D-2=quick 全绿口径的字面定义（本案采「按红因归属：退役对象不得红 + #106 壳口径兑现 + 其余红须全部落在 AST 推导的锚缺席类内」，run2 实测整层红=推导类=11，零无归因红）；D-3=退役形态取「移出 quick 层归档 tests/_retired_t41/」而非删除（保注记载体），如 operator 倾向删除须 refreeze 改 AC-01；D-4=规范 §2.5 强制范围「自下一个新冻结契约起」与 T40 AC-06⑤ 的 47 钉换轨时机（需求边界已裁不回填，此处仅确认注记措辞）。\nREQ-6 返场增量补充（第二轮）：\n14) REQ-6 迁移形态 A/B 两态论证见 deviations（返场裁决项）；参考实现在 draft/fix_form_a.py / fix_form_b.py，两态干净检出门实录 evidence/req6-gate-forma|formb.out.txt（均 quick rc=0、count=45、锚缺席红=0、无归因红=0），起点门 evidence/req6-gate-baseline.out.txt（13 件锚模块全红、无归因=0）。\n15) 整层执行探针全场唯一=case-retirement-integrity ④（跑 HEAD 临时 clone 面，只读 plumbing 不写平台仓 .git）；case-req6-anchor-zero 纯静态。verify 时长不翻倍。\n16) 返场卡「12 件」实测校正：**13 件**静态锚模块（4 件指 t39-impl/contract + 9 件指 t40-draft/draft/cases，卡面自身枚举 4+9 亦=13）；REQ-1 已退役 2 件，REQ-6 迁移面=11 件。数字仅取证叙述，判据仍按 AST 推导集合，零等值断言。"
+}

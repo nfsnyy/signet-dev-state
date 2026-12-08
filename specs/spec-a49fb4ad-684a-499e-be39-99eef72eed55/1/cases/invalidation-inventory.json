@@ -1,0 +1,2081 @@
+{
+ "disposition": {
+  "dormant_pins": "specs/ 历史冻结件内嵌钉随各自 verify 一次性跑过后休眠——owner 裁定不回填（需求边界 §24③ 惯例），本案零触碰冻结目录",
+  "in_scope_retire": [
+   "platform-tests::tests/test_conformance_signet_guard.py",
+   "platform-tests::tests/test_t40_zero_specialization_guard.py"
+  ],
+  "migrate_actions": {
+   "action": "REQ-6：workspaces 出生层锚 → 在案源（形态 A/B 待裁，参考实现 draft/fix_form_a.py / fix_form_b.py；判据按 AST 形态集合，本清单仅取证叙述非等值断言）",
+   "modules": [
+    "tests/test_conformance_external_sut.py",
+    "tests/test_conformance_override.py",
+    "tests/test_surface_schema_c2.py",
+    "tests/test_t40_client_package_031.py",
+    "tests/test_t40_external_project_effect_baseline.py",
+    "tests/test_t40_probe_account_scope.py",
+    "tests/test_t40_probe_body_by_declaration.py",
+    "tests/test_t40_probe_declaration_c2.py",
+    "tests/test_t40_probe_path_generality.py",
+    "tests/test_t40_signet_legacy_parity.py",
+    "tests/test_t40_signet_orchestration_parity.py"
+   ],
+   "retired_overlap": [
+    "tests/test_conformance_signet_guard.py",
+    "tests/test_t40_zero_specialization_guard.py",
+    "REQ-1 已退役 2 件不重复列举（静态锚共 13 件）"
+   ]
+  },
+  "norm_side": "规范 §2.5 + operator §7.12 + agent 条款 = 新合同强制，历史件不回填",
+  "retire_actions": {
+   "platform-tests::tests/test_conformance_signet_guard.py": "REQ-1：移入 tests/_retired_t41/（退役注记）",
+   "platform-tests::tests/test_t40_zero_specialization_guard.py": "REQ-1：移入 tests/_retired_t41/（退役注记）"
+  }
+ },
+ "faces": {
+  "dispatch-template": [],
+  "hints": [
+   {
+    "face": "hints",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 232,
+      "text": "- 复核「计数钉」时 25/12=双 CLI 动词集（`--help` 动词枚举计数），不是集成层案数；集成层现行 41 案/13 模块（T36 登记，原 23/12 随 release-lease/renew-lease 落地更新为 25/12）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 249,
+      "text": "- **计数钉失效面盘点必须全扫历史冻结案体内嵌钉**（T40 实现轮实证，起草轮漏盘的返场根因）：新卡钉 `quick collect=N` 类全局计数时，盘点面不能只扫 tests/ 与账本——历史规格冻结案体（`specs/*/*/case-*.py`）内可能嵌同命令断言（`count != N`/`QUICK_PIN`），起草轮只跑九案冒烟暴露不出、参考实现同撞（红还被案体目录未跟踪的 e"
+     }
+    ],
+    "path": "signet-dev-state/hints.md"
+   }
+  ],
+  "norms": [],
+  "platform-tests": [
+   {
+    "face": "platform-tests",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 2,
+      "text": "\"\"\"T39/REQ-14 AC-02：signet 本体零回退 + 显式声明新范式 + #105 退役注释 + 计数钉（快速层）。\"\"\""
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 17,
+      "text": "\"\"\"signet 本体零回退守护 + 显式声明新范式 + #105 退役注释 + 计数钉 34→38。\"\"\""
+     }
+    ],
+    "path": "iteration-1/tests/test_conformance_signet_guard.py"
+   },
+   {
+    "face": "platform-tests",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 87,
+      "text": "# Linux 6 项新钉（并入既有用例——方法计数钉 13，新增方法会破钉扎计数）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 100,
+      "text": "# （并入既有用例——方法计数钉 13，新增方法会破钉扎计数）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 104,
+      "text": "# （并入既有用例——方法计数钉 13）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 112,
+      "text": "# 口径 + :42 修门退役注记（并入既有用例——方法计数钉 13，新增方法会破钉扎计数）。"
+     }
+    ],
+    "path": "iteration-1/tests/test_operator_skill.py"
+   },
+   {
+    "face": "platform-tests",
+    "hit_count": 3,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 151,
+      "text": "# 与 log/status --repo 口径（并入既有用例——方法计数钉 10，新增方法会破钉扎计数）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 156,
+      "text": "# T32/#75-CLI 防漂移锚：@文件间接读取（并入既有用例——方法计数钉 10）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 160,
+      "text": "# （并入既有用例——方法计数钉 10）。"
+     }
+    ],
+    "path": "iteration-1/tests/test_skill.py"
+   },
+   {
+    "face": "platform-tests",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 2,
+      "text": "\"\"\"T40/REQ-4 AC-06：零特判结构守卫（AST 字面量/白名单退役/计数钉）（快速层）。\"\"\""
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 18,
+      "text": "\"\"\"零特判结构守卫（AST 字面量/白名单退役/计数钉）（子进程跑 draft/cases/case-zero-specialization-guard.py，净室 <45s）。\"\"\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_zero_specialization_guard.py"
+   }
+  ],
+  "skills": [],
+  "specs-cards": [
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 aidev/signet_client 模块定位被测代码，sys.path 注入；禁硬编码绝对路径）。2) 全部用例自建临时 worktree（外部 SUT 形态=仅假 SUT 模块、无 aidev 包，F-12 现场复刻）+ 临时 HOME（isolate_"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 16,
+      "text": "\"text\": \"signet 本体零回退 + 显式声明新范式 + 计数钉随动：①无 surface 键旧契约缺省分支行为零回退（signet 本体 /api/health 全族探测全绿，缺省=数据态 legacy surface 常量 aidev.web.app:create_app + aidev.conformance:signet_probe_credentials，§15 #105 退役"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-1d5032be-134e-4913-aa5b-0c923af35adb/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 aidev/signet_client 模块定位被测代码，sys.path 注入；禁硬编码绝对路径）。2) 全部用例自建临时 worktree（外部 SUT 形态=仅假 SUT 模块、无 aidev 包，F-12 现场复刻）+ 临时 HOME（isolate_"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 16,
+      "text": "\"text\": \"signet 本体零回退 + 显式声明新范式 + 计数钉随动：①无 surface 键旧契约缺省分支行为零回退（signet 本体 /api/health 全族探测全绿，缺省=数据态 legacy surface 常量 aidev.web.app:create_app + aidev.conformance:signet_probe_credentials，§15 #105 退役"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-1d5032be-134e-4913-aa5b-0c923af35adb/2/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 aidev/signet_client 模块定位被测代码，sys.path 经夹具注入；禁硬编码绝对路径——T39 案 tests/test_conformance_* 系钉名 workspaces/t39-impl/contract 属历史钉名，不随本任务动"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 53,
+      "text": "\"text\": \"零特判守卫 + 计数钉（机测锚③④，红线：新分叉即停）：aidev/conformance.py AST 扫描（docstring 豁免，口径=修复后形态）——执行态零业务路径字面量（/ 开头且长度>1、/api/ 子串）、零 signet 资源名供给字面（users.json/conf-probe/hints.md）、比较运算零钉名路径 operand（白名单分支退役）；con"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-36b34c92-f195-4a46-901b-64d33b836902/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 freeze_task/refreeze_task 定位被测代码，sys.path 注入；禁硬编码绝对路径）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（verify 编排惯例；本批用例自建临时 git 仓+临时 HOME，零状态仓写入、零服务"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 28,
+      "text": "\"text\": \"既有 c2 拒绝面零回退：T12 冻结契约钉死的 22 探针（17 invalid + 4 conflict + 整体类型非法 + 合法范式）错误码逐一不变；interface_class=true 且 interfaces 整体缺席仍 c2.interfaces_missing；计数钉 25/12/34（operator 动词/agent 动词/快速层案数）不漂移。\""
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-379e9e3b-32e9-4661-9016-e5b0c6f2c60f/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 freeze_task/refreeze_task 定位被测代码，sys.path 注入；禁硬编码绝对路径）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（verify 编排惯例；本批用例自建临时 git 仓+临时 HOME，零状态仓写入、零服务"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 28,
+      "text": "\"text\": \"既有 c2 拒绝面零回退：T12 冻结契约钉死的 22 探针（17 invalid + 4 conflict + 整体类型非法 + 合法范式）错误码逐一不变；interface_class=true 且 interfaces 整体缺席仍 c2.interfaces_missing；计数钉 25/12/34（operator 动词/agent 动词/快速层案数）不漂移。\""
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-379e9e3b-32e9-4661-9016-e5b0c6f2c60f/2/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案七案全部 in-proc/子进程——TestClient 起应用实例，不占用 8000、不需常驻活体服务，与 T27/T28/T30/T32 in-proc 口径同）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本案七案均不读状态仓内容——sync "
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 34,
+      "text": "\"text\": \"护栏计数钉与 CLI 动词面零回退（沿用 T32 钉值，本案零增删）：①双 CLI --help 动词集与钉值逐名一致——operator 23/agent 12；②sigt-reissue 双 CLI 硬拒 --actor（argparse exit 2，REQ-10 身份派生语义不回退）；③drift 护栏计数钉：tests/test_skill.py=10、tests/te"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6004954a-c881-4523-8e2f-30f3343e9b86/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案十案全部 in-proc/子进程——TestClient 起应用实例，不占用 8000、不需常驻活体服务，与 T27/T28/T30/T32 in-proc 口径同）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本案十案均不读状态仓内容——sync "
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 34,
+      "text": "\"text\": \"护栏计数钉与 CLI 动词面零回退（沿用 T32 钉值，本案零增删）：①双 CLI --help 动词集与钉值逐名一致——operator 23/agent 12；②sigt-reissue 双 CLI 硬拒 --actor（argparse exit 2，REQ-10 身份派生语义不回退）；③drift 护栏计数钉：tests/test_skill.py=10、tests/te"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6004954a-c881-4523-8e2f-30f3343e9b86/2/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 40,
+      "text": "\"text\": \"双 skill 与机测锚同步修订（凭票零登录、编排账号退出 agent 任务面）：operator SKILL §1 岗位边界删 agent-tN 账号建/停职责（:20 行区）；§4 生命周期流程行删建 agent-tN 账号步骤（:117 行区）；§7.9 返场四要素身份要求与 references/dispatch-card.md 入场/身份段改 sigt 单轨（无 log"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6548ed80-72f0-465d-832a-e20db31f9c04/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（夹具 sys.path/子进程 cwd/静态锚读取面），禁硬编码绝对路径。2) SIGNET_STATE_REPO=可弃置状态仓克隆（case-remote-sigt-e2e-writepath 编排真实建号/建任务/写账本，绝不用开发主仓）。3) SIGNET_BASE_URL=被测服"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 46,
+      "text": "\"text\": \"既有行为与计数钉零回退：①计数钉（裁定-8 修订）——tests/test_skill.py=10、tests/test_operator_skill.py=13、快速层 collect=34、双 CLI 动词集 operator 25/agent 12 逐名一致（release-lease/renew-lease 入列后钉值）；②正面参照面零回退——claims 端点 body"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（夹具 sys.path/子进程 cwd/静态锚读取面），禁硬编码绝对路径。2) SIGNET_STATE_REPO=可弃置状态仓克隆（case-remote-sigt-e2e-writepath 编排真实建号/建任务/写账本，绝不用开发主仓）。3) SIGNET_BASE_URL=被测服"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 46,
+      "text": "\"text\": \"既有行为与计数钉零回退：①计数钉（裁定-8 修订）——tests/test_skill.py=10、tests/test_operator_skill.py=13、快速层 collect=34、双 CLI 动词集 operator 25/agent 12 逐名一致（release-lease/renew-lease 入列后钉值）；②正面参照面零回退——claims 端点 body"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/2/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 3,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案五案全部 in-proc/子进程，不占用 8000、不需常驻活体服务——AC-04 wiring 单测自起 in-proc 服务实例，与 T27/T28/T30/T32/T33 in-proc 口径同）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 10,
+      "text": "\"text\": \"allowed_env OS 双集与环境文本双 OS 口径（#87 a/c 面文本锚）：①operator SKILL §7-5 改「按执行宿主 OS 取标准集」——Windows 标准 9 项 PATH/SYSTEMROOT/SYSTEMDRIVE/WINDIR/USERPROFILE/HOMEDRIVE/HOMEPATH/TEMP/TMP 逐名不回退 + Linux 标准 6"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 22,
+      "text": "\"text\": \"Windows 标准集与净室纪律零回退：①Windows 标准 9 项内容零回退——operator SKILL 文本 9 名逐名在场，tests 锚 Windows 集定义集合恰为 9 项（getattr 双名回落，基线旧名/修后新名同钉）；②clean_environment 字面 honoring 语义不破（不得改自动并集）——allowed_env 中缺席变量跳过不虚构、"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-97e57817-863e-40d9-affe-824183e9acf8/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案八案全部 in-proc/子进程——TestClient 起应用实例或真服务端子进程绑随机空闲端口随案即启即弃，不占用 8000、不需常驻活体服务，与 T27/T28/T30 in-proc 口径同）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本案"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 40,
+      "text": "\"text\": \"护栏计数钉与 CLI 动词面零回退（新钉值守护）：①双 CLI --help 动词集与钉值逐名一致——operator 23（新钉=22 现行 + requirement-closeout）/agent 12（基线红=22≠23 设计使然，#76 落地即转绿）；②sigt-reissue 双 CLI 硬拒 --actor（argparse exit 2，REQ-10 身份派生语义"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-adf3c1b5-9a3a-4fde-bdbb-cba182003c39/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案五案全部 in-proc/子进程/本地 git 夹具，不占用 8000、不需常驻活体服务——与 T27~T34 in-proc 口径同）。2) SIGNET_STATE_REPO=可弃置状态仓克隆（字面环境钉名；本案五案均不读状态仓内容——注册探针夹具自建临时 bare 远端与临"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 28,
+      "text": "\"text\": \"注册/凭据/骨架既有行为与计数钉零回退：①计数钉——tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数、快速层 collect=34、双 CLI 动词集 operator 23/agent 12 逐名一致、sigt-reissue 双 CLI 硬拒 --actor（exit 2）；②askpass 模板与凭据卫生"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-c8fa3e0f-a595-40a8-a6ab-925d08d34c69/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 aidev 模块与自建 uvicorn 临时端口实例定位被测代码，sys.path 注入；禁硬编码绝对路径）。2) 全部用例自建临时 git 状态仓 + 临时 HOME（isolate_home），零真实状态仓写入、零真实 HOME 触碰、零外部服务依赖；SI"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 52,
+      "text": "\"text\": \"agent 面与既有行为零回退：GET /api/skill 缺省响应逐字节不变（标识行+agent skill）；/guide agent 既有节锚不缺席；无 ack 同人 veto approve 仍 veto.self_approve 拒；计数钉 25/12/34（operator 动词/agent 动词/快速层案数）不漂移。\""
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_PLATFORM_REPO=平台仓工作副本（用例 in-proc 直调 aidev 模块与自建 uvicorn 临时端口实例定位被测代码，sys.path 注入；禁硬编码绝对路径）。2) 全部用例自建临时 git 状态仓 + 临时 HOME（isolate_home），零真实状态仓写入、零真实 HOME 触碰、零外部服务依赖；SI"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 52,
+      "text": "\"text\": \"agent 面与既有行为零回退：GET /api/skill 缺省响应逐字节不变（标识行+agent skill）；/guide agent 既有节锚不缺席；无 ack 同人 veto approve 仍 veto.self_approve 拒；计数钉 25/12/34（operator 动词/agent 动词/快速层案数）不漂移。\""
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38/2/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（字面环境钉名；本案六案全部 in-proc/子进程——AC-04 TestClient 起应用实例、AC-05/AC-06 子进程 CLI/快速层、AC-01~AC-03 静态读取，不占用 8000、不需常驻活体服务，与 T27/T28/T30 in-proc 口径同）。2) SIGNET_STA"
+     },
+     {
+      "kind": "pin-prose",
+      "line": 34,
+      "text": "\"text\": \"护栏计数钉与 CLI 动词面零回退（守护）：①双 CLI --help 动词集与钉值逐名一致（operator 22/agent 12）——文档批不得触碰 CLI 动词面（#64 拆出后守护）；②sigt-reissue 双 CLI 硬拒 --actor（argparse exit 2，REQ-10 身份派生语义不回退）；③drift 护栏计数钉：tests/test_skill"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-f1724c38-3e47-485f-8304-d727a3436e0d/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（复活五案经其打活体服务，由服务端执行取服务端进程环境；**被测服务须以 SIGNET_STATE_REPO 绑定启动**——T18 夹具项目流前置，repo=pid 经服务端项目克隆解析+读前 fetch 整合；起草轮 e2e 冒烟实证），默认 8000 须空闲（本案不占用）。in-proc 五案"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 40,
+      "text": "\"text\": \"【人工】T18 关闭证据效力复核：验收人逐案核对复活重跑全量日志（16/16 案 stage=assert、无假绿剔除记录），据此裁定 T18 关闭证据效力（维持/补强/削弱并逐条说明）写入 manual-results（带 sha256）；同步登记裁决项处置结论——本案默认不新增 platform unittest（回归全部由冻结机测案承载，T26 计数钉 34/41/75 不"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-fbdfbc03-51c1-4f35-b785-1a65d8ebd0c6/1/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "\"verify_notes\": \"验收字面环境：1) SIGNET_BASE_URL=被测服务自引用（复活五案经其打活体服务，由服务端执行取服务端进程环境；**被测服务须以 SIGNET_STATE_REPO 绑定启动**——T18 夹具项目流前置，repo=pid 经服务端项目克隆解析+读前 fetch 整合；起草轮 e2e 冒烟实证），默认 8000 须空闲（本案不占用）。in-proc 五案"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 40,
+      "text": "\"text\": \"【人工】T18 关闭证据效力复核：验收人逐案核对复活重跑全量日志（16/16 案 stage=assert、无假绿剔除记录），据此裁定 T18 关闭证据效力（维持/补强/削弱并逐条说明）写入 manual-results（带 sha256）；同步登记裁决项处置结论——本案默认不新增 platform unittest（回归全部由冻结机测案承载，T26 计数钉 34/41/75 不"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-fbdfbc03-51c1-4f35-b785-1a65d8ebd0c6/2/acceptance-card.json"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 3,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 61,
+      "text": "| tests/（实现轮） | 九案同型入 quick 层（wrapper 范式=T39 test_conformance_* 五件），计数钉 38→47 |"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 74,
+      "text": "| case-zero-specialization-guard | AC-06 **safety-veto** | AST 零业务路径/零资源名字面（docstring 豁免）+ 白名单分支退役 + 私有引用零断裂 + 计数钉 47 | 红：四路白名单字面+conf-probe/hints.md 残留 + 38≠47 | 3.4s | 300 |"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 94,
+      "text": "3. **计数钉逐一盘点**：25/12 双 CLI 动词集（operator 25/agent 12，`--help` 实测本轮复核）**不触改**——本任务零动词面变更；quick collect 38→47（九案入层，AC-06⑤ 承载）；集成层 41 案不触改（不新增 integration 案）；RELEASE_NOTES 旧版 0.3.0 保留、增 0.3.1。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-36b34c92-f195-4a46-901b-64d33b836902/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 84,
+      "text": "5. **tests/ 零改动口径**：本案不动 tests/ 既有断言；若实现轮认定必须新增平台 unittest（#52 口径），按 T26 计数钉演化处置并标记——默认不新增。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-36f07fb7-f0d8-48b8-b662-2da03d7087cf/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 84,
+      "text": "5. **tests/ 零改动口径**：本案不动 tests/ 既有断言；若实现轮认定必须新增平台 unittest（#52 口径），按 T26 计数钉演化处置并标记——默认不新增。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-36f07fb7-f0d8-48b8-b662-2da03d7087cf/2/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 44,
+      "text": "| case-guard-counts | AC-05 | 现行即绿（must-not 守护） | ①双 CLI --help 动词集 operator 23/agent 12 逐名一致；②sigt-reissue 双 CLI 硬拒 --actor（exit 2）；③tests/test_skill.py=10、test_operator_skill.py=13 方法计数钉；④快速层 collec"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 63,
+      "text": "13. 计数钉（AC-05）：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数、快速层 34 案、双 CLI 动词集 operator 23/agent 12——沿用 T32 钉值（本案零增删动词/测试方法），起草轮实测，freeze 前复测钉入（裁决项-10）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 64,
+      "text": "14. 裁决项（等 operator/owner，§8）：c6 需求修正案前置；#80 引导性错误码形态；显式 repo 解析语义与单机兼容矩阵；会话活动项目判定来源；#78 补收通道形态；#79 renormalize 影响面评估确认；README PR 叠加处置；ship 形态（main 禁直推新规）；code_class/attest；计数钉；timeout 声明值；人审账号面。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 124,
+      "text": "10. **计数钉口径**：13/10/34 + operator 23/agent 12 沿用 T32 钉值（本案零增删动词/测试方法；drift 新锚并入既有方法）——确认；若实现轮新增快速层测试方法，freeze 前复测改钉并披露。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6004954a-c881-4523-8e2f-30f3343e9b86/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 3,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 75,
+      "text": "13. 计数钉（AC-05）：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数、快速层 34 案、双 CLI 动词集 operator 23/agent 12——沿用 T32 钉值（本案零增删动词/测试方法；v2 tests 三件为夹具签名随行/措辞面改写，方法计数不破），起草轮实测，freeze 前复测钉入（裁决项-10 沿 "
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 76,
+      "text": "14. 裁决项（等 operator/owner，§8）：同步动作形态；--repo 启动绑定去留；codeflow 迁移期口径；既有内置记录迁移形态与步骤；P7 类守护案 v2 新形态；上次同步时间标注位与 AC-07 增补走查步枚举；c6 需求修正案前置；船形/计数钉/timeout/人审账号面沿 v1 口径。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 143,
+      "text": "8. **沿 v1 裁决口径确认**：ship 形态（2026-12-02 owner 改裁=裁定 b：恢复 operator 带外直推 main、verify 后 commit+push 走 bypass 通路，verify 指纹与 close --ship 衔接同 v1 裁决项-8 口径——**已裁披露**，非待裁项）；code_class/attest（v1 裁决项-9 沿行 + §5-10"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6004954a-c881-4523-8e2f-30f3343e9b86/2/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 63,
+      "text": "- **机测锚**：tests/test_operator_skill.py 与 tests/test_skill.py 既有断言同步新纪律，旧 login/账号纪律断言不得残留；**不新增测试方法**（T26 计数钉 34/41/75 面不回退；若实现轮认定必须新增 → 裁决项 §8-9，按 #52 口径）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 132,
+      "text": "9. **unittest 新增例外**：若实现轮认定必须新增测试方法（#52 口径），按 T26 计数钉演化处置并标记——默认不新增。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6548ed80-72f0-465d-832a-e20db31f9c04/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 5,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 37,
+      "text": "| case-regression-guard | 绿 | **绿**（stage=assert，80.0s） | 计数钉 10/13/34 + 动词两态钉（23 钉现行）+ 正面参照/拒绝面/门禁族/读矩阵/双轨静态锚全绿 |"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 47,
+      "text": "baseline-count-pins.log（计数钉复核）+ baseline-quick.log（快速层整层）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 72,
+      "text": "| case-regression-guard | AC-07 | must-not 守护：计数钉（裁定-8）skill 10/13 + quick 34 + CLI 25/12（release-lease/renew-lease 入列后钉值）+ claims/requirements/lifecycle 正面参照面解析行为零回退 + `_verify_sigt_project` 拒绝面零回退 |"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 143,
+      "text": "8. **计数钉 → 已裁修订**：operator CLI 动词集 23→25（release-lease/renew-lease），AC-07 钉值=25/12/34（operator/agent/quick），其余不动。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 150,
+      "text": "- 偏差-2（计数钉）：卡面「集成 23 / 12」表述歧义——实核为双 CLI 动词集 23/12（T35 卡面同源口径），非集成层案数；集成层现行 41 案，如实记录。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 5,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 37,
+      "text": "| case-regression-guard | 绿 | **绿**（stage=assert，80.0s） | 计数钉 10/13/34 + 动词两态钉（23 钉现行）+ 正面参照/拒绝面/门禁族/读矩阵/双轨静态锚全绿 |"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 47,
+      "text": "baseline-count-pins.log（计数钉复核）+ baseline-quick.log（快速层整层）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 72,
+      "text": "| case-regression-guard | AC-07 | must-not 守护：计数钉（裁定-8）skill 10/13 + quick 34 + CLI 25/12（release-lease/renew-lease 入列后钉值）+ claims/requirements/lifecycle 正面参照面解析行为零回退 + `_verify_sigt_project` 拒绝面零回退 |"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 143,
+      "text": "8. **计数钉 → 已裁修订**：operator CLI 动词集 23→25（release-lease/renew-lease），AC-07 钉值=25/12/34（operator/agent/quick），其余不动。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 150,
+      "text": "- 偏差-2（计数钉）：卡面「集成 23 / 12」表述歧义——实核为双 CLI 动词集 23/12（T35 卡面同源口径），非集成层案数；集成层现行 41 案，如实记录。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/2/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 6,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 19,
+      "text": "| tests/test_operator_skill.py:9-12,84-86 | `STANDARD_ENV` 9 项定义 + `test_standard_allowed_env_documented` 逐名断言——锚断言同步面（改断言不加方法，计数钉 13 不破） |"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 61,
+      "text": "| case-windows-set-guard | AC-03 | 现行即绿（must-not 守护） | ①Windows 9 项零回退（SKILL 文本 9 名 + tests 锚 Windows 集定义集合恰为 9 项，getattr 双名回落）②clean_environment 字面语义（in-proc：缺席跳过/不并集）+ 源码锚 `if name in os.environ` ③计"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 81,
+      "text": "13. 计数钉（AC-03）：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数、快速层 34 案、双 CLI 动词集 operator 23/agent 12——沿用 T33 钉值（本案零增删动词/测试方法，drift 新锚并入既有方法），起草轮实测，freeze 前复测钉入（裁决项-6）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 82,
+      "text": "14. 裁决项（等 operator/owner，§9）：Linux 标准集构成；人工走查项形态（新机器部署实走查可挂起合并）；历史合同不动口径；平台判定面；本 contract allowed_env 声明口径；计数钉；timeout 声明值；c6 对账；code_class/attest；ship 形态沿用；hints addendum 落笔形态；人审账号面。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 98,
+      "text": "**⑤ tests/test_operator_skill.py（a 面锚同步）**：`STANDARD_ENV` → `STANDARD_ENV_WINDOWS`（9 项原值不动）+ `STANDARD_ENV_LINUX`（6 项新钉）；`test_standard_allowed_env_documented` 断言改双集逐名 + Linux 集字面量 +「按执行宿主 OS」——并入既有方法"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 148,
+      "text": "6. **计数钉口径**：13/10/34 + operator 23/agent 12 沿用 T33 钉值（本案零增删动词/测试方法；drift 新锚并入既有方法）——确认；若实现轮新增快速层测试方法，freeze 前复测改钉并披露。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-97e57817-863e-40d9-affe-824183e9acf8/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 3,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 48,
+      "text": "| case-guard-counts | AC-06 | 新钉目标红/守护绿 | ①双 CLI 动词集 operator 23（新钉=22+requirement-closeout）/agent 12；②sigt-reissue 双 CLI 硬拒 --actor；③tests/test_skill.py=10、test_operator_skill.py=13 方法计数钉；④快速层 collec"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 102,
+      "text": "7. **run2 首录护栏实证（本轮起草真鱼）**：run2 首轮 7/8 绿、快速层撞 test_operator_verbs_flagged_as_not_agent_usable 红——#76 新增 operator 动词须同步 agent skill「operator 面动词（**不是你用的**）」清单（双向漂移护栏联动）。已在参考修订增第 21 对（§6-⑦）并复跑绿；该护栏属 tes"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 123,
+      "text": "6. **计数钉新值**：双 CLI 动词集 operator 23/agent 12、tests 10/13、快速层 34——起草轮实测口径（operator 23 为设计新钉，run1 红 run2 绿）；若实现轮新增快速层测试方法，freeze 前复测改钉并披露（确认口径）。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-adf3c1b5-9a3a-4fde-bdbb-cba182003c39/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 6,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 24,
+      "text": "| T34 冻结件（spec-97e57817/1） | allowed_env 双集先例（Windows 9 项声明+Linux 6 项重声明通道）、task-draft/hints-addendum 随案资产范式、两态冒烟 run1/run2 范式、计数钉 13/10/34+23/12——本案沿用 |"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 70,
+      "text": "| case-regression-guard | AC-04 | 现行即绿（must-not 守护） | ①计数钉 tests 10/13+快速层 collect 34+CLI 23/12+sigt-reissue 硬拒 --actor；②askpass 模板四锚/_shquote/git_auth_env 三件套/remote_auth_args/server-secret 0600 守护；③"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 89,
+      "text": "13. 计数钉（AC-04）：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数、快速层 34 案、双 CLI 动词集 operator 23/agent 12——沿用 T34 钉值（本案零增删动词/测试方法），起草轮实测，freeze 前复测钉入（裁决项-7）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 90,
+      "text": "14. 裁决项（等 operator/owner，§9）：#90 拒止语义边界；审计命中处置分流（本案修/登记逐项）；normalize 修复面；Windows 瞬时锁平台侧健壮性登记；登记项落 §15 编号；hints addendum 落笔形态与 skill 增补去向；计数钉；timeout 声明值；contract allowed_env 声明口径；code_class/attest；c6 "
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 130,
+      "text": "- **⑦ 历史已冻结合同**：allowed_env/计数钉沿行——不动（spec_pin 钉死）；新合同按执行宿主 OS 声明（T34 口径沿用）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 176,
+      "text": "7. **计数钉口径**：13/10/34 + operator 23/agent 12 沿用 T34 钉值（本案零增删动词/测试方法）——确认；若实现轮新增快速层测试方法，freeze 前复测改钉并披露。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-c8fa3e0f-a595-40a8-a6ab-925d08d34c69/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 74,
+      "text": "- **③ 快速层 34 计数**：`python -m tests.run quick --collect-only`=34（起草轮实测确认）；无任何测试文件 import pages 或断言 guide 内容，集成层 41 案亦无 guide 断言——本案改动不触碰 tests/，计数不回退，无受影响裁决项。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-ecba6dd6-cc3b-40fc-a849-81491f6fac3c/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "quick-pin-eq",
+      "line": 48,
+      "text": "| case-guard-counts-verbs | AC-05 | 现行即绿（must-not 守护） | 双 CLI --help 动词集钉值（operator 22/agent 12 逐名比对）；sigt-reissue 双 CLI 硬拒 --actor（argparse exit 2）；tests/test_skill.py=10、test_operator_skill.py=13 方法"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 49,
+      "text": "| case-quick-layer-green | AC-06 | 现行即绿（回归守护） | 子进程 `python -m tests.run quick`（cwd=平台仓）整层绿，末行 JSON ok:true；计数钉对账（34） | run1 绿；run2 绿（含新断言） |"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 100,
+      "text": "**⑥ tests/test_operator_skill.py + tests/test_skill.py（drift 锚，T26 先例=断言并入既有方法、计数钉不变）**"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 137,
+      "text": "9. **计数钉口径**：tests 两文件方法计数 10/13、快速层 34 案（起草轮实测）；freeze 前复测钉入 AC-05，若漂移以实测为准并披露。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-f1724c38-3e47-485f-8304-d727a3436e0d/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 90,
+      "text": "1. **T26 计数钉演化处置**：本案默认不新增 platform unittest，T26 冻结案 34/41/75 计数钉不受影响、自然存活。若实现轮认定必须新增 unittest 方法（如 attest 对齐的廉价单测），T26 计数钉（case-layer-classification 34/41/75、case-layer-entrypoints、case-full-run-unch"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-fbdfbc03-51c1-4f35-b785-1a65d8ebd0c6/1/task-draft.md"
+   },
+   {
+    "face": "specs-cards",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 90,
+      "text": "1. **T26 计数钉演化处置**：本案默认不新增 platform unittest，T26 冻结案 34/41/75 计数钉不受影响、自然存活。若实现轮认定必须新增 unittest 方法（如 attest 对齐的廉价单测），T26 计数钉（case-layer-classification 34/41/75、case-layer-entrypoints、case-full-run-unch"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-fbdfbc03-51c1-4f35-b785-1a65d8ebd0c6/2/task-draft.md"
+   }
+  ],
+  "specs-frozen-cases": [
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 6,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 2,
+      "text": "\"\"\"case-conformance-signet-guard：signet 本体零回退 + 显式声明新范式 + 计数钉（AC-02）。"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 13,
+      "text": "④ 红→绿：计数钉随动——快速层 collect=38（现值 34，实现轮四案入 tests/ quick 层后"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 14,
+      "text": "钉更新；本探针即计数钉载体，与 T37 AC-08 计数钉同构）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 95,
+      "text": "# 探针④：计数钉 quick=38（现值 34，红→绿）"
+     },
+     {
+      "kind": "count-compare",
+      "line": 107,
+      "text": "if count != 38:"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 108,
+      "text": "failures.append(f\"计数钉漂移：快速层 collect={count}，钉=38（实现轮四案入 tests/ quick 层随动）\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-1d5032be-134e-4913-aa5b-0c923af35adb/1/case-conformance-signet-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 6,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 2,
+      "text": "\"\"\"case-conformance-signet-guard：signet 本体零回退 + 显式声明新范式 + 计数钉（AC-02）。"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 13,
+      "text": "④ 红→绿：计数钉随动——快速层 collect=38（现值 34，实现轮四案入 tests/ quick 层后"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 14,
+      "text": "钉更新；本探针即计数钉载体，与 T37 AC-08 计数钉同构）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 95,
+      "text": "# 探针④：计数钉 quick=38（现值 34，红→绿）"
+     },
+     {
+      "kind": "count-compare",
+      "line": 107,
+      "text": "if count != 38:"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 108,
+      "text": "failures.append(f\"计数钉漂移：快速层 collect={count}，钉=38（实现轮四案入 tests/ quick 层随动）\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-1d5032be-134e-4913-aa5b-0c923af35adb/2/case-conformance-signet-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 5,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 2,
+      "text": "\"\"\"case-zero-specialization-guard：零特判结构守卫 + 计数钉（REQ-4③④，规格目标红）。"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 16,
+      "text": "⑤ 计数钉：快速层 collect = 47（起草轮实测 38 + 本任务九案 wrapper 入"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 33,
+      "text": "QUICK_PIN = 47"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 123,
+      "text": "# ---- ⑤ 计数钉 ----"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 136,
+      "text": "failures.append(f\"计数钉漂移：快速层 collect={count}，钉={QUICK_PIN}\""
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-36b34c92-f195-4a46-901b-64d33b836902/1/cases/case-zero-specialization-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 2,
+      "text": "\"\"\"case-c2-regression-guard：既有 c2 拒绝面零回退守护 + 计数钉（REQ-13④/机测锚④）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 8,
+      "text": "2. 计数钉 25/12/34：aidev-operator 动词 25 / aidev-agent 动词 12（--help 枚举"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 143,
+      "text": "# —— 第 2 部：计数钉 25/12/34 ——"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 151,
+      "text": "failures.append(f\"计数钉漂移：{label} 钉 {wanted}，实测 {actual}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-379e9e3b-32e9-4661-9016-e5b0c6f2c60f/2/case-c2-regression-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 1,
+      "text": "\"\"\"AC-05（must-not 守护）：护栏计数钉与 CLI 动词面零回退。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 3,
+      "text": "T33 不增删 CLI 动词、不增删 tests 测试方法——计数钉全部沿用 T32 新钉值："
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 6,
+      "text": "③drift 护栏计数钉：tests/test_skill.py=10、tests/test_operator_skill.py=13"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 8,
+      "text": "④快速层 collect-only 计数钉=34。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6004954a-c881-4523-8e2f-30f3343e9b86/1/case-guard-counts.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 50,
+      "text": "failures.append(f\"快速层计数钉非 34：{document.get('count')}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6004954a-c881-4523-8e2f-30f3343e9b86/1/case-quick-layer-green.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 1,
+      "text": "\"\"\"AC-05（must-not 守护）：护栏计数钉与 CLI 动词面零回退。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 3,
+      "text": "T33 不增删 CLI 动词、不增删 tests 测试方法——计数钉全部沿用 T32 新钉值："
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 6,
+      "text": "③drift 护栏计数钉：tests/test_skill.py=10、tests/test_operator_skill.py=13"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 8,
+      "text": "④快速层 collect-only 计数钉=34。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6004954a-c881-4523-8e2f-30f3343e9b86/2/case-guard-counts.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 50,
+      "text": "failures.append(f\"快速层计数钉非 34：{document.get('count')}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6004954a-c881-4523-8e2f-30f3343e9b86/2/case-quick-layer-green.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-compare",
+      "line": 106,
+      "text": "if claimed_count != 1:"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-6548ed80-72f0-465d-832a-e20db31f9c04/1/case-sigt-no-lease.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 51,
+      "text": "failures.append(f\"快速层计数钉非 34：{document.get('count')}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/1/case-quick-layer-green.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 1,
+      "text": "\"\"\"AC-07（must-not，现行即绿守护）：既有行为与计数钉零回退。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "① 计数钉（裁定-8 修订）：tests/test_skill.py=10、tests/test_operator_skill.py=13、"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 5,
+      "text": "快速层 collect=34、agent CLI 动词集 12 逐名一致；operator 动词集两态钉——"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 154,
+      "text": "return fixture_fail(f\"① 计数钉/动词面探针失败：{error!r}\", started, case)"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/1/case-regression-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 51,
+      "text": "failures.append(f\"快速层计数钉非 34：{document.get('count')}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/2/case-quick-layer-green.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 1,
+      "text": "\"\"\"AC-07（must-not，现行即绿守护）：既有行为与计数钉零回退。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "① 计数钉（裁定-8 修订）：tests/test_skill.py=10、tests/test_operator_skill.py=13、"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 5,
+      "text": "快速层 collect=34、agent CLI 动词集 12 逐名一致；operator 动词集两态钉——"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 154,
+      "text": "return fixture_fail(f\"① 计数钉/动词面探针失败：{error!r}\", started, case)"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/2/case-regression-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 53,
+      "text": "failures.append(f\"快速层计数钉非 34：{document.get('count')}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-97e57817-863e-40d9-affe-824183e9acf8/1/case-quick-layer-green.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 10,
+      "text": "③ 计数钉零回退：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 11,
+      "text": "计数（T26 先例：新断言并入既有方法，新增方法即破钉）；快速层 collect=34；"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 70,
+      "text": "# ③ 计数钉：tests 方法计数 + 快速层 collect。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 88,
+      "text": "return fixture_fail(f\"夹具计数钉探针失败：{error!r}\", started, case)"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-97e57817-863e-40d9-affe-824183e9acf8/1/case-windows-set-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 4,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 1,
+      "text": "\"\"\"AC-06（must-not 守护）：计数钉与 CLI 动词面零回退（新钉值）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 3,
+      "text": "#64 双角色合并注册 + #76 增 requirement-closeout 后，护栏计数钉升级："
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 7,
+      "text": "③drift 护栏计数钉：tests/test_skill.py=10、tests/test_operator_skill.py=13"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 9,
+      "text": "④快速层 collect-only 计数钉=34。"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-adf3c1b5-9a3a-4fde-bdbb-cba182003c39/1/case-guard-counts.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 48,
+      "text": "failures.append(f\"快速层计数钉非 34：{document.get('count')}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-adf3c1b5-9a3a-4fde-bdbb-cba182003c39/1/case-quick-layer-green.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 54,
+      "text": "failures.append(f\"快速层计数钉非 34：{document.get('count')}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-c8fa3e0f-a595-40a8-a6ab-925d08d34c69/1/case-quick-layer-green.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 5,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 1,
+      "text": "\"\"\"AC-04（must-not 守护，基线与修后均须绿）：注册/凭据/骨架既有行为与计数钉零回退。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 4,
+      "text": "① 计数钉零回退：tests/test_skill.py=10、tests/test_operator_skill.py=13 方法计数、"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 5,
+      "text": "快速层 collect=34、双 CLI 动词集 operator 23/agent 12 逐名一致、sigt-reissue"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 44,
+      "text": "# ① 计数钉 + CLI 动词面。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 72,
+      "text": "return fixture_fail(f\"① 计数钉/动词面探针失败：{error!r}\", started, case)"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-c8fa3e0f-a595-40a8-a6ab-925d08d34c69/1/case-regression-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 6,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 2,
+      "text": "\"\"\"case-zero-regression-guard：agent 面零回退守护 + 计数钉 25/12/34（REQ-12④，must-not 面）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 6,
+      "text": "② 双 CLI 动词计数钉：operator 25 / agent 12（--help 动词枚举，#64 口径；veto 新选项是参数不是动词，计数不变）；"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 7,
+      "text": "③ 快速层 collect 计数钉 34（python -m tests.run quick --collect-only，T26 口径：必须 -m 模块入口）；"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 82,
+      "text": "failures.append(f\"计数钉漂移：operator 动词 {operator_count} ≠ {PIN_OPERATOR}\")"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 84,
+      "text": "failures.append(f\"计数钉漂移：agent 动词 {agent_count} ≠ {PIN_AGENT}\")"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 90,
+      "text": "failures.append(f\"计数钉漂移：快速层 collect {quick_count} ≠ {PIN_QUICK}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38/1/case-zero-regression-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 6,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 2,
+      "text": "\"\"\"case-zero-regression-guard：agent 面零回退守护 + 计数钉 25/12/34（REQ-12④，must-not 面）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 6,
+      "text": "② 双 CLI 动词计数钉：operator 25 / agent 12（--help 动词枚举，#64 口径；veto 新选项是参数不是动词，计数不变）；"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 7,
+      "text": "③ 快速层 collect 计数钉 34（python -m tests.run quick --collect-only，T26 口径：必须 -m 模块入口）；"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 82,
+      "text": "failures.append(f\"计数钉漂移：operator 动词 {operator_count} ≠ {PIN_OPERATOR}\")"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 84,
+      "text": "failures.append(f\"计数钉漂移：agent 动词 {agent_count} ≠ {PIN_AGENT}\")"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 90,
+      "text": "failures.append(f\"计数钉漂移：快速层 collect {quick_count} ≠ {PIN_QUICK}\")"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-e403a6ba-fc56-4dfb-b0ce-bac9e551db38/2/case-zero-regression-guard.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 6,
+    "hits": [
+     {
+      "kind": "count-pin-mention",
+      "line": 1,
+      "text": "\"\"\"AC-05（must-not）：护栏计数钉与 CLI 动词面零回退（守护案）。"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 7,
+      "text": "3. drift 护栏计数钉：tests/test_skill.py=10、tests/test_operator_skill.py=13"
+     },
+     {
+      "kind": "quick-pin-eq",
+      "line": 9,
+      "text": "4. 快速层计数钉：python -m tests.run quick --collect-only → count=34。"
+     },
+     {
+      "kind": "pin-prose",
+      "line": 38,
+      "text": "QUICK_LAYER_PIN = 34"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 70,
+      "text": "# 探针 3：drift 护栏方法计数钉"
+     },
+     {
+      "kind": "count-pin-mention",
+      "line": 81,
+      "text": "# 探针 4：快速层计数钉"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-f1724c38-3e47-485f-8304-d727a3436e0d/1/case-guard-counts-verbs.py"
+   },
+   {
+    "face": "specs-frozen-cases",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "pin-prose",
+      "line": 19,
+      "text": "QUICK_LAYER_PIN = 34"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-f1724c38-3e47-485f-8304-d727a3436e0d/1/case-quick-layer-green.py"
+   }
+  ],
+  "workspaces-anchor-sites": [
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CONTRACT_DIR = PLATFORM / \"workspaces\" / \"t39-impl\" / \"contract\""
+     }
+    ],
+    "path": "iteration-1/tests/test_conformance_external_sut.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CONTRACT_DIR = PLATFORM / \"workspaces\" / \"t39-impl\" / \"contract\""
+     }
+    ],
+    "path": "iteration-1/tests/test_conformance_override.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CONTRACT_DIR = PLATFORM / \"workspaces\" / \"t39-impl\" / \"contract\""
+     }
+    ],
+    "path": "iteration-1/tests/test_conformance_signet_guard.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CONTRACT_DIR = PLATFORM / \"workspaces\" / \"t39-impl\" / \"contract\""
+     }
+    ],
+    "path": "iteration-1/tests/test_surface_schema_c2.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CASES_DIR = PLATFORM / \"workspaces\" / \"t40-draft\" / \"draft\" / \"cases\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_client_package_031.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CASES_DIR = PLATFORM / \"workspaces\" / \"t40-draft\" / \"draft\" / \"cases\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_external_project_effect_baseline.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CASES_DIR = PLATFORM / \"workspaces\" / \"t40-draft\" / \"draft\" / \"cases\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_probe_account_scope.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CASES_DIR = PLATFORM / \"workspaces\" / \"t40-draft\" / \"draft\" / \"cases\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_probe_body_by_declaration.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CASES_DIR = PLATFORM / \"workspaces\" / \"t40-draft\" / \"draft\" / \"cases\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_probe_declaration_c2.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CASES_DIR = PLATFORM / \"workspaces\" / \"t40-draft\" / \"draft\" / \"cases\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_probe_path_generality.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CASES_DIR = PLATFORM / \"workspaces\" / \"t40-draft\" / \"draft\" / \"cases\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_signet_legacy_parity.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CASES_DIR = PLATFORM / \"workspaces\" / \"t40-draft\" / \"draft\" / \"cases\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_signet_orchestration_parity.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-anchor",
+      "line": 10,
+      "text": "CASES_DIR = PLATFORM / \"workspaces\" / \"t40-draft\" / \"draft\" / \"cases\""
+     }
+    ],
+    "path": "iteration-1/tests/test_t40_zero_specialization_guard.py",
+    "stale_after": "REQ-6 迁移后本 wrapper 不再锚出生层（描述成历史）"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 6,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 39,
+      "text": "> - **v1.0.0-T22 收官（11-25，T24 收官时补记）**：remote-platform-bootstrap 完成 close --ship（平台仓 9d8e2e0）。交付客户端自举（版本化 zip 薄客户端、双角色入口、manifest 逐件 sha256、空 workspaces 骨架）、SIG"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 320,
+      "text": "58. T26 收官转登 enhancement 四项（2026-11-27 登记，原误落 hints.md，按 #13 分通道裁定迁移本池；提案全文在 iteration-1/workspaces/t26-impl/outbox/，sync 被拒落账 6be4105）：①doc/operator手册.md ship "
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 325,
+      "text": "63. verify --execute 与活体服务案共用 SIGNET_BASE_URL 双消费者冲突（2026-11-27 T27 验收登记，enhancement 性质）：CLI API 基地址（http.resolve_base_url  env 优先）与冻结案被测服务地址（contract environme"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 345,
+      "text": "84. **退役\"内置项目\"概念**——内置项就是普通项目，signet-dev-state 只是 nfsnyy 引入的一个 project（2026-12-02 owner 架构裁定）：owner 原文：「内置项目就应该是普通项目，就当我这个用户引入的 project 是 signet 才对。不应该有代码处理逻辑的差"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 371,
+      "text": "109. 计数钉方法论缺陷——绝对全局等值钉必然跨规格互斥（2026-12-07 T40 验收实证，enhancement bc223ae5 升级；owner 裁定三段式处置：**本次先拆碍事的老钉 + 立项修机制 + 后续任务按新机制开钉**）：机制——历史多张卡把「`python -m tests.run quic"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 376,
+      "text": "**T2 验收登记（2026-11-09，task-b42e9622）**：首轮验收 reject（单变量两职：服务端绑定与 runner 定位抢 SIGNET_PLATFORM_REPO，绑定状态下静态/CLI 定位类用例必挂，证据 `workspaces/t2-auth/reject-evidence-t2.md`"
+     }
+    ],
+    "path": "signet-dev-state/design/迭代3-平台产品化设计.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 7,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 116,
+      "text": "python -X utf8 aidev-operator.py init-task --repo <pid> --workspace workspaces/<tN>-init \\"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 123,
+      "text": "python -X utf8 -c \"import json;open('workspaces/<tN>-init/.sigt-agent-tN.txt','wb').write(json.load(open('claim.json'))['result']['handoff_token'].encode())\""
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 124,
+      "text": "python -X utf8 aidev-agent.py handoff-inspect \"$(cat workspaces/<tN>-init/.sigt-agent-tN.txt)\"   # actor 应=nfsnyy"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 127,
+      "text": "python -X utf8 aidev-agent.py claim --handoff @workspaces/<tN>-init/.sigt-agent-tN.txt \\"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 128,
+      "text": "--workspace workspaces/<tN>-init --on-behalf-of agent-tN"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 142,
+      "text": "# C2 净室复跑（平台仓已在 A2 拉好；驱动范式拷自 workspaces/t34-verify/run_cases.py，改 SPEC_DIR/路径）"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 144,
+      "text": "SIGNET_PLATFORM_REPO=$PWD .venv/bin/python workspaces/<tN>-verify/run_cases.py"
+     }
+    ],
+    "path": "signet-dev-state/design/部署验证-checklist.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 5,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 32,
+      "text": "- 工作区根：`C:/myFolder/dsh/ai-registry/辅助开发平台/workspaces/`——派活 sigt 存 `workspaces/<名>.sigt`，任务工作区为 `workspaces/<名>/`。"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 93,
+      "text": "- **8000 常驻服务的孤儿进程形态（11-16 起）**：经 PowerShell Start-Process 拉起的实例与任何 session 无父子关系（关 session 不杀服务）；日志在 `workspaces/signet-8000.log` / `.err.log`；若服务没了，按本节启动命令重启即"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 133,
+      "text": "- **sigt 聊天粘贴传输第三次出事（T9 全段垃圾、T24 截断、T26 单字符 R→J 致 actor→acror + HMAC 失效），根因是 skill 派活卡模板自身写着\"sigt 代码块\"（references/dispatch-card.md 入场段），与 T9 hints「严禁经聊天粘贴传输」正面冲"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 168,
+      "text": "- **平台仓有两个 workspaces 根**：外层 `辅助开发平台/workspaces/`（现行任务工作区）与 `iteration-1/workspaces/`（T18~T23 历史工作区）——找历史冻结案草稿去后者。"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 184,
+      "text": "- **verify --execute 与活体服务案的 SIGNET_BASE_URL 冲突（§15 #63 修复前绕行）**：CLI API 基地址与案件被测服务共用同一变量——results 模式手工通道：官方 `execute_cases_locally` 驱动跑案（进程内携 SIGNET_BASE_URL=被"
+     }
+    ],
+    "path": "signet-dev-state/hints.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 22,
+      "text": "远程首版采用版本化 zip 包，包含 agent/operator 两个入口、公共客户端模块和空 workspaces 骨架；skill 单独下载。包携带客户端/API 协议版本与 SHA-256，首版不兼容时只明确提示更新。客户端自更新已另登记为 client-self-update，不在本归并条目中重复实现。"
+     }
+    ],
+    "path": "signet-dev-state/requirements/cli-client-distribution/requirement.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 38,
+      "text": "- REQ-6：REQ-6：workspaces 锚路径缺陷类清零（owner 2026-12-08 裁定 D-1 全量并入本批）：平台仓 tests/ quick 层中锚路径指向未跟踪 iteration-1/workspaces/…（被 .git/info/exclude:7 排除）之全部模块，本案一并处置——判定"
+     }
+    ],
+    "path": "signet-dev-state/requirements/count-pin-mechanism/requirement.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 64,
+      "text": "- REQ-1：双角色远程自举：平台提供 agent/operator 两份 skill 与版本化 zip 薄客户端包；包内含双角色入口、公共标准库客户端模块和空 workspaces 骨架，解压后配置 SIGNET_BASE_URL 即可使用。包携带客户端版本、API 协议版本和 SHA-256；不兼容时明确提示更新"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 66,
+      "text": "- REQ-3：workspace 自包含且跨 session 持久化：沿用现有任务包和材料清单，补齐需求正文、规范、任务包既有协作字段等客户端自动落盘与必要哈希校验；claim 在客户端 zip 的 workspaces 骨架下创建/更新任务目录，后续 session 增量复用，派活卡不再引用本机教材或源码路径。"
+     }
+    ],
+    "path": "signet-dev-state/requirements/remote-platform-usage/requirement.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 40,
+      "text": "| case-bootstrap-downloads | AC-01 | 预期绿 | 双干净客户端匿名下载 CLI zip（sha256/manifest/双角色入口/七件/空 workspaces 骨架）、skill（版本标识行）/指南/规范匿名可达、HOME 无 server-secret/账号表、health 免"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-36f07fb7-f0d8-48b8-b662-2da03d7087cf/1/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 40,
+      "text": "| case-bootstrap-downloads | AC-01 | 预期绿 | 双干净客户端匿名下载 CLI zip（sha256/manifest/双角色入口/七件/空 workspaces 骨架）、skill（版本标识行）/指南/规范匿名可达、HOME 无 server-secret/账号表、health 免"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-36f07fb7-f0d8-48b8-b662-2da03d7087cf/2/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 8,
+      "text": "- 派活卡：`workspaces/t36-init/dispatch-card.md`（六判据点 + 同族审计表 + 5 建议裁决项）"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/1/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 8,
+      "text": "- 派活卡：`workspaces/t36-init/dispatch-card.md`（六判据点 + 同族审计表 + 5 建议裁决项）"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-84e0ad77-b866-4a31-8c68-1a2997b7aa2a/2/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 24,
+      "text": "目录条目如 workspaces/ 不必列入）；空 workspaces/ 骨架。zip 不含 skill（经 /api/skill"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-c1ae9bef-adca-4bd5-a592-fad50c6d0182/1/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 24,
+      "text": "目录条目如 workspaces/ 不必列入）；空 workspaces/ 骨架。zip 不含 skill（经 /api/skill"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-c1ae9bef-adca-4bd5-a592-fad50c6d0182/2/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 9,
+      "text": "- **缺陷字节证据**：`iteration-1/workspaces/t25-draft/evidence/portability-guide-red.md`——T25 起草轮 run2 真红（ok:false+stage=assert）：`aidev/web/pages.py:305-308` render_gu"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-ecba6dd6-cc3b-40fc-a849-81491f6fac3c/1/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 3,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 76,
+      "text": "- 「签发 sigt」节改写：节题→「签发 sigt（首派 = 权威 claim 即铸票）」；正文增——权威 claim 与铸票同一动作（REQ-10）：请求体身份键为 `on_behalf_of`（钉执行者标签），`actor` 由凭据身份决定、请求体不采纳；全新 Draft 任务零 claim 记录时 `sigt-"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 82,
+      "text": "- 入场段：`claim --handoff <sigt>` 占位形态→`claim --handoff \"$(cat workspaces/<任务>/.sigt-<执行者>.txt)\"`，并注「--handoff 只收令牌本体，统一 $(cat …) 命令替换形态，禁止传文件路径或 `< 文件` 重定向」。"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 98,
+      "text": "- render_guide：muted 行「三步拿到 skill 并开工」→「先取薄客户端，再三步拿到 skill 并开工」；「第一步」卡前插「第零步：获取薄客户端」卡——下载 signet-client zip（GET /api/client/download，匿名可达的版本化薄客户端包：双角色 CLI 入口+公共"
+     }
+    ],
+    "path": "signet-dev-state/specs/spec-f1724c38-3e47-485f-8304-d727a3436e0d/1/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 8,
+      "text": "- 派活卡：`workspaces/t36-init/dispatch-card.md`（六判据点 + 同族审计表 + 5 建议裁决项）"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-011b2384-d2f7-4dc1-aa1a-d0c8b182034e/evidence/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 38,
+      "text": "- 派活卡：`workspaces/t36-init/dispatch-card.md`（六判据点 + 同族审计表 + 5 建议裁决项）"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-011b2384-d2f7-4dc1-aa1a-d0c8b182034e/task.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 7,
+      "text": "（证据：workspaces/operator-t16-verify/verify-debug-service/*.log 全超时；"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-34a4df69-7329-4e15-9e7c-9db27c8ecc5e/evidence/async-wiring-fix-note.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 2,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 27,
+      "text": "- 私有 HOME：workspaces/t12-draft/.home（spec-t12 的 client.json）。"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 28,
+      "text": "- 领取路径：派活卡 sigt（workspaces/t12-draft.sigt）直 claim（Draft 放行，claim_authoritative），租约至 2026-11-14T02:04:53Z；事件归因 actor=nfsnyy（sigt 签发人），执行者标签 spec-t12 经 --on-behal"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-4112326d-a12d-438b-ac56-be49da4e0ee8/evidence/handoff.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 6,
+      "text": "- 平台仓有两个 workspaces 根：外层 `辅助开发平台/workspaces/`（现行任务工作区）与 `iteration-1/workspaces/`（T18~T23 历史工作区）——找历史冻结案草稿去后者。"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-43e887e7-6cb2-4ebc-a120-d49f29801a22/evidence/hints-proposal.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 3,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 106,
+      "text": "- 「签发 sigt」节改写：节题→「签发 sigt（首派 = 权威 claim 即铸票）」；正文增——权威 claim 与铸票同一动作（REQ-10）：请求体身份键为 `on_behalf_of`（钉执行者标签），`actor` 由凭据身份决定、请求体不采纳；全新 Draft 任务零 claim 记录时 `sigt-"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 112,
+      "text": "- 入场段：`claim --handoff <sigt>` 占位形态→`claim --handoff \"$(cat workspaces/<任务>/.sigt-<执行者>.txt)\"`，并注「--handoff 只收令牌本体，统一 $(cat …) 命令替换形态，禁止传文件路径或 `< 文件` 重定向」。"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 128,
+      "text": "- render_guide：muted 行「三步拿到 skill 并开工」→「先取薄客户端，再三步拿到 skill 并开工」；「第一步」卡前插「第零步：获取薄客户端」卡——下载 signet-client zip（GET /api/client/download，匿名可达的版本化薄客户端包：双角色 CLI 入口+公共"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-755448f2-1296-4ca4-87ce-dd7de76bd419/task.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 70,
+      "text": "| case-bootstrap-downloads | AC-01 | 预期绿 | 双干净客户端匿名下载 CLI zip（sha256/manifest/双角色入口/七件/空 workspaces 骨架）、skill（版本标识行）/指南/规范匿名可达、HOME 无 server-secret/账号表、health 免"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-80fc21f2-04b0-45a2-b394-c49b58046a3b/task.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 6,
+      "text": "- 派活卡：`workspaces/t36-init/dispatch-card.md`（六判据点 + 同族审计表 + 5 建议裁决项）"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-8aeaa574-c56a-4871-a013-2cb7fb3cd1ab/evidence/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 36,
+      "text": "tests/test_skill.py tests/test_operator_skill.py workspaces/t28-impl/contract/*.py"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-8c1387d5-e0f6-40c1-92fe-59a717b5da5a/evidence/post-fix-verification-2.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 36,
+      "text": "tests/test_skill.py tests/test_operator_skill.py workspaces/t28-impl/contract/*.py"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-8c1387d5-e0f6-40c1-92fe-59a717b5da5a/evidence/post-fix-verification.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 38,
+      "text": "- **缺陷字节证据**：`iteration-1/workspaces/t25-draft/evidence/portability-guide-red.md`——T25 起草轮 run2 真红（ok:false+stage=assert）：`aidev/web/pages.py:305-308` render_gu"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-8c60ee9d-c485-4cbd-a1fb-f21c0aeaac43/task.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 3,
+      "text": "修正对象 = refreeze 源 `workspaces/t38-init/draft/contract.json`（t38-impl/contract/ 为 v1 冻结钉扎副本，一字未动）。未调任何服务端写动词，未 submit / 未 freeze。"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-98bfbfc3-5fbb-4f13-ae1f-b3f1929c445a/evidence/rework-fixtures-report.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 3,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 5,
+      "text": "- 基线 HEAD=2eb4fd6；交付 commit=**37ffc5c587ac59193bfdee8631ada36cf421d260**，分支 **feature/t40-conformance-probe-generality**（在 workspaces/t40-impl/tmp-impl-wt workt"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 23,
+      "text": "- `workspaces/t40-impl/tmp-impl-wt`：施工 worktree（分支 HEAD=37ffc5c5，git status 干净；workspaces/ 子目录=未跟踪案体副本+T39 案体物化，含 git 注册项）。复核后可 `git worktree remove --force`。"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 24,
+      "text": "- `workspaces/t40-impl/tmp-red-wt`：基线 red worktree（detached 2eb4fd6 + 案体物化，同上可 remove）。"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-aeb12352-1aaf-46a1-b708-b1aa0064143c/evidence/handoff.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 3,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 3,
+      "text": "比对口径：逐文件 `git diff --no-index`（参考件 = workspaces/t40-draft/tmp-ref-wt/<file>，"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 4,
+      "text": "施工件 = workspaces/t40-impl/tmp-impl-wt/<file>）。参考实现仅供对照、非判据；判据=冻结三件套。"
+     },
+     {
+      "kind": "workspaces-mention",
+      "line": 15,
+      "text": "| tests/test_t40_*.py ×9 | 逐字节一致（案体定位 workspaces/t40-draft/draft/cases = 冻结 case-6 docstring 钉名口径） |"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-aeb12352-1aaf-46a1-b708-b1aa0064143c/evidence/ref-diff-audit.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 76,
+      "text": "| DEV-4 wrapper 案体定位钉 workspaces/t40-draft/draft/cases | 实现侧自由裁量 | 接受 | 系本卡 case-6 探针⑤ 与 AC-06⑤ 明钉 + T39 先例；物化副本与冻结目录 12 件逐字节一致（operator 独立复算 mismatch=0），无替换风险 "
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-aeb12352-1aaf-46a1-b708-b1aa0064143c/verification/manual-review-AC-08.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 24,
+      "text": "目录条目如 workspaces/ 不必列入）；空 workspaces/ 骨架。zip 不含 skill（经 /api/skill"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-b17ad7cf-1531-46a5-9ffc-62d918051f13/evidence/task-draft.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 54,
+      "text": "目录条目如 workspaces/ 不必列入）；空 workspaces/ 骨架。zip 不含 skill（经 /api/skill"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-b17ad7cf-1531-46a5-9ffc-62d918051f13/task.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 14,
+      "text": "落地方式：workspaces/t32-init/apply_reference_edits.py 全量 21 对 old→new 应用于平台仓工作副本（逐对唯一匹配断言通过，输出 pairs=21），零手工编辑。"
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-d24d28d2-4190-45c9-8c6c-0cbee159d590/evidence/implementation-summary.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::hints",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 8,
+      "text": "- operator 独立验收（workspaces/operator-t17-verify/final-v3-independent/summary.json）："
+     }
+    ],
+    "path": "signet-dev-state/tasks/task-e8149d1a-8e4c-4e8b-ac4d-e3992dff06cf/evidence/case-git-credentials-split-proposal.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::skills",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 7,
+      "text": "权威 claim 与铸票同一动作（REQ-10）：请求体身份键为 `on_behalf_of`（钉执行者标签）；`actor` 由凭据身份决定，请求体不采纳。全新 Draft 任务零 claim 记录时 `sigt-reissue` 409——**首派必须走本路径**（2026-11-30 T25 首派实测成案）。编排"
+     }
+    ],
+    "path": "iteration-1/skills/aidev-operator/references/command-templates.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::skills",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 5,
+      "text": "卡 = **角色**（任务 id、spec 状态、执行者标签、skill 指针、实现卡加粗\"必须新开 session\"）→ **入场**（sigt 文件路径 `workspaces/<任务>/.sigt-<执行者>.txt`（卡面禁止出现令牌本体）+ `claim --handoff \"$(cat workspaces"
+     }
+    ],
+    "path": "iteration-1/skills/aidev-operator/references/dispatch-card.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::template",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 7,
+      "text": "权威 claim 与铸票同一动作（REQ-10）：请求体身份键为 `on_behalf_of`（钉执行者标签）；`actor` 由凭据身份决定，请求体不采纳。全新 Draft 任务零 claim 记录时 `sigt-reissue` 409——**首派必须走本路径**（2026-11-30 T25 首派实测成案）。编排"
+     }
+    ],
+    "path": "iteration-1/skills/aidev-operator/references/command-templates.md"
+   },
+   {
+    "face": "workspaces-anchor-sites::template",
+    "hit_count": 1,
+    "hits": [
+     {
+      "kind": "workspaces-mention",
+      "line": 5,
+      "text": "卡 = **角色**（任务 id、spec 状态、执行者标签、skill 指针、实现卡加粗\"必须新开 session\"）→ **入场**（sigt 文件路径 `workspaces/<任务>/.sigt-<执行者>.txt`（卡面禁止出现令牌本体）+ `claim --handoff \"$(cat workspaces"
+     }
+    ],
+    "path": "iteration-1/skills/aidev-operator/references/dispatch-card.md"
+   }
+  ]
+ },
+ "note": "T41 语义变更失效面盘点（REQ-2 新范式证伪面 + REQ-6 workspaces 锚站点面；机器扫描可复现，由 case-frozen-face-zero-touch 逐件对账）",
+ "schema": 1,
+ "totals": {
+  "files": 111,
+  "lines": 247
+ }
+}
