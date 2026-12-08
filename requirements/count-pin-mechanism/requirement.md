@@ -1,12 +1,12 @@
 ---
 requirement_id: count-pin-mechanism
 title: 计数钉机制修复：退役绝对全局计数钉（T39/T40 两处）+ 自证锚新范式成文开钉（§15 #109）
-status: submitted
+status: confirmed
 priority: P1
 owner: nfsnyy
 source: 走查反馈
 created_at: 2026-12-07T05:56:55.969Z
-updated_at: 2026-12-08T00:41:56.473Z
+updated_at: 2026-12-08T00:53:19.839Z
 ---
 
 # 计数钉机制修复
