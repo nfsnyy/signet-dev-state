@@ -1,12 +1,12 @@
 ---
 requirement_id: count-pin-mechanism
 title: 计数钉机制修复：退役绝对全局计数钉（T39/T40 两处）+ 自证锚新范式成文开钉（§15 #109）
-status: confirmed
+status: submitted
 priority: P1
 owner: nfsnyy
 source: 走查反馈
 created_at: 2026-12-07T05:56:55.969Z
-updated_at: 2026-12-07T06:52:41.316Z
+updated_at: 2026-12-08T00:41:56.473Z
 ---
 
 # 计数钉机制修复
@@ -35,3 +35,4 @@ quick 层恢复「无跨规格互斥常驻红」的稳定基线，并以「自�
 - REQ-3：机测锚：① 范式有效性案——构造假仓两态对照（他规格增/删案 → 自证锚案不敏感仍绿；绝对钉形态 → 同扰动打红），证明新量纲达成「防漏交/偷换且他规免伤」双目标；② 双载体漂移锚——test_skill/test_operator_skill 同族核对新条款在规范与 skill 文本在场互洽；③ 退役完整性锚——REQ-1 退役后 quick 全绿案 + 两 wrapper 退役注记在位断言（注记缺席即红）；④ 计数随动：本任务自身交付案按 REQ-2 自证锚范式钉自身案数/哈希集合（首个吃新范式，禁再用绝对全局钉），quick 层 collect 新值在卡面声明为观测注记而非断言目标。
 - REQ-4：交付面与簿记：client zip 重发行评估（conformance/specs 引擎面零改动即豁免并注明；tests 面不入包）；hints.md 增「计数钉换轨完成」口径条目并删除/改写 #106 邻近的旧计数纪律文本；§15 #109 close 时加已偿还注记；novel 侧外部项目无涉（其验证链不跑 signet 内部 quick 层）。
 - REQ-5：时序前置：本任务施工起点=T40 close --ship 完成之后（T40 的 AC-06 safety-veto 案体钉=47、verify --execute 九案复跑与 close 均在 collect=47 现态上进行；先拆任一定点将使 T40 冻结案在其自身验收/未来复跑中打红，违「verify 照冻结版本核对」不变量）。施工期间对 T40 分支与 spec-36b34c92/spec-1d5032be 冻结目录零写入；close 后 §15 #109 加偿还注记时同步记录该时序。
+- REQ-6：REQ-6：workspaces 锚路径缺陷类清零（owner 2026-12-08 裁定 D-1 全量并入本批）：平台仓 tests/ quick 层中锚路径指向未跟踪 iteration-1/workspaces/…（被 .git/info/exclude:7 排除）之全部模块，本案一并处置——判定按 AST 推导集合，禁写死件数；其中 REQ-1 退役两件不重复列举。迁移形态=wrapper 锚点改指 git 在案源（specs/ 冻结件复制面为首选；若模块需自包含，案体复制入 tests/ 在案目录为次选），二形态取舍由起草方提交两态论证交 operator 裁；specs/ 案体与冻结件仍零触碰（REQ-5 延续）。硬验收门：全新干净检出（git worktree --detach 或新克隆）仅设 SIGNET_PLATFORM_REPO/SIGNET_STATE_REPO 跑 `python -m tests.run quick` 锚缺席类红=0（#106 壳敏感红另按 Git Bash 口径计）；扩案后案数与案体哈希仍由 REQ-3④ 自证锚承接，禁再引入全局计数钉；hints 提案文本补「结果层（进 git 的测试）不得锚定出生层（workspaces 草稿）」纪律一条。
