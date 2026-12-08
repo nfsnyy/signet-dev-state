@@ -1,0 +1,147 @@
+=== test_conformance_external_sut.py
+  锚变量=CONTRACT_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t39-impl\contract 存在(本机工作副本)=True
+  目标案体=case-conformance-external-sut.py 在位=True
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\2\case-conformance-external-sut.py tracked=False 与锚点件字节相同
+    sha 锚点=15c69b7ff0e3ec16 在案=15c69b7ff0e3ec16
+  案体内引用文件名=[] 同目录在场=[]
+  案体写盘原语=['.mkdir(']
+  自我定位=['__file__']
+
+=== test_conformance_override.py
+  锚变量=CONTRACT_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t39-impl\contract 存在(本机工作副本)=True
+  目标案体=case-conformance-override.py 在位=True
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\2\case-conformance-override.py tracked=False 与锚点件字节相同
+    sha 锚点=80dd3cb05e785941 在案=80dd3cb05e785941
+  案体内引用文件名=['aidev-operator.py'] 同目录在场=['aidev-operator.py✗']
+  案体写盘原语=无（只读案）
+  自我定位=无
+
+=== test_conformance_signet_guard.py
+  锚变量=CONTRACT_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t39-impl\contract 存在(本机工作副本)=True
+  目标案体=case-conformance-signet-guard.py 在位=True
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\2\case-conformance-signet-guard.py tracked=False 与锚点件字节相同
+    sha 锚点=9b036d8439e37876 在案=9b036d8439e37876
+  案体内引用文件名=['local_verify.py'] 同目录在场=['local_verify.py✗']
+  案体写盘原语=无（只读案）
+  自我定位=无
+
+=== test_surface_schema_c2.py
+  锚变量=CONTRACT_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t39-impl\contract 存在(本机工作副本)=True
+  目标案体=case-surface-schema-c2.py 在位=True
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\2\case-surface-schema-c2.py tracked=False 与锚点件字节相同
+    sha 锚点=1fd90a34c40a43a2 在案=1fd90a34c40a43a2
+  案体内引用文件名=[] 同目录在场=[]
+  案体写盘原语=无（只读案）
+  自我定位=无
+
+=== test_t40_client_package_031.py
+  锚变量=CASES_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases 存在(本机工作副本)=False
+  目标案体=case-client-package-031.py 在位=False
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-client-package-031.py tracked=False 与锚点件字节无法比（锚点件缺席）
+    sha 锚点=ABSENT 在案=47e9adcd12783cf5
+  案体内引用文件名=['__init__.py', 'aidev-agent.py', 'aidev-operator.py', 'cli.py', 'conformance.py', 'credentials.py', 'http.py', 'local_verify.py', 'manifest.json', 'projection.py', 'requests.py'] 同目录在场=['__init__.py✗', 'aidev-agent.py✗', 'aidev-operator.py✗', 'cli.py✗', 'conformance.py✗', 'credentials.py✗', 'http.py✗', 'local_verify.py✗', 'manifest.json✗', 'projection.py✗', 'requests.py✗']
+  案体写盘原语=['.mkdir(']
+  自我定位=无
+
+=== test_t40_external_project_effect_baseline.py
+  锚变量=CASES_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases 存在(本机工作副本)=False
+  目标案体=case-external-project-effect-baseline.py 在位=False
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-external-project-effect-baseline.py tracked=False 与锚点件字节无法比（锚点件缺席）
+    sha 锚点=ABSENT 在案=7cd617729b3cab94
+  案体内引用文件名=['fake_sut.py', 'users.json'] 同目录在场=['fake_sut.py✗', 'users.json✗']
+  案体写盘原语=['.mkdir(', 'write_text']
+  自我定位=无
+
+=== test_t40_probe_account_scope.py
+  锚变量=CASES_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases 存在(本机工作副本)=False
+  目标案体=case-probe-account-scope.py 在位=False
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-probe-account-scope.py tracked=False 与锚点件字节无法比（锚点件缺席）
+    sha 锚点=ABSENT 在案=0d96725575c2a939
+  案体内引用文件名=['boom_supplies.py', 'probe_supplies.py'] 同目录在场=['boom_supplies.py✗', 'probe_supplies.py✗']
+  案体写盘原语=['.mkdir(', 'write_text']
+  自我定位=无
+
+=== test_t40_probe_body_by_declaration.py
+  锚变量=CASES_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases 存在(本机工作副本)=False
+  目标案体=case-probe-body-by-declaration.py 在位=False
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-probe-body-by-declaration.py tracked=False 与锚点件字节无法比（锚点件缺席）
+    sha 锚点=ABSENT 在案=5f6fc59090ad42e3
+  案体内引用文件名=[] 同目录在场=[]
+  案体写盘原语=无（只读案）
+  自我定位=无
+
+=== test_t40_probe_declaration_c2.py
+  锚变量=CASES_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases 存在(本机工作副本)=False
+  目标案体=case-probe-declaration-c2.py 在位=False
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-probe-declaration-c2.py tracked=False 与锚点件字节无法比（锚点件缺席）
+    sha 锚点=ABSENT 在案=1eff23083cada85f
+  案体内引用文件名=[] 同目录在场=[]
+  案体写盘原语=无（只读案）
+  自我定位=无
+
+=== test_t40_probe_path_generality.py
+  锚变量=CASES_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases 存在(本机工作副本)=False
+  目标案体=case-probe-path-generality.py 在位=False
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-probe-path-generality.py tracked=False 与锚点件字节无法比（锚点件缺席）
+    sha 锚点=ABSENT 在案=2b1b3e7475517dcb
+  案体内引用文件名=[] 同目录在场=[]
+  案体写盘原语=无（只读案）
+  自我定位=无
+
+=== test_t40_signet_legacy_parity.py
+  锚变量=CASES_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases 存在(本机工作副本)=False
+  目标案体=case-signet-legacy-parity.py 在位=False
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-signet-legacy-parity.py tracked=False 与锚点件字节无法比（锚点件缺席）
+    sha 锚点=ABSENT 在案=7586fb6a22e89dfa
+  案体内引用文件名=['legacy-findings-baseline.json', 'legacy-signet-endpoints.json'] 同目录在场=['legacy-findings-baseline.json✓', 'legacy-signet-endpoints.json✓']
+  案体写盘原语=['.mkdir(', 'unlink(', 'write_text']
+  自我定位=['__file__']
+
+=== test_t40_signet_orchestration_parity.py
+  锚变量=CASES_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases 存在(本机工作副本)=False
+  目标案体=case-signet-orchestration-parity.py 在位=False
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-signet-orchestration-parity.py tracked=False 与锚点件字节无法比（锚点件缺席）
+    sha 锚点=ABSENT 在案=a98bae4a3ba5d4d4
+  案体内引用文件名=['users.json'] 同目录在场=['users.json✗']
+  案体写盘原语=['.mkdir(', 'write_text']
+  自我定位=无
+
+=== test_t40_zero_specialization_guard.py
+  锚变量=CASES_DIR 锚路径=C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases 存在(本机工作副本)=False
+  目标案体=case-zero-specialization-guard.py 在位=False
+  git 是否跟踪=True
+  在案等价件=signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-zero-specialization-guard.py tracked=False 与锚点件字节无法比（锚点件缺席）
+    sha 锚点=ABSENT 在案=b7c0e54930343c2b
+  案体内引用文件名=['conformance.py', 'users.json'] 同目录在场=['conformance.py✗', 'users.json✗']
+  案体写盘原语=无（只读案）
+  自我定位=无
+
+=== 汇总：wrapper → 在案等价件
+  test_conformance_external_sut                signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\2\case-conformance-external-sut.py
+  test_conformance_override                    signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\2\case-conformance-override.py
+  test_conformance_signet_guard                signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\2\case-conformance-signet-guard.py
+  test_surface_schema_c2                       signet-dev-state\specs\spec-1d5032be-134e-4913-aa5b-0c923af35adb\2\case-surface-schema-c2.py
+  test_t40_client_package_031                  signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-client-package-031.py
+  test_t40_external_project_effect_baseline    signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-external-project-effect-baseline.py
+  test_t40_probe_account_scope                 signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-probe-account-scope.py
+  test_t40_probe_body_by_declaration           signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-probe-body-by-declaration.py
+  test_t40_probe_declaration_c2                signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-probe-declaration-c2.py
+  test_t40_probe_path_generality               signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-probe-path-generality.py
+  test_t40_signet_legacy_parity                signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-signet-legacy-parity.py
+  test_t40_signet_orchestration_parity         signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-signet-orchestration-parity.py
+  test_t40_zero_specialization_guard           signet-dev-state\specs\spec-36b34c92-f195-4a46-901b-64d33b836902\1\cases\case-zero-specialization-guard.py
+
+=== REQ-1 退役两件（test_conformance_signet_guard / test_t40_zero_specialization_guard）属上轮面，本轮不重复处置。
+=== 计数核对：12 件（4 指 t39-impl/contract + 9 指 t40-draft/draft/cases − 1 件 REQ-1 退役）

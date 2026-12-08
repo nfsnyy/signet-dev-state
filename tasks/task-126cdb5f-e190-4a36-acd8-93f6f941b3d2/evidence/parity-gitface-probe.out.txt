@@ -1,0 +1,30 @@
+# T41 返场 · 检出面含 .git 与否的行为差异实证（2026-12-08 10:2x +08:00）
+
+## 现象
+
+返场 run2 首跑（探针 ④ 的干净检出=git archive 裸解包）：7 案 6 绿 1 红，
+红=case-retirement-integrity ④「无法归因于 workspaces 锚形态类的回归红：
+test_t40_signet_legacy_parity」。而三门探针 req6-gate-forma（worktree 现场）
+同案绿。两现场唯一结构差=**worktree 有 .git，archive 解包面没有**。
+
+## 复现（evidence/dbg_parity_export.py）
+
+- archive 解包面（无 .git）：`tests.test_t40_signet_legacy_parity` FAIL——
+  案体活体 findings 两条目红：
+  `('c8.conformance_status_mismatch', 'L-08', 'anonymous', None, 400, 'GET')`
+  `('c8.conformance_status_mismatch', 'L-20', 'anonymous', None, 400, 'GET')`
+  （Ran 1 test in 41.1s，ok:false stage=assert）
+- 同 HEAD 的**临时 clone**（有 .git）：`Ran 1 test in 27.8s OK`。
+- 同工作副本/三门 worktree 现场：绿（baseline 门里该案属锚缺席类红，A/B 门绿）。
+
+## 结论与处置
+
+- tracked 字节面 archive≡clone≡worktree，但**运行语义面不等价**：凡案体自己跑
+  git 命令（本例=T40 活体 parity 的 conformance bootstrap 经平台仓 git 定位），
+  无 .git 的解包面走降级路径 → 假红。
+- 处置=探针 ④ 与 make_run2 的干净检出机制统一改 **`git clone --no-hardlinks`
+  本地临时克隆**：检出面含 .git、零网络、不写平台仓 .git（对照 worktree 会写
+  .git/worktrees/ 元数据——verify 现场不可接受），HEAD 对账不符即 fixture bail。
+- 卡面/verify_notes/case docstring 同步校正（fix_wording.py，2 处）。
+- 该差异并入卡面"三件套互洽"叙述：REQ-6 门的"干净检出"自此钉死为
+  **tracked 面 + .git 在场**双条件。

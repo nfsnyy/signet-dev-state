@@ -1,0 +1,10 @@
+[RED] case-retirement-integrity        rc=1 | failures=7 ['① test_conformance_signet_guard 仍在 quick 收集面（未退役或退役未出收集面）', '① test_t40_zero_specialization_guard 仍在 quick 收集面（未退役或退役未出收集面）']
+      OBSERVATION 干净检出整层红=13 模块 / workspaces 锚形态模块：工作副本=13 HEAD=13（件数仅观察不作判定；判定=形态集合为空 + 红因归属）
+[RED] case-text-anchor-triad           rc=1 | failures=17 ['规范缺 §2.5 节（自证锚范式落点，REQ-2 指定位置：§2.4 之后、## 3. 之前）', '规范缺 §2.5 锚「案数 + 案体 sha256 集合」（探针①）']
+[RED] case-paradigm-self-anchor        rc=1 | failures=2 ['规范未声明自证锚量纲「案数 + 案体 sha256 集合」——与仪器 B 形态不互洽（REQ-2① 待成文）', '规范未把绝对全局计数钉列为「禁用反模式」——仪器 A 的禁用依据缺席（REQ-2② 待成文）']
+[GREE] case-self-anchoring-count        rc=0 | ok:true stage=assert
+      OBSERVATION quick collect 现值=47（rc=0）——按 §2.5 仅作观察注记，本规格不对全仓聚合数作等值断言
+[GREE] case-frozen-face-zero-touch      rc=0 | ok:true stage=assert
+[GREE] case-client-zip-exemption        rc=0 | ok:true stage=assert
+[RED] case-req6-anchor-zero            rc=1 | failures=2 ["① 工作副本 tests/ 仍有 workspaces 锚段模块（REQ-6 未清零）：['test_conformance_external_sut', 'test_conformance_override', 'test_conformance_signet_guard', 'test_surface_schema_c2', 'test_t40_client_package_031', 'test_t40_external_project_effect_baseline', 'test_t40_probe_account_scope', 'test_t40_pro
+TALLY green=3 red=4 fixture=0 crash=0 of 7 cases

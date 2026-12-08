@@ -1,0 +1,12 @@
+REQ-6 clean-checkout gate [baseline] form=-  req6_gate.py
+worktree add rc=0 HEAD is now at 37ffc5c T40 conformance 探测通用化（spec-36b34c92 v1，task-aeb12352，§15 #107/F-13 三面根修 + 交付面）：①REQ-1 路径占位符通用合成——_check_endpoint 解析模板全部占位符，编排语义名（task_id 从探测凭据、user/name 经供给钩子 params）保留特殊供给，其余名按
+HEAD 树内 workspaces 条目=''（空=未跟踪，干净检出天然缺席）
+worktree 内 workspaces/ 目录存在=False
+worktree HEAD=37ffc5c
+静态 workspaces 锚模块数=13 ['test_conformance_external_sut', 'test_conformance_override', 'test_conformance_signet_guard', 'test_surface_schema_c2', 'test_t40_client_package_031', 'test_t40_external_project_effect_baseline', 'test_t40_probe_account_scope', 'test_t40_probe_body_by_declaration', 'test_t40_probe_declaration_c2', 'test_t40_probe_path_generality', 'test_t40_signet_legacy_parity', 'test_t40_signet_orchestration_parity', 'test_t40_zero_specialization_guard']
+quick rc=1 末行={"count": 47, "layer": "quick", "ok": false}
+红模块总数=13 | 锚缺席类=13 | 壳敏感(#106)=False | 无归因=0
+  锚缺席类红: ['test_conformance_external_sut', 'test_conformance_override', 'test_conformance_signet_guard', 'test_surface_schema_c2', 'test_t40_client_package_031', 'test_t40_external_project_effect_baseline', 'test_t40_probe_account_scope', 'test_t40_probe_body_by_declaration', 'test_t40_probe_declaration_c2', 'test_t40_probe_path_generality', 'test_t40_signet_legacy_parity', 'test_t40_signet_orchestration_parity', 'test_t40_zero_specialization_guard']
+  无归因红（REQ-6 达标判据=此集为空）: []
+  全红集: ['test_conformance_external_sut', 'test_conformance_override', 'test_conformance_signet_guard', 'test_surface_schema_c2', 'test_t40_client_package_031', 'test_t40_external_project_effect_baseline', 'test_t40_probe_account_scope', 'test_t40_probe_body_by_declaration', 'test_t40_probe_declaration_c2', 'test_t40_probe_path_generality', 'test_t40_signet_legacy_parity', 'test_t40_signet_orchestration_parity', 'test_t40_zero_specialization_guard']
+GATE 锚缺席类红=13 无归因红=0 → FAIL

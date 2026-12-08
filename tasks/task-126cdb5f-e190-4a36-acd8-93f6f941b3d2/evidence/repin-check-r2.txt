@@ -1,0 +1,18 @@
+T41 返场 · 终钉自检（2026-12-08 10:53 +08:00，机制修正 clone 后重钉字节面）
+
+[1] 三件套 sha256（现盘）
+    draft/acceptance-card.json             9009af21bb7273ac96ee61af560ef7f189663e4103c3dffe4d8b8dd1582e6927  17967 B
+    draft/contract.json                    62f8b00f2c9fd9cf8ab90bd334efd657d5ce6b4db1273fe06e1d05bf365e23da  6731 B
+    draft/mapping.json                     f07f08844c3d9092286dbc60da0a7dd8c205193c3cef0628dd3f0cf1669ebdaa  1290 B
+    draft/task-draft.md                    976a4ecc8869a1b9f40eadd84502d87be621d7759b88121f86fcfba8ebd680be  19644 B
+    draft/cases/self-anchor.json           59592f02276ae9c52361bf03d4aa8fcc6196ed5a27e446b57b830453e3501473  2449 B
+
+[2] self-anchor 索引逐件核对：case_count=7，索引 14 项钉值失配=0
+    案集=['case-client-zip-exemption', 'case-frozen-face-zero-touch', 'case-paradigm-self-anchor', 'case-req6-anchor-zero', 'case-retirement-integrity', 'case-self-anchoring-count', 'case-text-anchor-triad']
+
+[3] 两态冒烟（机制=HEAD 临时 clone 探针，重钉后复跑）
+    run1: TALLY green=3 red=4 fixture=0 crash=0 of 7 cases  (sha 8585232a2c8f011b)
+    run2: TALLY green=7 red=0 fixture=0 crash=0 of 7 cases  (sha 4870b8417067b637)
+
+[4] contract assets=15 与磁盘一致；validate_three_piece（c1/c2/c3/c4）复跑通过。
+    6→7 案扩案 = §2.5 自证锚第一次实战扛扩案，三处案集恒等（contract==mapping并集==self-anchor）由 case-self-anchoring-count ②③ 当场绿自证。

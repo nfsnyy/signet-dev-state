@@ -1,0 +1,17 @@
+===== T39 migrate 3 cases
+  case-conformance-external-sut.py               6347B sibling=[] external=[] write=['.mkdir('] selfloc=['__file__']
+  case-conformance-override.py                   8203B sibling=[] external=['aidev-operator.py'] write=- selfloc=[]
+  case-surface-schema-c2.py                      4488B sibling=[] external=[] write=- selfloc=[]
+  dir files: ['__pycache__', 'acceptance-card.json', 'case-conformance-external-sut.py', 'case-conformance-override.py', 'case-conformance-signet-guard.py', 'case-surface-schema-c2.py', 'contract.json', 'mapping.json', 't39_probe.py', 'version.json']
+  复制总量（案体+其同目录兄弟引用件，粗算）: 19038 B
+===== T40 migrate 8 cases
+  case-client-package-031.py                     8644B sibling=[] external=['__init__.py', 'aidev-agent.py', 'aidev-operator.py', 'cli.py', 'conformance.py', 'credentials.py', 'http.py', 'local_verify.py', 'manifest.json', 'projection.py', 'requests.py'] write=['.mkdir('] selfloc=[]
+  case-external-project-effect-baseline.py      14115B sibling=[] external=['fake_sut.py', 'users.json'] write=['.mkdir(', 'write_text'] selfloc=[]
+  case-probe-account-scope.py                   10489B sibling=[] external=['boom_supplies.py', 'probe_supplies.py'] write=['.mkdir(', 'write_text'] selfloc=[]
+  case-probe-body-by-declaration.py             10382B sibling=[] external=[] write=- selfloc=[]
+  case-probe-declaration-c2.py                   7564B sibling=[] external=[] write=- selfloc=[]
+  case-probe-path-generality.py                  5695B sibling=[] external=[] write=- selfloc=[]
+  case-signet-legacy-parity.py                  11364B sibling=['legacy-findings-baseline.json', 'legacy-signet-endpoints.json'] external=[] write=['.mkdir(', 'unlink(', 'write_text'] selfloc=['__file__']
+  case-signet-orchestration-parity.py            9418B sibling=[] external=['users.json'] write=['.mkdir(', 'write_text'] selfloc=[]
+  dir files: ['__pycache__', 'case-client-package-031.py', 'case-external-project-effect-baseline.py', 'case-probe-account-scope.py', 'case-probe-body-by-declaration.py', 'case-probe-declaration-c2.py', 'case-probe-path-generality.py', 'case-signet-legacy-parity.py', 'case-signet-orchestration-parity.py', 'case-zero-specialization-guard.py', 'legacy-findings-baseline.json', 'legacy-signet-endpoints.json', 't40_probe.py']
+  复制总量（案体+其同目录兄弟引用件，粗算）: 142708 B

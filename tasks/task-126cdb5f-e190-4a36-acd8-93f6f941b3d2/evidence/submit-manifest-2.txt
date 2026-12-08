@@ -1,0 +1,29 @@
+T41 返场第二轮 submit 载荷清单（2026-12-08 10:59 +08:00，机器产出）
+
+report.json sha256=550214d0f4e1661ef48993d076718164cd96bbf4c7bf9d810e5afcfa69453ee7  21330 B
+五段: implemented=1545B executed=22 not_executed=6 deviations=9 collaboration_requests=0
+deviations ids=['D-1', 'D-2', 'D-3', 'D-4', 'D-5', 'V-1', 'D-6', 'V-3', 'V-2']（D-6=REQ-6 形态 A/B 两态论证新增裁决项；V-3=卡面 12→13 计数校正）
+
+随交证据=delta 16 件（与账本已存 20 件中逐字节相同的 18 件**不重复提交**——避免 -2 后缀污染，round-1 全集以账本 84c336f 为基线）:
+
+  dbg_parity_export.py                          1930 B  ec9ec66ce843bc20
+  make-deliverables.out.txt                     1846 B  91612001efd56fb6
+  parity-gitface-probe.out.txt                  1815 B  2ca994788d2e27c1
+  r2-smoke-run1.txt                             1751 B  8585232a2c8f011b
+  r2-smoke-run2.txt                              837 B  4870b8417067b637
+  repin-check-r2.txt                            1517 B  4f92e5d97cfaf088
+  req6-anchor-map.out.txt                      11063 B  b2aca70bd7d45591
+  req6-deps.out.txt                             2426 B  c9297b1dcc0de938
+  req6-gate-baseline.out.txt                    2205 B  9cc892b72e801325
+  req6-gate-forma.out.txt                        945 B  fb82c93c7a1b161a
+  req6-gate-formb.out.txt                        945 B  2a2745627cb3baf5
+  req6_anchor_map.py                            5280 B  01d79f5533760a35
+  req6_deps.py                                  1652 B  eedcb9d0e863daff
+  req6_gate.py                                  6904 B  be27dd05fc100dfa
+  run2-firstpass-archive-mechanism.txt          1492 B  3c0b9d50f9a4b738
+  sandbox-smoke.txt                              837 B  4870b8417067b637
+
+delta 合计 43445 字节（单件上限 1048576 / 总量上限 10485760）
+
+未重复提交（账本在案且哈希相同）:
+  hash-taskmd.out.txt, hash_taskmd.py, pin-values-and-shell-basis.out.txt, probe-report.out.txt, probe_agent_verbs.py, probe_discover.py, probe_pin_values.py, probe_t40_wrappers.py, probe_wrapper_reds.py, read_t40_log.py, repair-dryrun.out.txt, repair_frontmatter.py, repin-check.txt, sandbox-smoke-run1.txt, sandbox-smoke-run2-reconfirm.txt, sandbox-smoke-run2.txt, t40-wrappers-repair.out.txt, wrapper-reds.out.txt

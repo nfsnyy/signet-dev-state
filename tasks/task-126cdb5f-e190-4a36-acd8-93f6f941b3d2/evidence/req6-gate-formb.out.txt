@@ -1,0 +1,14 @@
+REQ-6 clean-checkout gate [formb] form=B  req6_gate.py
+worktree add rc=0 HEAD is now at 37ffc5c T40 conformance 探测通用化（spec-36b34c92 v1，task-aeb12352，§15 #107/F-13 三面根修 + 交付面）：①REQ-1 路径占位符通用合成——_check_endpoint 解析模板全部占位符，编排语义名（task_id 从探测凭据、user/name 经供给钩子 params）保留特殊供给，其余名按
+HEAD 树内 workspaces 条目=''（空=未跟踪，干净检出天然缺席）
+worktree 内 workspaces/ 目录存在=False
+worktree HEAD=37ffc5c
+R1~R4 参考修订 applied（retire 2 + text 3）
+form B 迁移应用=11 件
+静态 workspaces 锚模块数=0 []
+quick rc=0 末行={"count": 45, "layer": "quick", "ok": true}
+红模块总数=0 | 锚缺席类=0 | 壳敏感(#106)=False | 无归因=0
+  锚缺席类红: []
+  无归因红（REQ-6 达标判据=此集为空）: []
+  全红集: []
+GATE 锚缺席类红=0 无归因红=0 → PASS

@@ -1,0 +1,15 @@
+T41 返场 run2 **首跑**（机制=git archive 裸解包，尚未含 .git 修正）：green=6 red=1。
+红=test_t40_signet_legacy_parity 无归因红 → 根因与复现见 parity-gitface-probe.out.txt /
+dbg_parity_export.py；机制改 HEAD 临时 clone 后重钉重跑 = r2-smoke-run2.txt green=7 red=0。
+本件保留作『检出面须含 .git』实证的现场记录，非最终态。
+
+[RED] case-retirement-integrity        rc=1 | failures=1 ["④ 出现无法归因于 workspaces 锚形态类的回归红（既有案零回归被破坏）：['test_t40_signet_legacy_parity: signet 存量声明活体 findings 基线恒等（零回归）（子进程跑 draft/cases/case-signet-legacy-parity.py，净室 <45s）。']"]
+      OBSERVATION 干净检出整层红=1 模块 / workspaces 锚形态模块：工作副本=0 HEAD=0（件数仅观察不作判定；判定=形态集合为空 + 红因归属）
+[GREE] case-text-anchor-triad           rc=0 | ok:true stage=assert
+[GREE] case-paradigm-self-anchor        rc=0 | ok:true stage=assert
+[GREE] case-self-anchoring-count        rc=0 | ok:true stage=assert
+      OBSERVATION quick collect 现值=45（rc=0）——按 §2.5 仅作观察注记，本规格不对全仓聚合数作等值断言
+[GREE] case-frozen-face-zero-touch      rc=0 | ok:true stage=assert
+[GREE] case-client-zip-exemption        rc=0 | ok:true stage=assert
+[GREE] case-req6-anchor-zero            rc=0 | ok:true stage=assert
+TALLY green=6 red=1 fixture=0 crash=0 of 7 cases

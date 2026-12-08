@@ -1,0 +1,37 @@
+T41 返场三件套生成器输出（2026-12-08 10:48 +08:00）
+判读：validate_three_piece OK=平台 c1/c2/c3/c4 门链全过；case_count 6→7 即自证锚首次实战扛扩案。
+
+$ -X utf8 draft/make_deliverables.py
+OK validate_three_piece（c1/c2/c3/c4 平台门链）通过
+cases=7 assets=15 self_anchor.case_count=7
+mapping rows=8 manual=1
+  cases/case-client-zip-exemption.py             d9be3f283de5619f
+  cases/case-frozen-face-zero-touch.py           c54492ffff5575e2
+  cases/case-paradigm-self-anchor.py             d628a11124bb7a14
+  cases/case-req6-anchor-zero.py                 77bf4df2bb454e18
+  cases/case-retirement-integrity.py             6a5a551cce0263d5
+  cases/case-self-anchoring-count.py             dd886dc7f26eef7d
+  cases/case-text-anchor-triad.py                d1d0287cc9cb7ec1
+  cases/frozen-baseline.json                     be196420ed58bebf
+  cases/hints-proposal-entries.md                eed676a34dbf5c94
+  cases/invalidation-inventory.json              69634dab7883811a
+  cases/make_baseline.py                         b3a665ee6d029ff7
+  cases/make_inventory.py                        4544ba2a90d5121f
+  cases/self-anchor.json                         59592f02276ae9c5
+  cases/t41_probe.py                             b7e79f5b118ee9c3
+  task-draft.md                                  976a4ecc8869a1b9
+
+rc=0
+
+$ -X utf8 draft/cases/make_inventory.py
+written: C:\myFolder\dsh\ai-registry\辅助开发平台\workspaces\t41-draft\draft\cases\invalidation-inventory.json
+  specs-frozen-cases     files=23 lines=77
+  specs-cards            files=33 lines=82
+  platform-tests         files=4 lines=11
+  norms                  files=0 lines=0
+  skills                 files=0 lines=0
+  hints                  files=1 lines=2
+  dispatch-template      files=0 lines=0
+  workspaces-anchor-sites files=50 lines=75
+
+rc=0

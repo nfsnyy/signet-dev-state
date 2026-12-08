@@ -1,0 +1,10 @@
+[GREE] case-retirement-integrity        rc=0 | ok:true stage=assert
+      OBSERVATION 干净检出整层红=0 模块 / workspaces 锚形态模块：工作副本=0 HEAD=0（件数仅观察不作判定；判定=形态集合为空 + 红因归属）
+[GREE] case-text-anchor-triad           rc=0 | ok:true stage=assert
+[GREE] case-paradigm-self-anchor        rc=0 | ok:true stage=assert
+[GREE] case-self-anchoring-count        rc=0 | ok:true stage=assert
+      OBSERVATION quick collect 现值=45（rc=0）——按 §2.5 仅作观察注记，本规格不对全仓聚合数作等值断言
+[GREE] case-frozen-face-zero-touch      rc=0 | ok:true stage=assert
+[GREE] case-client-zip-exemption        rc=0 | ok:true stage=assert
+[GREE] case-req6-anchor-zero            rc=0 | ok:true stage=assert
+TALLY green=7 red=0 fixture=0 crash=0 of 7 cases
