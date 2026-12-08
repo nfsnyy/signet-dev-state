@@ -1,0 +1,10 @@
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe', '-X', 'utf8', 'cases/case-paradigm-self-anchor.py']
+rc: 0
+verdict: {"failures": [], "ok": true, "stage": "assert"}
+
+--- stdout ---
+{"failures": [], "ok": true, "stage": "assert"}
+
+
+--- stderr ---
+

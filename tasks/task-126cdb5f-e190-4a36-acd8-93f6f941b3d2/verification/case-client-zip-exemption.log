@@ -1,0 +1,11 @@
+case_id: case-client-zip-exemption
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'cases/case-client-zip-exemption.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"failures": [], "ok": true, "stage": "assert"}
+
+
+--- stderr ---
+

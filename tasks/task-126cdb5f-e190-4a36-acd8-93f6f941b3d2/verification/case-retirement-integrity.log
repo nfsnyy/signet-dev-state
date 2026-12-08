@@ -1,0 +1,12 @@
+case_id: case-retirement-integrity
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'cases/case-retirement-integrity.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"failures": [], "ok": true, "stage": "assert"}
+
+
+--- stderr ---
+OBSERVATION �ɾ���������=0 ģ�� / workspaces ê��̬ģ�飺��������=0 HEAD=0���������۲첻���ж����ж�=��̬����Ϊ�� + ���������
+

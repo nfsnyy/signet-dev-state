@@ -1,0 +1,11 @@
+case_id: case-req6-anchor-zero
+command: ['C:\\Users\\P1323729\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE', 'cases/case-req6-anchor-zero.py']
+exit_code: 0
+passed: True
+
+--- stdout ---
+{"failures": [], "ok": true, "stage": "assert"}
+
+
+--- stderr ---
+
