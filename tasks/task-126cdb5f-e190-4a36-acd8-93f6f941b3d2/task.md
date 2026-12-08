@@ -15,10 +15,11 @@
   "requirement": "count-pin-mechanism",
   "spec_id": "spec-a49fb4ad-684a-499e-be39-99eef72eed55",
   "spec_pin": null,
-  "state": "Implemented",
+  "state": "Ready",
   "task_id": "task-126cdb5f-e190-4a36-acd8-93f6f941b3d2",
   "title": "计数钉机制修复：退役绝对全局计数钉（T39/T40 两处）+ 自证锚新范式成文开钉（§15 #109）",
-  "updated_at": "2026-12-07T10:24:02.506Z"
+  "updated_at": "2026-12-08T00:42:31.126Z",
+  "void_reason": null
 }
 ---
 # 计数钉机制修复：退役绝对全局计数钉（T39/T40 两处）+ 自证锚新范式成文开钉（§15 #109）
