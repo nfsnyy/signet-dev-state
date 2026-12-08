@@ -6,7 +6,7 @@
   "lease": {
     "claimed_at": "2026-12-08T03:29:19.484Z",
     "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-09T03:29:19.484Z",
+    "expires_at": "2026-12-09T03:35:18.576Z",
     "proposal_id": "proposal-14bbcf9e-8d84-4888-b80c-ca8630c11b92"
   },
   "owner": "nfsnyy",
@@ -38,7 +38,7 @@
   "state": "In Progress",
   "task_id": "task-126cdb5f-e190-4a36-acd8-93f6f941b3d2",
   "title": "计数钉机制修复：退役绝对全局计数钉（T39/T40 两处）+ 自证锚新范式成文开钉（§15 #109）",
-  "updated_at": "2026-12-08T03:29:19.484Z",
+  "updated_at": "2026-12-08T03:35:18.702Z",
   "void_reason": null
 }
 ---
