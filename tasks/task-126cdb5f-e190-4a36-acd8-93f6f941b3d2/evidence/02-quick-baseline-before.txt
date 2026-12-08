@@ -1,0 +1,92 @@
+== baseline @ 2026-12-08T03:39:56Z
+platform HEAD=37ffc5c
+git status --porcelain:
+?? generate_client_zip.py
+?? signet-client-v1.0.0.zip
+
+== collect-only rc=0 last=['{"count": 47, "layer": "quick", "ok": true}']
+== full quick rc=1 elapsed=102.4s
+---- stderr tail ----
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_t40_client_package_031.py", line 19, in test_test_client_package_031
+    self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-client-package-031.py
+
+======================================================================
+FAIL: test_test_external_project_effect_baseline (test_t40_external_project_effect_baseline.T40ExternalProjectEffectBaselineTest.test_test_external_project_effect_baseline)
+外部项目端到端装载链路零抛（http surface+假 SUT）（子进程跑 draft/cases/case-external-project-effect-baseline.py，净室 <45s）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_t40_external_project_effect_baseline.py", line 19, in test_test_external_project_effect_baseline
+    self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-external-project-effect-baseline.py
+
+======================================================================
+FAIL: test_account_scope_case (test_t40_probe_account_scope.T40ProbeAccountScopeTest.test_account_scope_case)
+探测作用域收归供给钩子：降级留痕/零写入/供给等价（子进程跑 draft/cases/case-probe-account-scope.py，净室 <45s）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_t40_probe_account_scope.py", line 19, in test_account_scope_case
+    self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-probe-account-scope.py
+
+======================================================================
+FAIL: test_body_by_declaration_case (test_t40_probe_body_by_declaration.T40ProbeBodyByDeclarationTest.test_body_by_declaration_case)
+探测体按契约声明合成 + 无声明空体 4xx 容纳 + GET 严格（子进程跑 draft/cases/case-probe-body-by-declaration.py，净室 <45s）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_t40_probe_body_by_declaration.py", line 19, in test_body_by_declaration_case
+    self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-probe-body-by-declaration.py
+
+======================================================================
+FAIL: test_test_probe_declaration_c2 (test_t40_probe_declaration_c2.T40ProbeDeclarationC2Test.test_test_probe_declaration_c2)
+request/probe_supplies 声明位 c2 校验（子进程跑 draft/cases/case-probe-declaration-c2.py，净室 <45s）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_t40_probe_declaration_c2.py", line 19, in test_test_probe_declaration_c2
+    self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-probe-declaration-c2.py
+
+======================================================================
+FAIL: test_test_probe_path_generality (test_t40_probe_path_generality.T40ProbePathGeneralityTest.test_test_probe_path_generality)
+占位符通用合成（三字面退役，未知参数名合成合法探测 id）（子进程跑 draft/cases/case-probe-path-generality.py，净室 <45s）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_t40_probe_path_generality.py", line 19, in test_test_probe_path_generality
+    self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-probe-path-generality.py
+
+======================================================================
+FAIL: test_test_signet_legacy_parity (test_t40_signet_legacy_parity.T40SignetLegacyParityTest.test_test_signet_legacy_parity)
+signet 存量声明活体 findings 基线恒等（零回归）（子进程跑 draft/cases/case-signet-legacy-parity.py，净室 <45s）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_t40_signet_legacy_parity.py", line 19, in test_test_signet_legacy_parity
+    self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-signet-legacy-parity.py
+
+======================================================================
+FAIL: test_test_signet_orchestration_parity (test_t40_signet_orchestration_parity.T40SignetOrchestrationParityTest.test_test_signet_orchestration_parity)
+{user}/{name} 编排供给面 parity（供给通道+签名钉）（子进程跑 draft/cases/case-signet-orchestration-parity.py，净室 <45s）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_t40_signet_orchestration_parity.py", line 19, in test_test_signet_orchestration_parity
+    self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-signet-orchestration-parity.py
+
+======================================================================
+FAIL: test_test_zero_specialization_guard (test_t40_zero_specialization_guard.T40ZeroSpecializationGuardTest.test_test_zero_specialization_guard)
+零特判结构守卫（AST 字面量/白名单退役/计数钉）（子进程跑 draft/cases/case-zero-specialization-guard.py，净室 <45s）。
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\tests\test_t40_zero_specialization_guard.py", line 19, in test_test_zero_specialization_guard
+    self.assertTrue(CASE_FILE.is_file(), f"机测锚缺席: {CASE_FILE}")
+AssertionError: False is not true : 机测锚缺席: C:\myFolder\dsh\ai-registry\辅助开发平台\iteration-1\workspaces\t40-draft\draft\cases\case-zero-specialization-guard.py
+
+----------------------------------------------------------------------
+Ran 47 tests in 100.714s
+
+FAILED (failures=10)
+---- stdout ----
+{"count": 47, "layer": "quick", "ok": false}
+== red modules (10): ['test_conformance_signet_guard', 'test_t40_client_package_031', 'test_t40_external_project_effect_baseline', 'test_t40_probe_account_scope', 'test_t40_probe_body_by_declaration', 'test_t40_probe_declaration_c2', 'test_t40_probe_path_generality', 'test_t40_signet_legacy_parity', 'test_t40_signet_orchestration_parity', 'test_t40_zero_specialization_guard']

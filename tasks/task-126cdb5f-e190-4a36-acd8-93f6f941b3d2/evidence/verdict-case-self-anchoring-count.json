@@ -1,0 +1,13 @@
+{
+ "case_id": "case-self-anchoring-count",
+ "rc": 0,
+ "elapsed_s": 2.3,
+ "verdict": {
+  "failures": [],
+  "ok": true,
+  "stage": "assert"
+ },
+ "stderr_observations": [
+  "OBSERVATION quick collect 现值=45（rc=0）——按 §2.5 仅作观察注记，本规格不对全仓聚合数作等值断言"
+ ]
+}

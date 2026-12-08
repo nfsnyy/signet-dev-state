@@ -1,0 +1,6 @@
+== after-build working-copy full quick @ 2026-12-08T04:09:08Z (HEAD=25945ce)
+collect-only rc=0 last=['{"count": 45, "layer": "quick", "ok": true}']
+full quick rc=0 elapsed=95.2s
+last_line=['{"count": 45, "layer": "quick", "ok": true}']
+red modules (0): []
+Ran-line: ['Ran 45 tests in 93.554s', 'OK']

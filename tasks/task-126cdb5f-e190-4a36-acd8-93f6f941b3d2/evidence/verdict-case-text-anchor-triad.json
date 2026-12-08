@@ -1,0 +1,11 @@
+{
+ "case_id": "case-text-anchor-triad",
+ "rc": 0,
+ "elapsed_s": 0.4,
+ "verdict": {
+  "failures": [],
+  "ok": true,
+  "stage": "assert"
+ },
+ "stderr_observations": []
+}

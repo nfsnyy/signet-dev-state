@@ -3,12 +3,7 @@
   "code_class": true,
   "created_at": "2026-12-07T06:55:07.571Z",
   "interface_class": false,
-  "lease": {
-    "claimed_at": "2026-12-08T03:29:19.484Z",
-    "claimed_by": "nfsnyy",
-    "expires_at": "2026-12-09T03:35:18.576Z",
-    "proposal_id": "proposal-14bbcf9e-8d84-4888-b80c-ca8630c11b92"
-  },
+  "lease": null,
   "owner": "nfsnyy",
   "req_items": [
     "REQ-1",
@@ -35,10 +30,10 @@
     },
     "spec_id": "spec-a49fb4ad-684a-499e-be39-99eef72eed55"
   },
-  "state": "In Progress",
+  "state": "Implemented",
   "task_id": "task-126cdb5f-e190-4a36-acd8-93f6f941b3d2",
   "title": "计数钉机制修复：退役绝对全局计数钉（T39/T40 两处）+ 自证锚新范式成文开钉（§15 #109）",
-  "updated_at": "2026-12-08T03:35:18.702Z",
+  "updated_at": "2026-12-08T04:12:36.848Z",
   "void_reason": null
 }
 ---

@@ -1,0 +1,13 @@
+{
+ "case_id": "case-retirement-integrity",
+ "rc": 0,
+ "elapsed_s": 104.9,
+ "verdict": {
+  "failures": [],
+  "ok": true,
+  "stage": "assert"
+ },
+ "stderr_observations": [
+  "OBSERVATION 干净检出整层红=0 模块 / workspaces 锚形态模块：工作副本=0 HEAD=0（件数仅观察不作判定；判定=形态集合为空 + 红因归属）"
+ ]
+}

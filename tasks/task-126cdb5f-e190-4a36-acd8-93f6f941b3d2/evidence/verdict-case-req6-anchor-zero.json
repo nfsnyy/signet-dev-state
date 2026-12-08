@@ -1,0 +1,11 @@
+{
+ "case_id": "case-req6-anchor-zero",
+ "rc": 0,
+ "elapsed_s": 2.4,
+ "verdict": {
+  "failures": [],
+  "ok": true,
+  "stage": "assert"
+ },
+ "stderr_observations": []
+}

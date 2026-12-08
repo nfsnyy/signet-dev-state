@@ -1,0 +1,10 @@
+platform HEAD=25945ce
+worktree add rc=0 out=HEAD is now at 25945ce T41 fix: move counter-pin reconciliation item 12 into section 7 (AC-02 landing) err=Preparing worktree (detached HEAD 25945ce)
+worktree HEAD=25945ce  has_git=True  workspaces_dir=False
+quick rc=0 elapsed=91.0s
+last_line=['{"count": 45, "layer": "quick", "ok": true}']
+red modules (0): []
+verdict: rc0=True unattributed_red=0
+worktree remove rc=0 err=
+worktree list after: C:/myFolder/dsh/ai-registry/辅助开发平台/iteration-1                         25945ce [main] | C:/myFolder/dsh/ai-registry/辅助开发平台/workspaces/operator-cli-head        6dd507f (detached HEAD)
+tmp dir gone: True
