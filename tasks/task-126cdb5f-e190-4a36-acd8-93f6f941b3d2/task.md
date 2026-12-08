@@ -15,7 +15,8 @@
     "REQ-2",
     "REQ-3",
     "REQ-4",
-    "REQ-5"
+    "REQ-5",
+    "REQ-6"
   ],
   "requirement": "count-pin-mechanism",
   "spec_id": "spec-a49fb4ad-684a-499e-be39-99eef72eed55",
